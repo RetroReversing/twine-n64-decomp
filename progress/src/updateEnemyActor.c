@@ -137,7 +137,7 @@ extern u8 *D_80108788;
 extern s8 D_80115319;
 extern u16 D_8010090A;
 
-void updateEnemyActor(u8 *a) {
+/* Per-frame update for an enemy actor: handles surface link, hit/defeat reactions, health, and the per-animation-state AI behaviour. */ void updateEnemyActor(u8 *a) {
     u8 *s;
     u8 *z;
     s8 moved;
