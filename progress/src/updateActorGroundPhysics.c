@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK vec3Subtract(f32 *, f32 *, f32 *);     /* extern */
 f32 vec3Length(f32 *);                       /* extern */
 s32 randomIntBelow(M2C_UNK);                         /* extern */
-s32 func_80048F10(s32, f32 *, f32 *, f32 *, f32, f32 *, f32 *, s32 *); /* extern */
+s32 sweepGroundRaycast(s32, f32 *, f32 *, f32 *, f32, f32 *, f32 *, s32 *); /* extern */
 s32 raycastDownAgainstScene(s32, void *, f32 *, f32);     /* extern */
 s32 sweepSphereAgainstSurfaces(void *, s32, void *, f32 *, s32 *, f32, f32, f32, s32, s32, s32, s32); /* extern */
 M2C_UNK spawnConfiguredEffect(s32, f32 *, M2C_UNK, M2C_UNK, f32, f32, s32, s32, s32, s32, s32); /* extern */
@@ -250,7 +250,7 @@ block_35:
                 vec50.xyz = M2C_FIELD(actor, Vec3 *, 0x24);
                 var_fv1_2 = 251.0f;
             }
-            if ((func_80048F10(scene, &vec50.words[0], &vec60.words[0], &vec70.words[0], modelHeight + var_fv1_2, &vec90.words[0], &vecA0.words[0], &quad40[0]) << 0x18) == 0) {
+            if ((sweepGroundRaycast(scene, &vec50.words[0], &vec60.words[0], &vec70.words[0], modelHeight + var_fv1_2, &vec90.words[0], &vecA0.words[0], &quad40[0]) << 0x18) == 0) {
                 vec60.words[0] = M2C_FIELD(actor, f32 *, 0x24);
                 vec60.words[1] = M2C_FIELD(M2C_FIELD(actor, void **, 0x68), f32 *, 8);
                 vec60.words[2] = M2C_FIELD(actor, f32 *, 0x2C);

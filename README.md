@@ -15,6 +15,21 @@
 Green: matched. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
 
+<!-- decompdecomp:port:start -->
+## Porting progress
+
+A native build of the game (Windows, Linux, macOS) needs these steps. The game's own data is never in this repository: each person's port is built from their own copy.
+
+| Step | Status | Detail |
+| :-- | :-- | :-- |
+| The game's code in C | ⬜ in progress | 1,793 of 1,898 functions in C |
+| Compiles for a PC | ⬜ in progress | 1,632 of 1,725 functions compile |
+| Links for a PC | ⬜ in progress | 590 symbols still undefined |
+| Assets extracted | ⬜ in progress | 534 resources mapped |
+
+**Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
+<!-- decompdecomp:port:end -->
+
 A matching decompilation of TWINE for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
 550 of 1897 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.

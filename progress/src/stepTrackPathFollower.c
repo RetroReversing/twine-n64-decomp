@@ -16,7 +16,7 @@ M2C_UNK actorUnlinkFromSurface(void *);                      /* extern */
 M2C_UNK vec3Add(f32 *, void *, void *);       /* extern */
 u32 randomIntBelow(M2C_UNK);                         /* extern */
 M2C_UNK freeHeapBlock(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80085160(void *);                      /* extern */
+M2C_UNK playRandomMarkerSoundForActor(void *);                      /* extern */
 M2C_UNK playRandomNearestMarkerSoundOfThree(void *);                      /* extern */
 
 /* Steps a track path follower: when its timer runs out, advances the state machine and moves its position. */ void stepTrackPathFollower(void *follower) {
@@ -57,7 +57,7 @@ M2C_UNK playRandomNearestMarkerSoundOfThree(void *);                      /* ext
                 randomRoll = randomIntBelow(0x20);
                 switch (randomRoll) {
                 case 0: case 1: case 2: case 3:
-                    func_80085160(pos);
+                    playRandomMarkerSoundForActor(pos);
                     break;
                 case 4:
                     playRandomNearestMarkerSoundOfThree(pos);

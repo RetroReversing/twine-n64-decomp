@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x20]; s32 f20; Vec3_60968 pos; u8 pad30[0x28]; s32 f58
 s32 actorUnlinkFromSurface(Obj60968 *);
 s32 actorLinkToSurface(s32, Obj60968 *, s32);
 s32 randomU32Next(void);
-s32 func_80048F10(s32, Vec3_60968 *, Vec3_60968 *, Vec3_60968 *, f32, s32, s32, s32);
+s32 sweepGroundRaycast(s32, Vec3_60968 *, Vec3_60968 *, Vec3_60968 *, f32, s32, s32, s32);
 s32 objectUpdateAnimByState(Obj60968 *);
 s32 clearObjectStateBits(Obj60968 *);
 f32 absFloat(f32);
@@ -22,7 +22,7 @@ void actorRespawnAtRandomPoint(Obj60968 *actor) {
     surfacePos = spawnPoint->v[0];
     actorUnlinkFromSurface(actor);
     actorLinkToSurface(*gDefaultOrderObj, actor, 1);
-    func_80048F10(actor->f20, &actor->pos, &surfacePos, &probeOut, 250.0f, 0, 0, 0);
+    sweepGroundRaycast(actor->f20, &actor->pos, &surfacePos, &probeOut, 250.0f, 0, 0, 0);
     spawnTable->f34 = surfacePos.y;
     if (absFloat(surfacePos.y - actor->pos.y) > 1.0f) {
         actor->f7A = 0;

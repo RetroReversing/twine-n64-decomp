@@ -124,7 +124,7 @@ inline static u16 *inline_fn(u16 **arg0)
 }
 
 typedef struct { f32 v[4]; } PlaneCopy;
-s32 func_80048F10(void **arg0, void *arg1, void *arg2, void *arg3, f32 arg4, void *arg5, void *arg6, void *arg7)
+s32 sweepGroundRaycast(void **arg0, void *arg1, void *arg2, void *arg3, f32 arg4, void *arg5, void *arg6, void *arg7)
 {
   u32 guard_value;
   u32 guard_value_2;

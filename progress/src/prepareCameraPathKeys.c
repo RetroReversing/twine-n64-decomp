@@ -3,7 +3,7 @@
 struct Vec { s32 x, y, z; };
 s32 angleDelta12(s32, s32);                        /* extern */
 s32 probeFindNearestObject();                 /* extern */
-s32 func_80048F10(s32, s32 *, s32 *, s32 *, f32, s32, s32, s32); /* extern */
+s32 sweepGroundRaycast(s32, s32 *, s32 *, s32 *, f32, s32, s32, s32); /* extern */
 
 /* Prepares a path of 0x18-byte keys: optionally drops each key's Y onto the nearest surface plus an offset, converts rotations from degrees to turns, then unwraps each next key's rotation to the shortest angle from the previous. */ void prepareCameraPathKeys(void *path, s32 snapToGround, f32 heightOffset) {
     struct Vec keyPos;
@@ -40,7 +40,7 @@ s32 func_80048F10(s32, s32 *, s32 *, s32 *, f32, s32, s32, s32); /* extern */
                 temp_v0 = (i * 0x18) + (*(s32 *)((char *)(path) + 0));
                 keyPos = *(struct Vec *)temp_v0;
                 temp_v0_2 = probeFindNearestObject((s32 *)&keyPos);
-                if ((temp_v0_2 != 0) && ((func_80048F10(temp_v0_2, (s32 *)&keyPos, (s32 *)&hitPoint, (s32 *)&hitNormal, 50.0f, 0, 0, 0) << 0x18) != 0)) {
+                if ((temp_v0_2 != 0) && ((sweepGroundRaycast(temp_v0_2, (s32 *)&keyPos, (s32 *)&hitPoint, (s32 *)&hitNormal, 50.0f, 0, 0, 0) << 0x18) != 0)) {
                     (*(f32 *)((char *)(((i * 0x18) + (*(s32 *)((char *)(path) + 0)))) + 4)) = (f32) (*(f32 *)&hitPoint.y + heightOffset);
                 }
         }

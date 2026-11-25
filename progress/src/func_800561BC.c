@@ -23,7 +23,7 @@ s32 copyVec3f(f32 *, f32 *);                /* extern */
 s32 vec3NormalizeLength(f32 *, f32 *);                /* extern */
 f32 approxVectorLength(f32, f32, f32);                   /* extern */
 s32 directionToPitchYaw(void *, f32, f32, f32);       /* extern */
-s32 func_80048F10(void *, f32 *, s32, s32, f32, s32, s32, s32); /* extern */
+s32 sweepGroundRaycast(void *, f32 *, s32, s32, f32, s32, s32, s32); /* extern */
 s32 applyBlastToNearbyObjects(void *, f32, f32, void *, f32 *, s32, s32); /* extern */
 s32 spawnObjectAuraEffect(void *);                      /* extern */
 s32 spawnObjectGlowEffect(void *);                      /* extern */
@@ -461,7 +461,7 @@ block_19:
                 if ((gSweepHitObject != NULL) && ((*(s32 *)((char *)(gSweepHitObject) + 0x50)) & 0x01000000)) {
                     temp_s0 = (*(void **)((char *)((*(void **)((char *)(&sBonusObjectTable) + (*(s16 *)((char *)(temp_s2) + 0x34)) * 4))) + 0x6C));
                     local.sp44 -= 0.1f;
-                    if ((func_80048F10(sp174, &local.sp40, (s32)(temp_s0 + 0xF8), 0, 100.0f, 0, 0, 0) << 0x18) != 0) {
+                    if ((sweepGroundRaycast(sp174, &local.sp40, (s32)(temp_s0 + 0xF8), 0, 100.0f, 0, 0, 0) << 0x18) != 0) {
                         playSoundAtPos(0x117, &local.sp40);
                         *(Vec3Copy *)((char *)temp_s0 + 0xEC) = *(Vec3Copy *)&local.sp40;
                         (*(s8 *)((char *)(temp_s0) + 0x19C)) = 1;
@@ -903,7 +903,7 @@ block_225:
                                     playRandomNearestMarkerSoundOfThree((s32)(&local.sp30));
                                 } else {
 block_226:
-                                    func_80085160(&local.sp30);
+                                    playRandomMarkerSoundForActor(&local.sp30);
                                 }
                             }
                         }

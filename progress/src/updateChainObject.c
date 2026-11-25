@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { Vec3 *pts; f32 pad4; f32 y; u16 flags; u8 padE[0x2A]; f32 off; u8 pad3C[0x77]; s8 count; } Inner;
 typedef struct { u8 pad[0xCC]; f32 vel; } Inner2;
 typedef struct { u8 pad0[0x24]; Vec3 pos; u8 pad30[0x38]; Inner *in; Inner2 *in2; } Obj;
-s32 func_80048F10(s32, Vec3 *, f32 *, u8 *, f32, u8 *, u8 *, s32);
+s32 sweepGroundRaycast(s32, Vec3 *, f32 *, u8 *, f32, u8 *, u8 *, s32);
 s32 pushSphereOutOfSurfaces(s32, Vec3 *, char *, f32, s32, s32, s32, s32);
 
 /* Updates a chain object: applies gravity, snaps it to the ground, then pushes its active links out of collision. */
@@ -20,7 +20,7 @@ void updateChainObject(s32 probeCtx, Obj *obj, s32 colArg2, s32 colArg3) {
     obj->in->flags &= 0xFF77;
     probeOrigin = obj->pos;
     probeOrigin.y += 1.0f;
-    if ((func_80048F10(probeCtx, &obj->pos, groundPos, probeOut1, 250.0f, probeOut2, probeOut3, 0) << 24) == 0) {
+    if ((sweepGroundRaycast(probeCtx, &obj->pos, groundPos, probeOut1, 250.0f, probeOut2, probeOut3, 0) << 24) == 0) {
         groundPos[0] = obj->pos.x;
         groundPos[1] = obj->in->y;
         groundPos[2] = obj->pos.z;
