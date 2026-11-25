@@ -124,7 +124,7 @@ inline static u16 *inline_fn(u16 **arg0)
 }
 
 typedef struct { f32 v[4]; } PlaneCopy;
-/* Sweeps a ground probe down from startPos against actor colliders and surfaces; returns the closest hit distance (maxDistance on miss) and the hit point. */ s32 sweepGroundRaycast(void **arg0, void *arg1, void *arg2, void *arg3, f32 arg4, void *arg5, void *arg6, void *arg7)
+/* Sweeps a ground probe down from arg1 against actor colliders and surfaces; returns the closest hit distance (arg4 on miss) and writes the hit point to arg3. */ /* Sweeps a ground probe down from startPos against actor colliders and surfaces; returns the closest hit distance (maxDistance on miss) and the hit point. */ s32 sweepGroundRaycast(void **arg0, void *arg1, void *arg2, void *arg3, f32 arg4, void *arg5, void *arg6, void *arg7)
 {
   u32 guard_value;
   u32 guard_value_2;
