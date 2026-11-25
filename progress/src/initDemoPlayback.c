@@ -24,7 +24,7 @@ extern s8 gMenuOutcome;
 extern void *D_801005AC;
 extern s32 gTimeAccumulator;
 extern s32 D_80102CCC;
-extern s32 *gDemoInputData;
+extern s32 *gDemoInputRecords;
 extern char gMenuBackdropBuffer[];
 extern void *gTrackMarkerParents;
 extern s32 gDemoFrame;
@@ -39,7 +39,7 @@ void initDemoPlayback(u8 arg0) {
     s32 var_a1;
     void *temp_s0;
 
-    gDemoInputData = gMenuBackdropBuffer;
+    gDemoInputRecords = gMenuBackdropBuffer;
     gDemoRecordingActive = 2;
     *(unsigned long long *)&gTimeAccumulator = 0;
     gDemoFrame = 0;

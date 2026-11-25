@@ -16,10 +16,10 @@ extern s8 gDemoRecordingActive, gMenuOutcome;
 extern u64 gTimeAccumulator;
 extern s32 gDemoFrame, gDemoFadeTimer;
 extern u8 gMenuBackdropBuffer[];
-extern u8 *gDemoInputData;
+extern u8 *gDemoInputRecords;
 
 /* Begins demo recording: points input data at the backdrop buffer, resets timers and frame counters, applies default settings and sets the menu outcome to 2. */ void startDemoRecording(void) {
-    gDemoInputData = gMenuBackdropBuffer;
+    gDemoInputRecords = gMenuBackdropBuffer;
     gDemoRecordingActive = 1;
     gTimeAccumulator = 0;
     gDemoFrame = 0;

@@ -16,7 +16,7 @@ M2C_UNK setTransitionStateIfAllowed(M2C_UNK);                     /* extern */
 extern void *D_801005AC;
 extern s8 gTimeAccumulator;
 extern s32 D_80102CCC;
-extern s8 *gDemoInputData;
+extern s8 *gDemoInputRecords;
 extern void *volatile gMenuRootObject;
 extern s32 gDemoFrame;
 extern s32 gDemoFadeTimer;
@@ -37,7 +37,7 @@ extern u16 D_8010D436;
         }
     }
     frame = gDemoFrame;
-    inputEntry = (s8 *)((u32)(frame * 0x10) + (u32)gDemoInputData);
+    inputEntry = (s8 *)((u32)(frame * 0x10) + (u32)gDemoInputRecords);
     gDemoButtons = M2C_FIELD(inputEntry, u16 *, 0);
     gDemoStickX = M2C_FIELD(inputEntry, u16 *, 2);
     gDemoSticks = M2C_FIELD(inputEntry, u16 *, 4);

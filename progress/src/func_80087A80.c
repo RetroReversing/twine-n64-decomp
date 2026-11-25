@@ -32,11 +32,11 @@ typedef struct {
     u16 field_0, field_2, field_4, field_6;
     s32 field_8, field_C;
 } CaptureRecord;
-extern CaptureRecord *gDemoInputData;
+extern CaptureRecord *gDemoInputRecords;
 
 void func_80087A80(void) {
     s32 index = gDemoFrame;
-    CaptureRecord *base = gDemoInputData;
+    CaptureRecord *base = gDemoInputRecords;
     u16 field_0 = gDemoButtons;
     s32 field_8 = gTimeAccumulator;
     s32 field_C = D_80102CCC;
