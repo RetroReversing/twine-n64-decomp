@@ -21,7 +21,7 @@ M2C_UNK startBonusSequenceForActor();                            /* extern */
 M2C_UNK advanceTimerRecord(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK updateActorUiState(void *);                      /* extern */
 M2C_UNK cameraTrackTarget(void *);                      /* extern */
-M2C_UNK func_80069DCC(void *);                      /* extern */
+M2C_UNK updatePlayerVehicleActor(void *);                      /* extern */
 M2C_UNK endActorsFrameReset();                            /* extern */
 M2C_UNK D_80117740();
 M2C_UNK jtbl_80117740();
@@ -175,7 +175,7 @@ typedef struct { s32 x, y, z; } PositionWords;
                         break;
                     case 0x4D:                      /* switch 2 */
                     case 0x2:                       /* switch 2 */
-                        func_80069DCC(cursor.actor);
+                        updatePlayerVehicleActor(cursor.actor);
                         break;
                     }
                     cursor.actor = M2C_FIELD(cursor.actor, void **, 0x10);

@@ -94,7 +94,7 @@ typedef struct { f32 x, y, z; } F32x3;
 typedef struct { u8 pad[0x30]; f32 f30; s32 f34; } Spark30;
 struct ObjFlags58 { u32 hi:16; u32 f:14; u32 lo:2; };
 
-void func_800561BC(void *arg0) {
+/* Per-frame actor update: steps the actor along its motion vector, sweeps it against surfaces, objects and capsules, and applies hit effects. */ void updateActorSurfaceSweep(void *arg0) {
     void *stagedTest0;
     struct {
         f32 sp30;

@@ -103,7 +103,7 @@ inline static f32 repair_shifted_float(f32 *repair_field, f32 repair_delta)
   return *repair_field + repair_delta;
 }
 
-void func_80069DCC(void *arg0)
+void updatePlayerVehicleActor(void *arg0)
 {
     typedef struct { unsigned char repair_zero_padding[0xcc]; union { float repair_zero_number; unsigned int repair_zero_bits; } repair_zero_field; } RepairZeroRecord;
     typedef struct { unsigned char repair_sign_padding[0x34]; f32 repair_sign_sample; } RepairSignRecord;
