@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 requestSound();
-s32 func_8005B5A8();
+s32 spawnTrackMarkerCaption();
 extern s32 D_800C4440;
 extern s32 D_800C4444;
-extern void *gPlayerActor;
+extern void *gSweepHitActor;
 
 /* If the player is in state 0x12 at a matching target id, plays a sound and flags the player; otherwise defers to the fallback check. */ s32 checkPlayerSpecialTrigger(void) {
     u32 i;
@@ -25,19 +25,19 @@ extern void *gPlayerActor;
     s32 result;
 
     triggered = 0;
-    if (gPlayerActor != NULL && M2C_FIELD(gPlayerActor, void **, 0x70) != NULL) {
+    if (gSweepHitActor != NULL && M2C_FIELD(gSweepHitActor, void **, 0x70) != NULL) {
         for (i = 0; i < 1U; i++) {
-            targetInfo = M2C_FIELD(M2C_FIELD(gPlayerActor, void **, 0x70), u32 *, 0x30);
-            if ((((targetInfo >> 4) & 0xFFFF) == ((s32 *)&D_800C4440)[i]) && ((targetInfo >> 0x14) == ((s32 *)&D_800C4444)[i]) && (M2C_FIELD(gPlayerActor, u16 *, 0x78) == 0x12) && (M2C_FIELD(gPlayerActor, s16 *, 0x7C) == 0)) {
+            targetInfo = M2C_FIELD(M2C_FIELD(gSweepHitActor, void **, 0x70), u32 *, 0x30);
+            if ((((targetInfo >> 4) & 0xFFFF) == ((s32 *)&D_800C4440)[i]) && ((targetInfo >> 0x14) == ((s32 *)&D_800C4444)[i]) && (M2C_FIELD(gSweepHitActor, u16 *, 0x78) == 0x12) && (M2C_FIELD(gSweepHitActor, s16 *, 0x7C) == 0)) {
                 requestSound(0x12D, targetInfo, triggered);
                 triggered = 1;
-                M2C_FIELD(gPlayerActor, s32 *, 0x60) |= 0x08000000;
+                M2C_FIELD(gSweepHitActor, s32 *, 0x60) |= 0x08000000;
             }
         }
     }
     result = triggered;
     if (result == 0) {
-        result = func_8005B5A8();
+        result = spawnTrackMarkerCaption();
     }
     return result;
 }

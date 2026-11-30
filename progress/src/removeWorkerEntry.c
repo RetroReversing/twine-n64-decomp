@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 workerLockAcquire();
 s32 workerLockRelease();
 extern char D_800FD55C[];
-extern s32 sWorkerEntryCount;
+extern s32 gSoundBankCount;
 extern char sWorkerEntryIds[];
 
 typedef struct { s32 w[2]; } __repair_words2;
@@ -31,7 +31,7 @@ typedef struct { s32 w[2]; } __repair_words2;
     void *src;
     void *dst;
 
-    count = sWorkerEntryCount;
+    count = gSoundBankCount;
     id = entryId;
     index = 0;
     if (count > 0) {
@@ -48,11 +48,11 @@ typedef struct { s32 w[2]; } __repair_words2;
             break;
         }
     }
-    if (index != sWorkerEntryCount) {
+    if (index != gSoundBankCount) {
         workerLockAcquire();
         next = index + 1;
         nextOffset = next * 8;
-        if (next < sWorkerEntryCount) {
+        if (next < gSoundBankCount) {
             dst = nextOffset + D_800FD55C;
             src = nextOffset + (D_800FD55C + 8);
             do {
@@ -60,9 +60,9 @@ typedef struct { s32 w[2]; } __repair_words2;
                 dst += 8;
                 next += 1;
                 src += 8;
-            } while (next < sWorkerEntryCount);
+            } while (next < gSoundBankCount);
         }
-        sWorkerEntryCount -= 1;
+        gSoundBankCount -= 1;
         workerLockRelease();
         return 1;
     }

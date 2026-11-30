@@ -15,43 +15,43 @@ typedef s32 M2C_UNK32;
 s32 playDistanceSound(M2C_UNK, f32, M2C_UNK);           /* extern */
 M2C_UNK updateSfxPanFromMarker(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 f32 findNearestTrackMarker(M2C_UNK, u16 *);                  /* extern */
-extern u32 gTrackMarkerTable[];
+extern u32 gTrackMarkerParents[];
 
-void playMarkerSurfaceSound(void *arg0, M2C_UNK arg1) {
-    u16 sp10;
-    M2C_UNK var_a0;
-    f32 temp_fv0;
-    u8 temp_v0;
+/* Plays a surface-dependent sound at the nearest track marker and pans it toward that marker. */ void playMarkerSurfaceSound(void *actor, M2C_UNK position) {
+    u16 markerIndex;
+    M2C_UNK soundId;
+    f32 distance;
+    u8 surfaceType;
 
-    temp_fv0 = findNearestTrackMarker(arg1, &sp10);
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u8 *, 0x11);
-    switch (temp_v0) {
+    distance = findNearestTrackMarker(position, &markerIndex);
+    surfaceType = M2C_FIELD(M2C_FIELD(actor, void **, 0x68), u8 *, 0x11);
+    switch (surfaceType) {
     case 1:
     case 9:
-        var_a0 = 0x43;
+        soundId = 0x43;
         break;
     case 2:
-        var_a0 = 0x244;
+        soundId = 0x244;
         break;
     case 3:
-        var_a0 = 0x247;
+        soundId = 0x247;
         break;
     case 4:
     case 8:
-        var_a0 = 0x246;
+        soundId = 0x246;
         break;
     case 5:
-        var_a0 = 0x238;
+        soundId = 0x238;
         break;
     case 6:
-        var_a0 = 0x248;
+        soundId = 0x248;
         break;
     case 7:
-        var_a0 = 0x245;
+        soundId = 0x245;
         break;
     default:
-        var_a0 = 0x44;
+        soundId = 0x44;
         break;
     }
-    updateSfxPanFromMarker(playDistanceSound(var_a0, temp_fv0, 0xFF), gTrackMarkerTable[sp10], arg1, 0);
+    updateSfxPanFromMarker(playDistanceSound(soundId, distance, 0xFF), gTrackMarkerParents[markerIndex], position, 0);
 }

@@ -16,33 +16,33 @@ s32 findEntryPayload(M2C_UNK *, M2C_UNK);           /* extern */
 M2C_UNK formatTextEntry(s32, M2C_UNK *, s32);       /* extern */
 M2C_UNK updateHelpPageText();                            /* extern */
 s32 lookupDataEntry(s32);                           /* extern */
-extern s8 gMenuNeedsRedraw;
+extern s8 gMenuAnyController;
 extern void *gSaveMenuState;
 extern M2C_UNK sFmtEntryName;
 extern u8 sOptionCursorIndex;
 extern M2C_UNK sOptionEntryTable;
 
 typedef struct { unsigned char pad_0[45]; signed char field_2D; unsigned char pad_2E[1]; signed char field_2F; } __repair_record_gSaveMenuState;
-void refreshOptionEntryLabels(void) {
-    u8 *__base_sOptionCursor;
-    s32 temp_s2;
+/* Redraws the option menu: finds the option entry payload, refreshes the help page text, then formats two name labels (cursor+0x16D and cursor+0x177) into the entry. */ void refreshOptionEntryLabels(void) {
+    u8 *cursorPtr;
+    s32 entryPayload;
 
-    temp_s2 = findEntryPayload(&sOptionEntryTable, 0x92);
-    gMenuNeedsRedraw = 1;
-    if (temp_s2 != 0) {
+    entryPayload = findEntryPayload(&sOptionEntryTable, 0x92);
+    gMenuAnyController = 1;
+    if (entryPayload != 0) {
         ((__repair_record_gSaveMenuState*)gSaveMenuState)->field_2F = 1;
         ((__repair_record_gSaveMenuState*)gSaveMenuState)->field_2D = 1;
         updateHelpPageText();
         ((__repair_record_gSaveMenuState*)gSaveMenuState)->field_2F = 0;
-        __base_sOptionCursor = &sOptionCursorIndex;
+        cursorPtr = &sOptionCursorIndex;
         {
-            s32 cursor = *__base_sOptionCursor;
-            s32 item = lookupDataEntry(cursor + 0x16D);
-            M2C_UNK *format = &sFmtEntryName;
-            formatTextEntry(temp_s2, format, item);/*__repair_loop_weight*/do {
-            cursor = *__base_sOptionCursor;} while (0);
-            item = lookupDataEntry(cursor + 0x177);
-            formatTextEntry(temp_s2 + 0x28, format, item);
+            s32 cursor = *cursorPtr;
+            s32 textEntry = lookupDataEntry(cursor + 0x16D);
+            M2C_UNK *fmt = &sFmtEntryName;
+            formatTextEntry(entryPayload, fmt, textEntry);/*__repair_loop_weight*/do {
+            cursor = *cursorPtr;} while (0);
+            textEntry = lookupDataEntry(cursor + 0x177);
+            formatTextEntry(entryPayload + 0x28, fmt, textEntry);
         }
     }
 }

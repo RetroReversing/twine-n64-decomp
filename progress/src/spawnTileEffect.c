@@ -3,27 +3,27 @@
 void *spawnEffectObject(s32, s32, s32);         /* extern */
 s32 actorLinkToSurface(s32, void *, s32);        /* extern */
 s32 effectSetAnimFrame(void *, u16, s16);            /* extern */
-extern s32 *gSurfaceProbeList;
+extern s32 *gDefaultOrderObj;
 
 typedef struct { unsigned char pad_0[92]; int field_5C; unsigned char pad_60[12]; void * field_6C; unsigned char pad_70[8]; short field_78; short field_7A; } __repair_record_temp_v0;
-void *spawnTileEffect(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
-    s32 temp_v0_2;
-    register void *temp_v0;
-    register void *temp_a0;
+/* Spawns an effect object (type 8) configured from a tile descriptor, flags it, and links it to the surface list. */ void *spawnTileEffect(s32 x, s32 y, void *tileDesc, s16 animParam) {
+    s32 packed;
+    register void *effect;
+    register void *effectData;
 
-    temp_v0 = spawnEffectObject(8, arg0, arg1);
-    if (temp_v0 != NULL) {
-        temp_a0 = (((__repair_record_temp_v0*)temp_v0)->field_6C);
-        (((__repair_record_temp_v0*)temp_v0)->field_78) = arg3;
-        temp_v0_2 = ((*(s32 *)((char *)(temp_a0) + 0)) & 0xFFFFF) | (*(*(s16 **)((char *)(arg2) + 0x28)) << 0x14);
-        (*(s32 *)((char *)(temp_a0) + 0)) = temp_v0_2;
-        (*(s32 *)((char *)(temp_a0) + 0)) = (s32) ((temp_v0_2 & 0xFFF0000F) | ((*(u16 *)((char *)(arg2) + 0)) * 0x10));
-        (*(s8 *)((char *)(temp_a0) + 4)) = (s8) (*(u16 *)((char *)(arg2) + 0x2C));
-        (*(s8 *)((char *)(temp_a0) + 5)) = (s8) (*(u16 *)((char *)(arg2) + 0x2E));
-        effectSetAnimFrame(temp_v0, (*(u16 *)((char *)(arg2) + 0)), *(*(s16 **)((char *)(arg2) + 0x28)));
-        (((__repair_record_temp_v0*)temp_v0)->field_7A) = 0;
-        (((__repair_record_temp_v0*)temp_v0)->field_5C) = (s32) ((((__repair_record_temp_v0*)temp_v0)->field_5C) | 0x600);
-        actorLinkToSurface(*gSurfaceProbeList, temp_v0, 1);
+    effect = spawnEffectObject(8, x, y);
+    if (effect != NULL) {
+        effectData = (((__repair_record_temp_v0*)effect)->field_6C);
+        (((__repair_record_temp_v0*)effect)->field_78) = animParam;
+        packed = ((*(s32 *)((char *)(effectData) + 0)) & 0xFFFFF) | (*(*(s16 **)((char *)(tileDesc) + 0x28)) << 0x14);
+        (*(s32 *)((char *)(effectData) + 0)) = packed;
+        (*(s32 *)((char *)(effectData) + 0)) = (s32) ((packed & 0xFFF0000F) | ((*(u16 *)((char *)(tileDesc) + 0)) * 0x10));
+        (*(s8 *)((char *)(effectData) + 4)) = (s8) (*(u16 *)((char *)(tileDesc) + 0x2C));
+        (*(s8 *)((char *)(effectData) + 5)) = (s8) (*(u16 *)((char *)(tileDesc) + 0x2E));
+        effectSetAnimFrame(effect, (*(u16 *)((char *)(tileDesc) + 0)), *(*(s16 **)((char *)(tileDesc) + 0x28)));
+        (((__repair_record_temp_v0*)effect)->field_7A) = 0;
+        (((__repair_record_temp_v0*)effect)->field_5C) = (s32) ((((__repair_record_temp_v0*)effect)->field_5C) | 0x600);
+        actorLinkToSurface(*gDefaultOrderObj, effect, 1);
     }
-    return temp_v0;
+    return effect;
 }

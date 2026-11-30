@@ -12,40 +12,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80015F0C();                              /* extern */
+void *allocTextNodeObject();                              /* extern */
 void *spawnEffectObject(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_800165E0(void *, s32);                 /* extern */
+M2C_UNK linkNodeAfter(void *, s32);                 /* extern */
 s32 lookupDataEntry(M2C_UNK);                         /* extern */
 s16 strlen(s32);                                    /* extern */
-extern s32 gTrackMarkerTable;
-extern s8 D_8010A2B8;
+extern s32 gTrackMarkerParents;
+extern s8 gTrackMarkerSpawned;
 
-void spawnTrackMarkerText(void) {
-    s32 temp_v0_3;
-    void *temp_s2;
-    void *temp_v0;
-    void *temp_v0_2;
+/* Spawns the track marker effect with a centered text label, once. */ void spawnTrackMarkerText(void) {
+    s32 text;
+    void *effectData;
+    void *effectObj;
+    void *textObj;
 
-    if (D_8010A2B8 == 0) {
-        D_8010A2B8 = 1;
-        temp_v0 = spawnEffectObject(0x138, 0, 0);
-        if (temp_v0 != NULL) {
-            temp_s2 = M2C_FIELD(temp_v0, void **, 0x6C);
-            temp_v0_2 = func_80015F0C();
-            if (temp_v0_2 != NULL) {
-                temp_v0_3 = lookupDataEntry(0xF8);
-                M2C_FIELD(temp_v0_2, s32 *, 0x18) = temp_v0_3;
-                M2C_FIELD(temp_v0_2, s16 *, 0x1C) = strlen(temp_v0_3);
-                M2C_FIELD(temp_v0_2, s16 *, 0x20) = 0xA0;
-                M2C_FIELD(temp_v0_2, s16 *, 0x22) = 0x78;
-                M2C_FIELD(temp_v0_2, s32 *, 0x10) = -0x100;
-                M2C_FIELD(temp_v0_2, s32 *, 0x14) = 0;
-                M2C_FIELD(temp_v0_2, s16 *, 0x1E) = 1;
-                func_800165E0(temp_v0_2, gTrackMarkerTable);
-                M2C_FIELD(temp_s2, void **, 4) = temp_v0_2;
+    if (gTrackMarkerSpawned == 0) {
+        gTrackMarkerSpawned = 1;
+        effectObj = spawnEffectObject(0x138, 0, 0);
+        if (effectObj != NULL) {
+            effectData = M2C_FIELD(effectObj, void **, 0x6C);
+            textObj = allocTextNodeObject();
+            if (textObj != NULL) {
+                text = lookupDataEntry(0xF8);
+                M2C_FIELD(textObj, s32 *, 0x18) = text;
+                M2C_FIELD(textObj, s16 *, 0x1C) = strlen(text);
+                M2C_FIELD(textObj, s16 *, 0x20) = 0xA0;
+                M2C_FIELD(textObj, s16 *, 0x22) = 0x78;
+                M2C_FIELD(textObj, s32 *, 0x10) = -0x100;
+                M2C_FIELD(textObj, s32 *, 0x14) = 0;
+                M2C_FIELD(textObj, s16 *, 0x1E) = 1;
+                linkNodeAfter(textObj, gTrackMarkerParents);
+                M2C_FIELD(effectData, void **, 4) = textObj;
             }
-            M2C_FIELD(temp_v0, s16 *, 0x7A) = 0;
-            M2C_FIELD(temp_v0, s16 *, 0x78) = 0x69;
+            M2C_FIELD(effectObj, s16 *, 0x7A) = 0;
+            M2C_FIELD(effectObj, s16 *, 0x78) = 0x69;
         }
     }
 }

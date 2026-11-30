@@ -1,41 +1,41 @@
-extern s32 func_8005B5A8();
+extern s32 spawnTrackMarkerCaption();
 extern void requestSound(s32);
 extern s32 lookupDataEntry(s32);
 extern void spawnCaptionMessage(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 gTrackMarkerTable[];
-extern void *gPlayerActor;
+extern s32 gTrackMarkerParents[];
+extern void *gSweepHitActor;
 
-void updatePlayerStateCaption(void) {
-    char *actor = gPlayerActor;
-    s32 done = (u32)actor & ~(u32)actor;
+/* For player states 0x11-0x12, on first entry grants a flag, plays a sound and shows a caption; otherwise falls back to the default handler. */ void updatePlayerStateCaption(void) {
+    char *player = gSweepHitActor;
+    s32 handled = (u32)player & ~(u32)player;
     s32 result;
-    s32 type;
-    char *info;
-    u32 mask;
+    s32 state;
+    char *playerInfo;
+    u32 flagMask;
 
-    if (!actor) goto finish;
-    type = *(u16 *)(actor + 0x78);
-    if (type >= 0x13) goto finish;
-    if (type < 0x11) {
-        result = done;
+    if (!player) goto finish;
+    state = *(u16 *)(player + 0x78);
+    if (state >= 0x13) goto finish;
+    if (state < 0x11) {
+        result = handled;
         goto check;
     }
-    info = *(char **)(actor + 0x6C);
-    done = 1;
-    if (*(s16 *)(actor + 0x7C)) goto finish;
-    *(s16 *)(actor + 0x7C) = 1;
-    done = 0x08000000;
-    mask = done;
-    if (*(u32 *)(info + 0x2C) & mask) {
-        s32 entry;
-        *(u32 *)(actor + 0x60) |= mask;
+    playerInfo = *(char **)(player + 0x6C);
+    handled = 1;
+    if (*(s16 *)(player + 0x7C)) goto finish;
+    *(s16 *)(player + 0x7C) = 1;
+    handled = 0x08000000;
+    flagMask = handled;
+    if (*(u32 *)(playerInfo + 0x2C) & flagMask) {
+        s32 captionEntry;
+        *(u32 *)(player + 0x60) |= flagMask;
         requestSound(0x12E);
-        entry = lookupDataEntry(0x160);
-        spawnCaptionMessage(0, gTrackMarkerTable[0], entry, -1, -1, 1, 0, 0, 3, 0, 0);
+        captionEntry = lookupDataEntry(0x160);
+        spawnCaptionMessage(0, gTrackMarkerParents[0], captionEntry, -1, -1, 1, 0, 0, 3, 0, 0);
     }
-    done = 1;
+    handled = 1;
 finish:
-    result = done;
+    result = handled;
 check:
-    if (!result) func_8005B5A8();
+    if (!result) spawnTrackMarkerCaption();
 }

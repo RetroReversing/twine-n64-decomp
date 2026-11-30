@@ -10,7 +10,9 @@
 - **Completion:** 1,793 / 1,793 functions (100.0%). 105 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
-![Decompilation completion and function map](progress/decompdecomp-progress.svg)
+![Decompilation completion treemap](progress/decompdecomp-progress.svg)
+
+![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->

@@ -51,8 +51,10 @@ functions. Keep git conflict markers out of these files; unresolved conflicts pa
 <!-- decompdecomp:visuals:start -->
 ## Progress map
 
-![Decompilation completion and function map](decompdecomp-progress.svg)
+![Decompilation completion treemap](decompdecomp-progress.svg)
+
+![Decompilation completion and function map](decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
-The image and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
+The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
 <!-- decompdecomp:visuals:end -->

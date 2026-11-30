@@ -12,33 +12,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 vec3Distance();
+f32 approxDistanceXZ();
 s32 findPathNextWaypoints();
 s32 findNearestSearchEntry();
-s32 func_80117EC8();
+s32 setActorMoveMode();
 s32 moveActorTowardTarget();
 
-void steerActorAlongSearchPath(void *arg0) {
-    s32 temp_s0;
-    void *temp_s0_2;
-    void *temp_s1;
-    void *temp_s3;
-    void *var_a1;
+/* Finds the next two path waypoints toward the goal and moves the actor toward the first, or the second if the first is already within 1.0 unit. */ void steerActorAlongSearchPath(void *actor) {
+    s32 startEntry;
+    void *nextWaypointA;
+    void *aiState;
+    void *nextWaypointB;
+    void *target;
 
-    temp_s1 = M2C_FIELD(arg0, void **, 0x6C);
-    temp_s3 = temp_s1 + 0x110;
-    temp_s0 = findNearestSearchEntry();
-    temp_s0_2 = temp_s1 + 0x104;
-    findPathNextWaypoints(temp_s0, findNearestSearchEntry(M2C_FIELD(temp_s1, s32 *, 0xC0)), temp_s0_2, temp_s3);
-    M2C_FIELD(temp_s1, f32 *, 0x84) = vec3Distance(arg0 + 0x24, temp_s0_2);
-    M2C_FIELD(temp_s1, f32 *, 0x88) = vec3Distance(temp_s0_2, temp_s3);
-    if (M2C_FIELD(temp_s1, f32 *, 0x84) < 1.0f) {
-        func_80117EC8(arg0, 5);
-        var_a1 = temp_s3;
-        moveActorTowardTarget(arg0, var_a1, temp_s1 + 0x88);
+    aiState = M2C_FIELD(actor, void **, 0x6C);
+    nextWaypointB = aiState + 0x110;
+    startEntry = findNearestSearchEntry();
+    nextWaypointA = aiState + 0x104;
+    findPathNextWaypoints(startEntry, findNearestSearchEntry(M2C_FIELD(aiState, s32 *, 0xC0)), nextWaypointA, nextWaypointB);
+    M2C_FIELD(aiState, f32 *, 0x84) = approxDistanceXZ(actor + 0x24, nextWaypointA);
+    M2C_FIELD(aiState, f32 *, 0x88) = approxDistanceXZ(nextWaypointA, nextWaypointB);
+    if (M2C_FIELD(aiState, f32 *, 0x84) < 1.0f) {
+        setActorMoveMode(actor, 5);
+        target = nextWaypointB;
+        moveActorTowardTarget(actor, target, aiState + 0x88);
     } else {
-        func_80117EC8(arg0, 4);
-        var_a1 = temp_s0_2;
-        moveActorTowardTarget(arg0, var_a1, temp_s1 + 0x84);
+        setActorMoveMode(actor, 4);
+        target = nextWaypointA;
+        moveActorTowardTarget(actor, target, aiState + 0x84);
     }
 }

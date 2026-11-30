@@ -37,16 +37,16 @@ static inline s32 find_snd(s32 id) {
 
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u8 gWorkerActive;
+extern u8 gSoundWorkerActive;
 
-void func_8008F2A4(u8, s32);
+void setSoundEntityStatus(u8, s32);
 
-/* If the worker is active, finds the idle sound entity matching entityId and stores value in its byte table at index, then notifies func_8008F2A4. */ void setSoundEntityTableValue(s32 entityId, s32 index, s32 value) {
-    if (gWorkerActive != 0) {
+/* If the worker is active, finds the idle sound entity matching entityId and stores value in its byte table at index, then notifies setSoundEntityStatus. */ void setSoundEntityTableValue(s32 entityId, s32 index, s32 value) {
+    if (gSoundWorkerActive != 0) {
         entityId = find_snd(entityId);
         if (entityId != -1) {
             gSoundEntities[entityId].tbl528[(u8)index] = value;
-            func_8008F2A4(value, 2);
+            setSoundEntityStatus(value, 2);
         }
     }
 }

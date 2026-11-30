@@ -15,23 +15,23 @@ typedef s32 M2C_UNK32;
 M2C_UNK actorFinishIfMatch(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorGlowColor(void *);                      /* extern */
 M2C_UNK playFootstepSound(void *, M2C_UNK, M2C_UNK);    /* extern */
-extern void *gPlayerActor;
+extern void *gSweepHitActor;
 
-void stopActorWhenPlayerAnimDone(void *arg0) {
-    M2C_UNK var_a2;
-    void *temp_v1;
+/* If the actor is in state 2 or 3 and the player is in state 0x2A substate 1, stop the actor (speed -1), clear flag bits in its data, play a footstep sound and finish the actor. */ void stopActorWhenPlayerAnimDone(void *actor) {
+    M2C_UNK movingForward;
+    void *actorData;
 
-    if (((u32) (M2C_FIELD(arg0, u16 *, 0x78) - 2) < 2U) && (gPlayerActor != NULL) && (M2C_FIELD(gPlayerActor, u16 *, 0x78) == 0x2A) && (M2C_FIELD(gPlayerActor, s16 *, 0x7A) == 1)) {
-        temp_v1 = M2C_FIELD(arg0, void **, 0x6C);
-        M2C_FIELD(arg0, f32 *, 0x74) = -1.0f;
-        M2C_FIELD(temp_v1, s32 *, 0x1B4) = 0;
-        M2C_FIELD(temp_v1, s32 *, 4) = (s32) (M2C_FIELD(temp_v1, s32 *, 4) & 0xFFFE1FFF);
-        var_a2 = 1;
-        if (!(M2C_FIELD(arg0, f32 *, 0x74) > 0.0f)) {
-            var_a2 = 0;
+    if (((u32) (M2C_FIELD(actor, u16 *, 0x78) - 2) < 2U) && (gSweepHitActor != NULL) && (M2C_FIELD(gSweepHitActor, u16 *, 0x78) == 0x2A) && (M2C_FIELD(gSweepHitActor, s16 *, 0x7A) == 1)) {
+        actorData = M2C_FIELD(actor, void **, 0x6C);
+        M2C_FIELD(actor, f32 *, 0x74) = -1.0f;
+        M2C_FIELD(actorData, s32 *, 0x1B4) = 0;
+        M2C_FIELD(actorData, s32 *, 4) = (s32) (M2C_FIELD(actorData, s32 *, 4) & 0xFFFE1FFF);
+        movingForward = 1;
+        if (!(M2C_FIELD(actor, f32 *, 0x74) > 0.0f)) {
+            movingForward = 0;
         }
-        playFootstepSound(arg0, 1, var_a2);
-        setActorGlowColor(arg0);
-        actorFinishIfMatch(arg0, 2);
+        playFootstepSound(actor, 1, movingForward);
+        setActorGlowColor(actor);
+        actorFinishIfMatch(actor, 2);
     }
 }

@@ -17,28 +17,28 @@ M2C_UNK actorLinkToSurface(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK effectSetAnimFrame(void *, u16, s16);            /* extern */
 M2C_UNK clearVec3(void *);                 /* extern */
 extern s32 **D_800CA31C_dummy;
-extern s32 *gSurfaceProbeList;
+extern s32 *gDefaultOrderObj;
 
 typedef struct { s32 w[3]; } __repair_words3;
-void *spawnProbeLinkedEffect(s32 arg0, void *arg1, void *arg2) {
+/* Spawns an effect object at a position, initialises its state and anim frame from effectDef, and links it to the surface probe list. */ void *spawnProbeLinkedEffect(s32 owner, void *position, void *effectDef) {
     s32 temp_a1;
-    void *temp_a0;
-    void *temp_v0;
+    void *effectState;
+    void *effect;
 
-    temp_v0 = spawnEffectObject(0x20, arg0, arg1);
-    if (temp_v0 != NULL) {
-        temp_a0 = M2C_FIELD(temp_v0, void **, 0x6C);
-        M2C_FIELD(temp_a0, s8 *, 0x1C) = (s8) M2C_FIELD(arg2, u16 *, 0x2C);
-        M2C_FIELD(temp_v0, s16 *, 0x78) = 0x3D;
-        M2C_FIELD(temp_v0, s16 *, 0x7A) = 0;
-        M2C_FIELD(temp_v0, s16 *, 0x7C) = 0;
-        M2C_FIELD(temp_a0, __repair_words3 *, 0xC) = *(__repair_words3 *) ((s8 *) arg1 + 0x0);
-        M2C_FIELD(temp_a0, s32 *, 0x18) = -1;
-        clearVec3(temp_a0);
-        effectSetAnimFrame(temp_v0, M2C_FIELD(arg2, u16 *, 0), *M2C_FIELD(arg2, s16 **, 0x28));
-        { s32 *p = gSurfaceProbeList;
-        M2C_FIELD(temp_v0, s32 *, 0x5C) |= 0x200;
-        actorLinkToSurface(*p, temp_v0, 1); }
+    effect = spawnEffectObject(0x20, owner, position);
+    if (effect != NULL) {
+        effectState = M2C_FIELD(effect, void **, 0x6C);
+        M2C_FIELD(effectState, s8 *, 0x1C) = (s8) M2C_FIELD(effectDef, u16 *, 0x2C);
+        M2C_FIELD(effect, s16 *, 0x78) = 0x3D;
+        M2C_FIELD(effect, s16 *, 0x7A) = 0;
+        M2C_FIELD(effect, s16 *, 0x7C) = 0;
+        M2C_FIELD(effectState, __repair_words3 *, 0xC) = *(__repair_words3 *) ((s8 *) position + 0x0);
+        M2C_FIELD(effectState, s32 *, 0x18) = -1;
+        clearVec3(effectState);
+        effectSetAnimFrame(effect, M2C_FIELD(effectDef, u16 *, 0), *M2C_FIELD(effectDef, s16 **, 0x28));
+        { s32 *p = gDefaultOrderObj;
+        M2C_FIELD(effect, s32 *, 0x5C) |= 0x200;
+        actorLinkToSurface(*p, effect, 1); }
     }
-    return temp_v0;
+    return effect;
 }

@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 
 void *spawnEffectObject(M2C_UNK, s32, M2C_UNK);         /* extern */
 M2C_UNK actorLinkToSurface(s32, void *, M2C_UNK);        /* extern */
-extern s32 *gSurfaceProbeList;
+extern s32 *gDefaultOrderObj;
 
 typedef struct { short field_0; signed char field_2; signed char field_3; signed char field_4; signed char field_5; signed char field_6; } __repair_record_temp_v1;
-void *spawnSurfaceImpactEffect(s32 arg0, M2C_UNK arg1, void *arg2, void *arg3) {
-    void *temp_v0;
-    void *temp_v1;
+/* Spawns an impact effect object, binds it to an optional owner, fills its record from srcData and links it to the surface. */ void *spawnSurfaceImpactEffect(s32 pos, M2C_UNK param, void *owner, void *srcData) {
+    void *effect;
+    void *record;
 
-    temp_v0 = spawnEffectObject(8, arg0, arg1);
-    if (temp_v0 != NULL) {
-        temp_v1 = M2C_FIELD(temp_v0, void **, 0x6C);
-        M2C_FIELD(temp_v0, s16 *, 0x78) = 0x1B;
-        if (arg2 != NULL) {
-            M2C_FIELD(temp_v0, void **, 0x70) = arg2;
-            M2C_FIELD(temp_v0, u8 *, 0x7E) = (u8) M2C_FIELD(arg2, u8 *, 0x45);
-            M2C_FIELD(temp_v0, f32 *, 0x64) = (f32) M2C_FIELD(arg2, f32 *, 0x14);
+    effect = spawnEffectObject(8, pos, param);
+    if (effect != NULL) {
+        record = M2C_FIELD(effect, void **, 0x6C);
+        M2C_FIELD(effect, s16 *, 0x78) = 0x1B;
+        if (owner != NULL) {
+            M2C_FIELD(effect, void **, 0x70) = owner;
+            M2C_FIELD(effect, u8 *, 0x7E) = (u8) M2C_FIELD(owner, u8 *, 0x45);
+            M2C_FIELD(effect, f32 *, 0x64) = (f32) M2C_FIELD(owner, f32 *, 0x14);
         }
-        M2C_FIELD(temp_v0, s16 *, 0x7C) = 0;
-        M2C_FIELD(temp_v0, s16 *, 0x7A) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x5C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x5C) | 0x600);
-        ((__repair_record_temp_v1*)temp_v1)->field_2 = 0x28;
-        ((__repair_record_temp_v1*)temp_v1)->field_3 = (s8) M2C_FIELD(arg3, u16 *, 0x2C);
-        ((__repair_record_temp_v1*)temp_v1)->field_5 = (s8) M2C_FIELD(arg3, u16 *, 0x30);
-        ((__repair_record_temp_v1*)temp_v1)->field_4 = (s8) M2C_FIELD(arg3, u16 *, 0x32);
-        ((__repair_record_temp_v1*)temp_v1)->field_6 = (s8) M2C_FIELD(arg3, u16 *, 0x34);
-        ((__repair_record_temp_v1*)temp_v1)->field_0 = 0;
-        actorLinkToSurface(*gSurfaceProbeList, temp_v0, 1);
+        M2C_FIELD(effect, s16 *, 0x7C) = 0;
+        M2C_FIELD(effect, s16 *, 0x7A) = 0;
+        M2C_FIELD(effect, s32 *, 0x5C) = (s32) (M2C_FIELD(effect, s32 *, 0x5C) | 0x600);
+        ((__repair_record_temp_v1*)record)->field_2 = 0x28;
+        ((__repair_record_temp_v1*)record)->field_3 = (s8) M2C_FIELD(srcData, u16 *, 0x2C);
+        ((__repair_record_temp_v1*)record)->field_5 = (s8) M2C_FIELD(srcData, u16 *, 0x30);
+        ((__repair_record_temp_v1*)record)->field_4 = (s8) M2C_FIELD(srcData, u16 *, 0x32);
+        ((__repair_record_temp_v1*)record)->field_6 = (s8) M2C_FIELD(srcData, u16 *, 0x34);
+        ((__repair_record_temp_v1*)record)->field_0 = 0;
+        actorLinkToSurface(*gDefaultOrderObj, effect, 1);
     }
-    return temp_v0;
+    return effect;
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 saveWaitCommand();
 s32 saveSubmitCommand();
-extern char gSaveSlotTable[];
+extern char gRumblePaks[];
 extern char gSaveSlotValid[];
 
 /* Queries each of the 4 save slots and marks it valid if the save command succeeds. */ void validateSaveSlots(void) {
@@ -24,7 +24,7 @@ extern char gSaveSlotValid[];
     for (slot = 0; slot < 4; slot++) {
         validFlag = (slot * 2) + gSaveSlotValid;
         *validFlag = 0;
-        saveSubmitCommand(0xC, (slot * 0x68) + gSaveSlotTable, slot, 0, 0, 0, 0, 0);
+        saveSubmitCommand(0xC, (slot * 0x68) + gRumblePaks, slot, 0, 0, 0, 0, 0);
         if (saveWaitCommand() == 0) {
             *validFlag = 1;
         }

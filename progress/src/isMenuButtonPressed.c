@@ -13,19 +13,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800819EC(u16, s32);                         /* extern */
-extern u8 gMenuNeedsRedraw;
-extern u8 gMenuParamB;
+extern u8 gMenuAnyController;
+extern u8 gMenuActiveController;
 
-s32 isMenuButtonPressed(s32 arg0) {
-    u16 var_s0;
+/* Returns 1 if the given input binding is active for the active controller, or for any of the four controllers when gMenuAnyController is set. */ s32 isMenuButtonPressed(s32 binding) {
+    u16 controller;
 
-    if (gMenuNeedsRedraw != 0) {
-        for (var_s0 = 0; var_s0 < 4; var_s0++) {
-            if (func_800819EC(var_s0, arg0) != 0) {
+    if (gMenuAnyController != 0) {
+        for (controller = 0; controller < 4; controller++) {
+            if (func_800819EC(controller, binding) != 0) {
                 return 1;
             }
         }
         return 0;
     }
-    return func_800819EC(gMenuParamB, arg0) != 0;
+    return func_800819EC(gMenuActiveController, binding) != 0;
 }
