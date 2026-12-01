@@ -14,7 +14,7 @@
 
 ![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
-Green: matched. Gold: attempted. Grey: open. Red: set aside.
+Green: matched. Red: set aside or SDK.
 <!-- decompdecomp:visuals:end -->
 
 <!-- decompdecomp:port:start -->
@@ -32,8 +32,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->
 
-A matching decompilation of TWINE for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-550 of 1897 functions are C that compiles to exactly the original code; the rest are still assembly.
+A matching decompilation of The World is Not Enough (TWINE) for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 ## Build
