@@ -1,27 +1,28 @@
-#include "common.h"
-
-/* identical to osYieldThread in PENNY RACERS (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
+/* identical to osYieldThread in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095C90 in V-RALLY (matched), with its names changed by decompdecomp */
 
-s32 func_800A783C();
-s32 func_8009F640();
-s32 func_8009F6B0();
-extern char D_800CFE78[];
-extern void *D_800CFE80;
+s32 __osEnqueueAndYield();
+s32 __osDisableInt();
+s32 __osRestoreInt();
+extern char __osRunQueue[];
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_800CFE80) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Marks the running thread as runnable (state 2) and yields to the scheduler with interrupts disabled. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = func_8009F640();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
-  func_800A783C(&D_800CFE78, 2);
-  func_8009F6B0(temp_s0);
+  int stateRunnable;
+  s32 savedMask;
+  savedMask = __osDisableInt();
+  stateRunnable = 2;
+  *((s16 *) inline_fn()) = stateRunnable;
+  __osEnqueueAndYield(&__osRunQueue, 2);
+  __osRestoreInt(savedMask);
 }
+

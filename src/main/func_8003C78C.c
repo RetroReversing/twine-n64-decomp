@@ -1,5 +1,5 @@
-#include "common_local_source_25769804643.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* adapted from similar verified C in poolAllocHeadNode in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,14 +15,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80083E90(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK func_8003C710(s32);                         /* extern */
+s32 heapAllocTagged(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK resetSceneObjectState(s32);                         /* extern */
 
 /* Allocates a 12-byte node from pool 1 and clears it. */
-s32 func_8003C78C(void) {
-    s32 node;
+/* Allocates a 332-byte scene object from the tagged heap and resets its state. */ s32 func_8003C78C(void) {
+    s32 obj;
 
-    node = func_80083E90(332, 14);
-    func_8003C710(node);
-    return node;
+    obj = heapAllocTagged(332, 14);
+    resetSceneObjectState(obj);
+    return obj;
 }
+

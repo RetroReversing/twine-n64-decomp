@@ -1,5 +1,5 @@
-#include "common_local_source_25769805615.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to osJamMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef void *OSMesg;
 typedef s32 OSPri;
@@ -21,25 +21,25 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_800CFE80;
-extern u32 func_8009F640(void);
-extern void func_8009F6B0(u32);
-extern void func_800A783C(OSThread **);
-extern OSThread *func_800A798C(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
+extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
-s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
-    register u32 saveMask;
+/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
+    register u32 savedInterruptMask;
 
-    saveMask = func_8009F640();
+    savedInterruptMask = __osDisableInt();
 
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
-            D_800CFE80->state = (1 << 3);
-            func_800A783C(&mq->fullqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->fullqueue);
         } else {
-            func_8009F6B0(saveMask);
+            __osRestoreInt(savedInterruptMask);
             return -1;
         }
     }
@@ -49,9 +49,10 @@ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     mq->validCount++;
 
     if (mq->mtqueue->next != 0) {
-        osStartThread(func_800A798C(&mq->mtqueue));
+        osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8009F6B0(saveMask);
+    __osRestoreInt(savedInterruptMask);
     return 0;
 }
+

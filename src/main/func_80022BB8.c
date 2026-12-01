@@ -1,5 +1,5 @@
-#include "common_local_source_25769804349.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,17 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016314(s32);                         /* extern */
-extern s32 D_800B7CF4;
-extern s32 D_800B7CF8;
+M2C_UNK freeMenuItemRecord(s32);                         /* extern */
+extern s32 gTrackMarker;
+extern s32 gCursorMarker;
 
-void func_80022BB8(void) {
-    if (D_800B7CF4 != 0) {
-        func_80016314(D_800B7CF4);
+/* Frees the track and cursor menu marker records if allocated and clears both pointers. */ void func_80022BB8(void) {
+    if (gTrackMarker != 0) {
+        freeMenuItemRecord(gTrackMarker);
     }
-    D_800B7CF4 = 0;
-    if (D_800B7CF8 != 0) {
-        func_80016314(D_800B7CF8);
+    gTrackMarker = 0;
+    if (gCursorMarker != 0) {
+        freeMenuItemRecord(gCursorMarker);
     }
-    D_800B7CF8 = 0;
+    gCursorMarker = 0;
 }
+

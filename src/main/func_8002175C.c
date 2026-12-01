@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,27 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016718();
-extern u16 D_800B60E2;
-extern void *D_800B7CE8;
-extern void *D_80109BB0;
+s32 actorUnlinkFromSurface();
+extern u16 gMenuMode;
+extern void *gMenuCursorActor;
+extern void *gSaveMenuState;
 
-void func_8002175C(void) {
-    s32 temp_v0;
-    void *temp_v1;
+/* Updates the menu cursor actor: releases it if the save menu has a selection, otherwise marks it visible and offsets it in menu mode 1. */ void func_8002175C(void) {
+    s32 flags;
+    void *cursor;
 
-    if (D_800B7CE8 != NULL) {
-        if (M2C_FIELD(D_80109BB0, u8 *, 0x30) != 0xFF) {
-            func_80016718(D_800B7CE8);
-            temp_v1 = D_800B7CE8;
-            temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x60);
-            D_800B7CE8 = NULL;
-            M2C_FIELD(temp_v1, s32 *, 0x60) = (s32) (temp_v0 | 1);
+    if (gMenuCursorActor != NULL) {
+        if (M2C_FIELD(gSaveMenuState, u8 *, 0x30) != 0xFF) {
+            actorUnlinkFromSurface(gMenuCursorActor);
+            cursor = gMenuCursorActor;
+            flags = M2C_FIELD(cursor, s32 *, 0x60);
+            gMenuCursorActor = NULL;
+            M2C_FIELD(cursor, s32 *, 0x60) = (s32) (flags | 1);
             return;
         }
-        M2C_FIELD(D_800B7CE8, u8 *, 0x82) = 0xFF;
-        if (D_800B60E2 == 1) {
-            M2C_FIELD(D_800B7CE8, f32 *, 0x40) += 34.133335f;
+        M2C_FIELD(gMenuCursorActor, u8 *, 0x82) = 0xFF;
+        if (gMenuMode == 1) {
+            M2C_FIELD(gMenuCursorActor, f32 *, 0x40) += 34.133335f;
         }
     }
 }
+

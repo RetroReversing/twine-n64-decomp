@@ -1,19 +1,19 @@
-#include "common_local_source_25769805732.h"
-
-/* identical to __osContDataCrc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
+/* identical to contDataCrc8 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* CRC-8 over the 32 data bytes of a controller pak block (polynomial 0x85), followed
  * by the 8 trailing bits; returns the checksum byte. */
-u8 __osContDataCrc(u8 *data)
+/* CRC-8 (poly 0x85) over 32 controller pak data bytes plus 8 trailing zero bits; returns the checksum. */ u8 __osContDataCrc(u8 *data)
 {
     u32 crc = 0;
-    u32 i;
-    u32 bit;
+    u32 byteCount;
+    u32 mask;
 
-    for (i = 0x20; i; --i) {
-        for (bit = 0x80; bit; bit >>= 1) {
+    for (byteCount = 0x20; byteCount; --byteCount) {
+        for (mask = 0x80; mask; mask >>= 1) {
             crc <<= 1;
 
-            if ((*data & bit) != 0) {
+            if ((*data & mask) != 0) {
                 if ((crc & 0x100) != 0) {
                     crc ^= 0x84;
                 } else {
@@ -32,7 +32,8 @@ u8 __osContDataCrc(u8 *data)
         if (crc & 0x100) {
             crc ^= 0x85;
         }
-    } while (++i < 8U);
+    } while (++byteCount < 8U);
 
     return crc;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,31 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80096E1C(s32 arg0) {
-    s32 temp_v0;
-    s32 var_a0;
+/* Remaps special character codes 0x80-0x85 to their alternate codes; other values pass through. Returns the low byte. */ s32 func_80096E1C(s32 ch) {
+    s32 code;
+    s32 result;
 
-    var_a0 = arg0;
-    temp_v0 = var_a0 & 0xFF;
-    switch (temp_v0) {
+    result = ch;
+    code = result & 0xFF;
+    switch (code) {
     case 0x80:
-        var_a0 = 0x80;
+        result = 0x80;
         break;
     case 0x81:
-        var_a0 = 0x82;
+        result = 0x82;
         break;
     case 0x82:
-        var_a0 = 0xA0;
+        result = 0xA0;
         break;
     case 0x83:
-        var_a0 = 0xA1;
+        result = 0xA1;
         break;
     case 0x84:
-        var_a0 = 0x83;
+        result = 0x83;
         break;
     case 0x85:
-        var_a0 = 0x84;
+        result = 0x84;
         break;
     }
-    return var_a0 & 0xFF;
+    return result & 0xFF;
 }
+

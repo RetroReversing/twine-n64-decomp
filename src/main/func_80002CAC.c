@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,10 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80002BD0();
+s32 setActorCommandState();
 
-void func_80002CAC(void *arg0, s32 arg1, s16 arg2) {
-    if (func_80002BD0() != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s16 *, 0xA0) = arg2;
+/* If setActorCommandState succeeds, stores value in the actor's linked data (+0x68, field +0xA0). */ void func_80002CAC(void * actor, u16 arg1, u16 value) {
+    if (setActorCommandState() != 0) {
+        M2C_FIELD(M2C_FIELD(actor, void **, 0x68), s16 *, 0xA0) = value;
     }
 }
+

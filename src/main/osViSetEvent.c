@@ -1,5 +1,5 @@
-#include "common_local_source_25769805642.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to osViSetEvent in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,16 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 /* Stores the retrace message and count into the VI state block, with interrupts off. */
-s32 func_8009F640();                                /* extern */
-M2C_UNK func_8009F6B0(s32);                         /* extern */
-extern void *D_800D1154;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern void *gViCurrentContext;
 
-void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
-    s32 saved;
+/* Stores the retrace message queue, message and count into the VI state block, with interrupts off. */ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
+    s32 savedInt;
 
-    saved = func_8009F640();
-    M2C_FIELD(D_800D1154, s32 *, 0x10) = mq;
-    M2C_FIELD(D_800D1154, s32 *, 0x14) = msg;
-    M2C_FIELD(D_800D1154, s16 *, 2) = retraceCount;
-    func_8009F6B0(saved);
+    savedInt = __osDisableInt();
+    M2C_FIELD(gViCurrentContext, s32 *, 0x10) = mq;
+    M2C_FIELD(gViCurrentContext, s32 *, 0x14) = msg;
+    M2C_FIELD(gViCurrentContext, s16 *, 2) = retraceCount;
+    __osRestoreInt(savedInt);
 }
+

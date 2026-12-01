@@ -1,5 +1,6 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
+/* identical to osCreateMesgQueue in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,13 +15,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800CFE70;
+extern M2C_UNK gEmptyThreadQueue;
 
-void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_800CFE70;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_800CFE70;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+/* Initialises an OS message queue: empty wait queues, no pending messages, given buffer and capacity. */ void osCreateMesgQueue(void *mq, s32 msgBuf, s32 msgCount, s32 arg3) {
+    M2C_FIELD(mq, M2C_UNK **, 0) = &gEmptyThreadQueue;
+    M2C_FIELD(mq, M2C_UNK **, 4) = &gEmptyThreadQueue;
+    M2C_FIELD(mq, s32 *, 8) = 0;
+    M2C_FIELD(mq, s32 *, 0xC) = 0;
+    M2C_FIELD(mq, s32 *, 0x10) = msgCount;
+    M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

@@ -1,39 +1,40 @@
-#include "common_local_source_25769805638.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to __osInsertTimer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; OSMesg *msg; } OSMesgQueue;
 typedef struct OSTimer_s { struct OSTimer_s *next; struct OSTimer_s *prev; OSTime interval; OSTime value; OSMesgQueue *mq; OSMesg msg; } OSTimer;
-extern OSTimer *D_800CFE90;
-extern u32 func_8009F640(void);
-extern void func_8009F6B0(u32);
+extern OSTimer *__osTimerList;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
 
-/* Inserts timer t into the sorted timer list D_800CFE90 (a circular list with a sentinel
+/* Inserts timer t into the sorted timer list __osTimerList (a circular list with a sentinel
  * head). Each entry's value is the delay after the previous one, so t->value is made
  * relative to the entries before it. Returns the relative delay stored in t. Interrupts
  * are masked around the list update. */
-OSTime __osInsertTimer(OSTimer* t) {
-    OSTimer* timep;
-    OSTime tim;
-    u32 savedMask = func_8009F640();
+/* Inserts a timer into the sorted delta list __osTimerList with interrupts masked and returns its relative delay. */ OSTime __osInsertTimer(OSTimer* newTimer) {
+    OSTimer* nextTimer;
+    OSTime relativeDelay;
+    u32 savedMask = __osDisableInt();
 
-    timep = D_800CFE90->next;
-    tim = t->value;
-    for (; timep != D_800CFE90 && tim > timep->value; timep = timep->next) {
-        tim -= timep->value;
+    nextTimer = __osTimerList->next;
+    relativeDelay = newTimer->value;
+    for (; nextTimer != __osTimerList && relativeDelay > nextTimer->value; nextTimer = nextTimer->next) {
+        relativeDelay -= nextTimer->value;
     }
 
-    t->value = tim;
+    newTimer->value = relativeDelay;
 
-    if (timep != D_800CFE90) {
-        timep->value -= tim;
+    if (nextTimer != __osTimerList) {
+        nextTimer->value -= relativeDelay;
     }
 
-    t->next = timep;
-    t->prev = timep->prev;
-    timep->prev->next = t;
-    timep->prev = t;
-    func_8009F6B0(savedMask);
-    return tim;
+    newTimer->next = nextTimer;
+    newTimer->prev = nextTimer->prev;
+    nextTimer->prev->next = newTimer;
+    nextTimer->prev = newTimer;
+    __osRestoreInt(savedMask);
+    return relativeDelay;
 }
+

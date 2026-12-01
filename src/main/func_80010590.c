@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,16 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 __osMotorAccess();
-extern char D_800E0790[];
-extern char D_8010A3A0[];
+extern char gRumblePaks[];
+extern char gRumbleFlags[];
 
-void func_80010590(s32 arg0) {
-    s32 temp_a0;
-    u16 *temp_v1;
+/* Starts the rumble motor on a controller port's pak and marks the port's rumble flags. */ void func_80010590(s32 port) {
+    s32 portIdx;
+    u16 *flags;
 
-    temp_a0 = arg0 & 0xFFFF;
-    if (__osMotorAccess((temp_a0 * 0x68) + D_800E0790, 1) == 0) {
-        temp_v1 = (temp_a0 * 2) + D_8010A3A0;
-        *temp_v1 |= 3;
+    portIdx = port & 0xFFFF;
+    if (__osMotorAccess((portIdx * 0x68) + gRumblePaks, 1) == 0) {
+        flags = (portIdx * 2) + gRumbleFlags;
+        *flags |= 3;
     }
 }
+

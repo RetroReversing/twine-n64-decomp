@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,14 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80089850();                            /* extern */
-extern s32 D_800E4230;
-extern M2C_UNK (*D_80100180)(s32);
+M2C_UNK flushWorkerCallback();                            /* extern */
+extern s32 gAudioStreamInfo;
+extern M2C_UNK (*gDataBankFree)(s32);
 
-void func_8008C688(void) {
-    if (D_800E4230 != 0) {
-        func_80089850();
-        D_80100180(D_800E4230);
-        D_800E4230 = 0;
+/* Flushes the worker callback, then frees the audio stream info block through the data bank allocator. */ void func_8008C688(void) {
+    if (gAudioStreamInfo != 0) {
+        flushWorkerCallback();
+        gDataBankFree(gAudioStreamInfo);
+        gAudioStreamInfo = 0;
     }
 }
+

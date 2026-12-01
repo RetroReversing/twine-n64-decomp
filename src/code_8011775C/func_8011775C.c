@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,18 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8011775C(void *arg0) {
-    void **temp_v1;
-    void *temp_v0;
+/* Unlinks a node from a doubly linked list (offset 0 = next, offset 4 = pointer to previous link) and clears its links. */ void func_8011775C(void *node) {
+    void **prevLink;
+    void *next;
 
-    temp_v1 = M2C_FIELD(arg0, void ***, 4);
-    temp_v0 = M2C_FIELD(arg0, void **, 0);
-    M2C_FIELD(arg0, void ***, 4) = NULL;
-    M2C_FIELD(arg0, void **, 0) = NULL;
-    if (temp_v1 != NULL) {
-        *temp_v1 = temp_v0;
+    prevLink = M2C_FIELD(node, void ***, 4);
+    next = M2C_FIELD(node, void **, 0);
+    M2C_FIELD(node, void ***, 4) = NULL;
+    M2C_FIELD(node, void **, 0) = NULL;
+    if (prevLink != NULL) {
+        *prevLink = next;
     }
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, void ***, 4) = temp_v1;
+    if (next != NULL) {
+        M2C_FIELD(next, void ***, 4) = prevLink;
     }
 }
+

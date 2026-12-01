@@ -1,5 +1,5 @@
-#include "common_local_source_25769805703.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to __osSetGlobalIntMask in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,14 +15,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8009F640();                                /* extern */
-M2C_UNK func_8009F6B0(s32);                         /* extern */
-extern s32 D_800D1080;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 __OSGlobalIntMask;
 
-/* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void __osSetGlobalIntMask(s32 mask) {
+/* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ /* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void __osSetGlobalIntMask(s32 mask) {
     s32 saved;
 
-    saved = func_8009F640();
-    D_800D1080 |= mask;
-    func_8009F6B0(saved);
+    saved = __osDisableInt();
+    __OSGlobalIntMask |= mask;
+    __osRestoreInt(saved);
 }
+

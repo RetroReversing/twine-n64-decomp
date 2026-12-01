@@ -1,6 +1,6 @@
-#include "common_local_source_25769805742.h"
-
-/* identical to corrupted in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
+/* identical to pfsCountInodePageCopies in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
 	int		status;
 	void	*queue;
@@ -43,7 +43,7 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 /* Looks up fpage (an inode page reference) in the inode cache of the pack. Loads
    the bank's inode table into the cache when needed, counts how many inode entries
    in the cached banks point at fpage, and returns 2 once it has found two copies. */
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+/* Looks up an inode page in the pack's inode cache, loading banks as needed, and returns 2 once it finds two copies. */ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     int inode_index;
     int map_index;
     int hits;
@@ -82,3 +82,4 @@ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     }
     return hits;
 }
+

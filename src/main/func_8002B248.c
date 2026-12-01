@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,10 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002B180();
-extern char D_800E10B8[];
+s32 formatTimeString();
+extern char gTimeStringBuffer[];
 
-s32 func_8002B248(s32 arg0) {
-    func_8002B180(arg0, D_800E10B8);
-    return (s32) &D_800E10B8;
+/* Formats a time value into the shared time string buffer and returns it. */ s32 func_8002B248(s32 time) {
+    formatTimeString(time, gTimeStringBuffer);
+    return (s32) &gTimeStringBuffer;
 }
+

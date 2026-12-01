@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800066D4();
-s32 func_8000C870();
-extern s8 D_80103EB0;
+s32 requestTransitionState();
+s32 resetHiscoresAndSetSceneState();
+extern s8 gBonusSequenceReady;
 
-void func_8000C8E8(s32 arg0) {
-    D_80103EB0 = 0;
-    if (func_8000C870(arg0, 0) != 0) {
-        func_800066D4(0xC, 5);
+/* Clears the bonus-sequence-ready flag, resets hiscores for the scene state, and requests a transition if that succeeds. */ void func_8000C8E8(s32 sceneState) {
+    gBonusSequenceReady = 0;
+    if (resetHiscoresAndSetSceneState(sceneState, 0) != 0) {
+        requestTransitionState(0xC, 5);
     }
 }
+

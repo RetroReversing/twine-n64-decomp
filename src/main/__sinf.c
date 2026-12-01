@@ -1,8 +1,8 @@
-#include "common.h"
-
-/* identical to __sinf in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to __sinf in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __sinf in V-RALLY (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
+/* identical to sinApprox in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinApprox in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinApprox in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3278,7 +3278,7 @@ extern void guMtxXFML(Mtx *m, float x, float y, float z,
 		      float *ox, float *oy, float *oz);
 
  
-extern void guNormalize(float *x, float *y, float *z);
+extern void D_800CA570(float *x, float *y, float *z);
 
  
 void guPosLight(PositionalLight *pl, Light *l,
@@ -3440,79 +3440,79 @@ static const fu	zero = {0x00000000};
 
 
 
-float
-__sinf ( float x )
+/* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
+__sinf ( float angle )
 {
-double	dx, xsq, poly;
-double	dn;
-int	n;
-double	result;
-int	ix, xpt;
+double	r, rSq, poly;
+double	quotient;
+int	quadrant;
+double	sinValue;
+int	bits, exponent;
 
 
-	ix = *(int *)&x;
-	xpt = (ix >> 22);
-	xpt &= 0x1ff;
+	bits = *(int *)&angle;
+	exponent = (bits >> 22);
+	exponent &= 0x1ff;
 
 	 
 
-	if ( xpt < 0xff )
+	if ( exponent < 0xff )
 	{
 		 
 
-		dx = x;
+		r = angle;
 
-		if ( xpt >= 0xe6 )
+		if ( exponent >= 0xe6 )
 		{
 			 
 
 			 
 
-			xsq = dx*dx;
+			rSq = r*r;
 
-			poly = ((P[4].d*xsq + P[3].d)*xsq + P[2].d)*xsq + P[1].d;
+			poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
 
-			result = dx + (dx*xsq)*poly;
+			sinValue = r + (r*rSq)*poly;
 
-			return ( (float)result );
+			return ( (float)sinValue );
 		}
 
-		return ( x );
+		return ( angle );
 	}
 
-	if ( xpt < 0x136 )
+	if ( exponent < 0x136 )
 	{
 		 
 
-		dx = x;
+		r = angle;
 
 		 
 
-		dn = dx*rpi.d;
+		quotient = r*rpi.d;
 
-		n = (int)((( dn ) >= 0.0) ? (( dn ) + 0.5) : (( dn ) - 0.5)) ;
-		dn = n;
+		quadrant = (int)((( quotient ) >= 0.0) ? (( quotient ) + 0.5) : (( quotient ) - 0.5)) ;
+		quotient = quadrant;
 
-		dx = dx - dn*pihi.d;
-		dx = dx - dn*pilo.d;	 
+		r = r - quotient*pihi.d;
+		r = r - quotient*pilo.d;	 
 
 		 
 
 
-		xsq = dx*dx;
+		rSq = r*r;
 
-		poly = ((P[4].d*xsq + P[3].d)*xsq + P[2].d)*xsq + P[1].d;
+		poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
 
-		result = dx + (dx*xsq)*poly;
+		sinValue = r + (r*rSq)*poly;
 
 
-		if ( (n & 1) == 0 )
-			return ( (float)result );
+		if ( (quadrant & 1) == 0 )
+			return ( (float)sinValue );
 
-		return ( -(float)result );
+		return ( -(float)sinValue );
 	}
 
-	if ( x != x )
+	if ( angle != angle )
 	{
 		 
 
@@ -3525,3 +3525,4 @@ int	ix, xpt;
 
 	return ( zero.f );
 }
+

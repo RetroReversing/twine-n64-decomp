@@ -1,5 +1,5 @@
-#include "common_local_source_25769804065.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_8010A938;
+extern M2C_UNK gSyncMesgQueue;
 
-void func_8000B288(void) {
-    osRecvMesg(&D_8010A938, 0, 1);
+/* Blocks until a message arrives on gSyncMesgQueue, discarding the message. */ void func_8000B288(void) {
+    osRecvMesg(&gSyncMesgQueue, 0, 1);
 }
+

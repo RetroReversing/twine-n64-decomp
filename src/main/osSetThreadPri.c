@@ -1,43 +1,43 @@
-#include "common.h"
-
-/* identical to osSetThreadPri in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_800A783C();
-s32 func_800A7944();
-s32 func_8009F640();
-s32 func_8009F6B0();
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
+s32 __osEnqueueAndYield();
+s32 __osEnqueueThread();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 s32 __osDequeueThread();
 extern void *D_800CFE78;
-extern void *D_800CFE80;
+extern void *__osRunningThread;
 static inline s32 *inline_fn(int arg0)
 {
   return (s32 *) (((char *) D_800CFE78) + arg0);
 }
 
-void osSetThreadPri(void *arg0, s32 arg1)
+/* Sets a thread's priority (NULL = current thread), requeues it, and yields if a higher-priority thread is now ready. */
+void osSetThreadPri(void *thread, s32 priority)
 {
-  int new_var;
-  s32 temp_s2;
-  arg0 = arg0;
-  temp_s2 = func_8009F640();
-  if (arg0 == NULL)
+  int isNotRunning;
+  s32 savedMask;
+  thread = thread;
+  savedMask = __osDisableInt();
+  if (thread == NULL)
   {
-    arg0 = D_800CFE80;
+    thread = __osRunningThread;
   }
-  if ((*((s32 *) (((char *) arg0) + 4))) != arg1)
+  if ((*((s32 *) (((char *) thread) + 4))) != priority)
   {
-    new_var = arg0 != D_800CFE80;
-    *((s32 *) (((char *) arg0) + 4)) = arg1;
-    if (new_var && ((*((u16 *) (((char *) arg0) + 0x10))) != 1))
+    isNotRunning = thread != __osRunningThread;
+    *((s32 *) (((char *) thread) + 4)) = priority;
+    if (isNotRunning && ((*((u16 *) (((char *) thread) + 0x10))) != 1))
     {
-      __osDequeueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
-      func_800A7944(*((s32 *) (((char *) arg0) + 8)), arg0);
+      __osDequeueThread(*((s32 *) (((char *) thread) + 8)), thread);
+      __osEnqueueThread(*((s32 *) (((char *) thread) + 8)), thread);
     }
-    if ((*((s32 *) (((char *) D_800CFE80) + 4))) < (*inline_fn(4)))
+    if ((*((s32 *) (((char *) __osRunningThread) + 4))) < (*inline_fn(4)))
     {
-      *((s16 *) (((char *) D_800CFE80) + 0x10)) = 2;
-      func_800A783C(&D_800CFE78);
+      *((s16 *) (((char *) __osRunningThread) + 0x10)) = 2;
+      __osEnqueueAndYield(&D_800CFE78);
     }
   }
-  func_8009F6B0(temp_s2);
+  __osRestoreInt(savedMask);
 }
+

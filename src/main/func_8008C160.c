@@ -1,5 +1,6 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
+/* identical to func_8002A0E8 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,9 +15,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800E426C;
+M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK workerLockQueue;
 
-void func_8008C160(void) {
-    osRecvMesg(&D_800E426C, 0, 1);
+/* Blocks until a message arrives on the worker lock queue (acquires the lock). */ void func_8008C160(void) {
+    osRecvMesg(&workerLockQueue, 0, 1);
 }
+

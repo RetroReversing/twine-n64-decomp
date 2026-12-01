@@ -1,36 +1,37 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#line 1 "func.c"
+/* identical to osEepromProbe in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEepromProbe in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_800A23E4();
-s32 func_800A2450();
+s32 osPiAccessWait();
+s32 postWakeupMessage();
 s32 __osEepStatus();
 
-/* Probes the controller pak on the given channel and returns its kind: 1 for the 0x8000 status class, 2 for 0xC000, 0 for anything else or on error. The PIF is locked for the query. */
-s32 osEepromProbe(s32 channel) {
+/* Probes for EEPROM: returns 0 if none, 1 for 4Kbit, 2 for 16Kbit. */ s32 osEepromProbe(s32 mq) {
     u16 status;
-    s32 kind;
-    s32 r;
-    u16 v;
+    s32 result;
+    s32 err;
+    u16 type;
 
-    kind = channel;
-    func_800A23E4(kind);
-    r = __osEepStatus(kind, &status);
-    v = status & 0xC000;
-    if (r == 0) {
-        switch (v) {
+    result = mq;
+    osPiAccessWait(result);
+    err = __osEepStatus(result, &status);
+    type = status & 0xC000;
+    if (err == 0) {
+        switch (type) {
         case 0x8000:
-            kind = 1;
+            result = 1;
             break;
         case 0xC000:
-            kind = 2;
+            result = 2;
             break;
         default:
-            kind = 0;
+            result = 0;
             break;
         }
     } else {
-        kind = 0;
+        result = 0;
     }
-    func_800A2450();
-    return kind;
+    postWakeupMessage();
+    return result;
 }
+

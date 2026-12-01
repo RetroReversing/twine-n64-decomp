@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,11 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800066A0();
-s32 func_8000C870();
+s32 setTransitionStateIfAllowed();
+s32 resetHiscoresAndSetSceneState();
 
-void func_8000C91C(s32 arg0) {
-    if (func_8000C870(arg0, 1) != 0) {
-        func_800066A0(6);
+/* Resets hiscores and sets the scene state; if that succeeds, requests transition state 6. */ void func_8000C91C(s32 sceneId) {
+    if (resetHiscoresAndSetSceneState(sceneId, 1) != 0) {
+        setTransitionStateIfAllowed(6);
     }
 }
+

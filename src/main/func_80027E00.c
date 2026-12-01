@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,21 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011938();
-s32 func_800269B4();
-s32 func_80027D60();
-extern void *D_80102F2C;
-extern void *D_80109BB0;
+s32 initMenuSlot();
+s32 replaceMenuMarker();
+s32 selectMenuItem();
+extern void *sActiveMenu;
+extern void *gSaveMenuState;
 
-void func_80027E00(void) {
-    void *temp_a2;
+/* Replaces the save menu's marker, clears its low byte at +0x10, resets slots 0-3 and selects the active menu's current item. */ void func_80027E00(void) {
+    void *marker;
 
-    func_800269B4(D_80109BB0 + 0x1C, 3, 0x2A);
-    temp_a2 = M2C_FIELD(D_80109BB0, void **, 0x1C);
-    M2C_FIELD(temp_a2, s32 *, 0x10) &= ~0xFF;
-    func_80011938(0, 1, temp_a2);
-    func_80011938(1, 1);
-    func_80011938(2, 1);
-    func_80011938(3, 1);
-    func_80027D60(M2C_FIELD(D_80102F2C, u16 *, 0x7A));
+    replaceMenuMarker(gSaveMenuState + 0x1C, 3, 0x2A);
+    marker = M2C_FIELD(gSaveMenuState, void **, 0x1C);
+    M2C_FIELD(marker, s32 *, 0x10) &= ~0xFF;
+    initMenuSlot(0, 1, marker);
+    initMenuSlot(1, 1);
+    initMenuSlot(2, 1);
+    initMenuSlot(3, 1);
+    selectMenuItem(M2C_FIELD(sActiveMenu, u16 *, 0x7A));
 }
+

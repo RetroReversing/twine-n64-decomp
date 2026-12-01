@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,19 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008C0D4();                            /* extern */
-M2C_UNK func_8008C11C();                            /* extern */
-s32 func_8008EA58(s32);                             /* extern */
-extern u8 D_800CF540;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+s32 flagVoiceChainForStop(s32);                             /* extern */
+extern u8 gWorkerThreadActive;
 
-s32 func_8009C8DC(s32 arg0) {
-    s32 var_s0;
+/* Flags the voice chain for stop under the worker lock; returns -1 if the worker thread is inactive. */ s32 func_8009C8DC(s32 voiceId) {
+    s32 result;
 
-    var_s0 = -1;
-    if (D_800CF540 != 0) {
-        func_8008C0D4();
-        var_s0 = func_8008EA58(arg0);
-        func_8008C11C();
+    result = -1;
+    if (gWorkerThreadActive != 0) {
+        workerLockAcquire();
+        result = flagVoiceChainForStop(voiceId);
+        workerLockRelease();
     }
-    return var_s0;
+    return result;
 }
+

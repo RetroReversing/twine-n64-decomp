@@ -1,3 +1,4 @@
-#include "common_local_source_25769804154.h"
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
+/* Empty stub; called when loading track assets and building model display lists. */ void func_800134C8(void) {}
 
-void func_800134C8(void) {}

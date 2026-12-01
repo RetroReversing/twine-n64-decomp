@@ -1,5 +1,5 @@
-#include "common_local_source_25769805682.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to __osCheckId in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 __osPfsSelectBank(void *, s32);
 s32 __osContRamRead(s32, s32, s32, s32 *);
@@ -8,7 +8,7 @@ s32 bcmp(void *, s32 *, s32);
 /* Checks the memory pak ID block: selects bank 0 if needed, reads the ID page
  * (retrying once on a bank error), then compares it with the stored ID.
  * Returns 0 if it matches, 2 if it does not, or the read error code. */
-s32 __osCheckId(void *pfs)
+/* Checks the memory pak ID block: selects bank 0 if needed, reads the ID page (retrying once on a bank error), then compares it with the stored ID. Returns 0 on match, 2 on mismatch, or the read error code. */ s32 __osCheckId(void *pfs)
 {
     s32 idBuf[8];
     s32 err;
@@ -34,3 +34,4 @@ s32 __osCheckId(void *pfs)
     }
     return (bcmp((char *) pfs + 0xC, idBuf, 0x20) != 0) * 2;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_25769805646.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to viSetSwapBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,15 +15,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8009F640();                                /* extern */
-M2C_UNK func_8009F6B0(s32);                         /* extern */
-extern void *D_800D1154;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern void *gViCurrentContext;
 
-/* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void osViSwapBuffer(s32 framebuffer) {
+/* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ /* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void osViSwapBuffer(s32 framebuffer) {
     s32 int_state;
 
-    int_state = func_8009F640();
-    M2C_FIELD(D_800D1154, s32 *, 4) = framebuffer;
-    M2C_FIELD(D_800D1154, u16 *, 0) = (u16) (M2C_FIELD(D_800D1154, u16 *, 0) | 0x10);
-    func_8009F6B0(int_state);
+    int_state = __osDisableInt();
+    M2C_FIELD(gViCurrentContext, s32 *, 4) = framebuffer;
+    M2C_FIELD(gViCurrentContext, u16 *, 0) = (u16) (M2C_FIELD(gViCurrentContext, u16 *, 0) | 0x10);
+    __osRestoreInt(int_state);
 }
+

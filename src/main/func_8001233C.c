@@ -1,28 +1,29 @@
-#include "common_local_source_25769804137.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80010958();
-s32 func_800109CC();
-s32 func_80010B60();
-s32 func_80011800();
-extern u16 D_800BFC32;
-extern char D_800E0790[];
-extern s16 D_800E093A;
-extern s32 D_800E0960;
-extern u16 *D_800E0964;
-extern s32 D_800E0978;
-extern s32 D_801032A8;
+s32 computeSaveChecksum();
+s32 saveWaitCommand();
+s32 getSaveErrorStatus();
+s32 saveSubmitCommand();
+extern u16 gSaveStatus;
+extern char gRumblePaks[];
+extern s16 gSaveSlot;
+extern s32 gSaveBufferSize;
+extern u16 *gSaveBuffer;
+extern s32 gSaveRequestSlot;
+extern s32 gSaveCmdResult;
 
-u16 func_8001233C(void) {
-    D_800BFC32 = 0;
-    func_80011800(9, (D_800E093A * 0x68) + D_800E0790, D_800E0978, 0, 0, D_800E0960, D_800E0964, 0);
-    if (func_800109CC() != 0) {
-        return func_80010B60(D_801032A8) & 0xFFFF;
+/* Reads the current save slot's block into the save buffer and verifies its checksum; returns the save status (0x24 on checksum mismatch). */ s32 func_8001233C(void) {
+    gSaveStatus = 0;
+    saveSubmitCommand(9, (gSaveSlot * 0x68) + gRumblePaks, gSaveRequestSlot, 0, 0, gSaveBufferSize, gSaveBuffer, 0);
+    if (saveWaitCommand() != 0) {
+        return getSaveErrorStatus(gSaveCmdResult) & 0xFFFF;
     }
-    if ((func_80010958((unsigned)D_800E0964 + 2, D_800E0960 - 2) & 0xFFFF) != *D_800E0964) {
-        D_801032A8 = -1;
-        D_800BFC32 = 0x24;
+    if ((computeSaveChecksum((unsigned)gSaveBuffer + 2, gSaveBufferSize - 2) & 0xFFFF) != *gSaveBuffer) {
+        gSaveCmdResult = -1;
+        gSaveStatus = 0x24;
     }
-    return D_800BFC32;
+    return gSaveStatus;
 }
+

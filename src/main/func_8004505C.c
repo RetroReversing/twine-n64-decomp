@@ -1,5 +1,5 @@
-#include "common_local_source_25769804707.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,9 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015E30(s32);                         /* extern */
-extern s32 *D_800CA31C;
+M2C_UNK copyObjToOrderContext(s32);                         /* extern */
+extern s32 *gDefaultOrderObj;
 
-void func_8004505C(void) {
-    func_80015E30(*D_800CA31C);
+/* Copies the default object (first word of gDefaultOrderObj) into the order context. */ void func_8004505C(void) {
+    copyObjToOrderContext(*gDefaultOrderObj);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_25769805617.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to osSendMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef void *OSMesg;
 typedef struct OSThread_s OSThread;
@@ -13,40 +13,41 @@ typedef struct OSMesgQueue_s {
     OSMesg      *msg;
 } OSMesgQueue;
 
-extern OSThread *D_800CFE80;
-extern u32 func_8009F640(void);
-extern void func_8009F6B0(u32);
-extern void func_800A783C(OSThread **);
-extern OSThread *func_800A798C(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
+extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Sends msg to mq. If the queue is full, OS_MESG_BLOCK (flags == 1) sleeps the
  * running thread until there is room; otherwise returns -1. Wakes a thread
  * waiting to receive. Returns 0 on success. */
-s32 osSendMesg(OSMesgQueue* mq, OSMesg msg, s32 flags) {
+/* Sends a message to a queue, blocking or failing when it is full, and wakes a waiting receiver. */ s32 osSendMesg(OSMesgQueue* mq, OSMesg msg, s32 flags) {
     register u32 saveMask;
-    register s32 last;
+    register s32 writeIndex;
 
-    saveMask = func_8009F640();
+    saveMask = __osDisableInt();
 
     while ((((  mq  )->validCount)  >= ( mq )->msgCount) ) {
         if (flags == 1 ) {
-            D_800CFE80->state = (1 << 3) ;
-            func_800A783C(&mq->fullqueue);
+            __osRunningThread->state = (1 << 3) ;
+            __osEnqueueAndYield(&mq->fullqueue);
         } else {
-            func_8009F6B0(saveMask);
+            __osRestoreInt(saveMask);
             return -1;
         }
     }
 
-    last = (mq->first + mq->validCount) % mq->msgCount;
-    mq->msg[last] = msg;
+    writeIndex = (mq->first + mq->validCount) % mq->msgCount;
+    mq->msg[writeIndex] = msg;
     mq->validCount++;
 
     if (mq->mtqueue->next != 0 ) {
-        osStartThread(func_800A798C(&mq->mtqueue));
+        osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8009F6B0(saveMask);
+    __osRestoreInt(saveMask);
     return 0;
 }
+

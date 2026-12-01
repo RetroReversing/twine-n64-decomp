@@ -1,7 +1,7 @@
-#include "common_local_source_25769805705.h"
-
-/* identical to pi_raw_start_dma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80000308;
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
+/* identical to piRawStartDma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+extern s32 gRomBaseAddr;
 extern s32 osVirtualToPhysical(void *);
 
 #define PI_DRAM_ADDR_REG (*(vu32 *)0xA4600000)
@@ -14,13 +14,13 @@ extern s32 osVirtualToPhysical(void *);
  * RAM address (physical) and the cart address (ROM base | cartAddr, 28 bits),
  * then the length minus one. direction 0 writes to the cart, 1 reads from it;
  * any other value returns -1. */
-s32 pi_raw_start_dma(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
+/* Starts a raw PI cartridge DMA (direction 0 = write, 1 = read) after waiting for the PI to go idle; returns -1 for an invalid direction. */ s32 pi_raw_start_dma(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
 {
     vu32 *lenReg;
 
     while (PI_STATUS_REG & 3) {}
     PI_DRAM_ADDR_REG = osVirtualToPhysical(ramAddr);
-    PI_CART_ADDR_REG = (D_80000308 | cartAddr) & 0x1fffffff;
+    PI_CART_ADDR_REG = (gRomBaseAddr | cartAddr) & 0x1fffffff;
     switch (direction) {
     case 0:
         lenReg = (vu32 *)PI_WR_LEN_REG;
@@ -34,3 +34,4 @@ s32 pi_raw_start_dma(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
     *lenReg = length - 1;
     return 0;
 }
+

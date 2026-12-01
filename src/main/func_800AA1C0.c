@@ -1,5 +1,5 @@
-#include "common_local_source_25769805745.h"
-
+#include "decompdecomp_sync_88bd61d1876deabb6287.h"
+#line 1 "func.c"
 /* identical to func_8008CE60 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
 	u16     type;
@@ -25,22 +25,22 @@ typedef struct
       u32 pifstatus;
 } OSPifRam;
 
-extern OSPifRam D_80112FE0;
-extern u8 D_801083DC;
+extern OSPifRam gContPifRam;
+extern u8 __osMaxControllers;
 
-/* Reads the init/status response for each controller channel (D_801083DC
+/* Reads the init/status response for each controller channel (__osMaxControllers
  * channels) from the PIF buffer. Each channel's type and status go into
  * data[ch]; channels with no error set their bit in *pattern. */
-void func_800AA1C0(u8* pattern, OSContStatus* data) {
-    u8* ptr;
+/* Reads each controller channel's init response from the PIF buffer into data[] and sets bits in *pattern for channels without errors. */ void func_800AA1C0(u8* pattern, OSContStatus* data) {
+    u8* pifPtr;
     __OSContRequesFormat requestformat;
-    int i;
-    u8 bits = 0;
+    int channel;
+    u8 channelMask = 0;
 
-    ptr = (u8*)&D_80112FE0;
+    pifPtr = (u8*)&gContPifRam;
 
-    for (i = 0; i < D_801083DC; i++, ptr += sizeof(requestformat), data++) {
-        requestformat = *((__OSContRequesFormat*)ptr);
+    for (channel = 0; channel < __osMaxControllers; channel++, pifPtr += sizeof(requestformat), data++) {
+        requestformat = *((__OSContRequesFormat*)pifPtr);
         data->errno = ((( requestformat ).rxsize & 0xC0 ) >> 4) ;
 
         if (data->errno != 0) {
@@ -49,7 +49,8 @@ void func_800AA1C0(u8* pattern, OSContStatus* data) {
 
         data->type = ((requestformat.typel << 8) | requestformat.typeh);
         data->status = requestformat.status;
-        bits |= (1 << i);
+        channelMask |= (1 << channel);
     }
-    *pattern = bits;
+    *pattern = channelMask;
 }
+
