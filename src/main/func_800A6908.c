@@ -15,7 +15,7 @@ extern s32 osPiRawReadIo(u32, u32 *);
 extern s32 osPiRawWriteIo(u32, u32);
 extern void func_800A95C0(void);
 extern void func_800A9620(void);
-extern u64 func_800ABE20(u64, u64);
+extern u64 divideU64(u64, u64);
 extern void func_800A71C0(void);
 extern ExceptionPreamble D_80000000;
 extern s32 osTvType, D_8000030C;
@@ -67,7 +67,7 @@ extern u8 D_80109B24, D_80109B25, D_80109B26, D_80109B27, D_80109B28;
     func_800A9620();
     func_800A95C0();
 
-    D_800D1070 = func_800ABE20(D_800D1070 * 3, 4);
+    D_800D1070 = divideU64(D_800D1070 * 3, 4);
     if (D_8000030C == 0) {
         bzero(D_8000031C, 0x40);
     }

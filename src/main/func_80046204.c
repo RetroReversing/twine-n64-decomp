@@ -21,10 +21,10 @@ void func_80046204(f32 *out, f32 radius, f32 yaw, f32 pitch) {
     out[2] = z;
 }
 
-u64 func_800ABAE8(u64, u64);
-u64 func_800ABBE4(u64, u64);
+u64 divideU64By64(u64, u64);
+u64 divideU64By32(u64, u64);
 
-u64 func_800ABE20(u64 dividend, u64 divisor) ;
+u64 divideU64(u64 dividend, u64 divisor) ;
                       
                                                 
                                             
