@@ -11,28 +11,28 @@ extern s32 gHeapFreeList;
 extern s32 gHeapAllocList;
 extern s32 gTopBumpAllocPtr;
 extern s32 gBumpAllocPtr;
-extern s32 gHeapEnd;
+extern s32 D_8010D368;
 
-/* Sets the heap mode; on first switch to mode 1, initializes the heap as one free block between the bump pointers. */ void func_80083D04(s8 mode) {
-    register s32 heapSize;
-    s32 heapStart;
-    unsigned heapEnd;
+void func_80083D04(s8 arg0) {
+    register s32 temp_v0_2;
+    s32 temp_v1;
+    unsigned temp_v0;
 
-    if ((gHeapActive == 0) & ((s32)mode == 1)) {
+    if ((gHeapActive == 0) & ((s32)arg0 == 1)) {
         gHeapUsedBytes = 0;
         gHeapAllocList = 0;
-        heapStart = (gBumpAllocPtr + 7) & ~7;
-        heapEnd = gHeapEnd & ~7;
-        heapSize = (heapEnd - heapStart) & 0x7FFFFFFF;
-        gBumpAllocPtr = heapStart;
-        gTopBumpAllocPtr = heapEnd;
-        gHeapFreeList = heapStart;
-        (*(s32 *)((char *)(heapStart) + 0)) = 0;
-        (*(s32 *)((char *)(heapStart) + 4)) = 0;
-        (*(s32 *)((char *)(heapStart) + 8)) = heapSize;
-        gHeapFreeBytes = heapSize;
+        temp_v1 = (gBumpAllocPtr + 7) & ~7;
+        temp_v0 = D_8010D368 & ~7;
+        temp_v0_2 = (temp_v0 - temp_v1) & 0x7FFFFFFF;
+        gBumpAllocPtr = temp_v1;
+        gTopBumpAllocPtr = temp_v0;
+        gHeapFreeList = temp_v1;
+        (*(s32 *)((char *)(temp_v1) + 0)) = 0;
+        (*(s32 *)((char *)(temp_v1) + 4)) = 0;
+        (*(s32 *)((char *)(temp_v1) + 8)) = temp_v0_2;
+        gHeapFreeBytes = temp_v0_2;
     }
-    gHeapActive = mode;
+    gHeapActive = arg0;
     D_800E1AA4 = 0x9C3C00;
     D_800E1AA8 = 0x9C3C00;
 }

@@ -22,7 +22,7 @@ s16 getSaveStatus();                                /* extern */
 extern void *sActiveMenu;
 extern s16 gSaveRecovering;
 
-/* Refreshes save status and menu selection; switches the menu to state 0x18 when the save check returns 0x30, else clears the recovering flag. */ void func_80028F90(void) {
+void func_80028F90(void) {
     refreshSaveStatus();
     selectMenuItem(M2C_FIELD(sActiveMenu, u16 *, 0x7A));
     getSaveSlotScanResult();
@@ -32,3 +32,4 @@ extern s16 gSaveRecovering;
     }
     gSaveRecovering = 0;
 }
+

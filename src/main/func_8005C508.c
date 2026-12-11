@@ -17,14 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK applyBlastToNearbyObjects(M2C_UNK *, s32, s32, void *, s32, s32, s32); /* extern */
 M2C_UNK spawnConfiguredEffect(s32, s32, void *, M2C_UNK, f32, f32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK updateTrackMarkerProximity(s32, f32);                /* extern */
-M2C_UNK playFarMarkerSound(s32);                         /* extern */
+M2C_UNK func_800853D4(s32);                         /* extern */
 extern M2C_UNK D_800C6CAC;
 extern s32 D_800C6CB4;
 extern s32 D_800C6CB8;
 
-/* Blasts nearby objects around the marker, spawns its explosion effect, and updates marker proximity for the player. */ void func_8005C508(void *marker, s32 player) {
-    applyBlastToNearbyObjects(&D_800C6CAC, D_800C6CB4, D_800C6CB8, marker, player, 0x04000000, 0x7D000);
-    spawnConfiguredEffect(M2C_FIELD(marker, s32 *, 0x20), player, marker + 0x3C, 0, 0.75f, 1.09f, 0x1D, 0xFB, 0x22, 0xFFFF00FF, 0x80808010);
-    updateTrackMarkerProximity(player, 0.002f);
-    playFarMarkerSound(player);
+void func_8005C508(void *arg0, s32 arg1) {
+    applyBlastToNearbyObjects(&D_800C6CAC, D_800C6CB4, D_800C6CB8, arg0, arg1, 0x04000000, 0x7D000);
+    spawnConfiguredEffect(M2C_FIELD(arg0, s32 *, 0x20), arg1, arg0 + 0x3C, 0, 0.75f, 1.09f, 0x1D, 0xFB, 0x22, 0xFFFF00FF, 0x80808010);
+    updateTrackMarkerProximity(arg1, 0.002f);
+    func_800853D4(arg1);
 }
+

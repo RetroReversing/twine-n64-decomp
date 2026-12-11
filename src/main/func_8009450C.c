@@ -11,30 +11,30 @@ extern Node8009450C *gActiveEmitterList;
 extern u8 gWorkerThreadActive;
 void workerLockAcquire(void);
 void workerLockRelease(void);
-void flagVoiceChainForStop(s32);
+void func_8008EA58(s32);
 
-/* Walks the active emitter list and, while the worker thread is active, unlinks each emitter under the worker lock and releases its resource. */
 void func_8009450C(void) {
-    Node8009450C *emitter = gActiveEmitterList;
-    Node8009450C *nextEmitter;
-    while (emitter != NULL) {
-        nextEmitter = emitter->next;
+    Node8009450C *n = gActiveEmitterList;
+    Node8009450C *next;
+    while (n != NULL) {
+        next = n->next;
         if (gWorkerThreadActive != 0) {
             workerLockAcquire();
-            if (emitter->next != NULL) {
-                emitter->next->prev = emitter->prev;
+            if (n->next != NULL) {
+                n->next->prev = n->prev;
             }
-            if (emitter->prev != NULL) {
-                emitter->prev->next = emitter->next;
+            if (n->prev != NULL) {
+                n->prev->next = n->next;
             } else {
-                gActiveEmitterList = emitter->next;
+                gActiveEmitterList = n->next;
             }
-            emitter->unk8 = *(u16 *)((u8 *)emitter + 0xA);
-            if (emitter->unk34 != -1) {
-                flagVoiceChainForStop(emitter->unk34);
+            n->unk8 = *(u16 *)((u8 *)n + 0xA);
+            if (n->unk34 != -1) {
+                func_8008EA58(n->unk34);
             }
             workerLockRelease();
         }
-        emitter = nextEmitter;
+        n = next;
     }
 }
+

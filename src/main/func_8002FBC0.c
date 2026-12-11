@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Returns the machine's current state (offset 0x7A), or 4 (idle) if machine is NULL. */ u16 func_8002FBC0(void *machine) {
-    u16 state;
+u16 func_8002FBC0(void *arg0) {
+    u16 var_v0;
 
-    state = 4;
-    if (machine != NULL) {
-        state = M2C_FIELD(machine, u16 *, 0x7A);
+    var_v0 = 4;
+    if (arg0 != NULL) {
+        var_v0 = M2C_FIELD(arg0, u16 *, 0x7A);
     }
-    return state;
+    return var_v0;
 }
+

@@ -10,7 +10,7 @@ typedef struct {
 
 void setStateMachineState(void *arg0, s16 arg1, ...);
 
-/* Raises the alpha byte of both color records by 16 (clamped to 255); once fully opaque, sends the owner state machine to state 5. */ void func_8002EFD8(ColorPair *pair, void *owner) {
+void func_8002EFD8(ColorPair *pair, void *owner) {
     s32 adjust;
     u32 rgba = pair->primary->rgba;
     if ((rgba & 255) < 255) {
@@ -28,3 +28,4 @@ void setStateMachineState(void *arg0, s16 arg1, ...);
         setStateMachineState(owner, 5, pair);
     }
 }
+

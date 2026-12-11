@@ -18,19 +18,19 @@ M2C_UNK scaleVoiceValueByFactor(M2C_UNK *);                   /* extern */
 M2C_UNK drawMenuList(M2C_UNK *, void *);           /* extern */
 extern void *sSaveMenuSpriteFirst;
 extern void *sSaveMenuSpriteSecond;
-extern M2C_UNK gSaveMenuObjectPool;
+extern M2C_UNK D_80107EA8;
 extern void *gSaveMenuState;
 
-/* Draws the save menu: copies the menu state's byte at 0x30 into the low byte of both menu sprites' field 0x10, then draws the list. */ void func_80024584(void) {
-    void *secondSprite;
-    scaleVoiceValueByFactor(&gSaveMenuObjectPool);
+void func_80024584(void) {
+    void *__repair_D_800BD554;
+    scaleVoiceValueByFactor(&D_80107EA8);
     if (sSaveMenuSpriteFirst != NULL) {
         M2C_FIELD(sSaveMenuSpriteFirst, s32 *, 0x10) = (s32) ((M2C_FIELD(sSaveMenuSpriteFirst, s32 *, 0x10) & ~0xFF) | M2C_FIELD(gSaveMenuState, u8 *, 0x30));
     }
-    secondSprite = sSaveMenuSpriteSecond;
-    if (secondSprite != NULL) {
-        M2C_FIELD(secondSprite, s32 *, 0x10) = (s32) ((M2C_FIELD(secondSprite, s32 *, 0x10) & ~0xFF) | M2C_FIELD(gSaveMenuState, u8 *, 0x30));
+    __repair_D_800BD554 = sSaveMenuSpriteSecond;
+    if (__repair_D_800BD554 != NULL) {
+        M2C_FIELD(__repair_D_800BD554, s32 *, 0x10) = (s32) ((M2C_FIELD(__repair_D_800BD554, s32 *, 0x10) & ~0xFF) | M2C_FIELD(gSaveMenuState, u8 *, 0x30));
     }
-    drawMenuList(&gSaveMenuObjectPool, secondSprite);
+    drawMenuList(&D_80107EA8, __repair_D_800BD554);
 }
 

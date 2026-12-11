@@ -18,15 +18,16 @@ extern M2C_UNK gAssetSlotHeader;
 extern M2C_UNK gAssetSlotEntries;
 extern M2C_UNK gAssetSlotEntryCount;
 
-/* Points the object's asset pointer (offset 0x18) at entry entryIndex of asset slot slot, if both indices are valid, the slot is loaded and the entry's flag byte is set. */ void func_80044710(void *object, s32 entryIndex, s32 slot) {
-    s32 slotOffset;
-    void *entry;
+void func_80044710(void *arg0, s32 arg1, s32 arg2) {
+    s32 temp_a2;
+    void *temp_v1;
 
-    slotOffset = slot * 0x4;
-    if ((((u32) ~entryIndex >> 0x1F) & ((u32) ~slot >> 0x1F)) && (*(&gAssetSlotHeader + slotOffset) != 0) && (entryIndex < *(&gAssetSlotEntryCount + slotOffset))) {
-        entry = *(&gAssetSlotEntries + slotOffset) + (entryIndex * 0x4C);
-        if (M2C_FIELD(entry, u8 *, 0x45) != 0) {
-            M2C_FIELD(object, void **, 0x18) = entry;
+    temp_a2 = arg2 * 0x4;
+    if ((((u32) ~arg1 >> 0x1F) & ((u32) ~arg2 >> 0x1F)) && (*(&gAssetSlotHeader + temp_a2) != 0) && (arg1 < *(&gAssetSlotEntryCount + temp_a2))) {
+        temp_v1 = *(&gAssetSlotEntries + temp_a2) + (arg1 * 0x4C);
+        if (M2C_FIELD(temp_v1, u8 *, 0x45) != 0) {
+            M2C_FIELD(arg0, void **, 0x18) = temp_v1;
         }
     }
 }
+

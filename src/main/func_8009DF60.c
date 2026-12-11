@@ -27,7 +27,7 @@ s32 decodeAudioSubframes(Reader *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, voi
         avail += 32 - (n); \
     }
 
-/* Reads one bitstream frame: either outputs silence (zero run) or parses per-subframe parameters and decodes them to PCM. */ s32 func_8009DF60(Reader *p, void *outPcm) {
+s32 func_8009DF60(Reader *p, void *arg1) {
     s16 spE8[8];
     s16 spE0[4];
     s16 spD8[4];
@@ -55,7 +55,7 @@ s32 decodeAudioSubframes(Reader *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, voi
         }
     }
     if (p->b != 0) {
-        func_800A0FA0(outPcm, 0x140);
+        func_800A0FA0(arg1, 0x140);
         p->b--;
     } else {
         GETBITS(spE8[0], 6);
@@ -86,7 +86,7 @@ s32 decodeAudioSubframes(Reader *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, voi
             GETBITS(sp60[i][12], 3);
         }
         p->a--;
-        decodeAudioSubframes(p, spE8, spE0, spD0, spD8, spC8, sp60[0], outPcm);
+        decodeAudioSubframes(p, spE8, spE0, spD0, spD8, spC8, sp60[0], arg1);
     }
     p->pos = (pos & ~0x1f) - avail + 32;
     return 0;

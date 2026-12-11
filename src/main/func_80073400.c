@@ -11,8 +11,8 @@ extern u8 D_8010077A;
 extern u8 D_8010077B;
 extern u8 D_8010077C;
 extern u8 D_801007CF;
-extern f32 gElapsedTimeB;
-extern f32 gElapsedTimeA;
+extern f32 D_80109CC0;
+extern f32 D_8010D370;
 extern s32 D_8010D450;
 
 /* Resets the light color/direction globals to their level defaults. */ void func_80073400(void) {
@@ -38,7 +38,7 @@ extern s32 D_8010D450;
     D_8010077C = 0xFF;
     D_8010D450 = 0;
     D_801003D8 = 0;
-    gElapsedTimeB = zero;
-    gElapsedTimeA = zero;
+    D_80109CC0 = zero;
+    D_8010D370 = zero;
 }
 

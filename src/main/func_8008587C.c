@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playRandomMarkerSoundAtNearest(void *);                      /* extern */
-M2C_UNK playNearestMarkerRandomSound(void *);                      /* extern */
-M2C_UNK playRandomNearestMarkerSound(void *);                      /* extern */
-M2C_UNK playRandomTrackAmbientSound(void *);                      /* extern */
-M2C_UNK playRandomMarkerSoundNearActor(void *);                      /* extern */
-M2C_UNK playRandomTrackSound(void *);                      /* extern */
-M2C_UNK playNearMarkerSound(void *);                      /* extern */
+M2C_UNK func_80084D90(void *);                      /* extern */
+M2C_UNK func_80084E10(void *);                      /* extern */
+M2C_UNK func_80084E60(void *);                      /* extern */
+M2C_UNK func_80084EE0(void *);                      /* extern */
+M2C_UNK func_80084F60(void *);                      /* extern */
+M2C_UNK func_80084FE0(void *);                      /* extern */
+M2C_UNK func_80085060(void *);                      /* extern */
 
 /* If the object's sound definition has the enabled flag (0x8), dispatches on its type byte to the matching sound-trigger handler for the object's sound state at +0x24. */ void func_8008587C(void *obj) {
     u8 soundType;
@@ -33,26 +33,26 @@ M2C_UNK playNearMarkerSound(void *);                      /* extern */
         case 1:
         case 9:
         default:
-            playRandomMarkerSoundAtNearest(obj + 0x24);
+            func_80084D90(obj + 0x24);
             return;
         case 2:
-            playRandomNearestMarkerSound(obj + 0x24);
+            func_80084E60(obj + 0x24);
             return;
         case 3:
-            playRandomTrackAmbientSound(obj + 0x24);
+            func_80084EE0(obj + 0x24);
             return;
         case 4:
         case 8:
-            playRandomMarkerSoundNearActor(obj + 0x24);
+            func_80084F60(obj + 0x24);
             return;
         case 5:
-            playRandomTrackSound(obj + 0x24);
+            func_80084FE0(obj + 0x24);
             return;
         case 6:
-            playNearestMarkerRandomSound(obj + 0x24);
+            func_80084E10(obj + 0x24);
             return;
         case 7:
-            playNearMarkerSound(obj + 0x24);
+            func_80085060(obj + 0x24);
             break;
         }
     }

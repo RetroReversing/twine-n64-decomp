@@ -18,21 +18,22 @@ extern s16 gMarkerSoundCooldown;
 extern s16 D_80100902;
 extern s16 D_8010090A;
 extern s16 D_80103046;
-extern u16 gPrevFrameEventFlags;
-extern u16 gFrameEventFlags;
+extern u16 D_80107E98;
+extern u16 D_8010A91A;
 extern s16 D_801176EA;
 
-/* End-of-frame reset: latches this frame's event flags into the previous-frame copy, clears per-frame state, and ticks down the marker sound cooldown. */ void func_8007BA98(void) {
-    u16 flags;
+void func_8007BA98(void) {
+    u16 temp_v0;
 
-    flags = gFrameEventFlags;
+    temp_v0 = D_8010A91A;
     D_80103046 = 0;
     D_801176EA = 0;
     D_8010090A = 0;
-    gFrameEventFlags = 0;
+    D_8010A91A = 0;
     D_80100902 = 0;
-    gPrevFrameEventFlags = flags;
+    D_80107E98 = temp_v0;
     if (gMarkerSoundCooldown > 0) {
         gMarkerSoundCooldown -= 1;
     }
 }
+

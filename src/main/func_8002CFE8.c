@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK saveCheckStatus();                            /* extern */
-M2C_UNK setupSaveFileForName(M2C_UNK *);                   /* extern */
+M2C_UNK func_8002CA90(M2C_UNK *);                   /* extern */
 s32 countValidSaveSlots(M2C_UNK);                         /* extern */
 extern s16 gSaveStatus;
 extern s32 D_801002B4;
@@ -26,7 +26,7 @@ extern s16 gSaveRecovering;
 /* Checks the save, refreshes slot counts, and sets gSaveStatus to 0xF (status 16) or 0x94 (status 0 while recovering). */ void func_8002CFE8(void) {
     s16 newStatus;
 
-    setupSaveFileForName("TWINE.");
+    func_8002CA90("TWINE.");
     saveCheckStatus();
     D_801002B4 = countValidSaveSlots(0xA3) & 0xFFFF;
     gSaveSlotCount = countValidSaveSlots(0xA3) & 0xFFFF;

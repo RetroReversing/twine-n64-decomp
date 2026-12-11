@@ -19,12 +19,13 @@ M2C_UNK destroyMenuCursor();                            /* extern */
 M2C_UNK freeMenuMarkers();                            /* extern */
 M2C_UNK resetObjectPool(s32);                         /* extern */
 extern s32 gMenuList;
-extern s8 gMenuListActive;
+extern s8 D_800B60EA;
 
-/* Releases the cache block, clears the menu list flag, and frees the list, cursor and markers. */ void func_8002081C(void) {
+void func_8002081C(void) {
     releaseTextPopupNode();
-    gMenuListActive = 0;
+    D_800B60EA = 0;
     resetObjectPool(gMenuList);
     destroyMenuCursor();
     freeMenuMarkers();
 }
+

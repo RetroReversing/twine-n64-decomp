@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_0f247463278d4497baa4.h"
 #line 1 "func.c"
 typedef struct { u8 pad[0x7f]; u8 red, green, blue; } ColorFields;
-void addObjectColorClamped(ColorFields *object, s16 dr, s16 dg, s16 db) ;
+void func_80017E14(ColorFields *object, s16 dr, s16 dg, s16 db) ;
                 
                          
                              
@@ -24,7 +24,7 @@ void addObjectColorClamped(ColorFields *object, s16 dr, s16 dg, s16 db) ;
  
 
 
-extern u8 sEnemyDefLinkSlot[];
+extern u8 D_800C471C[];
 extern s8 D_800C46A0[];
 extern u8 D_800C469E[];
 s16 resolveEnemyDefLink(s32 arg0) ;
@@ -37,7 +37,7 @@ s16 resolveEnemyDefLink(s32 arg0) ;
                                   
                                                                      
                                         
-                                                                                    
+                                                                      
      
                      
  

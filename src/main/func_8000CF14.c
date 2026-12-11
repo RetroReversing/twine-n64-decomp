@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *getObjectListHead();                              /* extern */
-M2C_UNK setObjectChannelMask(void *, s8);                  /* extern */
+M2C_UNK func_80064370(void *, s8);                  /* extern */
 M2C_UNK setActorStatusBits(void *);                      /* extern */
-M2C_UNK clearObjectStateBits(void *);                      /* extern */
+M2C_UNK func_800643D8(void *);                      /* extern */
 
 /* Walks the object list; for objects of types 1, 2, 0x4C and 0x4D, applies status bits when enable is set, otherwise clears them. */ void func_8000CF14(s32 enable) {
     s32 hasLinked;
@@ -38,12 +38,12 @@ M2C_UNK clearObjectStateBits(void *);                      /* extern */
             case 0x1:
                 if (enable != 0) {
                     if (hasLinked != 0) {
-                        setObjectChannelMask(obj, M2C_FIELD(M2C_FIELD(obj, void **, 0x6C), s8 *, 0x182));
+                        func_80064370(obj, M2C_FIELD(M2C_FIELD(obj, void **, 0x6C), s8 *, 0x182));
                     } else {
                         setActorStatusBits(obj);
                     }
                 } else {
-                    clearObjectStateBits(obj);
+                    func_800643D8(obj);
                 }
                 break;
             }

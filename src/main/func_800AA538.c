@@ -16,29 +16,29 @@ typedef s32 M2C_UNK32;
 
 f64 libmAsin(f64);
 f64 libmMathError(s32, const char *, f64, f64, f64);
-extern f64 sAcosUpperLimit;
-extern f64 sAcosLowerLimit;
-extern f64 sHalfPi;
+extern f64 D_800D6EA8;
+extern f64 D_800D6EB0;
+extern f64 D_800D6EB8;
 
-extern char sAcosName[];
-/* acos(x) = pi/2 - asin(x); reports a libm domain error if x is outside [-1, 1]. */ f64 func_800AA538(f64 x) {
-    f64 result;
-    s32 aboveMax;
-    s32 belowMin;
+extern char D_800D6EA0[];
+f64 func_800AA538(f64 arg0) {
+    f64 ret;
+    s32 var_v0;
+    s32 var_v1;
 
-    aboveMax = 1;
-    if (!(sAcosUpperLimit < x)) {
-        aboveMax = 0;
+    var_v0 = 1;
+    if (!(D_800D6EA8 < arg0)) {
+        var_v0 = 0;
     }
-    belowMin = 1;
-    if (!(x < sAcosLowerLimit)) {
-        belowMin = 0;
+    var_v1 = 1;
+    if (!(arg0 < D_800D6EB0)) {
+        var_v1 = 0;
     }
-    if ((aboveMax | belowMin) == 0) {
-        result = sHalfPi - libmAsin(x);
+    if ((var_v0 | var_v1) == 0) {
+        ret = D_800D6EB8 - libmAsin(arg0);
     } else {
-        result = libmMathError(1, sAcosName, x, 0.0, 0.0);
+        ret = libmMathError(1, D_800D6EA0, arg0, 0.0, 0.0);
     }
-    return result;
+    return ret;
 }
 

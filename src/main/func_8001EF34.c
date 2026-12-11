@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK closeActiveMenuOrReset();                            /* extern */
 M2C_UNK setSaveMenuState(s32, M2C_UNK);                /* extern */
 M2C_UNK updateActiveMenuState();                            /* extern */
-extern u8 gMenuCloseRequested;
+extern u8 D_800B60E0;
 extern s16 gSaveStatus;
 extern s32 sActiveMenu;
 extern void *gSaveMenuState;
 
-/* Closes the active menu if a close was requested; otherwise updates it and, when the save menu reports state 1, sets the save status and switches the active menu to state 0x18. */ void func_8001EF34(void) {
-    if (gMenuCloseRequested != 0) {
+void func_8001EF34(void) {
+    if (D_800B60E0 != 0) {
         closeActiveMenuOrReset();
         return;
     }
@@ -33,3 +33,4 @@ extern void *gSaveMenuState;
         setSaveMenuState(sActiveMenu, 0x18);
     }
 }
+

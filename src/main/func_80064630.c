@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_0f247463278d4497baa4.h"
 #line 1 "func.c"
-s32 getModeParamEighth(u32);
+s32 func_800645A4(u32);
 extern u16 sEnemyDefTable[];
 extern u8 D_800C46A1[];
 extern u8 D_800C471E[];
-extern u16 gStatMaxTable[];
+extern u16 gStatThresholdTable[];
 extern u8 D_80112F6C;
 /* Fills the per-enemy status arrays in the owner's state block from the enemy definition tables, zeroed when disabled. */ void func_80064630(void *owner)
 {
@@ -27,7 +27,7 @@ extern u8 D_80112F6C;
   {
     if ((*enabledFlag) != 0)
     {
-      *((u16 *) (((char *) cursor16) + 0x1BC)) = (u16) (*((u16 *) (((u8 *) gStatMaxTable) + tableOffset)));
+      *((u16 *) (((char *) cursor16) + 0x1BC)) = (u16) (*((u16 *) (((u8 *) gStatThresholdTable) + tableOffset)));
     }
     else
     {
@@ -77,7 +77,7 @@ extern u8 D_80112F6C;
     do { do { temp_a0 = index; index += 1; } while (0); } while (0);
     *((s8 *) (((char *) temp_s0) + 0x1FD)) = 0;
     *((s8 *) (((char *) temp_s0) + 0x1FE)) = 0;
-    *((f32 *) (((char *) temp_s0) + 0x200)) = (f32) (getModeParamEighth(temp_a0) & 0xFF);
+    *((f32 *) (((char *) temp_s0) + 0x200)) = (f32) (func_800645A4(temp_a0) & 0xFF);
   }
 
   if (index < 0x3BU)

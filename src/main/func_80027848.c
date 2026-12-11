@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 s32 setSaveMenuAlpha();
 extern void *gSaveMenuState;
 
-/* Decreases the save menu alpha (state+0x30) by step, clamping at 0; returns 1 once fully faded. */ s32 func_80027848(s32 step) {
-    s32 finished;
-    u8 alpha;
+s32 func_80027848(s32 arg0) {
+    s32 ret;
+    u8 temp_a1;
 
-    alpha = M2C_FIELD(gSaveMenuState, u8 *, 0x30);
-    if ((alpha - (step & 0xFF)) > 0) {
-        M2C_FIELD(gSaveMenuState, u8 *, 0x30) = (u8) (alpha - step);
+    temp_a1 = M2C_FIELD(gSaveMenuState, u8 *, 0x30);
+    if ((temp_a1 - (arg0 & 0xFF)) > 0) {
+        M2C_FIELD(gSaveMenuState, u8 *, 0x30) = (u8) (temp_a1 - arg0);
         setSaveMenuAlpha(M2C_FIELD(gSaveMenuState, u8 *, 0x30));
-        finished = 0;
+        ret = 0;
     } else {
         M2C_FIELD(gSaveMenuState, u8 *, 0x30) = 0U;
         setSaveMenuAlpha(M2C_FIELD(gSaveMenuState, u8 *, 0x30));
-        finished = 1;
+        ret = 1;
     }
-    return finished;
+    return ret;
 }
 

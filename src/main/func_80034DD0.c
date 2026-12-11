@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_88bd61d1876deabb6287.h"
 #line 1 "func.c"
-s32 updateAnimatedTextures();
+s32 func_8003278C();
 s32 guMtxCatL(s32 *, s32 *, s32 *);
 s32 guMtxIdent(s32 *);
 s32 guRotate(s32 *, f32, f32, f32, f32);
@@ -13,7 +13,7 @@ void func_80034DD0(void) {
  s32 *baseMtx, *viewMtx;
  s32 nextSlot;
  s32 *flipMtx = &sFlipRotationMatrix;
- updateAnimatedTextures();
+ func_8003278C();
  baseMtx = *(s32 **)((char *)sRenderState + 0x74C);
  gVisibleObjectTotal = 0;
  sMatrixPoolUsed = 0;
@@ -27,3 +27,4 @@ void func_80034DD0(void) {
  guRotate(flipMtx, 180.0f, 0, 0.0f, 1.0f);
  guMtxCatL(flipMtx, D_8010D538, D_8010D538);
 }
+

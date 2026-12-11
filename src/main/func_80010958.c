@@ -14,41 +14,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* CRC-16 (reflected polynomial 0x8408, init 0xFFFF, inverted and byte-swapped) over length bytes of save data. */ s32 func_80010958(u8 *data, s32 length) {
-    s32 result;
-    s32 remaining;
+s32 func_80010958(u8 *arg0, s32 arg1) {
+    s32 ret;
+    s32 var_a1;
     u32 temp_a2;
-    u32 crc;
-    u32 bitIndex;
+    u32 var_a2;
+    u32 var_t0;
 u32 __repair_phase_var_t0;
-    u8 *cursor;
-    u8 byte;
+    u8 *var_a0;
+    u8 var_a3;
 
-    cursor = data;
-    remaining = length;
-    crc = 0xFFFF;
-    if (remaining == 0) {
-        result = 0;
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_a2 = 0xFFFF;
+    if (var_a1 == 0) {
+        ret = 0;
     } else {
         do {
-            bitIndex = 0;
-            byte = *cursor;
-            cursor += 1;
+            var_t0 = 0;
+            var_a3 = *var_a0;
+            var_a0 += 1;
     do {
-            if ((crc & 1) != (byte & 1)) {
-                crc = (crc >> 1) ^ 0x8408;
+            if ((var_a2 & 1) != (var_a3 & 1)) {
+                var_a2 = (var_a2 >> 1) ^ 0x8408;
             } else {
-                crc = crc >> 1;
+                var_a2 = var_a2 >> 1;
             }
-            bitIndex += 1;
-            byte = (u8) (byte >> 1);
-            } while (bitIndex < 8U);
-            remaining -= 1;
-        } while (remaining != 0);
-        crc = ~crc;
-        crc = (crc << 8) | ((crc >> 8) & 0xFF);
-        result = crc & 0xFFFF;
+            var_t0 += 1;
+            var_a3 = (u8) (var_a3 >> 1);
+            } while (var_t0 < 8U);
+            var_a1 -= 1;
+        } while (var_a1 != 0);
+        var_a2 = ~var_a2;
+        var_a2 = (var_a2 << 8) | ((var_a2 >> 8) & 0xFF);
+        ret = var_a2 & 0xFFFF;
     }
-    return result;
+    return ret;
 }
 

@@ -17,23 +17,23 @@ typedef s32 M2C_UNK32;
 M2C_UNK requestSound(M2C_UNK);                /* extern */
 M2C_UNK setTrackMarkerMode(M2C_UNK, void *);             /* extern */
 
-/* Advances the track marker mode (0-2, stored at +0x185), plays a sound and applies the mode. */ void func_80070528(void *track) {
-    M2C_UNK enabled;
+void func_80070528(void *arg0) {
+    M2C_UNK var_a0;
     s32 temp_hi;
-    u8 oldMode;
-    u8 newMode;
+    u8 temp_a0;
+    u8 temp_a0_2;
 
-    oldMode = M2C_FIELD(track, u8 *, 0x185);
-    temp_hi = (oldMode + 1) / 3;
-    newMode = (oldMode + 1) % 3;
-    M2C_FIELD(track, u8 *, 0x185) = newMode;
-    if ((newMode & 0xFF) != 1) {
+    temp_a0 = M2C_FIELD(arg0, u8 *, 0x185);
+    temp_hi = (temp_a0 + 1) / 3;
+    temp_a0_2 = (temp_a0 + 1) % 3;
+    M2C_FIELD(arg0, u8 *, 0x185) = temp_a0_2;
+    if ((temp_a0_2 & 0xFF) != 1) {
         requestSound(0x58);
-        enabled = 0;
+        var_a0 = 0;
     } else {
         requestSound(0x57);
-        enabled = 1;
+        var_a0 = 1;
     }
-    setTrackMarkerMode(enabled, track);
+    setTrackMarkerMode(var_a0, arg0);
 }
 

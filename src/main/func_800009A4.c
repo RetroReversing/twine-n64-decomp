@@ -18,16 +18,16 @@ M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32); /* e
 M2C_UNK osCreateViManager(M2C_UNK);                 /* extern */
 M2C_UNK osSetThreadPri(M2C_UNK *, M2C_UNK);         /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK gIdleThread;
+extern M2C_UNK D_800D7050;
 extern M2C_UNK gDmaDoneMsgQueue;
-extern M2C_UNK gInitThread;
+extern M2C_UNK D_8010D548;
 extern M2C_UNK initSystem;
 
-/* Boot thread: starts the VI manager and the init thread, drops its own priority to 0 and idles forever. */ void func_800009A4(s32 arg) {
+void func_800009A4(s32 arg0) {
     osCreateViManager(0xFE);
-    osCreateThread(&gInitThread, 2, &initSystem, arg, &gDmaDoneMsgQueue, 0xA);
-    osStartThread(&gInitThread);
-    osSetThreadPri(&gIdleThread, 0);
+    osCreateThread(&D_8010D548, 2, &initSystem, arg0, &gDmaDoneMsgQueue, 0xA);
+    osStartThread(&D_8010D548);
+    osSetThreadPri(&D_800D7050, 0);
 loop_1:
     goto loop_1;
 }

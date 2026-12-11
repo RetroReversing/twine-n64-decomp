@@ -73,24 +73,25 @@ u32 osGetMemSize(void) ;
 
 extern f32 gSinCosTable[];
 typedef struct { f32 v[9]; } Matrix3;
-/* Builds a 3x3 rotation matrix from the Y and Z angles (12-bit units) using the sine/cosine table. */ void func_800834B8(s16 *angles, Matrix3 *matrix) {
-    s32 yaw = angles[1];
-    s32 roll = angles[2];
-    f32 cosYaw = gSinCosTable[yaw & 0xfff];
-    f32 cosRoll = gSinCosTable[roll & 0xfff];
-    f32 sinRoll = gSinCosTable[(roll - 0x400) & 0xfff];
-    f32 m00 = cosYaw * cosRoll;
-    f32 sinYaw = gSinCosTable[(yaw - 0x400) & 0xfff];
-    f32 m01 = -cosYaw * sinRoll;
-    f32 m21 = sinYaw * sinRoll;
-    f32 m20 = -cosRoll * sinYaw;
-    matrix->v[5] = 0;
-    matrix->v[2] = sinYaw;
-    matrix->v[3] = sinRoll;
-    matrix->v[4] = cosRoll;
-    matrix->v[8] = cosYaw;
-    matrix->v[0] = m00;
-    matrix->v[7] = m21;
-    matrix->v[1] = m01;
-    matrix->v[6] = m20;
+void func_800834B8(s16 *angle, Matrix3 *out) {
+    s32 y = angle[1];
+    s32 z = angle[2];
+    f32 cy = gSinCosTable[y & 0xfff];
+    f32 cz = gSinCosTable[z & 0xfff];
+    f32 sz = gSinCosTable[(z - 0x400) & 0xfff];
+    f32 m00 = cy * cz;
+    f32 sy = gSinCosTable[(y - 0x400) & 0xfff];
+    f32 m01 = -cy * sz;
+    f32 m21 = sy * sz;
+    f32 m20 = -cz * sy;
+    out->v[5] = 0;
+    out->v[2] = sy;
+    out->v[3] = sz;
+    out->v[4] = cz;
+    out->v[8] = cy;
+    out->v[0] = m00;
+    out->v[7] = m21;
+    out->v[1] = m01;
+    out->v[6] = m20;
 }
+

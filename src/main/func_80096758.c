@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 gMidiGlobalControllers;
 
-/* Copies one MIDI controller value (or a pair) from the source player's controller table to the destination's. */ void func_80096758(s32 arg0, void *arg1, void *arg2) {
+void func_80096758(s32 arg0, void *arg1, void *arg2) {
     s32 temp_a1;
     s32 temp_a1_2;
     u8 var_v0;

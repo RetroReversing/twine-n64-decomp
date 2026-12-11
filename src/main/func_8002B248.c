@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 formatTimeString();
-extern char gTimeStringBuffer[];
+extern char D_800E10B8[];
 
-/* Formats a time value into the shared time string buffer and returns it. */ s32 func_8002B248(s32 time) {
-    formatTimeString(time, gTimeStringBuffer);
-    return (s32) &gTimeStringBuffer;
+s32 func_8002B248(s32 arg0) {
+    formatTimeString(arg0, D_800E10B8);
+    return (s32) &D_800E10B8;
 }
 

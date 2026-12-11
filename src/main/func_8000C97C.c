@@ -14,39 +14,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setTransitionStateIfAllowed(M2C_UNK);                     /* extern */
-M2C_UNK requestTransitionState(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK requestSceneChange(u8);                          /* extern */
-M2C_UNK updateAllCameraProjections(f32);                     /* extern */
-M2C_UNK releaseTrackRecordsOfObjects();                            /* extern */
+M2C_UNK func_800066A0(M2C_UNK);                     /* extern */
+M2C_UNK func_800066D4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK func_80045130(u8);                          /* extern */
+M2C_UNK func_80048734(f32);                     /* extern */
+M2C_UNK func_80086424();                            /* extern */
 extern s8 gTransitionPhase;
-extern s8 gSkipActorSpawns;
+extern s8 D_800CA338;
 extern s8 gSceneObjectsLoaded;
 extern s8 D_800E0745;
 extern u8 gCurrentItemId;
-extern s32 gSceneChangePending;
+extern s32 D_80102EEC;
 extern s8 gBonusSequenceReady;
 
-/* Resets transition state at the start of a scene transition, then queues the next mode based on loaded scene objects and the gSceneChangePending flag. */ void func_8000C97C(void) {
+void func_8000C97C(void) {
     gBonusSequenceReady = 1;
     gTransitionPhase = 0;
-    gSkipActorSpawns = 0;
-    updateAllCameraProjections(60.0f);
+    D_800CA338 = 0;
+    func_80048734(60.0f);
     if (gSceneObjectsLoaded == 0) {
         if (D_800E0745 == 0) {
-            requestSceneChange(gCurrentItemId);
+            func_80045130(gCurrentItemId);
         }
     } else {
-        releaseTrackRecordsOfObjects();
+        func_80086424();
     }
-    if (gSceneChangePending != 0) {
-        setTransitionStateIfAllowed(4);
+    if (D_80102EEC != 0) {
+        func_800066A0(4);
         return;
     }
     if (gSceneObjectsLoaded == 0) {
-        setTransitionStateIfAllowed(1);
+        func_800066A0(1);
         return;
     }
-    requestTransitionState(0xD, 1);
+    func_800066D4(0xD, 1);
 }
 

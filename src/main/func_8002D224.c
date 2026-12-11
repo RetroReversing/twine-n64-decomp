@@ -16,6 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK validateSaveSlots();                            /* extern */
 
-/* Thin wrapper that runs save slot validation. */ void func_8002D224(void) {
+void func_8002D224(void) {
     validateSaveSlots();
 }
+

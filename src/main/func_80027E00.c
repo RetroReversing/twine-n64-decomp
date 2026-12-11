@@ -20,13 +20,13 @@ s32 selectMenuItem();
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
 
-/* Replaces the save menu's marker, clears its low byte at +0x10, resets slots 0-3 and selects the active menu's current item. */ void func_80027E00(void) {
-    void *marker;
+void func_80027E00(void) {
+    void *temp_a2;
 
     replaceMenuMarker(gSaveMenuState + 0x1C, 3, 0x2A);
-    marker = M2C_FIELD(gSaveMenuState, void **, 0x1C);
-    M2C_FIELD(marker, s32 *, 0x10) &= ~0xFF;
-    initMenuSlot(0, 1, marker);
+    temp_a2 = M2C_FIELD(gSaveMenuState, void **, 0x1C);
+    M2C_FIELD(temp_a2, s32 *, 0x10) &= ~0xFF;
+    initMenuSlot(0, 1, temp_a2);
     initMenuSlot(1, 1);
     initMenuSlot(2, 1);
     initMenuSlot(3, 1);

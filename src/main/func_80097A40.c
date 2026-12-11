@@ -9,39 +9,39 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) 0
 #endif
-void noopStubAudioC(); extern u32 sResourceTableCount; extern char sResourceTableSlots[]; extern char D_800F38F4[];
-/* Finds the 0x1C-byte entry with wantedId in the 0xFFFF-terminated list; on first acquire resolves its address and runs init, then bumps its refcount. Always returns 1. */ s32 func_80097A40(s32 wantedId, u16 *entries) {
+void func_8008C7B8(); extern u32 sResourceTableCount; extern char sResourceTableSlots[]; extern char D_800F38F4[];
+s32 func_80097A40(s32 arg0, u16 *arg1) {
     void *sp10[3];
-    u32 tableIndex = 0;
+    u32 i = 0;
     u32 count = sResourceTableCount;
-    char *entry = (char *)entries;
+    char *p = (char *)arg1;
     u32 id;
-    s32 baseOffset, idx;
+    s32 t, idx;
     if (count) {
         s32 off = 0;
         for (;;) {
-            if (*(void **)(sResourceTableSlots + off) != entry) { tableIndex++; off += 0xC; if (tableIndex < count) continue; }
+            if (*(void **)(sResourceTableSlots + off) != p) { i++; off += 0xC; if (i < count) continue; }
             break;
         }
     }
-    id = *(u16 *)entry;
+    id = *(u16 *)p;
     if ((u16)id != 0xFFFF) {
-        wantedId &= 0xFFFF; baseOffset = tableIndex * 12;
+        arg0 &= 0xFFFF; t = i * 12;
         do {
-            if (id == wantedId) {
-                if (*(u16 *)(entry + 2) == 0) {
+            if (id == arg0) {
+                if (*(u16 *)(p + 2) == 0) {
                     s32 offset, base;
-                    offset = *(s32 *)(entry + 4);
-                    base = *(s32 *)(D_800F38F4 + baseOffset);
-                    sp10[0] = entry + 0xC;
-                    *(s32 *)(entry + 8) = offset + base;
-                    noopStubAudioC(&sp10, entry + 8, tableIndex, id);
+                    offset = *(s32 *)(p + 4);
+                    base = *(s32 *)(D_800F38F4 + t);
+                    sp10[0] = p + 0xC;
+                    *(s32 *)(p + 8) = offset + base;
+                    func_8008C7B8(&sp10, p + 8, i, id);
                 }
-                (*(u16 *)(entry + 2))++;
+                (*(u16 *)(p + 2))++;
                 break;
             }
-            entry += 0x1C;
-            id = *(u16 *)entry;
+            p += 0x1C;
+            id = *(u16 *)p;
         } while (id != 0xFFFF);
     }
     return 1;

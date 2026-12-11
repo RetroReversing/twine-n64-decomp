@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocActorAnimData();
+s32 func_8000237C();
 s32 clearProbeState();
-s32 setObjectLayerFlag();
-s32 clearObjectStateBits();
-s32 resetEntryProbeState();
+s32 func_80064318();
+s32 func_800643D8();
+s32 func_80067A24();
 extern char sEnemyDefTable[];
 
 /* Starts the animation named by the enemy's definition entry, or resets the animation if the entry has none. */ void func_80067AE8(void *enemy) {
@@ -35,17 +35,17 @@ extern char sEnemyDefTable[];
     animId = M2C_FIELD(enemyDef, u8 *, 0x9E);
     stateByte = M2C_FIELD(enemyState, s8 *, 0x182);
     if (animId != 0xFF) {
-        allocActorAnimData(anim, animId, 2, 0);
+        func_8000237C(anim, animId, 2, 0);
         clearArg = M2C_FIELD(enemyDef, u16 *, 0x92);
         if (clearArg != 0) {
             clearProbeState(anim, clearArg);
         } else {
             M2C_FIELD(M2C_FIELD(enemyState, void **, 0xA8), s16 *, 0x7A) = 5;
-            resetEntryProbeState(anim, M2C_FIELD(enemyDef, u16 *, 0x94));
+            func_80067A24(anim, M2C_FIELD(enemyDef, u16 *, 0x94));
         }
-        setObjectLayerFlag(anim, stateByte);
+        func_80064318(anim, stateByte);
         return;
     }
-    clearObjectStateBits(anim);
+    func_800643D8(anim);
 }
 

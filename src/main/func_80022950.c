@@ -20,31 +20,32 @@ M2C_UNK menuResolveCursorItem(s32, s32, s32);               /* extern */
 extern void *gNameEntryState;
 extern s32 gSaveMenuState;
 
-/* Resets the name-entry cursor, then selects the first of three items that is enabled and passes its validity check, playing a sound. */ void func_80022950(void) {
-s32 itemArray;
+void func_80022950(void) {
+s32 __repair_operand;
 
-    s32 itemOffset;
-    s32 itemIndex;
-    void *item;
+    s32 temp_s1;
+    s32 var_s0;
+    void *temp_v1;
 
     if (gNameEntryState != NULL) {
-        s32 menuBase = gSaveMenuState;
-        itemIndex = 0;
+        s32 base = gSaveMenuState;
+        var_s0 = 0;
         M2C_FIELD(M2C_FIELD(gNameEntryState, void **, 8), s32 *, 0x10) = 0;
-        menuResolveCursorItem(menuBase + 0x2A, menuBase + 0x28, menuBase + 0x29);
+        menuResolveCursorItem(base + 0x2A, base + 0x28, base + 0x29);
 loop_2:
-        itemArray = M2C_FIELD(gNameEntryState, s32 *, 0);
-        itemOffset = (itemIndex & 0xFFFF) * 0x28;
-        item = itemOffset + itemArray;
-        itemIndex += 1;
-        if (!(M2C_FIELD(item, u16 *, 0xC) & 0x80) || !(isMenuButtonPressed(M2C_FIELD(item, s32 *, 0x10)) & 0xFF)) {
-            if ((u32) (itemIndex & 0xFFFF) < 3U) {
+        __repair_operand = M2C_FIELD(gNameEntryState, s32 *, 0);
+        temp_s1 = (var_s0 & 0xFFFF) * 0x28;
+        temp_v1 = temp_s1 + __repair_operand;
+        var_s0 += 1;
+        if (!(M2C_FIELD(temp_v1, u16 *, 0xC) & 0x80) || !(isMenuButtonPressed(M2C_FIELD(temp_v1, s32 *, 0x10)) & 0xFF)) {
+            if ((u32) (var_s0 & 0xFFFF) < 3U) {
                 goto loop_2;
             }
         } else {
-            M2C_FIELD(gNameEntryState, s8 *, 0xD) = (s8) M2C_FIELD((itemOffset + M2C_FIELD(gNameEntryState, s32 *, 0)), s32 *, 0x14);
+            M2C_FIELD(gNameEntryState, s8 *, 0xD) = (s8) M2C_FIELD((temp_s1 + M2C_FIELD(gNameEntryState, s32 *, 0)), s32 *, 0x14);
             M2C_FIELD(gNameEntryState, s8 *, 0xF) = 1;
             requestSound(0xE8);
         }
     }
 }
+

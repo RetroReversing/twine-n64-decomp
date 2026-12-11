@@ -3,8 +3,8 @@
 /* VI manager thread: waits on the retrace message queue, applies the VI context every frame,
  * posts the vertical-retrace message every few frames, and tracks frame counts. */
 extern u16 D_800FEE40;
-extern u32 D_80102F34, D_801002F8;
-extern u64 D_80108790;
+extern u32 __osViIntrCount, __osBaseCounter;
+extern u64 __osCurrentTime;
 void *getViPendingContext(void);
 void vi_apply_context(void);
 u32 __osGetCount(void);
@@ -40,16 +40,16 @@ void viMgrMain(void *arg0) {
                 }
                 D_800FEE40 = F(ctx, u16, 2);
             }
-            D_80102F34++;
+            __osViIntrCount++;
             if (first) {
                 first = 0;
                 count = __osGetCount();
-                D_80108790 = count;
+                __osCurrentTime = count;
             }
-            count = D_801002F8;
-            D_801002F8 = __osGetCount();
-            count = D_801002F8 - count;
-            D_80108790 += count;
+            count = __osBaseCounter;
+            __osBaseCounter = __osGetCount();
+            count = __osBaseCounter - count;
+            __osCurrentTime += count;
             break;
         case 14:
             __osTimerInterrupt();

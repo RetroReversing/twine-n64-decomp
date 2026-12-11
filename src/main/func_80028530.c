@@ -24,7 +24,7 @@ extern void *D_80102F2C;
 extern void *volatile D_80109688;
 extern s32 D_80109BB0;
 
-/* Enters the save menu: resets the track marker scale, initialises the four menu slots and selects the active menu's current item. */ void func_80028530(void) {
+void func_80028530(void) {
     if (D_80109688 != NULL) {
         M2C_FIELD(D_80109688, f32 *, 0x12C) = 1.0f;
     }
@@ -37,3 +37,4 @@ extern s32 D_80109BB0;
     initMenuSlot(3, 1);
     selectMenuItem(M2C_FIELD(D_80102F2C, u16 *, 0x7A));
 }
+

@@ -17,11 +17,12 @@ typedef s32 M2C_UNK32;
 f32 sqrtf32(f32);                             /* extern */
 f32 approximateAtan2(f32, f32);                        /* extern */
 
-/* Converts (x,y,z) to spherical: out[0]=pitch, out[1]=yaw (angle units), out[2]=radius. */ void func_800462C4(void *out, f32 x, f32 y, f32 z) {
-    f32 horizDistSq;
+void func_800462C4(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
+    f32 temp_fs2;
 
-    horizDistSq = (x * x) + (z * z);
-    M2C_FIELD(out, f32 *, 0) = (f32) (approximateAtan2(y, sqrtf32(horizDistSq)) * 651.8986f);
-    M2C_FIELD(out, f32 *, 4) = (f32) (approximateAtan2(x, z) * 651.8986f);
-    M2C_FIELD(out, f32 *, 8) = sqrtf32(horizDistSq + (y * y));
+    temp_fs2 = (arg1 * arg1) + (arg3 * arg3);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) (approximateAtan2(arg2, sqrtf32(temp_fs2)) * 651.8986f);
+    M2C_FIELD(arg0, f32 *, 4) = (f32) (approximateAtan2(arg1, arg3) * 651.8986f);
+    M2C_FIELD(arg0, f32 *, 8) = sqrtf32(temp_fs2 + (arg2 * arg2));
 }
+

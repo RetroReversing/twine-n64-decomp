@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_0f247463278d4497baa4.h"
 #line 1 "func.c"
-s32 applyVolumeOptions(void);
+s32 func_8000A3AC(void);
 extern s32 D_800E1098;
 extern s32 D_801002C0;
 extern s32 D_801007C8;
@@ -56,7 +56,7 @@ extern u8 D_8010A4C2;
     *((u8 *) (((char *) (&D_8010A4C1)) + 0)) = 1;
     *((s8 *) (((char *) (&D_8010A4C1)) + 1)) = 0x21;
   }
-  applyVolumeOptions();
+  func_8000A3AC();
   if (D_80102EDD != 0)
   {
     typedef struct 

@@ -1,29 +1,29 @@
 #include "decompdecomp_sync_88bd61d1876deabb6287.h"
 #line 1 "func.c"
 void initAudioMixer(s32 *, u16, u16, s32);
-void initWorkerLock(void);
+void func_8008C08C(void);
 s32 osAiSetFrequency(s32);
 extern s32 gAudioSampleRate;
 
-/* Sets the audio DAC frequency and initializes the mixer, choosing a mode from the flag bits. */ s32 func_8008BBFC(s32 *freqPtr, u16 arg1, u16 arg2, s32 flags) {
-    s32 result;
+s32 func_8008BBFC(s32 *arg0, u16 arg1, u16 arg2, s32 arg3) {
+    s32 v;
 
-    initWorkerLock();
-    result = osAiSetFrequency(*freqPtr);
-    gAudioSampleRate = result;
-    *freqPtr = result;
-    if (flags & 0x10000) {
-        result = 2;
-    } else if (flags & 0x20000) {
-        result = 3;
-    } else if (flags & 0x40000) {
-        result = 4;
-    } else if (flags & 0x80000) {
-        result = 0;
+    func_8008C08C();
+    v = osAiSetFrequency(*arg0);
+    gAudioSampleRate = v;
+    *arg0 = v;
+    if (arg3 & 0x10000) {
+        v = 2;
+    } else if (arg3 & 0x20000) {
+        v = 3;
+    } else if (arg3 & 0x40000) {
+        v = 4;
+    } else if (arg3 & 0x80000) {
+        v = 0;
     } else {
-        result = 1;
+        v = 1;
     }
-    initAudioMixer(freqPtr, arg1, arg2, result);
+    initAudioMixer(arg0, arg1, arg2, v);
     return 0;
 }
 

@@ -17,6 +17,7 @@ typedef s32 M2C_UNK32;
 typedef struct { u32 f0; u8 pad[12]; } Slot_800C0784;
 extern Slot_800C0784 gAssetSlotHeader[];
 
-/* Returns nonzero if the asset slot's first header word is set. */ s32 func_8003FA78(s32 slotIndex) {
-    return gAssetSlotHeader[slotIndex].f0 != 0;
+s32 func_8003FA78(s32 arg0) {
+    return gAssetSlotHeader[arg0].f0 != 0;
 }
+

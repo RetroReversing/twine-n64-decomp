@@ -1,27 +1,28 @@
 #include "decompdecomp_sync_0f247463278d4497baa4.h"
 #line 1 "func.c"
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
-extern s32 gDefaultMeshFrame;
+extern s32 D_800D9418;
 extern void computeMeshPositionDelta(void *);
-extern void copyWords(s32 *, s32 *, s32);
+extern void func_80084180(s32 *, s32 *, s32);
 extern void loadMeshFrame(s32 *, s32, s32, s32);
-/* Selects mesh frame (frameA, frameB) for the object, loading the mesh item unless already loaded, then refreshes the object. */ void func_800061D0(void *obj, s32 frameA, s32 frameB) {
-    u8 *model = F(obj,u8 *,0x68);
-    u8 *meshState = model + 0x14;
+void func_800061D0(void *obj, s32 a, s32 b) {
+    u8 *base = F(obj,u8 *,0x68);
+    u8 *state = base + 0x14;
     s32 flags;
-    s32 *meshItem;
-    if (F(model,s32,0x14) & 0x4000) F(model,s16,0x90) = frameB;
-    else F(model,s16,0x90) = gDefaultMeshFrame;
-    flags = F(meshState,s32,0);
-    F(meshState,s16,0x7E) = frameA;
-    F(meshState,s16,0x80) = frameB;
+    s32 *item;
+    if (F(base,s32,0x14) & 0x4000) F(base,s16,0x90) = b;
+    else F(base,s16,0x90) = D_800D9418;
+    flags = F(state,s32,0);
+    F(state,s16,0x7E) = a;
+    F(state,s16,0x80) = b;
     if (!(flags & 0x40000)) {
-        copyWords(F(meshState,s32 *,0x40), F(meshState,s32 *,0x44), F(meshState,s16,0x92));
-        meshItem = F(meshState,s32 *,0x44);
-        flags = F(meshState,s32,0);
+        func_80084180(F(state,s32 *,0x40), F(state,s32 *,0x44), F(state,s16,0x92));
+        item = F(state,s32 *,0x44);
+        flags = F(state,s32,0);
     } else {
-        meshItem = F(meshState,s32 *,0x44);
+        item = F(state,s32 *,0x44);
     }
-    loadMeshFrame(meshItem, frameA, frameB, flags & 1);
+    loadMeshFrame(item, a, b, flags & 1);
     computeMeshPositionDelta(obj);
 }
+

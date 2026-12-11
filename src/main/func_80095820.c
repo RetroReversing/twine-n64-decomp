@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_88bd61d1876deabb6287.h"
 #line 1 "func.c"
-/* identical to startAudioWorker (matched), with its names changed by decompdecomp */
+/* identical to func_800958F8 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,41 +17,41 @@ typedef s32 M2C_UNK32;
 
 s32 initAudioSystem();
 s32 initAudioChannels();
-s32 initSoundNodePool();
-s32 resetSceneGroupStack(void);
-s32 resetVoiceActiveFlags();
-s32 resetAudioWorkerLists();
-s32 resetAudioResourceTables();
+s32 func_800926E8();
+s32 func_80092780(void);
+s32 func_80093220();
+s32 func_80095260();
+s32 func_80098644();
 extern s8 gWorkerThreadActive;
 extern s8 D_801005B0;
 extern s8 D_801007C0;
-extern s8 sDmaThreadStackTop;
+extern s8 D_80112DC0;
 extern u8 sVoiceCount;
 
-/* Initializes the audio system with a capped voice count (max 32) and, on success, sets up channels and starts the worker thread. */ s32 func_80095820(s32 heapArg, u8 requestedVoices, s8 param2, s8 param3, u16 freq, s32 extra) {
-    s32 savedHeapArg;
-    s32 initResult;
+s32 func_80095820(s32 arg0, u8 arg1, s8 arg2, s8 arg3, u16 arg4, s32 arg5) {
+    s32 __repair_arg0;
+    s32 temp_v0;
 
     gWorkerThreadActive = 0;
-    if ((u32) (requestedVoices & 0xFF) < 0x21U) {
-        sVoiceCount = requestedVoices;
+    if ((u32) (arg1 & 0xFF) < 0x21U) {
+        sVoiceCount = arg1;
     } else {
         sVoiceCount = 0x20;
     }
-    D_801007C0 = param3;
-    D_801005B0 = param2;
-    initResult = initAudioSystem(&heapArg, sVoiceCount, freq, extra);
-    if (initResult == 0) {
-        savedHeapArg = heapArg;
-        resetSceneGroupStack();
-        resetAudioResourceTables();
-        initSoundNodePool();
-        sDmaThreadStackTop = 0;
-        initAudioChannels(savedHeapArg);
-        resetVoiceActiveFlags();
-        resetAudioWorkerLists();
+    D_801007C0 = arg3;
+    D_801005B0 = arg2;
+    temp_v0 = initAudioSystem(&arg0, sVoiceCount, arg4, arg5);
+    if (temp_v0 == 0) {
+        __repair_arg0 = arg0;
+        func_80092780();
+        func_80098644();
+        func_800926E8();
+        D_80112DC0 = 0;
+        initAudioChannels(__repair_arg0);
+        func_80093220();
+        func_80095260();
         gWorkerThreadActive = 1;
     }
-    return initResult;
+    return temp_v0;
 }
 

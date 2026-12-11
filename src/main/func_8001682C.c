@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Resets an effect object to defaults (zeroed fields, white 0xFF colour bytes, scale 1.0); does nothing for NULL. */ void func_8001682C(void *effect) {
-    if (effect != NULL) {
-        M2C_FIELD(effect, s32 *, 0x58) = 0xF0;
-        M2C_FIELD(effect, u8 *, 0x81) = 0xFF;
-        M2C_FIELD(effect, u8 *, 0x80) = 0xFF;
-        M2C_FIELD(effect, u8 *, 0x7F) = 0xFF;
-        M2C_FIELD(effect, u8 *, 0x82) = 0xFF;
-        M2C_FIELD(effect, s32 *, 8) = 0;
-        M2C_FIELD(effect, s32 *, 0xC) = 0;
-        M2C_FIELD(effect, s32 *, 0) = 0;
-        M2C_FIELD(effect, s32 *, 4) = 0;
-        M2C_FIELD(effect, s32 *, 0x10) = 0;
-        M2C_FIELD(effect, s32 *, 0x14) = 0;
-        M2C_FIELD(effect, s32 *, 0x70) = 0;
-        M2C_FIELD(effect, s32 *, 0x60) = 0;
-        M2C_FIELD(effect, s32 *, 0x5C) = 0;
-        M2C_FIELD(effect, s32 *, 0x18) = 0;
-        M2C_FIELD(effect, s16 *, 0x7A) = 0;
-        M2C_FIELD(effect, s32 *, 0x68) = 0;
-        M2C_FIELD(effect, s16 *, 0x78) = 0;
-        M2C_FIELD(effect, s8 *, 0x7E) = 0xB;
-        M2C_FIELD(effect, s32 *, 0x20) = 0;
-        M2C_FIELD(effect, s32 *, 0x64) = 0;
-        M2C_FIELD(effect, f32 *, 0x54) = 1.0f;
+void func_8001682C(void *arg0) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x58) = 0xF0;
+        M2C_FIELD(arg0, u8 *, 0x81) = 0xFF;
+        M2C_FIELD(arg0, u8 *, 0x80) = 0xFF;
+        M2C_FIELD(arg0, u8 *, 0x7F) = 0xFF;
+        M2C_FIELD(arg0, u8 *, 0x82) = 0xFF;
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+        M2C_FIELD(arg0, s32 *, 4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+        M2C_FIELD(arg0, s16 *, 0x7A) = 0;
+        M2C_FIELD(arg0, s32 *, 0x68) = 0;
+        M2C_FIELD(arg0, s16 *, 0x78) = 0;
+        M2C_FIELD(arg0, s8 *, 0x7E) = 0xB;
+        M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+        M2C_FIELD(arg0, f32 *, 0x54) = 1.0f;
     }
 }
 

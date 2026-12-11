@@ -16,22 +16,22 @@ typedef s32 M2C_UNK32;
 
 s32 menuNudgeItemValues();
 s32 isMenuButtonPressed();
-s32 selectMenuItem();
-extern u8 gMenuItemTable[];
+s32 func_80027D60();
+extern u8 D_800BD694[];
 extern void *sActiveMenu;
 
-/* Ticks the active menu's countdown; skips it on a button press for flagged items, then selects the current item when it expires. */ void func_80027F44(void) {
-    s16 timer;
+void func_80027F44(void) {
+    s16 temp_v0;
 
     menuNudgeItemValues(M2C_FIELD(sActiveMenu, s16 *, 0x7C));
-    if ((*(gMenuItemTable + (M2C_FIELD(sActiveMenu, s16 *, 0x7A) * 0x1C)) != 0) && ((isMenuButtonPressed(0x2A) & 0xFF) || (isMenuButtonPressed(0x23) & 0xFF))) {
+    if ((*(D_800BD694 + (M2C_FIELD(sActiveMenu, s16 *, 0x7A) * 0x1C)) != 0) && ((isMenuButtonPressed(0x2A) & 0xFF) || (isMenuButtonPressed(0x23) & 0xFF))) {
         M2C_FIELD(sActiveMenu, s16 *, 0x7C) = 0;
     }
-    timer = M2C_FIELD(sActiveMenu, s16 *, 0x7C);
-    if (timer > 0) {
-        M2C_FIELD(sActiveMenu, s16 *, 0x7C) = (s16) (timer - 1);
+    temp_v0 = M2C_FIELD(sActiveMenu, s16 *, 0x7C);
+    if (temp_v0 > 0) {
+        M2C_FIELD(sActiveMenu, s16 *, 0x7C) = (s16) (temp_v0 - 1);
         return;
     }
-    selectMenuItem((u16) M2C_FIELD(sActiveMenu, s16 *, 0x7A));
+    func_80027D60((u16) M2C_FIELD(sActiveMenu, s16 *, 0x7A));
 }
 

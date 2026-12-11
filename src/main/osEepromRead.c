@@ -9,7 +9,7 @@ extern void __osSiRawStartDma(s32, void *);
 extern s32 osRecvMesg(s32, void *, s32);
 extern u8 gSiPifState[];
 extern u8 D_80106C1E[];
-extern u8 D_801099F0[];
+extern u8 __osEepPifRam[];
 
 /* Reads one 32-byte block from the controller pak at page pageNum into dst. Polls the
  * pak status first and retries while it reports busy. Returns 0 on success or an error code. */
@@ -25,7 +25,7 @@ u32 osEepromRead(s32 msgQueue, u8 pageNum, u8 *dst) {
     osPiAccessWait();
     statusRet = __osEepStatus(msgQueue, (u16 *)cmdBuf);
     statusType = (*(u16 *)cmdBuf & 0xC000) & 0xFFFF;
-    eepData = D_801099F0;
+    eepData = __osEepPifRam;
     ret = statusRet;
     if (ret == 0) {
         if (statusType == 0x8000) {
@@ -37,9 +37,9 @@ u32 osEepromRead(s32 msgQueue, u8 pageNum, u8 *dst) {
                     __osEepStatus(msgQueue, (u16 *)cmdBuf);
             } while ((cmdBuf[2] & 0x80) != 0);
             __osPackEepReadData(pageNum & 0xFF);
-            __osSiRawStartDma(1, D_801099F0);
+            __osSiRawStartDma(1, __osEepPifRam);
             osRecvMesg(msgQueue, 0, 1);
-            __osSiRawStartDma(0, D_801099F0);
+            __osSiRawStartDma(0, __osEepPifRam);
             D_80106C1E[0x3272] = 4;
             osRecvMesg(msgQueue, 0, 1);
             i = 3;

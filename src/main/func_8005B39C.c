@@ -17,18 +17,19 @@ typedef s32 M2C_UNK32;
 void *createEffectObject(M2C_UNK, s32, M2C_UNK);         /* extern */
 M2C_UNK effectSetAnimFrame(void *, u16, s16);            /* extern */
 
-/* Creates an effect object, sets its animation frame from the source object, and sets its flag bits. */ void *func_8005B39C(s32 effectType, M2C_UNK effectParam, void *source) {
-    void *effect;
+void *func_8005B39C(s32 arg0, M2C_UNK arg1, void *arg2) {
+    void *temp_v0;
 
-    effect = createEffectObject(0, effectType, effectParam);
-    if (effect != NULL) {
-        M2C_FIELD(effect, s16 *, 0x78) = 0x50;
-        M2C_FIELD(effect, s16 *, 0x7A) = 0;
-        effectSetAnimFrame(effect, M2C_FIELD(source, u16 *, 0), *M2C_FIELD(source, s16 **, 0x28));
-        M2C_FIELD(effect, s16 *, 0x7A) = 0;
-        M2C_FIELD(effect, s32 *, 0x18) = 0;
-        M2C_FIELD(effect, s32 *, 0x58) = (s32) (M2C_FIELD(effect, s32 *, 0x58) | 0x20000);
-        M2C_FIELD(effect, s32 *, 0x5C) = (s32) (M2C_FIELD(effect, s32 *, 0x5C) | 0x600);
+    temp_v0 = createEffectObject(0, arg0, arg1);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, s16 *, 0x78) = 0x50;
+        M2C_FIELD(temp_v0, s16 *, 0x7A) = 0;
+        effectSetAnimFrame(temp_v0, M2C_FIELD(arg2, u16 *, 0), *M2C_FIELD(arg2, s16 **, 0x28));
+        M2C_FIELD(temp_v0, s16 *, 0x7A) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x18) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x58) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x58) | 0x20000);
+        M2C_FIELD(temp_v0, s32 *, 0x5C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x5C) | 0x600);
     }
-    return effect;
+    return temp_v0;
 }
+

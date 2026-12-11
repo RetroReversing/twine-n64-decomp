@@ -19,15 +19,15 @@ M2C_UNK workerLockRelease();                            /* extern */
 s32 setVoiceChainParam14Alt(s32, s32);                        /* extern */
 extern u8 gWorkerThreadActive;
 
-/* Sets voice chain param 14 under the worker lock; returns -1 if the worker thread is inactive. */ s32 func_8009C994(s32 voice, u16 value) {
-    s32 result;
+s32 func_8009C994(s32 arg0, u16 arg1) {
+    s32 var_s0;
 
-    result = -1;
+    var_s0 = -1;
     if (gWorkerThreadActive != 0) {
         workerLockAcquire();
-        result = setVoiceChainParam14Alt(voice, value & 0xFFFF);
+        var_s0 = setVoiceChainParam14Alt(arg0, arg1 & 0xFFFF);
         workerLockRelease();
     }
-    return result;
+    return var_s0;
 }
 

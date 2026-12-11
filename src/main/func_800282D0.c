@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 fadeSaveMenuAlphaOut(M2C_UNK);                         /* extern */
-M2C_UNK selectMenuItem(u16);                         /* extern */
+s32 func_80027848(M2C_UNK);                         /* extern */
+M2C_UNK func_80027D60(u16);                         /* extern */
 s32 getStateMachineState(s32);                             /* extern */
 M2C_UNK setStateMachineState(s32, M2C_UNK);                /* extern */
 extern void *sActiveMenu;
@@ -35,8 +35,8 @@ typedef struct { unsigned char pad[32]; int value; } __repair_field_20;
     if (temp_v0 != NULL) {
         temp_v0();
     }
-    if ((fadeSaveMenuAlphaOut(0x20) & 0xFF) && ((getStateMachineState(((__repair_field_20 *)gSaveMenuState)->value) & 0xFFFF) == 2)) {
-        selectMenuItem(M2C_FIELD(sActiveMenu, u16 *, 0x7A));
+    if ((func_80027848(0x20) & 0xFF) && ((getStateMachineState(((__repair_field_20 *)gSaveMenuState)->value) & 0xFFFF) == 2)) {
+        func_80027D60(M2C_FIELD(sActiveMenu, u16 *, 0x7A));
     }
 }
 

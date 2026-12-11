@@ -7,10 +7,10 @@ typedef struct
   f32 z;
   s32 rest[6];
 } ClipVertex;
-extern f32 gClipMaxX;
-extern f32 gClipMinX;
-extern f32 gClipMaxY;
-extern f32 gClipMinY;
+extern f32 D_800C0750;
+extern f32 D_800C0754;
+extern f32 D_800C0758;
+extern f32 D_800C075C;
 extern ClipVertex *clip_result_verts;
 extern ClipVertex clip_buffer_a[];
 extern ClipVertex clip_buffer_b[];
@@ -18,12 +18,12 @@ extern ClipVertex *clip_src_verts;
 extern ClipVertex *clip_dst_verts;
 extern ClipVertex *clip_cursor;
 extern ClipVertex *clip_swap_tmp;
-extern s16 gClipBelowMinYCount;
-extern s16 gClipAboveMaxXCount;
-extern s16 gClipAboveMaxYCount;
-extern s16 gClipBelowMinXCount;
+extern s16 D_800E19C8;
+extern s16 D_800E19CA;
+extern s16 D_800E19CC;
+extern s16 D_800E19CE;
 extern f32 D_800E177C;
-/* Sutherland-Hodgman clip of the polygon in clip_buffer_a against the min/max X/Y planes; returns the new vertex count and sets clip_result_verts. */ s32 func_8003EC70(s32 vert_count)
+s32 func_8003EC70(s32 vert_count)
 {
   int __repair_literal;
   s32 i;
@@ -36,26 +36,26 @@ extern f32 D_800E177C;
   u8 outside[8];
   u8 *flag_ptr;
   f32 plane;
-  gClipBelowMinXCount = 0;
-  gClipAboveMaxYCount = 0;
-  gClipAboveMaxXCount = 0;
-  gClipBelowMinYCount = 0;
+  D_800E19CE = 0;
+  D_800E19CC = 0;
+  D_800E19CA = 0;
+  D_800E19C8 = 0;
   for (i = 0; i < vert_count; i++)
   {
     f32 x = clip_buffer_a[i].x;
     f32 y;
-    if (x < gClipMinX) gClipBelowMinXCount++;
-    else if (gClipMaxX < x) gClipAboveMaxXCount++;
+    if (x < D_800C0754) D_800E19CE++;
+    else if (D_800C0750 < x) D_800E19CA++;
     y = clip_buffer_a[i].y;
-    if (y < gClipMinY) gClipBelowMinYCount++;
-    else if (gClipMaxY < y) gClipAboveMaxYCount++;
+    if (y < D_800C075C) D_800E19C8++;
+    else if (D_800C0758 < y) D_800E19CC++;
   }
-  if ((((gClipBelowMinYCount + gClipAboveMaxXCount) + gClipAboveMaxYCount) + gClipBelowMinXCount) == 0)
+  if ((((D_800E19C8 + D_800E19CA) + D_800E19CC) + D_800E19CE) == 0)
   {
     clip_result_verts = clip_buffer_a;
     return vert_count;
   }
-  if ((((gClipBelowMinYCount == vert_count) || (gClipAboveMaxXCount == vert_count)) || (gClipAboveMaxYCount == vert_count)) || (gClipBelowMinXCount == vert_count))
+  if ((((D_800E19C8 == vert_count) || (D_800E19CA == vert_count)) || (D_800E19CC == vert_count)) || (D_800E19CE == vert_count))
   {
     return 0;
   }
@@ -68,11 +68,11 @@ extern f32 D_800E177C;
       default:
 
       case 2:
-        if (!gClipBelowMinYCount)
+        if (!D_800E19C8)
       {
         continue;
       }
-        plane = gClipMinY;
+        plane = D_800C075C;
         clip_cursor = clip_src_verts;
         flag_ptr = outside;
         for (remaining = vert_count; remaining > 0;)
@@ -87,11 +87,11 @@ extern f32 D_800E177C;
         break;
 
       case 3:
-        if (!gClipAboveMaxXCount)
+        if (!D_800E19CA)
       {
         continue;
       }
-        plane = gClipMaxX;
+        plane = D_800C0750;
         clip_cursor = clip_src_verts;
         flag_ptr = outside;
         for (remaining = vert_count; remaining > 0;)
@@ -106,11 +106,11 @@ extern f32 D_800E177C;
         break;
 
       case 4:
-        if (!gClipAboveMaxYCount)
+        if (!D_800E19CC)
       {
         continue;
       }
-        plane = gClipMaxY;
+        plane = D_800C0758;
         clip_cursor = clip_src_verts;
         flag_ptr = outside;
         for (remaining = vert_count ^ 0; remaining > 0;)
@@ -125,11 +125,11 @@ extern f32 D_800E177C;
         break;
 
       case 5:
-        if (!gClipBelowMinXCount)
+        if (!D_800E19CE)
       {
         continue;
       }
-        plane = gClipMinX;
+        plane = D_800C0754;
         clip_cursor = clip_src_verts;
         flag_ptr = outside;
         for (remaining = vert_count; remaining > 0;)

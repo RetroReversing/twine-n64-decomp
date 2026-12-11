@@ -19,14 +19,15 @@ M2C_UNK workerLockRelease();                            /* extern */
 s32 startSoundFromRecord(s32, s32, s32);                   /* extern */
 extern u8 gWorkerThreadActive;
 
-/* Starts a sound under the worker lock; returns -1 if the worker thread is inactive. */ s32 func_8009CC3C(s32 soundId, s32 volume, s32 pan) {
-    s32 result;
+s32 func_8009CC3C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_s0;
 
-    result = -1;
+    var_s0 = -1;
     if (gWorkerThreadActive != 0) {
         workerLockAcquire();
-        result = startSoundFromRecord(soundId & 0xFFFF, volume & 0xFF, pan & 0xFF);
+        var_s0 = startSoundFromRecord(arg0 & 0xFFFF, arg1 & 0xFF, arg2 & 0xFF);
         workerLockRelease();
     }
-    return result;
+    return var_s0;
 }
+

@@ -20,10 +20,11 @@ M2C_UNK refreshSaveStatus();                            /* extern */
 s32 getSaveStatus();                                /* extern */
 extern void *sActiveMenu;
 
-/* Refreshes save status, selects the active menu's current item, and sends it command 0x18 when the check succeeds. */ void func_80027EF4(void) {
+void func_80027EF4(void) {
     refreshSaveStatus();
     selectMenuItem(M2C_FIELD(sActiveMenu, u16 *, 0x7A));
     if ((getSaveStatus() << 0x10) != 0) {
         setSaveMenuState(sActiveMenu, 0x18);
     }
 }
+

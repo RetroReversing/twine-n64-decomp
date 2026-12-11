@@ -16,21 +16,22 @@ typedef s32 M2C_UNK32;
 
 s32 runCommandStream();
 s32 raycastThroughRooms();
-s32 findGroundBelowPoint(s32, void *, void *, void *, f32, s32, s32, s32);
+s32 func_8004C750(s32, void *, void *, void *, f32, s32, s32, s32);
 
-/* Computes the action's target position offset from the actor, then checks a room raycast and a ground probe are unobstructed. Returns 1 if the path is clear. */ s32 func_8007ADD0(void *actor, s32 actionId) {
-    f32 targetPos[3];
-    char hitInfo[0x10];
-    char groundPos[0x10];
-    char groundNormal[0x10];
-    s32 clear;
+s32 func_8007ADD0(void *arg0, s32 arg1) {
+    f32 sp28[3];
+    char sp38[0x10];
+    char sp48[0x10];
+    char sp58[0x10];
+    s32 var_v0;
 
-    runCommandStream(actor, actionId, targetPos);
-    targetPos[0] += M2C_FIELD(actor, f32 *, 0x24);
-    targetPos[1] += M2C_FIELD(actor, f32 *, 0x28);
-    targetPos[2] += M2C_FIELD(actor, f32 *, 0x2C);
-    if (((raycastThroughRooms(actor + 0x24, targetPos, M2C_FIELD(actor, s32 *, 0x20), hitInfo, 0, 0, 0, 1, 0) << 0x18) == 0) || (clear = 1, ((findGroundBelowPoint(M2C_FIELD(actor, s32 *, 0x20), targetPos, groundPos, groundNormal, M2C_FIELD(M2C_FIELD(actor, void **, 0x68), f32 *, 0x38) + 0.25f, 0, 0, 0) << 0x18) == 0))) {
+    runCommandStream(arg0, arg1, sp28);
+    sp28[0] += M2C_FIELD(arg0, f32 *, 0x24);
+    sp28[1] += M2C_FIELD(arg0, f32 *, 0x28);
+    sp28[2] += M2C_FIELD(arg0, f32 *, 0x2C);
+    if (((raycastThroughRooms(arg0 + 0x24, sp28, M2C_FIELD(arg0, s32 *, 0x20), sp38, 0, 0, 0, 1, 0) << 0x18) == 0) || (var_v0 = 1, ((func_8004C750(M2C_FIELD(arg0, s32 *, 0x20), sp28, sp48, sp58, M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), f32 *, 0x38) + 0.25f, 0, 0, 0) << 0x18) == 0))) {
         return 0;
     }
-    return clear;
+    return var_v0;
 }
+

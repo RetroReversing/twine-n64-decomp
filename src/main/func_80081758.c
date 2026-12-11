@@ -14,34 +14,34 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 clearBonusSlotValue();
+s32 func_80081CC0();
 s32 memset();
-extern char gSlotTable[];
+extern char D_80115088[];
 extern char gSlotMarkerActive[];
 extern char D_8011508A[];
 extern char sBonusSlots[];
 extern char D_8011508C[];
 extern char D_8011508D[];
 extern char D_8011508E[];
-extern char gZoneModeEntries[];
+extern char D_8011508F[];
 extern char D_80115090[];
-extern char gBonusSlotValueBase[];
+extern char D_80115092[];
 
-/* Clears a 0xA0-byte slot record in gSlotTable, sets its default flags, then runs the slot's follow-up setup. */ void func_80081758(s32 slotIndex) {
-    s32 slotOffset;
+void func_80081758(s32 arg0) {
+    s32 temp_s0;
 
-    slotOffset = slotIndex * 0xA0;
-    memset(slotOffset + gSlotTable, 0, 0xA0);
-    *(gSlotTable + slotOffset) = 0;
-    *(gSlotMarkerActive + slotOffset) = 1;
-    *(D_8011508C + slotOffset) = 1;
-    *(D_8011508A + slotOffset) = 0;
-    *(sBonusSlots + slotOffset) = 0;
-    *(D_8011508D + slotOffset) = 1;
-    *(D_80115090 + slotOffset) = 1;
-    *(gZoneModeEntries + slotOffset) = 1;
-    *(D_8011508E + slotOffset) = 1;
-    *(s16 *)(gBonusSlotValueBase + slotOffset) = 0;
-    clearBonusSlotValue(slotIndex);
+    temp_s0 = arg0 * 0xA0;
+    memset(temp_s0 + D_80115088, 0, 0xA0);
+    *(D_80115088 + temp_s0) = 0;
+    *(gSlotMarkerActive + temp_s0) = 1;
+    *(D_8011508C + temp_s0) = 1;
+    *(D_8011508A + temp_s0) = 0;
+    *(sBonusSlots + temp_s0) = 0;
+    *(D_8011508D + temp_s0) = 1;
+    *(D_80115090 + temp_s0) = 1;
+    *(D_8011508F + temp_s0) = 1;
+    *(D_8011508E + temp_s0) = 1;
+    *(s16 *)(D_80115092 + temp_s0) = 0;
+    func_80081CC0(arg0);
 }
 

@@ -21,7 +21,7 @@ extern ExceptionPreamble D_80000000;
 extern s32 osTvType, D_8000030C;
 extern u8 D_8000031C[];
 extern u64 D_800D1070;
-extern s32 D_800D1078, D_80112F8C;
+extern s32 osViClock, D_80112F8C;
 extern u8 D_80100C0C, D_80100C0D, D_80100C0E, D_80100C0F, D_80100C10;
 extern u8 D_80109B24, D_80109B25, D_80109B26, D_80109B27, D_80109B28;
 
@@ -72,11 +72,11 @@ extern u8 D_80109B24, D_80109B25, D_80109B26, D_80109B27, D_80109B28;
         bzero(D_8000031C, 0x40);
     }
     if (osTvType == 0) {
-        D_800D1078 = 0x02F5B2D2;
+        osViClock = 0x02F5B2D2;
     } else if (osTvType == 2) {
-        D_800D1078 = 0x02E6025C;
+        osViClock = 0x02E6025C;
     } else {
-        D_800D1078 = 0x02E6D354;
+        osViClock = 0x02E6D354;
     }
     if (func_800A91E0() & 0x1000) {
         for (;;) {}

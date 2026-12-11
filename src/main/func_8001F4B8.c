@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void *findEntryById(s32, M2C_UNK);
 M2C_UNK setSaveMenuPage(M2C_UNK, s32, u16);
-extern u8 gMenuListActive;
+extern u8 D_800B60EA;
 extern M2C_UNK gMenuEventHandlers;
 extern s32 D_80102EBC;
 extern M2C_UNK D_8010A500;
@@ -29,7 +29,7 @@ extern void *sActiveMenu;
  result = (u8)eventType;
  if (M2C_FIELD(gMenuState, u8 *, 0x2C) == 0) {
   result = eventType & 0xFF;
-  if (gMenuListActive == 1) {
+  if (D_800B60EA == 1) {
    if (objectIndex == 0x13) { setSaveMenuPage(0xA, D_80102EBC, M2C_FIELD(sActiveMenu, u16 *, 0x7A)); return result; }
    result = eventType & 0xFF;
    if (M2C_FIELD(gMenuState, void **, 0x18) != NULL) {
@@ -46,3 +46,4 @@ extern void *sActiveMenu;
  }
  return result;
 }
+

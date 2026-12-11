@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-M2C_UNK hideSaveMenu();
+M2C_UNK func_8002778C();
 M2C_UNK setSaveMenuPage(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 isMenuButtonPressed(M2C_UNK);
 extern void *gSaveMenuState;
@@ -18,7 +18,7 @@ void func_80028EC8(void) {
     void *eventTable;
 
     if ((isMenuButtonPressed(0x23) & 0xFF) || (isMenuButtonPressed(0x24) & 0xFF)) {
-        hideSaveMenu();
+        func_8002778C();
         setSaveMenuPage(0, 0, 0x12);
         return;
     }
@@ -37,3 +37,4 @@ void func_80028EC8(void) {
         }
     }
 }
+

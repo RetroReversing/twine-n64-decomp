@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Returns value, byte-swapped unless the EDL's two endianness fields (0x14, 0x18) are equal. */ u32 func_8001495C(void *edl, u32 value) {
-    if (M2C_FIELD(edl, s32 *, 0x18) == M2C_FIELD(edl, s32 *, 0x14)) {
-        return value;
+u32 func_8001495C(void *arg0, u32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x18) == M2C_FIELD(arg0, s32 *, 0x14)) {
+        return arg1;
     }
-    return (value >> 0x18) + ((value >> 8) & 0xFF00) + ((value & 0xFF00) << 8) + (value << 0x18);
+    return (arg1 >> 0x18) + ((arg1 >> 8) & 0xFF00) + ((arg1 & 0xFF00) << 8) + (arg1 << 0x18);
 }
 

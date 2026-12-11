@@ -46,21 +46,21 @@ extern char D_800BCF60[];
 extern char D_800BD140[];
 extern char D_800BD320[];
 extern s16 D_800BD560;
-extern u16 gSavedMenuState;
+extern u16 D_800BD68C;
 extern s8 D_800BD690;
 extern s16 gSaveStatus;
-extern s16 gSaveMenuSelection;
+extern s16 D_800BFC34;
 extern u8 gSaveKeyRelaxed;
 extern u16 D_80100910;
 extern s32 D_80102EBC;
 extern s8 D_80102EDC;
-extern s8 gSaveMenuFlag;
+extern s8 D_80102F04;
 extern void *D_80109BB0;
 extern s16 D_80109DD0;
 extern char D_8010A950[];
 
 typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_14; unsigned char pad_16[10]; int field_20; } __repair_record_D_80109BB0;
-/* Drives the save menu: on a status code it opens the matching message page, waits on it, then on completion routes to the next menu page; returns 2/1 while busy, 0x80 when switching page, 0xFF when done. */ s32 func_8002502C(s16 *arg0, s16 arg1) {
+s32 func_8002502C(s16 *arg0, s16 arg1) {
     unsigned char *var_a1_2;
     long var_a2_3;
     s32 var_a0;
@@ -97,7 +97,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
             switch ((s16)arg1) {
             case 0:
                         D_800BD55C = 0U;
-                        stepSaveMenuFadeIn(-(((u16) gSavedMenuState >= 0xAU) & (gSavedMenuState != 0x13)) & 0xFF);
+                        stepSaveMenuFadeIn(-(((u16) D_800BD68C >= 0xAU) & (D_800BD68C != 0x13)) & 0xFF);
                         var_v0 = 0xFF;
                         if ((((__repair_record_D_80109BB0*)D_80109BB0)->field_14) == 0x19) {
                             stepSaveMenuFadeIn(0xFF);
@@ -151,7 +151,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
                         return 2;
             case 16:
                         var_a2_2 = 0xE;
-                        if ((((u16) gSavedMenuState < 0xAU) | (gSavedMenuState == 0x13)) != 0) {
+                        if ((((u16) D_800BD68C < 0xAU) | (D_800BD68C == 0x13)) != 0) {
                             D_800BD560 = 0xF;
                             var_a1_3 = D_800B93B0;
                         
@@ -180,7 +180,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
                         return 2;
             case 148:
                         D_800BD55C = 0U;
-                        if ((gSavedMenuState < 0xAU) | (gSavedMenuState == 0x13)) {
+                        if ((D_800BD68C < 0xAU) | (D_800BD68C == 0x13)) {
                             setSaveMenuPage(0x19, D_80102EBC, 0x13);
                         } else {
                             setSaveMenuPage(0x1B, D_80102EBC, 0xA);
@@ -302,7 +302,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
         D_800BD55C = var_v0_2;
         return 1;
             case 0xFF:                              /* switch 1 */
-                stepSaveMenuFadeIn(-(((u16) gSavedMenuState >= 0xAU) & (gSavedMenuState != (unsigned short)0x13)) & 0xFF);
+                stepSaveMenuFadeIn(-(((u16) D_800BD68C >= 0xAU) & (D_800BD68C != (unsigned short)0x13)) & 0xFF);
                 temp_s0 = (u16) D_800BD560;
                 D_800BD55C = 0U;
                 switch (temp_s0) {
@@ -316,7 +316,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
                                 }
                             }
                             func_80024D78();
-                            stepSaveMenuFadeIn(-(((u16) gSavedMenuState >= 0xAU) & (gSavedMenuState != 0x13)) & (s32)0xFF);
+                            stepSaveMenuFadeIn(-(((u16) D_800BD68C >= 0xAU) & (D_800BD68C != 0x13)) & (s32)0xFF);
                             var_a1_5 = var_s0 << 0x10;
                             {var_a1 = (s16) (var_a1_5 >> 0x10);
                         return func_8002502C(arg0, (s32) var_a1) & 0xFFFF;}
@@ -325,7 +325,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
                                 hideSaveMenu();
                                 getSaveSlotHeadersLow16();
                                 if (((getSaveStatus() << 0x10) == 0) || (var_v0 = 0x80, (getSaveStatus() == temp_s0))) {
-                                    if ((gSavedMenuState < 0xAU) | (gSavedMenuState == 0x13)) {
+                                    if ((D_800BD68C < 0xAU) | (D_800BD68C == 0x13)) {
                             setSaveMenuPage(0x19, D_80102EBC, 0x13);
                         } else {
                             setSaveMenuPage(0x1B, D_80102EBC, 0xA);
@@ -336,7 +336,7 @@ typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_1
                                 return var_v0;
                             }
                             var_v0 = 0xFF;
-                            if (gSaveMenuSelection != 0) {
+                            if (D_800BFC34 != 0) {
                                 hideSaveMenu();
                                 temp_v1_2 = (((__repair_record_D_80109BB0*)D_80109BB0)->field_14);
                                 gSaveStatus = 0;
@@ -361,7 +361,7 @@ sound_ten_1:
                                     if (D_80100910 != 2) {
                                         temp_s0_2 = (((__repair_record_D_80109BB0*)D_80109BB0)->field_0);
                                         temp_a0 = (*(s32 *)((char *)(temp_s0_2) + 0x18));
-                                        gSavedMenuState = 2;
+                                        D_800BD68C = 2;
                                         if (temp_a0 != 0) {
                                             (*(s16 *)((char *)(temp_s0_2) + 0x1C)) = strlen((s32)temp_a0);
 block_184:
@@ -397,7 +397,7 @@ block_163:
                         return func_8002502C(arg0, (s32) var_a1) & 0xFFFF;
                     }
                         var_v0 = 0xFF;
-                        if (gSaveMenuSelection != 0) {
+                        if (D_800BFC34 != 0) {
                             hideSaveMenu();
                             temp_v1_3 = (((__repair_record_D_80109BB0*)D_80109BB0)->field_14);
                             gSaveStatus = 0;
@@ -416,7 +416,7 @@ sound_ten_2:
                     }
                                 case 16:            /* switch 4 */
                                     var_v0 = 0xFF;
-                                    if (gSaveMenuSelection != 0) {
+                                    if (D_800BFC34 != 0) {
                                         hideSaveMenu();
                                         temp_v1 = (((__repair_record_D_80109BB0*)D_80109BB0)->field_14);
                                         gSaveStatus = 0;
@@ -458,7 +458,7 @@ sound_ten_3:
                                 var_a1_4 = D_80102EBC;
                                 var_a0 = 1;
                                 var_a2_3 = 0xA;
-                                gSaveMenuFlag = 0;
+                                D_80102F04 = 0;
                                 setSaveMenuPage(var_a0, var_a1_4, var_a2_3);
                                 return 0x80;
                             }

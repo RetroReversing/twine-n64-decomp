@@ -15,41 +15,41 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 binarySearchRecords();
-extern s16 gSoundSearchKey;
+extern s16 D_800F38E0;
 extern s32 D_800FD560;
 extern char sWorkerEntryFlags[];
 extern char sWorkerEntryData[];
-extern s32 compareSoundRecordKey;
+extern s32 func_800986FC;
 
-/* Searches each sound bank's sorted records for soundId; returns the record or 0. */ s32 func_800985A8(s16 soundId) {
+s32 func_800985A8(s16 arg0) {
 int __repair_literal;
 
-    s32 byteOffset;
-    s32 bankIndex;
-    s32 foundRecord;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_v0;
 
-    gSoundSearchKey = soundId;
-    bankIndex = 0;
+    D_800F38E0 = arg0;
+    var_s1 = 0;
 __repair_literal = 0;
 
     if (D_800FD560 > __repair_literal) {
-        s32 *callback = &compareSoundRecordKey;
-        byteOffset = 0;
+        s32 *callback = &func_800986FC;
+        var_s0 = 0;
         for (;;) {
-            foundRecord = binarySearchRecords(&gSoundSearchKey, *(s32 *)(sWorkerEntryData + byteOffset), *(u16 *)(sWorkerEntryFlags + byteOffset), 0xC, callback);
-            bankIndex += 1;
-            if (foundRecord != 0) {
+            var_v0 = binarySearchRecords(&D_800F38E0, *(s32 *)(sWorkerEntryData + var_s0), *(u16 *)(sWorkerEntryFlags + var_s0), 0xC, callback);
+            var_s1 += 1;
+            if (var_v0 != 0) {
                 break;
             }
-            byteOffset += 8;
-            if (bankIndex >= D_800FD560) {
+            var_s0 += 8;
+            if (var_s1 >= D_800FD560) {
                 goto block_4;
             }
         }
     } else {
 block_4:
-        foundRecord = 0;
+        var_v0 = 0;
     }
-    return foundRecord;
+    return var_v0;
 }
 

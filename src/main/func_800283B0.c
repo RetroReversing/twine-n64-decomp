@@ -22,14 +22,14 @@ extern u8 gMenuSlot;
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
 
-/* Closes the save menu: runs its handler's close callback, resets menu masks and state, flags the active menu as finished and refreshes bonus objects. */ void func_800283B0(void) {
+void func_800283B0(void) {
     M2C_UNK (*temp_v0_2)();
-    void *menuHandler;
+    void *temp_v0;
 
     if (gSaveMenuState != NULL) {
-        menuHandler = M2C_FIELD(gSaveMenuState, void **, 0x18);
-        if (menuHandler != NULL) {
-            temp_v0_2 = M2C_FIELD(menuHandler, M2C_UNK (**)(), 4);
+        temp_v0 = M2C_FIELD(gSaveMenuState, void **, 0x18);
+        if (temp_v0 != NULL) {
+            temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK (**)(), 4);
             if (temp_v0_2 != NULL) {
                 temp_v0_2();
             }

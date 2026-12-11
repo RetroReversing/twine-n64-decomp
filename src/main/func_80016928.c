@@ -14,14 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Inserts node into a doubly linked list right after prev (next at 0x10, prev at 0x14). */ void func_80016928(void *prev, void *node) {
-    void *next;
+void func_80016928(void *arg0, void *arg1) {
+    void *temp_v0;
 
-    next = M2C_FIELD(prev, void **, 0x10);
-    M2C_FIELD(node, void **, 0x14) = prev;
-    M2C_FIELD(node, void **, 0x10) = next;
-    M2C_FIELD(prev, void **, 0x10) = node;
-    if (next != NULL) {
-        M2C_FIELD(next, void **, 0x14) = node;
+    temp_v0 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(arg1, void **, 0x14) = arg0;
+    M2C_FIELD(arg1, void **, 0x10) = temp_v0;
+    M2C_FIELD(arg0, void **, 0x10) = arg1;
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, void **, 0x14) = arg1;
     }
 }
+

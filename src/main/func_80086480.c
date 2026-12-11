@@ -87,25 +87,25 @@ s32 func_80119CD0();                                /* extern */
 s32 func_80119D88();                                /* extern */
 extern s32 gGameMode;
 
-/* Dispatches a command id to the handler for the current game mode; returns 0 if none applies. */ s8 func_80086480(s32 unused, u8 command) {
-    s32 cmd1;
-    s32 cmd2;
-    s32 cmd3;
-    s32 cmd4;
-    s32 cmd5;
-    s32 cmd6;
-    s32 cmd7;
-    s32 cmd8;
-    s32 cmd9;
-    s32 cmd10;
-    s32 cmd11;
-    s32 cmd12;
-    s32 cmd13;
+s8 func_80086480(s32 arg0, u8 arg1) {
+    s32 temp_a1;
+    s32 temp_a1_2;
+    s32 temp_a1_3;
+    s32 temp_a1_4;
+    s32 temp_a1_5;
+    s32 temp_a1_6;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+    s32 temp_v0_7;
 
     switch (gGameMode) {                            /* switch 1 */
     case 33:                                        /* switch 1 */
-        cmd1 = command & 0xFF;
-        switch (cmd1) {                          /* switch 2; irregular */
+        temp_a1 = arg1 & 0xFF;
+        switch (temp_a1) {                          /* switch 2; irregular */
         case 1:                                     /* switch 2 */
             return func_80117A54();
         case 12:                                    /* switch 2 */
@@ -115,8 +115,8 @@ extern s32 gGameMode;
         }
         break;
     case 11:                                        /* switch 1 */
-        cmd7 = command & 0xFF;
-        switch (cmd7) {                          /* switch 3 */
+        temp_v0 = arg1 & 0xFF;
+        switch (temp_v0) {                          /* switch 3 */
         case 1:                                     /* switch 3 */
             return func_80117920();
         case 2:                                     /* switch 3 */
@@ -154,8 +154,8 @@ extern s32 gGameMode;
         }
         break;
     case 1:
-        cmd2 = command & 0xFF;
-        switch (cmd2) {
+        temp_a1_2 = arg1 & 0xFF;
+        switch (temp_a1_2) {
         case 1:
             return gOverlayLoadAddr();
         case 2:
@@ -168,8 +168,8 @@ extern s32 gGameMode;
             return 0;
         }
     case 41:                                        /* switch 1 */
-        cmd8 = command & 0xFF;
-        switch (cmd8) {                        /* switch 5 */
+        temp_v0_2 = arg1 & 0xFF;
+        switch (temp_v0_2) {                        /* switch 5 */
         case 1:
             return 0;
         case 2:                                     /* switch 5 */
@@ -183,8 +183,8 @@ extern s32 gGameMode;
         }
         break;
     case 40:
-        cmd3 = command & 0xFF;
-        switch (cmd3) {
+        temp_a1_3 = arg1 & 0xFF;
+        switch (temp_a1_3) {
         case 1:
             return func_80117800();
         case 2:
@@ -195,8 +195,8 @@ extern s32 gGameMode;
             return 0;
         }
     case 20:                                        /* switch 1 */
-        cmd9 = command & 0xFF;
-        switch (cmd9) {                        /* switch 6 */
+        temp_v0_3 = arg1 & 0xFF;
+        switch (temp_v0_3) {                        /* switch 6 */
         case 1:
             return 0;
         case 2:                                     /* switch 6 */
@@ -226,8 +226,8 @@ extern s32 gGameMode;
         }
         break;
     case 28:                                        /* switch 1 */
-        cmd10 = command & 0xFF;
-        switch (cmd10) {                        /* switch 7 */
+        temp_v0_4 = arg1 & 0xFF;
+        switch (temp_v0_4) {                        /* switch 7 */
         case 1:
             return 0;
         case 2:                                     /* switch 7 */
@@ -247,8 +247,8 @@ extern s32 gGameMode;
         }
         break;
     case 29:
-        cmd4 = command & 0xFF;
-        switch (cmd4) {
+        temp_a1_4 = arg1 & 0xFF;
+        switch (temp_a1_4) {
         case 1:
             return gOverlayLoadAddr();
         case 2:
@@ -259,8 +259,8 @@ extern s32 gGameMode;
             return 0;
         }
     case 16:                                        /* switch 1 */
-        cmd5 = command & 0xFF;
-        switch (cmd5) {                        /* switch 8; irregular */
+        temp_a1_5 = arg1 & 0xFF;
+        switch (temp_a1_5) {                        /* switch 8; irregular */
         case 1:                                     /* switch 8 */
             return gOverlayLoadAddr();
         case 3:                                     /* switch 8 */
@@ -270,8 +270,8 @@ extern s32 gGameMode;
         }
         break;
     case 34:
-        cmd6 = command & 0xFF;
-        switch (cmd6) {
+        temp_a1_6 = arg1 & 0xFF;
+        switch (temp_a1_6) {
         case 1:
             return gOverlayLoadAddr();
         case 3:
@@ -284,8 +284,8 @@ extern s32 gGameMode;
             return 0;
         }
     case 38:                                        /* switch 1 */
-        cmd11 = command & 0xFF;
-        switch (cmd11) {                        /* switch 10 */
+        temp_v0_5 = arg1 & 0xFF;
+        switch (temp_v0_5) {                        /* switch 10 */
         case 1:                                     /* switch 10 */
             return gOverlayLoadAddr();
         case 2:                                     /* switch 10 */
@@ -299,8 +299,8 @@ extern s32 gGameMode;
         }
         break;
     case 18:                                        /* switch 1 */
-        cmd12 = command & 0xFF;
-        switch (cmd12) {                        /* switch 11 */
+        temp_v0_6 = arg1 & 0xFF;
+        switch (temp_v0_6) {                        /* switch 11 */
         case 1:                                     /* switch 11 */
             return gOverlayLoadAddr();
         case 2:                                     /* switch 11 */
@@ -316,8 +316,8 @@ extern s32 gGameMode;
         }
         break;
     case 2:                                         /* switch 1 */
-        cmd13 = command & 0xFF;
-        switch (cmd13) {                        /* switch 12 */
+        temp_v0_7 = arg1 & 0xFF;
+        switch (temp_v0_7) {                        /* switch 12 */
         case 1:                                     /* switch 12 */
             return gOverlayLoadAddr();
         case 2:                                     /* switch 12 */

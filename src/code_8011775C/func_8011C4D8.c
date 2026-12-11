@@ -6,24 +6,24 @@ s32 initSlotRecord();
 s32 formatTimeString();
 void *spawnTextLabel();
 s16 strlen();
-extern s32 sMenuMarkerColor;
-extern u16 gMenuTimerLabelX;
-extern u16 gMenuTimerLabelY;
+extern s32 D_800BD660;
+extern u16 D_8011ED40;
+extern u16 D_8011ED42;
 extern char sMenuCountdownText[];
 extern char sMenuCountdown[];
 extern void *sMenuCountdownWidget;
 
-/* Creates the menu countdown text widget showing the formatted time and stores it in sMenuCountdownWidget. */ void func_8011C4D8(void) {
-    void *widget;
+void func_8011C4D8(void) {
+    void *temp_v0;
 
     initSlotRecord(sMenuCountdown, 0x1E);
-    widget = spawnTextLabel(gMenuTimerLabelX, (gMenuTimerLabelY - 0xE) & 0xFFFF, sMenuCountdownText, 4);
-    if (widget != NULL) {
-        (*(s32 *)((char *)(widget) + 0x10)) = (s32) sMenuMarkerColor;
-        (*(s16 *)((char *)(widget) + 0x1E)) = 0x21;
+    temp_v0 = spawnTextLabel(D_8011ED40, (D_8011ED42 - 0xE) & 0xFFFF, sMenuCountdownText, 4);
+    if (temp_v0 != NULL) {
+        (*(s32 *)((char *)(temp_v0) + 0x10)) = (s32) D_800BD660;
+        (*(s16 *)((char *)(temp_v0) + 0x1E)) = 0x21;
         formatTimeString(sMenuCountdown, sMenuCountdownText);
-        (*(s16 *)((char *)(widget) + 0x1C)) = strlen(sMenuCountdownText);
-        sMenuCountdownWidget = widget;
+        (*(s16 *)((char *)(temp_v0) + 0x1C)) = strlen(sMenuCountdownText);
+        sMenuCountdownWidget = temp_v0;
     }
 }
 

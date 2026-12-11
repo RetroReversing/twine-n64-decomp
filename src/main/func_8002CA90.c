@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern short gSaveDataBuffer;
+extern short D_800E1112;
 s32 initSaveFileSetup();
 s32 sprintf();
-extern char gSaveFileNameBuf[];
+extern char D_800E10D0[];
 
-/* Formats the save file name buffer as name plus TWINE tag, sets two save flags and starts save file setup with size 0x200. */ void func_8002CA90(s32 saveName) {
-    short *flagsPtr;
-    sprintf(gSaveFileNameBuf, "%s\0\0TWINE", saveName);
-    flagsPtr = &gSaveDataBuffer;
-    (*flagsPtr) = 0xF;
-    M2C_FIELD((&gSaveDataBuffer), s16 *, -2) = 0;
-    initSaveFileSetup(gSaveFileNameBuf, flagsPtr - 0x1, 0x200);
+void func_8002CA90(s32 arg0) {
+    short *__base_D_800E1112;
+    sprintf(D_800E10D0, "%s\0\0TWINE", arg0);
+    __base_D_800E1112 = &D_800E1112;
+    (*__base_D_800E1112) = 0xF;
+    M2C_FIELD((&D_800E1112), s16 *, -2) = 0;
+    initSaveFileSetup(D_800E10D0, __base_D_800E1112 - 0x1, 0x200);
 }
 

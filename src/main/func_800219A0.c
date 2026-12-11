@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80007160();                            /* extern */
 M2C_UNK func_80026450();                            /* extern */
-M2C_UNK setupViewportsForPlayerCount();                            /* extern */
+M2C_UNK func_8007560C();                            /* extern */
 extern s8 gExpansionModeEnabled;
 extern M2C_UNK gSceneLoaded;
-extern s32 gFogColorOverrideEnabled;
+extern s32 D_8010A4EC;
 extern s32 D_8010A4F0;
 extern s32 D_8010A4F4;
 extern s32 D_8010A4F8;
@@ -49,14 +49,15 @@ extern s32 gHiResScreen;
         M2C_FIELD(sceneState, s32 *, 0x14) = 0;
     } else {
         gHiResScreen = 0;
-        gFogColorOverrideEnabled = 1;
+        D_8010A4EC = 1;
         D_8010A4F0 = 0;
         D_8010A4F4 = 1;
         D_8010A4F8 = 0;
     }
     func_80007160();
-    setupViewportsForPlayerCount();
+    func_8007560C();
     gSceneLoaded = 1;
     func_80026450();
     return applied;
 }
+

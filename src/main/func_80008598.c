@@ -16,28 +16,28 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK buildModelDisplayList(void *);                      /* extern */
 M2C_UNK guMtxF2L(M2C_UNK *, s32);              /* extern */
-extern u8 gDefaultModelFlags;
+extern u8 D_800C2B40;
 extern s32 sCurrentMatrixSlot;
 extern M2C_UNK D_80112F90;
 extern void *D_80115328;
 
 typedef struct { int field_0; unsigned char pad_4[66]; unsigned char field_46; } __repair_record_arg0;
 typedef struct { int value; } __repair_field_0;
-/* Appends a matrix load to the display list, builds the model's display list if missing, then emits a branch (G_DL) to it with default flags applied. */ void func_80008598(void *model) {
-    void *gfx;
+void func_80008598(void *arg0) {
+    void *temp_v1;
 
     guMtxF2L(&D_80112F90, sCurrentMatrixSlot);
     ((__repair_field_0 *)D_80115328)->value = 0xDA380003;
     M2C_FIELD(D_80115328, s32 *, 4) = (s32) (sCurrentMatrixSlot - 0x80000000);
     D_80115328 += 8;
-    if ((((__repair_record_arg0*)model)->field_0 != 0) || (buildModelDisplayList(model), (((__repair_record_arg0*)model)->field_0 != 0))) {
-        if (!(((__repair_record_arg0*)model)->field_46 & 0x80)) {
-            ((__repair_record_arg0*)model)->field_46 = (u8) gDefaultModelFlags;
+    if ((((__repair_record_arg0*)arg0)->field_0 != 0) || (buildModelDisplayList(arg0), (((__repair_record_arg0*)arg0)->field_0 != 0))) {
+        if (!(((__repair_record_arg0*)arg0)->field_46 & 0x80)) {
+            ((__repair_record_arg0*)arg0)->field_46 = (u8) D_800C2B40;
         }
-        gfx = D_80115328;
-        ((__repair_field_0 *)gfx)->value = 0xDE000000;
-        D_80115328 = gfx + 8;
-        M2C_FIELD(gfx, s32 *, 4) = (s32) ((__repair_record_arg0*)model)->field_0;
+        temp_v1 = D_80115328;
+        ((__repair_field_0 *)temp_v1)->value = 0xDE000000;
+        D_80115328 = temp_v1 + 8;
+        M2C_FIELD(temp_v1, s32 *, 4) = (s32) ((__repair_record_arg0*)arg0)->field_0;
     }
 }
 

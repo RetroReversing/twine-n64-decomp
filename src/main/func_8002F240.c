@@ -23,13 +23,13 @@ extern M2C_UNK D_800BF458;
 extern s32 gMenuSoundParams;
 extern void *gSaveMenuState;
 
-/* Sets up the save menu confirm screen: points the menu at its entry table, flags grid cells, switches state and opens page 1. */ void func_8002F240(int __reuse_arg0, M2C_UNK stateMachine) {
+void func_8002F240(int __reuse_arg0, M2C_UNK arg1) {
     M2C_FIELD(gSaveMenuState, M2C_UNK **, 0xC) = &D_800BF458;
     setGridCellFlag(0, 0x2A);
     setGridCellFlag(0, 0x24);
     setGridCellFlag(0, 0x23);
     replaceMenuMarker(gSaveMenuState + 0x1C, 0x26, 0x24);
-    setStateMachineState(stateMachine, 9);
+    setStateMachineState(arg1, 9);
     M2C_FIELD(gSaveMenuState, s16 *, 0x32) = 0;
     setSaveMenuPage(1, gMenuSoundParams & ~0xFF, 0x16);
     hideSaveMenu();

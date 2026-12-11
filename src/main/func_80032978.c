@@ -2,14 +2,14 @@
 #line 1 "func.c"
 s32 registerTextureEntry();
 s32 flagMaskToIndex();
-extern s8 gTextureRegisterPending;
+extern s8 D_80109A94;
 extern void *gGfxPtr;
 typedef struct 
 {
   unsigned char pad[12];
   int value;
 } __repair_field_C;
-/* Emits (or, when not emitting, counts) the RDP display list commands that load a texture and set its tile for the given format. */ void func_80032978(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5)
+void func_80032978(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5)
 {
   unsigned short width_log;
   u8 sp17;
@@ -79,7 +79,7 @@ typedef struct
   temp_s6 = (-((temp_v0_2 & 4) != 0)) & 3;
   if (((arg4 << 0x18) != 0) && ((*((u8 *) (((char *) temp_a1) + 6))) != 1))
   {
-    gTextureRegisterPending = 1;
+    D_80109A94 = 1;
     registerTextureEntry(arg2 + ((*((u8 *) (((char *) arg0) + 1))) * 0xC));
   }
   temp_v0 = ((*((u8 *) (((char *) arg0) + 1))) * 0xC) + arg2;

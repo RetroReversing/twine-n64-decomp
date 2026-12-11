@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreatePiManager(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK sDmaThread;
-extern M2C_UNK sPiCmdMsgBuf;
-extern M2C_UNK sDmaThreadStackTop;
-extern M2C_UNK sPiCmdMsgQueue;
+extern M2C_UNK D_80100968;
+extern M2C_UNK D_80102F08;
+extern M2C_UNK D_80112DC0;
+extern M2C_UNK D_801176F0;
 extern M2C_UNK dmaThreadMain;
 
-/* Creates the PI manager, then creates and starts the DMA thread (id 6, priority 0x79). */ void func_8000B79C(void) {
-    osCreatePiManager(0x96, &sPiCmdMsgQueue, &sPiCmdMsgBuf, 8);
-    osCreateThread(&sDmaThread, 6, &dmaThreadMain, 0, &sDmaThreadStackTop, 0x79);
-    osStartThread(&sDmaThread);
+void func_8000B79C(void) {
+    osCreatePiManager(0x96, &D_801176F0, &D_80102F08, 8);
+    osCreateThread(&D_80100968, 6, &dmaThreadMain, 0, &D_80112DC0, 0x79);
+    osStartThread(&D_80100968);
 }
 

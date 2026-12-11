@@ -20,24 +20,24 @@ s32 startSound();
 extern u8 sDistanceSoundEnabled[];
 extern s32 sDistanceSoundsActive;
 
-/* Starts a sound at the given volume (clamped to 0x7F) if distance sounds are active; returns the sound handle, or -1 if not played. */ s32 func_8000A9CC(s32 soundId, s32 volume, s32 param) {
-    s32 handle;
-    s32 vol;
+s32 func_8000A9CC(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 var_s1;
 
-    vol = volume;
+    var_s1 = arg1;
     if (sDistanceSoundsActive != 0) {
-        if (vol >= 0x80) {
-            vol = 0x7F;
+        if (var_s1 >= 0x80) {
+            var_s1 = 0x7F;
         }
-        if (vol <= 0) goto block_5;
-        handle = startSound(soundId & 0xFFFF, param & 0xFF, 0xFF);
-        setSoundVolume(handle, vol & 0xFF);
-        if (*(sDistanceSoundEnabled + soundId) != 0) goto success;
+        if (var_s1 <= 0) goto block_5;
+        temp_v0 = startSound(arg0 & 0xFFFF, arg2 & 0xFF, 0xFF);
+        setSoundVolume(temp_v0, var_s1 & 0xFF);
+        if (*(sDistanceSoundEnabled + arg0) != 0) goto success;
     }
 block_5:
     return -1;
 success:
-    enqueueSoundRequest(handle);
-    return handle;
+    enqueueSoundRequest(temp_v0);
+    return temp_v0;
 }
 

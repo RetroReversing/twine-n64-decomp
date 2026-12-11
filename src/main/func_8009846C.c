@@ -4,22 +4,23 @@ extern u16 D_800F38BC[];
 extern s32 *D_800F38C0;
 extern volatile s32 sortedEntryCount;
 extern s32 sortedEntryValues;
-extern s32 compareCurveKey(s32, s32);
+extern s32 func_800986DC(s32, s32);
 extern s32 binarySearchRecords(s32, s32, s32, s32, s32 (*)(s32, s32));
 
-/* Binary-searches the sorted entry table for curveKey and returns its value, or 0 if absent. */ s32 func_8009846C(u16 curveKey) {
-    s32 entryCount;
-    s32 *entry;
-    s32 curveValue;
+s32 func_8009846C(u16 key) {
+    s32 count;
+    s32 *result;
+    s32 value;
 
-    entryCount = sortedEntryCount;
-    D_800F38BC[0] = curveKey;
-    entry = (s32 *)binarySearchRecords((s32)(D_800F38BC - 2), (s32)&sortedEntryValues, entryCount, 8, compareCurveKey);
-    D_800F38C0 = entry;
-    if (entry == NULL) {
-        curveValue = 0;
+    count = sortedEntryCount;
+    D_800F38BC[0] = key;
+    result = (s32 *)binarySearchRecords((s32)(D_800F38BC - 2), (s32)&sortedEntryValues, count, 8, func_800986DC);
+    D_800F38C0 = result;
+    if (result == NULL) {
+        value = 0;
     } else {
-        curveValue = *entry;
+        value = *result;
     }
-    return curveValue;
+    return value;
 }
+

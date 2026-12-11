@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK romDmaRead(M2C_UNK *, s32, s32);         /* extern */
 M2C_UNK func_80119D00();                            /* extern */
-M2C_UNK clearMenuItemTables();                            /* extern */
+M2C_UNK func_8011E800();                            /* extern */
 M2C_UNK memset(s32, M2C_UNK, s32);                  /* extern */
 extern M2C_UNK D_800C2C14;
 extern M2C_UNK D_800C2C18;
@@ -25,29 +25,29 @@ extern M2C_UNK D_800C2C20;
 extern s8 D_800CA310;
 extern s32 gBorderSkipActive;
 extern s16 gSightRangeIndex;
-extern M2C_UNK gOverlayLoadAddr;
+extern M2C_UNK func_80117740;
 
-/* Loads the overlay for the current sight range index from ROM into RAM and clears its BSS, then updates the border-skip flag. */ void func_80044C4C(s32 mode) {
-    s32 bssStart;
-    s32 romStart;
-    s32 tableOffset2;
-    s32 tableOffset;
+void func_80044C4C(s32 arg0) {
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_v0;
+    s32 temp_v1;
 
     if (gSightRangeIndex != 0) {
-        tableOffset = gSightRangeIndex * 16;
-        if (*((M2C_UNK *)((s8 *)&D_800C2C14 + tableOffset)) != 0) {
-            romStart = *((M2C_UNK *)((s8 *)&D_800C2C1C + tableOffset));
-            romDmaRead(&gOverlayLoadAddr, romStart, *((M2C_UNK *)((s8 *)&D_800C2C20 + tableOffset)) - romStart);
-            tableOffset2 = gSightRangeIndex * 16;
-            bssStart = *((M2C_UNK *)((s8 *)&D_800C2C14 + tableOffset2));
-            memset(bssStart, 0, *((M2C_UNK *)((s8 *)&D_800C2C18 + tableOffset2)) - bssStart);
+        temp_v1 = gSightRangeIndex * 16;
+        if (*((M2C_UNK *)((s8 *)&D_800C2C14 + temp_v1)) != 0) {
+            temp_a1 = *((M2C_UNK *)((s8 *)&D_800C2C1C + temp_v1));
+            romDmaRead(&func_80117740, temp_a1, *((M2C_UNK *)((s8 *)&D_800C2C20 + temp_v1)) - temp_a1);
+            temp_v0 = gSightRangeIndex * 16;
+            temp_a0 = *((M2C_UNK *)((s8 *)&D_800C2C14 + temp_v0));
+            memset(temp_a0, 0, *((M2C_UNK *)((s8 *)&D_800C2C18 + temp_v0)) - temp_a0);
         }
-        if (mode == 0x19) {
+        if (arg0 == 0x19) {
             func_80119D00();
         }
         if (gBorderSkipActive != 0) {
             D_800CA310 = 1;
-            clearMenuItemTables();
+            func_8011E800();
             return;
         }
         D_800CA310 = 0;

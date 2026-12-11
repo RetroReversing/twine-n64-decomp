@@ -4,29 +4,28 @@ typedef struct {
     s8 *text;
     s16 length;
 } TextLine30818;
-/* Finds the line with the given index in a NUL-terminated text buffer and writes its start pointer and length (excluding the newline) to span. */
-void func_80030818(TextLine30818 *span, s8 *lineStart, u16 lineIndex) {
-    u16 newlines = 0;
-    s8 *lineEnd = lineStart;
-    if (lineStart != 0) {
+void func_80030818(TextLine30818 *out, s8 *start, u16 line) {
+    u16 count = 0;
+    s8 *end = start;
+    if (start != 0) {
         do {
-            s8 ch = *lineStart;
+            s8 ch = *start;
             if (!ch) break;
-            if (newlines == lineIndex) break;
-            if (ch == '\n') newlines++;
-            lineStart++;
-        } while (lineStart != 0);
-        lineEnd = lineStart;
-        if (lineEnd != 0) {
+            if (count == line) break;
+            if (ch == '\n') count++;
+            start++;
+        } while (start != 0);
+        end = start;
+        if (end != 0) {
             do {
-                s8 ch = *lineEnd;
+                s8 ch = *end;
                 if (!ch || ((ch == '\n') | (ch == '\0'))) break;
-                lineEnd++;
-            } while (lineEnd != 0);
+                end++;
+            } while (end != 0);
         }
     }
-    span->text = lineStart;
-    span->length = lineEnd - lineStart;
+    out->text = start;
+    out->length = end - start;
 }
 
 extern u8 gInputBindingTables[];
@@ -64,24 +63,24 @@ typedef struct {
         u8 color;
     } state;
 } Object22AD8;
-extern Object22AD8 *gTrackMarker;
-extern u16 gTrackMarkerX, gTrackMarkerY, gTrackMarkerZ, gTrackMarkerColor;
+extern Object22AD8 *D_800B7CF4;
+extern u16 D_800E0EE0, D_800E0EE2, D_800E0EE4, D_800E0EE6;
 extern s32 spawnTrackMarker(s32);
 void updateTrackMarker(u8 index) ;
                      
                        
               
-                            
-                                                              
-                                      
+                          
+                                                            
+                                    
      
-                       
-                      
-                      
-                      
+                     
+                   
+                   
+                   
                              
                
-                              
+                       
                         
                
                

@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK allocActorAnimData(void *, s32, M2C_UNK, M2C_UNK); /* extern */
-s32 findHighestPriorityEntry();                                /* extern */
+M2C_UNK func_8000237C(void *, s32, M2C_UNK, M2C_UNK); /* extern */
+s32 func_80006560();                                /* extern */
 void *spawnEffectObject(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK clearVec3(void *);                      /* extern */
-M2C_UNK setObjectLayerFlag(void *, s16);                 /* extern */
+M2C_UNK func_80064318(void *, s16);                 /* extern */
 
 /* Spawns an effect object, initialises its vectors, timer and flags, and returns it (NULL on failure). */ void *func_800671E0(s32 owner, s16 effectId) {
     void *effect;
@@ -27,8 +27,8 @@ M2C_UNK setObjectLayerFlag(void *, s16);                 /* extern */
     if (effect != NULL) {
         clearVec3(effect + 0x24);
         clearVec3(effect + 0x3C);
-        setObjectLayerFlag(effect, effectId);
-        allocActorAnimData(effect, findHighestPriorityEntry(), 2, 0);
+        func_80064318(effect, effectId);
+        func_8000237C(effect, func_80006560(), 2, 0);
         M2C_FIELD(effect, s16 *, 0x78) = 0x30;
         M2C_FIELD(effect, s32 *, 0x18) = owner;
         M2C_FIELD(effect, s8 *, 0x7E) = 0xE;
@@ -37,3 +37,4 @@ M2C_UNK setObjectLayerFlag(void *, s16);                 /* extern */
     }
     return effect;
 }
+

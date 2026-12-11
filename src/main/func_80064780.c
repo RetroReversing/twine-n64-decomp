@@ -2,10 +2,10 @@
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 updateActorAnimation(void *);                      /* extern */
-s32 getModeParamEighth(u32);                             /* extern */
+s32 func_80002EF0(void *);                      /* extern */
+s32 func_800645A4(u32);                             /* extern */
 s32 updateSwayMotion(void *);                      /* extern */
-s32 resetEnemyAnimationAndEffects(void *);                      /* extern */
+s32 func_80070870(void *);                      /* extern */
 
 /* Clears an actor's motion state tables and flags, then re-initialises sway motion. */ void func_80064780(void *actor) {
     u32 i;
@@ -30,7 +30,7 @@ s32 resetEnemyAnimationAndEffects(void *);                      /* extern */
         (*(s8 *)((char *)(rowPtr) + 0x1FF)) = 0;
         (*(s8 *)((char *)(rowPtr) + 0x1FD)) = 0;
         (*(s8 *)((char *)(rowPtr) + 0x1FE)) = 0;
-        (*(f32 *)((char *)(rowPtr) + 0x200)) = (f32) (getModeParamEighth(i) & 0xFF);
+        (*(f32 *)((char *)(rowPtr) + 0x200)) = (f32) (func_800645A4(i) & 0xFF);
         rowPtr += 8;
         i += 1;
     }
@@ -42,9 +42,9 @@ if (0x21U > i) goto __repair_rows;
     (*(s8 *)((char *)(sub) + 0xE)) = 0;
     (*(s8 *)((char *)(sub) + 0x10)) = 0;
     (*(s8 *)((char *)(sub) + 0xF)) = 0;
-    resetEnemyAnimationAndEffects(actor);
+    func_80070870(actor);
     (*(s16 *)((char *)((*(void **)((char *)(state) + 0xA8))) + 0x7A)) = 0;
     updateSwayMotion(actor);
-    updateActorAnimation((*(void **)((char *)(state) + 0xA8)));
+    func_80002EF0((*(void **)((char *)(state) + 0xA8)));
 }
 

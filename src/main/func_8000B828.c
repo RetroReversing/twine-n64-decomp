@@ -1,15 +1,15 @@
 #include "decompdecomp_sync_88bd61d1876deabb6287.h"
 #line 1 "func.c"
-s32 initHeapRegion();
-s32 startDmaThread();
-s32 setGraphicsConfig();
+s32 func_8000B580();
+s32 func_8000B79C();
+s32 func_8009D090();
 s32 osCreateThread();
 s32 osStartThread();
 extern char D_800B2598[];
 extern char gfxSyncThread[];
 extern s16 gExpansionPakPresent;
 extern char rspTaskOsThread[];
-extern char gTimeStepA[];
+extern char D_80115040[];
 extern char D_80117330[];
 extern s32 gfxSyncThreadEntry;
 extern s32 rspTaskThread;
@@ -22,12 +22,12 @@ s32 func_8000B828(s32 param) {
     if (gExpansionPakPresent != 0) {
         bufferSize = 0xAA000;
     }
-    initHeapRegion(param, bufferSize);
-    startDmaThread();
-    setGraphicsConfig(D_800B2598);
+    func_8000B580(param, bufferSize);
+    func_8000B79C();
+    func_8009D090(D_800B2598);
     osCreateThread(gfxSyncThread, 8, &gfxSyncThreadEntry, 0, D_80117330, 0x75);
     osStartThread(gfxSyncThread);
-    osCreateThread(rspTaskOsThread, 7, &rspTaskThread, 0, gTimeStepA, 0x7A);
+    osCreateThread(rspTaskOsThread, 7, &rspTaskThread, 0, D_80115040, 0x7A);
     osStartThread(rspTaskOsThread);
     return 0;
 }

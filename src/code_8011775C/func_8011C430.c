@@ -6,24 +6,24 @@ s32 formatTimeString(s32 *, s32 *);        /* extern */
 s32 timerGetTotalSeconds(s32 *);                       /* extern */
 void *spawnTextLabel(u16, u16, s32 *, s32);  /* extern */
 s16 strlen(s32 *);                              /* extern */
-extern s32 gMenuTimerColor;
+extern s32 D_800BD66C;
 extern s32 gMenuTimerSetting;
-extern u16 gMenuTimerLabelX;
-extern u16 gMenuTimerLabelY;
-extern s32 gMenuTimerText;
+extern u16 D_8011ED40;
+extern u16 D_8011ED42;
+extern s32 D_8011F0D4;
 extern void *gMenuItemList;
 
-/* Creates the menu timer text label showing the formatted timer setting, if the timer is non-zero. */ void func_8011C430(void) {
-    void *label;
+void func_8011C430(void) {
+    void *temp_v0;
 
     if ((timerGetTotalSeconds(&gMenuTimerSetting) << 0x10) != 0) {
-        label = spawnTextLabel(gMenuTimerLabelX, gMenuTimerLabelY, &gMenuTimerText, 4);
-        if (label != NULL) {
-            (*(s32 *)((char *)(label) + 0x10)) = gMenuTimerColor;
-            (*(s16 *)((char *)(label) + 0x1E)) = 0x21;
-            formatTimeString(&gMenuTimerSetting, &gMenuTimerText);
-            (*(s16 *)((char *)(label) + 0x1C)) = strlen(&gMenuTimerText);
-            gMenuItemList = label;
+        temp_v0 = spawnTextLabel(D_8011ED40, D_8011ED42, &D_8011F0D4, 4);
+        if (temp_v0 != NULL) {
+            (*(s32 *)((char *)(temp_v0) + 0x10)) = D_800BD66C;
+            (*(s16 *)((char *)(temp_v0) + 0x1E)) = 0x21;
+            formatTimeString(&gMenuTimerSetting, &D_8011F0D4);
+            (*(s16 *)((char *)(temp_v0) + 0x1C)) = strlen(&D_8011F0D4);
+            gMenuItemList = temp_v0;
         }
     }
 }

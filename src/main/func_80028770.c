@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 s32 stepSaveMenuFadeIn(M2C_UNK);                         /* extern */
 extern u16 D_800BD68A;
 extern void *gSaveMenuPageEntry;
-extern u8 sSaveMenuPageActive;
+extern u8 D_800E1097;
 extern void *sActiveMenu;
 
-/* Runs the current save-menu page's update callback; on input 0x2D or when inactive, copies the saved value into the active menu. */ void func_80028770(void) {
+void func_80028770(void) {
     M2C_UNK (*temp_v0)();
 
-    if (sSaveMenuPageActive != 0) {
+    if (D_800E1097 != 0) {
         if (gSaveMenuPageEntry != NULL) {
             temp_v0 = M2C_FIELD(gSaveMenuPageEntry, M2C_UNK (**)(), 0x10);
             if (temp_v0 != NULL) {
@@ -38,3 +38,4 @@ block_5:
         M2C_FIELD(sActiveMenu, u16 *, 0x7A) = (u16) D_800BD68A;
     }
 }
+

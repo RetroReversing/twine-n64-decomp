@@ -18,25 +18,25 @@ M2C_UNK requestSound(M2C_UNK);                     /* extern */
 M2C_UNK tickPooledObjectTimers(M2C_UNK);                /* extern */
 M2C_UNK setTrackMarkerActive(M2C_UNK, void *);             /* extern */
 
-/* Advances the marker's mode (0-2, wrapping), plays a sound and activates the marker only when the new mode is 1. */ void func_800702AC(void *marker) {
-    M2C_UNK active;
-    s32 unusedQuotient;
-    u8 oldMode;
-    u8 newMode;
+void func_800702AC(void *arg0) {
+    M2C_UNK var_a0;
+    s32 temp_hi;
+    u8 temp_a0;
+    u8 temp_a0_2;
 
-    oldMode = M2C_FIELD(marker, u8 *, 0x185);
-    unusedQuotient = (oldMode + 1) / 3;
-    newMode = (oldMode + 1) % 3;
-    M2C_FIELD(marker, u8 *, 0x185) = newMode;
-    if ((newMode & 0xFF) != 1) {
+    temp_a0 = M2C_FIELD(arg0, u8 *, 0x185);
+    temp_hi = (temp_a0 + 1) / 3;
+    temp_a0_2 = (temp_a0 + 1) % 3;
+    M2C_FIELD(arg0, u8 *, 0x185) = temp_a0_2;
+    if ((temp_a0_2 & 0xFF) != 1) {
         tickPooledObjectTimers(0);
         requestSound(0x58);
-        active = 0;
+        var_a0 = 0;
     } else {
         tickPooledObjectTimers(0);
         requestSound(0x57);
-        active = 1;
+        var_a0 = 1;
     }
-    setTrackMarkerActive(active, marker);
+    setTrackMarkerActive(var_a0, arg0);
 }
 

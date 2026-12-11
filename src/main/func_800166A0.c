@@ -14,25 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *listPopNode(M2C_UNK *);                     /* extern */
-M2C_UNK listAddNode(M2C_UNK *, void *);           /* extern */
-M2C_UNK reclaimExcessObjects();                            /* extern */
+void *func_800168A4(M2C_UNK *);                     /* extern */
+M2C_UNK func_80016970(M2C_UNK *, void *);           /* extern */
+M2C_UNK func_80016DBC();                            /* extern */
 M2C_UNK clearVec3(void *);                      /* extern */
-extern s32 gActiveObjectCount;
-extern M2C_UNK gObjectUpdateList;
-extern M2C_UNK gNodeFreeList;
+extern s32 D_800B392C;
+extern M2C_UNK D_80109DE0;
+extern M2C_UNK D_8010A358;
 
-/* Takes a node from the free list, zeroes its two vectors, flags it active and appends it to the object list. */ void *func_800166A0(void) {
-    void *obj;
+void *func_800166A0(void) {
+    void *temp_v0;
 
-    reclaimExcessObjects();
-    obj = listPopNode(&gNodeFreeList);
-    if (obj != NULL) {
-        clearVec3(obj + 0x20);
-        clearVec3(obj + 0x2C);
-        gActiveObjectCount += 1;
-        M2C_FIELD(obj, s8 *, 0x38) = 1;
-        listAddNode(&gObjectUpdateList, obj);
+    func_80016DBC();
+    temp_v0 = func_800168A4(&D_8010A358);
+    if (temp_v0 != NULL) {
+        clearVec3(temp_v0 + 0x20);
+        clearVec3(temp_v0 + 0x2C);
+        D_800B392C += 1;
+        M2C_FIELD(temp_v0, s8 *, 0x38) = 1;
+        func_80016970(&D_80109DE0, temp_v0);
     }
-    return obj;
+    return temp_v0;
 }
+

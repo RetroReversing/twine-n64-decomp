@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setActorCommandState(void *, M2C_UNK, void *);     /* extern */
-M2C_UNK setActorAnimation(void *, M2C_UNK);             /* extern */
+M2C_UNK func_80002BD0(void *, M2C_UNK, void *);     /* extern */
+M2C_UNK func_80077960(void *, M2C_UNK);             /* extern */
 extern u8 D_80117734;
 
 /* Picks and plays a sound for the enemy's current state, updating its state and flag byte for some states. */ void func_80077ED8(void *enemy) {
@@ -30,15 +30,15 @@ extern u8 D_80117734;
     case 10:
         M2C_FIELD(enemyData, s8 *, 0x7F) = 0;
         soundId = 0x66;
-        setActorCommandState(enemy, soundId, enemyData);
-        setActorAnimation(enemy, 0x35);
+        func_80002BD0(enemy, soundId, enemyData);
+        func_80077960(enemy, 0x35);
         return;
     case 2:
     case 5:
         M2C_FIELD(enemyData, s8 *, 0x7F) = 0;
         soundId = 0x25;
-        setActorCommandState(enemy, soundId, enemyData);
-        setActorAnimation(enemy, 0x35);
+        func_80002BD0(enemy, soundId, enemyData);
+        func_80077960(enemy, 0x35);
         return;
     case 0:
     case 3:
@@ -48,16 +48,16 @@ extern u8 D_80117734;
         if (D_80117734 == 0) {
             soundId = 0x129;
         
-        setActorCommandState(enemy, soundId, enemyData);} else {
+        func_80002BD0(enemy, soundId, enemyData);} else {
             soundId = 0x14D;
         
-        setActorCommandState(enemy, soundId, enemyData);}
-        setActorAnimation(enemy, 0x35);
+        func_80002BD0(enemy, soundId, enemyData);}
+        func_80077960(enemy, 0x35);
         return;
     case 1:
         M2C_FIELD(enemy, s16 *, 0x7C) = 1;
         M2C_FIELD(enemyData, s8 *, 0x7F) = 1;
-        setActorCommandState(enemy, 0x124, enemyData);
+        func_80002BD0(enemy, 0x124, enemyData);
         /* fallthrough */
     case 11:
     case 12:

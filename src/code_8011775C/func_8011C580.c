@@ -18,7 +18,7 @@ M2C_UNK requestSound(M2C_UNK);                     /* extern */
 M2C_UNK advanceTimerRecord(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK formatTimeString(M2C_UNK *, M2C_UNK *);        /* extern */
 s16 timerGetTotalSeconds(M2C_UNK *);                       /* extern */
-M2C_UNK releaseFirstKind7Marker();                            /* extern */
+M2C_UNK func_8011AA04();                            /* extern */
 s16 strlen(M2C_UNK *);                              /* extern */
 extern u8 gMenuUseTextList;
 extern M2C_UNK sMenuCountdownText;
@@ -39,7 +39,7 @@ void func_8011C580(void) {
                 advanceTimerRecord(&sMenuCountdown, -1);
                 M2C_FIELD(temp_s1, s32 *, 0x28) = (M2C_FIELD(temp_s1, s32 *, 0x28) & ~0xFC) | 0x14;
             } else {
-                releaseFirstKind7Marker();
+                func_8011AA04();
                 M2C_FIELD(temp_s1, s32 *, 0x28) = (M2C_FIELD(temp_s1, s32 *, 0x28) & ~0xFC) | 0x1C;
             }
             do { formatTimeString(&sMenuCountdown, &sMenuCountdownText); } while (0);

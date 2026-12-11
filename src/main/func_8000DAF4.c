@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 extern void *gObjectPairFirst;
 extern void *gObjectPairSecond;
 
-/* Adds 800 to the 0x30 field of the first object and the 0x34 field of the second. */ void func_8000DAF4(void) {
-void *second = gObjectPairSecond;
+void func_8000DAF4(void) {
+void *__repair_cached_pointer = gObjectPairSecond;
 
     M2C_FIELD(gObjectPairFirst, f32 *, 0x30) = (f32) (M2C_FIELD(gObjectPairFirst, f32 *, 0x30) + 800.0f);
-    M2C_FIELD(second, f32 *, 0x34) = (f32) (M2C_FIELD(gObjectPairSecond, f32 *, 0x34) + 800.0f);
+    M2C_FIELD(__repair_cached_pointer, f32 *, 0x34) = (f32) (M2C_FIELD(gObjectPairSecond, f32 *, 0x34) + 800.0f);
 }
 

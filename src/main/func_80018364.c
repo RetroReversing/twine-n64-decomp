@@ -17,25 +17,24 @@ typedef struct {
 s32 *getFont(u32);
 u16 getGlyphWidth(Font18364 *, char *);
 
-/* Counts the lines of text, breaking on newlines and on word-wrap at the width set by control codes 3/4. */
-s32 func_80018364(char *text, u16 textLength, u32 fontId) {
+s32 func_80018364(char *text, u16 size, u32 fontId) {
     u32 wrapWidth = 0;
-    s32 lineWidth = 0;
+    s32 width = 0;
     Font18364 *font = (Font18364 *)getFont(fontId);
-    u16 length = textLength;
-    s32 lineCount;
+    u16 length = size;
+    s32 lines;
     u32 i;
-    u8 ch;
+    u8 symbol;
 
     if (font == NULL) {
         return 0;
     }
-    lineCount = 1;
+    lines = 1;
     if (length != 0) {
         i = 0;
         do {
-            ch = text[i];
-            switch (ch) {
+            symbol = text[i];
+            switch (symbol) {
             case 6:
                 i++;
                 break;
@@ -46,25 +45,25 @@ s32 func_80018364(char *text, u16 textLength, u32 fontId) {
                 break;
             case 9:
             case 32:
-                lineWidth += font->spaceWidth;
+                width += font->spaceWidth;
                 break;
             case 10:
-                lineCount++;
+                lines++;
                 break;
             case 1:
             case 2:
                 break;
             default:
-                if (wrapWidth != 0 && lineWidth + getGlyphWidth(font, text + i) >= wrapWidth) {
-                    lineWidth = 0;
-                    lineCount++;
+                if (wrapWidth != 0 && width + getGlyphWidth(font, text + i) >= wrapWidth) {
+                    width = 0;
+                    lines++;
                 }
-                lineWidth += (font->glyphs + ch - 33)->width + font->spacing;
+                width += (font->glyphs + symbol - 33)->width + font->spacing;
                 break;
             }
             i++;
         } while (i < length);
     }
-    return lineCount;
+    return lines;
 }
 

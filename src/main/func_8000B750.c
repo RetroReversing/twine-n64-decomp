@@ -18,15 +18,15 @@ M2C_UNK dmaStartNextEntry();                            /* extern */
 extern s8 gDmaRequest;
 extern s16 gDmaQueueCount;
 extern s16 gDmaQueueIndex;
-extern s32 gDmaQueue;
-extern s32 gDmaQueueArg;
+extern s32 D_80100190;
+extern s32 D_80100194;
 
-/* Loads a DMA entry queue of count entries and starts processing from the first; does nothing if count is 0. Always returns 1. */ s32 func_8000B750(s32 queue, s32 count, s32 callbackArg) {
-    if (count != 0) {
+s32 func_8000B750(s32 arg0, s32 arg1, s32 arg2) {
+    if (arg1 != 0) {
         s32 one = 1;
-        gDmaQueue = queue;
-        gDmaQueueCount = count;
-        gDmaQueueArg = callbackArg;
+        D_80100190 = arg0;
+        gDmaQueueCount = arg1;
+        D_80100194 = arg2;
         gDmaQueueIndex = 0;
         gDmaRequest = one;
         dmaStartNextEntry();

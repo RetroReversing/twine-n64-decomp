@@ -21,9 +21,10 @@ M2C_UNK drawMenuList(s32);                         /* extern */
 extern s32 gMenuList;
 extern void *gSaveMenuState;
 
-/* Per-frame update and draw of the save menu and its list. */ void func_800207D8(void) {
+void func_800207D8(void) {
     setTextPopupLowByte(M2C_FIELD(gSaveMenuState, u8 *, 0x30));
     updateMenuCursorActor();
     scaleVoiceValueByFactor(gMenuList);
     drawMenuList(gMenuList);
 }
+

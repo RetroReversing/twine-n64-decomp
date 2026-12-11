@@ -19,7 +19,7 @@ M2C_UNK setStateMachineState(s32, M2C_UNK);                /* extern */
 extern s8 sSaveMenuFlag;
 extern void *gSaveMenuState;
 
-/* Updates the active menu; if a save-menu request is pending (flag at 0x2C), switches the state machine to state 8 and clears the flags. */ void func_8001E36C(void) {
+void func_8001E36C(void) {
     updateActiveMenuState();
     if (M2C_FIELD(gSaveMenuState, u8 *, 0x2C) != 0) {
         setStateMachineState(M2C_FIELD(gSaveMenuState, s32 *, 0x20), 8);
@@ -27,3 +27,4 @@ extern void *gSaveMenuState;
         sSaveMenuFlag = 0;
     }
 }
+

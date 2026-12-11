@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK romDmaRead(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK requestSceneChange(M2C_UNK, u8);                 /* extern */
-M2C_UNK resetRandomSeed();                            /* extern */
+M2C_UNK func_80045130(M2C_UNK, u8);                 /* extern */
+M2C_UNK func_80045CA0();                            /* extern */
 extern M2C_UNK D_1F282B0;
 extern M2C_UNK D_1F2BB00;
 extern M2C_UNK D_1F2F350;
@@ -27,13 +27,13 @@ extern M2C_UNK gMenuBackdropBuffer;
 /* When the menu outcome is 2, DMA the next backdrop image (cycling through 3 variants by counter) into the backdrop buffer. */ void func_80087E74(void) {
     s32 variant;
 
-    resetRandomSeed();
+    func_80045CA0();
     if (gMenuOutcome == 2) {
         variant = (gMenuBackdropCounter % 3) & 0xFF;
-if (variant != 1) { if ((variant < 2) || (variant != gMenuOutcome)) { requestSceneChange(0x22, gMenuOutcome);
- romDmaRead(&gMenuBackdropBuffer, &D_1F282B0, 0x3840); } else goto b; } else { requestSceneChange(0x19, gMenuOutcome);
+if (variant != 1) { if ((variant < 2) || (variant != gMenuOutcome)) { func_80045130(0x22, gMenuOutcome);
+ romDmaRead(&gMenuBackdropBuffer, &D_1F282B0, 0x3840); } else goto b; } else { func_80045130(0x19, gMenuOutcome);
  romDmaRead(&gMenuBackdropBuffer, &D_1F2BB00, 0x3840); }
- if (0) { b: requestSceneChange(1, gMenuOutcome);
+ if (0) { b: func_80045130(1, gMenuOutcome);
  romDmaRead(&gMenuBackdropBuffer, &D_1F2F350, 0x3840); }
         gMenuBackdropCounter += 1;
     }

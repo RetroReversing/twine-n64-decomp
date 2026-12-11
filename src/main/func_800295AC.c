@@ -17,19 +17,20 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateSaveMenuSelection(void *);                      /* extern */
 extern void *gSaveMenuState;
 
-/* If the save menu's widget has a changed selection, copy it to the widget's byte 0x25, then update the menu selection. */ void func_800295AC(void *fallbackArg) {
-    u8 selection;
-    void *menuWidget;
+void func_800295AC(void *arg0) {
+    u8 temp_v1;
+    void *var_a0;
 
-    menuWidget = fallbackArg;
+    var_a0 = arg0;
     if (gSaveMenuState != NULL) {
-        menuWidget = M2C_FIELD(gSaveMenuState, void **, 0x18);
-        if (menuWidget != NULL) {
-            selection = M2C_FIELD(gSaveMenuState, u8 *, 7);
-            if (M2C_FIELD(gSaveMenuState, u8 *, 8) != selection) {
-                M2C_FIELD(menuWidget, u8 *, 0x25) = selection;
+        var_a0 = M2C_FIELD(gSaveMenuState, void **, 0x18);
+        if (var_a0 != NULL) {
+            temp_v1 = M2C_FIELD(gSaveMenuState, u8 *, 7);
+            if (M2C_FIELD(gSaveMenuState, u8 *, 8) != temp_v1) {
+                M2C_FIELD(var_a0, u8 *, 0x25) = temp_v1;
             }
         }
     }
-    updateSaveMenuSelection(menuWidget);
+    updateSaveMenuSelection(var_a0);
 }
+

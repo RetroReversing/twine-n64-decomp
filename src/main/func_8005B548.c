@@ -17,15 +17,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK setTrackMarkerActive(M2C_UNK, void *);             /* extern */
 M2C_UNK setTrackMarkerMode(M2C_UNK, void *);             /* extern */
 
-/* Deactivates the owner's track marker; if the target's byte at 0xF is 0x27 or more, resets it to the marker's halfword at 0x134. */ void func_8005B548(void *owner) {
-    void *marker;
-    void *target;
+void func_8005B548(void *arg0) {
+    void *temp_s1;
+    void *temp_v1;
 
-    marker = M2C_FIELD(owner, void **, 0x6C);
-    setTrackMarkerActive(0, marker);
-    setTrackMarkerMode(0, marker);
-    target = M2C_FIELD(owner, void **, 0x68);
-    if (M2C_FIELD(target, s8 *, 0xF) >= 0x27) {
-        M2C_FIELD(target, s8 *, 0xF) = (s8) M2C_FIELD(marker, u16 *, 0x134);
+    temp_s1 = M2C_FIELD(arg0, void **, 0x6C);
+    setTrackMarkerActive(0, temp_s1);
+    setTrackMarkerMode(0, temp_s1);
+    temp_v1 = M2C_FIELD(arg0, void **, 0x68);
+    if (M2C_FIELD(temp_v1, s8 *, 0xF) >= 0x27) {
+        M2C_FIELD(temp_v1, s8 *, 0xF) = (s8) M2C_FIELD(temp_s1, u16 *, 0x134);
     }
 }
+

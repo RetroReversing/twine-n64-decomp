@@ -15,35 +15,35 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 audioVoiceIsActive();
-s32 deactivateAudioVoice();
+s32 func_8008C590();
 s32 voiceListRemove();
 s32 linkVoiceIntoGroup();
 s32 allocVoiceSlot();
 extern char sVoiceTable[];
 extern char sVoiceKeepFlags[];
-extern char sSoundVoiceHandle[];
+extern char D_8010D784[];
 extern char D_8010D7E1[];
 
-/* Allocates a voice slot, resets it, and links it into the given group; returns the slot or -1. */ s32 func_800994B4(s32 group) {
-    s32 slotOffset;
-    s32 groupId;
-    s32 slot;
-    void *voice;
+s32 func_800994B4(s32 arg0) {
+    s32 temp_s1;
+    s32 temp_s3;
+    s32 temp_v0;
+    void *temp_s2;
 
-    groupId = group & 0xFF;
-    slot = allocVoiceSlot(groupId, 0xFF, 0xFFFF, 1);
-    if (slot != -1) {{ s32 __repair_value; __repair_value = slot * 0x1A0; slotOffset = __repair_value; }
-        voice = slotOffset + sVoiceTable;
-        *(D_8010D7E1 + slotOffset) = 1;
-        *(sVoiceKeepFlags + slotOffset) = 1;
-        voiceListRemove(voice);
-        *(s32 *)(sSoundVoiceHandle + slotOffset) = slot | ~0xFF;
-        if (audioVoiceIsActive(slot) & 0xFF) {
-            deactivateAudioVoice(slot);
+    temp_s3 = arg0 & 0xFF;
+    temp_v0 = allocVoiceSlot(temp_s3, 0xFF, 0xFFFF, 1);
+    if (temp_v0 != -1) {{ s32 __repair_value; __repair_value = temp_v0 * 0x1A0; temp_s1 = __repair_value; }
+        temp_s2 = temp_s1 + sVoiceTable;
+        *(D_8010D7E1 + temp_s1) = 1;
+        *(sVoiceKeepFlags + temp_s1) = 1;
+        voiceListRemove(temp_s2);
+        *(s32 *)(D_8010D784 + temp_s1) = temp_v0 | ~0xFF;
+        if (audioVoiceIsActive(temp_v0) & 0xFF) {
+            func_8008C590(temp_v0);
         }
-        *(s32 *)(sVoiceTable + slotOffset) = 0;
-        linkVoiceIntoGroup(voice, groupId);
+        *(s32 *)(sVoiceTable + temp_s1) = 0;
+        linkVoiceIntoGroup(temp_s2, temp_s3);
     }
-    return slot;
+    return temp_v0;
 }
 

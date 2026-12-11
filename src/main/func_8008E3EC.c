@@ -17,24 +17,25 @@ typedef s32 M2C_UNK32;
 s32 startSoundNote(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *findSoundRecord(s32);                           /* extern */
 
-/* Looks up a sound record by ID and starts its note; 0xFF volume/pan use the record's defaults. Returns -1 if not found. */ s32 func_8008E3EC(s32 soundId, u8 param6, u8 param7) {
-    s32 result;
-    u8 volume;
-    u8 pan;
-    void *record;
+s32 func_8008E3EC(s32 arg0, u8 arg1, u8 arg2) {
+    s32 var_s0;
+    u8 var_s1;
+    u8 var_s2;
+    void *temp_v0;
 
-    volume = param6;
-    pan = param7;
-    result = -1;
-    record = findSoundRecord(soundId & 0xFFFF);
-    if (record != NULL) {
-        if ((volume & 0xFF) == 0xFF) {
-            volume = M2C_FIELD(record, u8 *, 6);
+    var_s1 = arg1;
+    var_s2 = arg2;
+    var_s0 = -1;
+    temp_v0 = findSoundRecord(arg0 & 0xFFFF);
+    if (temp_v0 != NULL) {
+        if ((var_s1 & 0xFF) == 0xFF) {
+            var_s1 = M2C_FIELD(temp_v0, u8 *, 6);
         }
-        if ((pan & 0xFF) == 0xFF) {
-            pan = M2C_FIELD(record, u8 *, 7);
+        if ((var_s2 & 0xFF) == 0xFF) {
+            var_s2 = M2C_FIELD(temp_v0, u8 *, 7);
         }
-        result = startSoundNote((M2C_FIELD(record, u16 *, 2) << 0x10) | (M2C_FIELD(record, u8 *, 5) << 8) | M2C_FIELD(record, u8 *, 4), M2C_FIELD(record, u8 *, 8) | 0x80, volume & 0xFF, pan & 0xFF, 0xFF, 0xFF, 0, 0xFF, (s32) M2C_FIELD(record, u8 *, 9), 0);
+        var_s0 = startSoundNote((M2C_FIELD(temp_v0, u16 *, 2) << 0x10) | (M2C_FIELD(temp_v0, u8 *, 5) << 8) | M2C_FIELD(temp_v0, u8 *, 4), M2C_FIELD(temp_v0, u8 *, 8) | 0x80, var_s1 & 0xFF, var_s2 & 0xFF, 0xFF, 0xFF, 0, 0xFF, (s32) M2C_FIELD(temp_v0, u8 *, 9), 0);
     }
-    return result;
+    return var_s0;
 }
+

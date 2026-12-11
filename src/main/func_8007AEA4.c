@@ -6,7 +6,7 @@ typedef struct
   u8 variant;
   u16 id;
 } SelectionEntry;
-s32 setActorCommandState(void *, s32);
+s32 func_80002BD0(void *, s32);
 u32 randomIntBelow(s32);
 s32 isActionPathClear(void *, s32);
 inline static int inline_fn(u8 *arg0, u32 arg1)
@@ -61,13 +61,13 @@ inline static int inline_fn(u8 *arg0, u32 arg1)
     if ((entry || entries) != 0.0f)
     {
       details[0x7F] = entry[1];
-      setActorCommandState(actor, *((u16 *) (entry + 2)));
+      func_80002BD0(actor, *((u16 *) (entry + 2)));
       return 1;
     }
     else
     {
       details[0x7F] = entry[1];
-      setActorCommandState(actor, *((u16 *) (entry + 2)));
+      func_80002BD0(actor, *((u16 *) (entry + 2)));
       return 1;
     }
     advance:

@@ -20,22 +20,23 @@ M2C_UNK setSoundEntityStatus(s32, M2C_UNK);                /* extern */
 void *findSoundRecord(s32);                           /* extern */
 extern u8 gWorkerThreadActive;
 
-/* Under the worker lock, sets a sound record's level byte (0xFE selects the default 0x1F). */ void func_8009CE34(u16 soundId, u8 level) {
-    s32 levelArg;
-    void *record;
+void func_8009CE34(u16 arg0, u8 arg1) {
+    s32 temp_a0;
+    void *temp_v0;
 
     if (gWorkerThreadActive != 0) {
         workerLockAcquire();
-        record = findSoundRecord(soundId & 0xFFFF);
-        levelArg = level;
-        if (record != NULL) {
-            if (levelArg != 0xFE) {
-                M2C_FIELD(record, s8 *, 9) = level;
-                setSoundEntityStatus(levelArg, 3);
+        temp_v0 = findSoundRecord(arg0 & 0xFFFF);
+        temp_a0 = arg1;
+        if (temp_v0 != NULL) {
+            if (temp_a0 != 0xFE) {
+                M2C_FIELD(temp_v0, s8 *, 9) = arg1;
+                setSoundEntityStatus(temp_a0, 3);
             } else {
-                M2C_FIELD(record, s8 *, 9) = 0x1F;
+                M2C_FIELD(temp_v0, s8 *, 9) = 0x1F;
             }
         }
         workerLockRelease();
     }
 }
+

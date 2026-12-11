@@ -19,14 +19,14 @@ M2C_UNK resetObjectPool(M2C_UNK *);                   /* extern */
 extern void *gPickupActor;
 extern M2C_UNK gPickupSearchBox;
 
-/* Resets the pickup search pool, releases the cache block, and flags the current pickup actor (bit 0 of field 0x60) before clearing the reference. */ void func_8001BE0C(void) {
-    void **pickupActorRef;
+void func_8001BE0C(void) {
+    void **__base_D_800B5B14;
     resetObjectPool(&gPickupSearchBox);
     releaseTextPopupNode();
-    pickupActorRef = &gPickupActor;
-    if ((*pickupActorRef) != NULL) {
+    __base_D_800B5B14 = &gPickupActor;
+    if ((*__base_D_800B5B14) != NULL) {
         M2C_FIELD(gPickupActor, s32 *, 0x60) = (s32) (M2C_FIELD(gPickupActor, s32 *, 0x60) | 1);
-        (*pickupActorRef) = NULL;
+        (*__base_D_800B5B14) = NULL;
     }
 }
 

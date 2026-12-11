@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern s32 soundResolveHandle(u32);
 extern s32 voiceStoreParam(s32, s32, u8, s32);
-extern s32 gVoiceChannelTable, sSoundVoiceFlags, sSoundVoiceHandle;
+extern s32 gVoiceChannelTable, D_8010D748, D_8010D784;
 extern u8 D_8010D76F, D_8010D779;
 /* Resolves a sound handle and writes parameter 7 on its voice and every voice linked after it, stopping when a handle no longer matches. */ s32 func_8008E96C(u32 soundId, s32 value) {
     s32 index, offset, handle, result, ret, end;
@@ -14,9 +14,9 @@ extern u8 D_8010D76F, D_8010D779;
 again:
         index = handle & 0xff;
         offset = index * 0x1a0;
-        if (*(s32 *)((s8 *)&sSoundVoiceHandle + offset) != handle) goto done;
+        if (*(s32 *)((s8 *)&D_8010D784 + offset) != handle) goto done;
         {
-            if (*(s32 *)((s8 *)&sSoundVoiceFlags + offset) & 2) {
+            if (*(s32 *)((s8 *)&D_8010D748 + offset) & 2) {
                 voiceStoreParam(7, index, *(&D_8010D779 + offset), value & 0xff);
             } else {
                 voiceStoreParam(7, index, *(&D_8010D76F + index * 0x1a0), value & 0xff);
@@ -29,3 +29,4 @@ again:
 done:
     return result;
 }
+

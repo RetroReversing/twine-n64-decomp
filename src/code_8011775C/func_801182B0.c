@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_0f247463278d4497baa4.h"
 #line 1 "func.c"
-extern char sEnemyDefLinkSlot[];
-extern char gStatMaxTable[];
+extern char D_800C471C[];
+extern char gStatThresholdTable[];
 inline static void *inline_fn(void *arg0, u16 arg1)
 {
   return arg0 + (arg1 * 2);
@@ -28,15 +28,15 @@ int func_801182B0(void *owner, void *action)
   {
     f32 limit;
     statIndex = *((u16 *) (((char *) actionData) + 0x3E));
-    limit = ((f32) (*((s16 *) (gStatMaxTable + (statIndex * 4))))) * 0.5f;
+    limit = ((f32) (*((s16 *) (gStatThresholdTable + (statIndex * 4))))) * 0.5f;
     if (((f32) (*((s16 *) (((char *) inline_fn(owner, statIndex)) + 0x1BC)))) < limit) goto __repair_fp_yes; else goto __repair_fp_no;
   }
   else
     if (actionKind == 0)
   {
     f32 limit;
-    tableStatIndex = *((u8 *) (sEnemyDefLinkSlot + ((*((u16 *) (((char *) actionData) + 0x3E))) * 0xE8)));
-    limit = ((f32) (*((s16 *) (gStatMaxTable + (tableStatIndex * 4))))) * 0.5f;
+    tableStatIndex = *((u8 *) (D_800C471C + ((*((u16 *) (((char *) actionData) + 0x3E))) * 0xE8)));
+    limit = ((f32) (*((s16 *) (gStatThresholdTable + (tableStatIndex * 4))))) * 0.5f;
     if (((f32) (*((s16 *) (((char *) (owner - (-(tableStatIndex * 2)))) + 0x1BC)))) < limit) goto __repair_fp_yes; else goto __repair_fp_no;
   }
   actionId = *((u16 *) (((char *) actionData) + 0x3E));

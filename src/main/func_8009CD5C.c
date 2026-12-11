@@ -21,7 +21,7 @@ M2C_UNK unlinkActiveEmitters();                            /* extern */
 M2C_UNK releaseVoices(M2C_UNK);                     /* extern */
 extern u8 gWorkerThreadActive;
 
-/* If the sound worker is active, stops all sound entities and emitters and releases voices under the worker lock. */ void func_8009CD5C(void) {
+void func_8009CD5C(void) {
     if (gWorkerThreadActive != 0) {
         workerLockAcquire();
         stopAllSoundEntities();
@@ -30,3 +30,4 @@ extern u8 gWorkerThreadActive;
         workerLockRelease();
     }
 }
+

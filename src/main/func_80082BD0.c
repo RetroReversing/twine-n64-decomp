@@ -10,7 +10,7 @@ typedef struct {
 extern TransformBlock D_80102E74;
 extern f32 D_80102E6C, D_80102E70;
 extern volatile f32 D_80102E78;
-extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, gSurfaceQueryPosX;
+extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, D_80102EA4;
 /* Multiplies the global input vector by a 3x3 matrix plus translation and stores the transformed vector. */ void func_80082BD0(void) {
     extern u32 D_80102E6C_word;
     volatile TransformBlock *p = (volatile TransformBlock *)((u32)&D_80102E74 + (((u32)&D_80102E74 & 1) >> 1));
@@ -28,7 +28,7 @@ extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, gSurfaceQueryPosX;
     f32 yz = p->y2*z;
     f32 zx = p->z0*x;
     f32 zy = p->z1*y;
-    f32 outX = xx+xy+xz+gSurfaceQueryPosX;
+    f32 outX = xx+xy+xz+D_80102EA4;
     f32 outY = yx+yy+yz+p->yOffset;
     f32 zz = p->z2*z;
     f32 outZ = zx+zy+zz+p->zOffset;
@@ -36,3 +36,4 @@ extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, gSurfaceQueryPosX;
     D_80102E78 = outY;
     p->last = outZ;
 }
+

@@ -16,41 +16,41 @@ typedef s32 M2C_UNK32;
 
 s32 setupAudioOutput();
 s32 initAudioChannels();
-s32 initSoundNodePool();
-s32 resetSceneGroupStack(void);
-s32 resetVoiceActiveFlags();
-s32 resetAudioWorkerLists();
-s32 resetAudioResourceTables();
+s32 func_800926E8();
+s32 func_80092780(void);
+s32 func_80093220();
+s32 func_80095260();
+s32 func_80098644();
 extern s8 gWorkerThreadActive;
 extern s8 D_801005B0;
 extern s8 D_801007C0;
-extern s8 sDmaThreadStackTop;
+extern s8 D_80112DC0;
 extern u8 sVoiceCount;
 
-/* Clamps the voice count to 32, initializes the audio subsystem and marks the worker thread active on success. */ s32 func_800958F8(s32 audioHandle, u8 voiceCount, s8 param2, s8 param3, u16 bufferSize, s32 config) {
-    s32 savedHandle;
-    s32 status;
+s32 func_800958F8(s32 arg0, u8 arg1, s8 arg2, s8 arg3, u16 arg4, s32 arg5) {
+    s32 __repair_arg0;
+    s32 temp_v0;
 
     gWorkerThreadActive = 0;
-    if ((u32) (voiceCount & 0xFF) < 0x21U) {
-        sVoiceCount = voiceCount;
+    if ((u32) (arg1 & 0xFF) < 0x21U) {
+        sVoiceCount = arg1;
     } else {
         sVoiceCount = 0x20;
     }
-    D_801007C0 = param3;
-    D_801005B0 = param2;
-    status = setupAudioOutput(&audioHandle, sVoiceCount, bufferSize, config);
-    if (status == 0) {
-        savedHandle = audioHandle;
-        resetSceneGroupStack();
-        resetAudioResourceTables();
-        initSoundNodePool();
-        sDmaThreadStackTop = 0;
-        initAudioChannels(savedHandle);
-        resetVoiceActiveFlags();
-        resetAudioWorkerLists();
+    D_801007C0 = arg3;
+    D_801005B0 = arg2;
+    temp_v0 = setupAudioOutput(&arg0, sVoiceCount, arg4, arg5);
+    if (temp_v0 == 0) {
+        __repair_arg0 = arg0;
+        func_80092780();
+        func_80098644();
+        func_800926E8();
+        D_80112DC0 = 0;
+        initAudioChannels(__repair_arg0);
+        func_80093220();
+        func_80095260();
         gWorkerThreadActive = 1;
     }
-    return status;
+    return temp_v0;
 }
 

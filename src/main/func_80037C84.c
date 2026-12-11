@@ -27,42 +27,42 @@ extern void *sDisplayListCursor;
 extern void *sRenderState;
 
 typedef struct { int value; } __repair_field_0;
-/* Sets scissor, render mode 2, geometry mode and combine setup if they changed, then applies fog color and emits the display-list commands for the pass. */ void func_80037C84(s32 window) {
-    void *nextCursor;
-    s32 fogMode;
-    void *geomCmd;
-    void *combineCmd;
+void func_80037C84(s32 arg0) {
+    void *temp_a2;
+    s32 temp_a1;
+    void *temp_v1;
+    void *temp_v1_2;
 
-    emitScissorFromWindow(window);
+    emitScissorFromWindow(arg0);
     if (gRenderMode != 2) {
         gRenderMode = 2;
-        appendFrameCameraCommands(window);
+        appendFrameCameraCommands(arg0);
     }
     if (gCurGeometryModeSetup != 6) {
-        geomCmd = sDisplayListCursor;
+        temp_v1 = sDisplayListCursor;
         gCurGeometryModeSetup = 6;
-        sDisplayListCursor = geomCmd + 8;
-        ((__repair_field_0 *)geomCmd)->value = 0xDE000000;
-        M2C_FIELD(geomCmd, s32 **, 4) = D_800B1CD0;
+        sDisplayListCursor = temp_v1 + 8;
+        ((__repair_field_0 *)temp_v1)->value = 0xDE000000;
+        M2C_FIELD(temp_v1, s32 **, 4) = D_800B1CD0;
     }
     if (gCurCombineSetup != 2) {
-        combineCmd = sDisplayListCursor;
+        temp_v1_2 = sDisplayListCursor;
         gCurCombineSetup = 2;
-        sDisplayListCursor = combineCmd + 8;
-        ((__repair_field_0 *)combineCmd)->value = 0xFC419883;
-        M2C_FIELD(combineCmd, s32 *, 4) = 0xFF32FF7F;
+        sDisplayListCursor = temp_v1_2 + 8;
+        ((__repair_field_0 *)temp_v1_2)->value = 0xFC419883;
+        M2C_FIELD(temp_v1_2, s32 *, 4) = 0xFF32FF7F;
     }
-    applyFogColorMode(window, 2);
+    applyFogColorMode(arg0, 2);
     ((__repair_field_0 *)D_80109CB8)->value = 0xDF000000;
     ((__repair_field_0 *)D_80109CB8 + 1)->value = 0;
     ((__repair_field_0 *)sDisplayListCursor)->value = 0xDE000000;
     M2C_FIELD(sDisplayListCursor, s32 *, 4) = (s32) M2C_FIELD(sRenderState, s32 *, 0x1A60);
-    fogMode = D_8010A4D8;
+    temp_a1 = D_8010A4D8;
     D_80109CB8 += 8;
     do {
-        nextCursor = sDisplayListCursor + 8;
-        sDisplayListCursor = nextCursor;
-        applyFogColorMode(window, fogMode, nextCursor);
+        temp_a2 = sDisplayListCursor + 8;
+        sDisplayListCursor = temp_a2;
+        applyFogColorMode(arg0, temp_a1, temp_a2);
     } while (0);
 }
 

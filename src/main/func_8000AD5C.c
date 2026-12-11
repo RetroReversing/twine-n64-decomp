@@ -18,16 +18,16 @@ M2C_UNK listUnlinkFree(s32);                         /* extern */
 M2C_UNK setSoundVolume(s32, s32);                    /* extern */
 extern s32 sDistanceSoundsActive;
 
-/* Sets the volume of an active distance sound; frees the sound if volume is <= 0. Returns the handle, or -1 if none/freed. */ s32 func_8000AD5C(s32 soundHandle, s32 volume) {
+s32 func_8000AD5C(s32 arg0, s32 arg1) {
     if (sDistanceSoundsActive != 0) {
-        if (soundHandle == -1) {
+        if (arg0 == -1) {
             return -1;
         }
-        if (volume > 0) {
-            setSoundVolume(soundHandle, volume & 0xFF);
-            return soundHandle;
+        if (arg1 > 0) {
+            setSoundVolume(arg0, arg1 & 0xFF);
+            return arg0;
         }
-        listUnlinkFree(soundHandle);
+        listUnlinkFree(arg0);
 
     }
     return -1;

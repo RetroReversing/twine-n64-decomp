@@ -19,13 +19,14 @@ M2C_UNK resetObjectPool(M2C_UNK *);                   /* extern */
 M2C_UNK resetSaveMenuState();                            /* extern */
 extern s32 sSaveMenuSpriteFirst;
 extern s32 sSaveMenuSpriteSecond;
-extern M2C_UNK gSaveMenuObjectPool;
+extern M2C_UNK D_80107EA8;
 
-/* Tears down the save menu: resets its object pool and frees both menu sprites. */ void func_80024534(void) {
-    resetObjectPool(&gSaveMenuObjectPool);
+void func_80024534(void) {
+    resetObjectPool(&D_80107EA8);
     freeMenuItemRecord(sSaveMenuSpriteFirst);
     sSaveMenuSpriteFirst = 0;
     freeMenuItemRecord(sSaveMenuSpriteSecond);
     sSaveMenuSpriteSecond = 0;
     resetSaveMenuState();
 }
+

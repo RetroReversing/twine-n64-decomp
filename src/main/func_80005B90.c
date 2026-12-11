@@ -18,23 +18,24 @@ s16 *findOrLoadCacheBlock(M2C_UNK);                        /* extern */
 M2C_UNK loadMeshFrame(M2C_UNK *, M2C_UNK, s32, M2C_UNK); /* extern */
 M2C_UNK lerpAnimPose(s32, M2C_UNK *, M2C_UNK *, f32); /* extern */
 
-/* Blends two adjacent mesh animation frames at a fractional position (0..1) through the animation. */ void func_80005B90(s32 outPose, M2C_UNK meshId, f32 progress, M2C_UNK loadArg) {
-    u8 poseA[0x628];
-    u8 poseB[0x628];
-    f32 framePos;
-    s32 frameA;
-    s32 lastFrame;
-    s32 frameB;
+void func_80005B90(s32 arg0, M2C_UNK arg1, f32 arg2, M2C_UNK arg3) {
+    u8 sp10[0x628];
+    u8 sp638[0x628];
+    f32 temp_fs0;
+    s32 temp_fv0;
+    s32 temp_v1;
+    s32 var_s1;
 
-    lastFrame = *findOrLoadCacheBlock(meshId) - 1;
-    framePos = (f32) lastFrame * progress;
-    frameA = (s32) framePos;
-    frameB = frameA + 1;
-    if (lastFrame < frameB) {
-        frameB = lastFrame;
+    temp_v1 = *findOrLoadCacheBlock(arg1) - 1;
+    temp_fs0 = (f32) temp_v1 * arg2;
+    temp_fv0 = (s32) temp_fs0;
+    var_s1 = temp_fv0 + 1;
+    if (temp_v1 < var_s1) {
+        var_s1 = temp_v1;
     }
-    framePos = framePos - (f32) frameA;
-    loadMeshFrame(poseA, meshId, frameA, loadArg);
-    loadMeshFrame(poseB, meshId, frameB, loadArg);
-    lerpAnimPose(outPose, poseA, poseB, framePos);
+    temp_fs0 = temp_fs0 - (f32) temp_fv0;
+    loadMeshFrame(sp10, arg1, temp_fv0, arg3);
+    loadMeshFrame(sp638, arg1, var_s1, arg3);
+    lerpAnimPose(arg0, sp10, sp638, temp_fs0);
 }
+

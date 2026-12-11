@@ -6,25 +6,26 @@ s32 updateActiveMenuState();
 s32 lookupDataEntry(s32);
 extern void *gSaveMenuState;
 extern u8 gExpansionModeEnabled;
-extern char sStringFormat[];
+extern char D_800D2AA0[];
 
-/* Updates the active menu; if enabled, writes the expansion-mode label (entry 0x16 when off, 0x17 when on) into its text entry. */ void func_80021A6C(void) {
-    s32 textEntry;
-    u8 *modePtr;
-    s32 mode;
-    s32 modeResult;
-    u8 *menuState;
+void func_80021A6C(void) {
+    s32 base;
+    u8 *p;
+    s32 v;
+    s32 a;
+    u8 *ctx;
 
     updateActiveMenuState();
-    menuState = (u8 *)gSaveMenuState;
-    if (menuState[0x2D] != 0) {
-        textEntry = *(s32 *)(menuState + 0x18) + 0x28;
-        modePtr = &gExpansionModeEnabled;
-        modeResult = setExpansionMode(*modePtr);
-        if ((modeResult & 0xFF) == 0 || (mode = *modePtr) == 0) {
-            formatTextEntry(textEntry, (s32 *)sStringFormat, lookupDataEntry(0x16));
-        } else if (mode == 1) {
-            formatTextEntry(textEntry, (s32 *)sStringFormat, lookupDataEntry(0x17));
+    ctx = (u8 *)gSaveMenuState;
+    if (ctx[0x2D] != 0) {
+        base = *(s32 *)(ctx + 0x18) + 0x28;
+        p = &gExpansionModeEnabled;
+        a = setExpansionMode(*p);
+        if ((a & 0xFF) == 0 || (v = *p) == 0) {
+            formatTextEntry(base, (s32 *)D_800D2AA0, lookupDataEntry(0x16));
+        } else if (v == 1) {
+            formatTextEntry(base, (s32 *)D_800D2AA0, lookupDataEntry(0x17));
         }
     }
 }
+

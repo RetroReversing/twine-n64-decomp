@@ -5,8 +5,8 @@ s32 setEffectPairAnimFrames(s32);
 void applyEnemyDefAnimation();
 
 /* Unlinks the current node from its list, then frees the memory block it sits in. */
-/* Applies the enemy definition's animation, then sets the animation frames on its linked effect pair. */ void func_80070870(s32 enemy) {
+void func_80070870(s32 block) {
     applyEnemyDefAnimation();
-    setEffectPairAnimFrames(enemy);
+    setEffectPairAnimFrames(block);
 }
 

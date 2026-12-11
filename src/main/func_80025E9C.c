@@ -19,21 +19,21 @@ s32 formatTextEntry();
 s32 lookupDataEntry();
 
 extern char gFmtString[];
-/* Sets the state of two menu items, formats the second item's label, and copies matching byte fields from the first item into the other two. */ void func_80025E9C(void *item, s32 labelItem, void *itemA, void *itemB, u16 useAltFields, u16 state) {
+void func_80025E9C(void *arg0, s32 arg1, void *arg2, void *arg3, u16 arg4, u16 arg5) {
 
-    setMenuItemState(item, state);
-    setMenuItemState(labelItem, state);
-    if (labelItem != 0) {
-        formatTextEntry(labelItem, gFmtString, lookupDataEntry(0x13));
+    setMenuItemState(arg0, arg5);
+    setMenuItemState(arg1, arg5);
+    if (arg1 != 0) {
+        formatTextEntry(arg1, gFmtString, lookupDataEntry(0x13));
     }
-    if (((item != NULL) & (itemA != NULL)) && (itemB != NULL)) {
-        if (useAltFields != 0) {
-            M2C_FIELD(itemA, u8 *, 0x27) = (u8) M2C_FIELD(item, u8 *, 0x27);
-            M2C_FIELD(itemB, u8 *, 0x26) = (u8) M2C_FIELD(item, u8 *, 0x26);
+    if (((arg0 != NULL) & (arg2 != NULL)) && (arg3 != NULL)) {
+        if (arg4 != 0) {
+            M2C_FIELD(arg2, u8 *, 0x27) = (u8) M2C_FIELD(arg0, u8 *, 0x27);
+            M2C_FIELD(arg3, u8 *, 0x26) = (u8) M2C_FIELD(arg0, u8 *, 0x26);
             return;
         }
-        M2C_FIELD(itemA, u8 *, 0x25) = (u8) M2C_FIELD(item, u8 *, 0x25);
-        M2C_FIELD(itemB, u8 *, 0x24) = (u8) M2C_FIELD(item, u8 *, 0x24);
+        M2C_FIELD(arg2, u8 *, 0x25) = (u8) M2C_FIELD(arg0, u8 *, 0x25);
+        M2C_FIELD(arg3, u8 *, 0x24) = (u8) M2C_FIELD(arg0, u8 *, 0x24);
     }
 }
 

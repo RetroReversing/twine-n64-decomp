@@ -18,18 +18,18 @@ extern M2C_UNK gAssetSlotHeader;
 extern M2C_UNK gAssetSlotEntries;
 extern M2C_UNK gAssetSlotEntryCount;
 
-/* Returns the entry at entryIndex in the given asset slot if it is in range and its active flag (byte 0x45) is set, else 0. */ s32 func_8004478C(s32 entryIndex, s32 slot) {
-    s32 slotOffset;
-    s32 result;
-    void *entry;
+s32 func_8004478C(s32 arg0, s32 arg1) {
+    s32 temp_a1;
+    s32 var_v0;
+    void *temp_v1;
 
-    result = 0;
-    if ((entryIndex >= 0) & (slot >= 0)) {
-        slotOffset = slot * 0x4;
-        if ((*(&gAssetSlotHeader + slotOffset) != 0) && (entryIndex < *(&gAssetSlotEntryCount + slotOffset))) {
-            entry = *(&gAssetSlotEntries + slotOffset) + (entryIndex * 0x4C);
-            if (M2C_FIELD(entry, u8 *, 0x45) != 0) {
-                return (s32) entry;
+    var_v0 = 0;
+    if ((arg0 >= 0) & (arg1 >= 0)) {
+        temp_a1 = arg1 * 0x4;
+        if ((*(&gAssetSlotHeader + temp_a1) != 0) && (arg0 < *(&gAssetSlotEntryCount + temp_a1))) {
+            temp_v1 = *(&gAssetSlotEntries + temp_a1) + (arg0 * 0x4C);
+            if (M2C_FIELD(temp_v1, u8 *, 0x45) != 0) {
+                return (s32) temp_v1;
             }
         }
     }

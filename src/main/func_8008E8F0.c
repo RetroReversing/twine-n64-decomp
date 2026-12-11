@@ -16,10 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK copyMidiController(M2C_UNK, s32, M2C_UNK);       /* extern */
 
-/* Copies the volume, pan, reverb and two extended MIDI controllers from one channel to another. */ void func_8008E8F0(s32 srcChannel, M2C_UNK dstChannel) {
-    copyMidiController(7, srcChannel, dstChannel);
-    copyMidiController(0xA, srcChannel, dstChannel);
-    copyMidiController(0x5B, srcChannel, dstChannel);
-    copyMidiController(0x80, srcChannel, dstChannel);
-    copyMidiController(0x84, srcChannel, dstChannel);
+void func_8008E8F0(s32 arg0, M2C_UNK arg1) {
+    copyMidiController(7, arg0, arg1);
+    copyMidiController(0xA, arg0, arg1);
+    copyMidiController(0x5B, arg0, arg1);
+    copyMidiController(0x80, arg0, arg1);
+    copyMidiController(0x84, arg0, arg1);
 }
+

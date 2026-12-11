@@ -18,26 +18,26 @@ M2C_UNK updateActiveMenuState();                            /* extern */
 M2C_UNK updateSaveMenuSelection(s8 *);                        /* extern */
 extern void *gSaveMenuState;
 
-/* Marks the current save menu item, and when the menu is active and not busy, writes the item's value to its target and updates the selection. */ void func_80029448(void) {
-    s8 *outPtr;
-    void *menuItem;
-    void *selectedItem;
+void func_80029448(void) {
+    s8 *temp_a0;
+    void *temp_v1;
+    void *temp_v1_2;
 
-    menuItem = M2C_FIELD(gSaveMenuState, void **, 0x18);
-    M2C_FIELD(menuItem, u8 *, 0x1C) = (u8) (M2C_FIELD(menuItem, u8 *, 0x1C) | 0x10);
+    temp_v1 = M2C_FIELD(gSaveMenuState, void **, 0x18);
+    M2C_FIELD(temp_v1, u8 *, 0x1C) = (u8) (M2C_FIELD(temp_v1, u8 *, 0x1C) | 0x10);
     updateActiveMenuState();
     if ((M2C_FIELD(gSaveMenuState, u8 *, 0x2C) != 0) && (M2C_FIELD(gSaveMenuState, u8 *, 0x2E) == 0)) {
-        selectedItem = M2C_FIELD(gSaveMenuState, void **, 0x18);
-        outPtr = M2C_FIELD(selectedItem, s8 **, 0x10);
-        if (outPtr != NULL) {
-            if (M2C_FIELD(selectedItem, u16 *, 0xC) & 0x800) {
-                *outPtr = (s8) ((u32) M2C_FIELD(selectedItem, u32 *, 0x14) >> 8);
+        temp_v1_2 = M2C_FIELD(gSaveMenuState, void **, 0x18);
+        temp_a0 = M2C_FIELD(temp_v1_2, s8 **, 0x10);
+        if (temp_a0 != NULL) {
+            if (M2C_FIELD(temp_v1_2, u16 *, 0xC) & 0x800) {
+                *temp_a0 = (s8) ((u32) M2C_FIELD(temp_v1_2, u32 *, 0x14) >> 8);
             } else {
-                *(s32 *) outPtr = M2C_FIELD(selectedItem, u8 *, 0x16);
+                *(s32 *) temp_a0 = M2C_FIELD(temp_v1_2, u8 *, 0x16);
             }
         }
         M2C_FIELD(gSaveMenuState, s8 *, 0x2F) = 1;
-        updateSaveMenuSelection(outPtr);
+        updateSaveMenuSelection(temp_a0);
     }
 }
 

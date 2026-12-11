@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Zeroes a 3-float vector. */ void func_80045278(void *vec) {
+void func_80045278(void *arg0) {
     f32 __repair_fzero = 0.0f;
 
-    M2C_FIELD(vec, f32 *, 8) = __repair_fzero;
-    M2C_FIELD(vec, f32 *, 4) = __repair_fzero;
-    M2C_FIELD(vec, f32 *, 0) = __repair_fzero;
+    M2C_FIELD(arg0, f32 *, 8) = __repair_fzero;
+    M2C_FIELD(arg0, f32 *, 4) = __repair_fzero;
+    M2C_FIELD(arg0, f32 *, 0) = __repair_fzero;
 }
 

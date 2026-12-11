@@ -33,23 +33,23 @@ typedef struct {
     u32 flags;
 } TwineCachedObject;
 TwineCachedObject *spawnTrackMarker(s32);
-extern TwineCachedObject *gTrackMarker;
-extern u16 gTrackMarkerX, gTrackMarkerY, gTrackMarkerZ, gTrackMarkerColor;
-void updateTrackMarker(s32 id) ;
+extern TwineCachedObject *D_800B7CF4;
+extern u16 D_800E0EE0, D_800E0EE2, D_800E0EE4, D_800E0EE6;
+void func_80022AD8(s32 id) ;
                            
                        
               
-                        
-                                                   
-                                  
+                      
+                                                 
+                                
      
-                       
-                      
-                      
-                      
+                     
+                   
+                   
+                   
                        
                
-                              
+                       
                         
                
                
@@ -84,15 +84,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnTrackMarkerCaption(void *, s32);                 /* extern */
-extern void *gSweepHitActor;
+M2C_UNK func_8005B5A8(void *, s32);                 /* extern */
+extern void *gPlayerActor;
 
-void flagPlayerOrSpawnCaption(void) ;
-                                                  
+void func_8005C1D0(void) ;
+                                                
                                                                                                                                      
              
     
-                                                 
+                                       
  
 
 

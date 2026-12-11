@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getTransitionState();                                /* extern */
-M2C_UNK requestSaveMenu(s32);                         /* extern */
+s32 func_80006694();                                /* extern */
+M2C_UNK func_80076168(s32);                         /* extern */
 s32 func_800819EC(u32, M2C_UNK);                    /* extern */
-extern u8 gSkipActorSpawns;
-extern u8 gDemoRecordingActive;
+extern u8 D_800CA338;
+extern u8 D_800CEEB0;
 extern s8 gBonusSequenceReady;
 extern void *sBonusObjectTable;
 
-/* When the bonus sequence is ready, finds the first of four bonus objects in state 2 that passes the 0x15 check and isn't in sub-state 2 or 3, and starts its sequence. */ void func_80016EE0(void) {
-    u32 slot;
-    if ((gDemoRecordingActive == 0) && ((getTransitionState() == 1) || (getTransitionState() == 9)) && (gBonusSequenceReady != 0) && (gSkipActorSpawns == 0)) {
-        for (slot = 0; slot < 4; slot++) {
-            if (((void **)&sBonusObjectTable)[slot] != NULL && M2C_FIELD(((void **)&sBonusObjectTable)[slot], u16 *, 0x78) == 2 && func_800819EC(slot, 0x15) != 0
-                && (u32)(M2C_FIELD(((void **)&sBonusObjectTable)[slot], u16 *, 0x7A) - 2) >= 2U) {
-                requestSaveMenu(slot & 0xFF);
+void func_80016EE0(void) {
+    u32 i;
+    if ((D_800CEEB0 == 0) && ((func_80006694() == 1) || (func_80006694() == 9)) && (gBonusSequenceReady != 0) && (D_800CA338 == 0)) {
+        for (i = 0; i < 4; i++) {
+            if (((void **)&sBonusObjectTable)[i] != NULL && M2C_FIELD(((void **)&sBonusObjectTable)[i], u16 *, 0x78) == 2 && func_800819EC(i, 0x15) != 0
+                && (u32)(M2C_FIELD(((void **)&sBonusObjectTable)[i], u16 *, 0x7A) - 2) >= 2U) {
+                func_80076168(i & 0xFF);
                 return;
             }
         }

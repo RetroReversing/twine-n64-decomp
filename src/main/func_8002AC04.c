@@ -16,23 +16,23 @@ typedef s32 M2C_UNK32;
 
 s32 updateScrollWindow();
 
-/* Sets the menu's active flag; if active, updates the scroll window, otherwise redraws every item via the draw callback, flagging the selected one. */ void func_8002AC04(void *menu, u8 active) {
-    s32 itemOffset;
-    s32 itemsBase;
-    u8 i;
-    u32 activeFlag;
+void func_8002AC04(void *arg0, u8 arg1) {
+    s32 temp_index;
+    s32 temp_base;
+    u8 var_s1;
+    u32 temp_a1;
 
-    if ((menu != NULL) && (M2C_FIELD(menu, s32 (**)(s32, s32, s32), 4) != NULL)) {
-        M2C_FIELD(menu, s8 *, 0x1F) = active;
-        activeFlag = active;
-        if (activeFlag != 0) {
-            updateScrollWindow(menu, activeFlag);
+    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 (**)(s32, s32, s32), 4) != NULL)) {
+        M2C_FIELD(arg0, s8 *, 0x1F) = arg1;
+        temp_a1 = arg1;
+        if (temp_a1 != 0) {
+            updateScrollWindow(arg0, temp_a1);
             return;
         }
-        for (i = 0; i < (u8) M2C_FIELD(menu, u8 *, 0x19); i++) {
-            itemOffset = i * 0x3;
-            itemsBase = M2C_FIELD(menu, s32 *, 0);
-            M2C_FIELD(menu, s32 (**)(s32, s32, s32), 4)(itemsBase + itemOffset * 4, 0, M2C_FIELD(menu, u8 *, 0x18) == i);
+        for (var_s1 = 0; var_s1 < (u8) M2C_FIELD(arg0, u8 *, 0x19); var_s1++) {
+            temp_index = var_s1 * 0x3;
+            temp_base = M2C_FIELD(arg0, s32 *, 0);
+            M2C_FIELD(arg0, s32 (**)(s32, s32, s32), 4)(temp_base + temp_index * 4, 0, M2C_FIELD(arg0, u8 *, 0x18) == var_s1);
         }
     }
 }

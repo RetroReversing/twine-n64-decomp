@@ -19,26 +19,26 @@ extern u8 sDataBankInitialised;
 extern u8 sDataBankFlags[];
 extern char sDataBankSlots[];
 
-/* Finds the active data bank slot (of 2) holding bankId and processes it; returns 1 if found, else 0. */ s32 func_800883CC(s32 bankId) {
-    s32 byteOffset;
-    u32 slotIndex;
+s32 func_800883CC(s32 arg0) {
+    s32 var_v1;
+    u32 var_a0;
 
-    if (bankId != -1) {
-        slotIndex = 0;
+    if (arg0 != -1) {
+        var_a0 = 0;
         if (sDataBankInitialised != 0) {
-            byteOffset = 0;
+            var_v1 = 0;
 loop_3:
-            if ((*(sDataBankFlags + byteOffset) == 0) || (*(s32 *)(sDataBankSlots + byteOffset) != bankId)) {
-                slotIndex += 1;
-                byteOffset += 0x1228;
-                if (slotIndex >= 2U) {
-                    slotIndex = -1U;
+            if ((*(sDataBankFlags + var_v1) == 0) || (*(s32 *)(sDataBankSlots + var_v1) != arg0)) {
+                var_a0 += 1;
+                var_v1 += 0x1228;
+                if (var_a0 >= 2U) {
+                    var_a0 = -1U;
                 } else {
                     goto loop_3;
                 }
             }
-            if (slotIndex != -1U) {
-                processDataBankSlot(slotIndex, bankId);
+            if (var_a0 != -1U) {
+                processDataBankSlot(var_a0, arg0);
                 return 1;
             }
             /* Duplicate return node #10. Try simplifying control flow for better match */
@@ -47,3 +47,4 @@ loop_3:
     }
     return 0;
 }
+

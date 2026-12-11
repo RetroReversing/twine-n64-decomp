@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK initObjectMotionRecord(void *, s32);                 /* extern */
 void *heapAllocTagged(M2C_UNK, M2C_UNK);              /* extern */
 
-/* Allocates and initializes an object; with hasExtension set, uses the larger 0xC8 block with an embedded sub-record at 0x60. */ void *func_8003C860(s32 initArg, s32 hasExtension) {
+void *func_8003C860(s32 arg0, s32 arg1) {
     void *temp_v0;
     
 
-    if (((u32)hasExtension << 0x18) != 0) {
+    if (((u32)arg1 << 0x18) != 0) {
         temp_v0 = heapAllocTagged(0xC8, 0);
-        initObjectMotionRecord(temp_v0, initArg);
+        initObjectMotionRecord(temp_v0, arg0);
         M2C_FIELD(temp_v0, void * volatile *, 0x20) = (void *) (temp_v0 + 0x60);
         M2C_FIELD(temp_v0, s32 *, 0xB0) = 0;
         M2C_FIELD(M2C_FIELD(temp_v0, void * volatile *, 0x20), s32 *, 0x58) = 0;
@@ -31,7 +31,7 @@ void *heapAllocTagged(M2C_UNK, M2C_UNK);              /* extern */
         return temp_v0;
     } else {
         temp_v0 = heapAllocTagged(0x60, 0);
-        initObjectMotionRecord(temp_v0, initArg);
+        initObjectMotionRecord(temp_v0, arg0);
         return temp_v0;
     }
 }

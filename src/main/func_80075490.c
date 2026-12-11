@@ -3,7 +3,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 void dmaRomToRamUnaligned(u8 *, s32, u32);
-u16 getDataEntryTableId(void);
+u16 func_800870F4(void);
 extern char D_148B400[];
 extern s32 gCurrentTextId;
 extern char sTextBankTables[];
@@ -19,7 +19,7 @@ extern char sTextBankTables[];
 
     s32 id = textId;
     gCurrentTextId = id;
-    temp_v1 = getDataEntryTableId() & 0xFFFF;
+    temp_v1 = func_800870F4() & 0xFFFF;
     if (temp_v1 == 2) goto one;
     if (temp_v1 == 5) goto two;
     bankIndex = 0;

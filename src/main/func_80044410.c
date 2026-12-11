@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_0f247463278d4497baa4.h"
 #line 1 "func.c"
 s32 freeHeapBlock(s32, s32);
-extern s32 gAssetSlotHeader;
-extern s32 gAssetSlotEntries;
-extern s32 gAssetSlotEntryCount;
+extern s32 D_800C0784;
+extern s32 D_800C0788;
+extern s32 D_800C078C;
 extern u32 D_80100914;
 extern u8 D_80109A35;
 typedef struct 
@@ -13,88 +13,88 @@ typedef struct
   u8 timer;
   u8 tail[5];
 } TimerObject;
-/* Ticks down timers of pooled objects; frees an object's heap block when its timer hits zero, optionally clamping long timers. */ void func_80044410(s8 clampLongTimers)
+void func_80044410(s8 arg0)
 {
   volatile s32 padding[3];
-  s32 poolOffset;
+  s32 var_s2;
   u32 temp_v0_2;
-  u32 index;
+  u32 var_s1;
   u32 var_s3;
   u8 temp_v0;
   u8 temp_v1;
-  TimerObject *obj;
+  TimerObject *var_s0;
   u32 count;
   TimerObject *objects;
   s32 innerOffset;
   if (D_80109A35 != 0)
   {
-    u32 poolIndex;
-    poolIndex = 0;
+    u32 __block_var_s3;
+    __block_var_s3 = 0;
     if (D_80100914 != 0)
     {
-      s32 clampMode = clampLongTimers;
+      s32 mode = arg0;
       do
       {
         {
-          poolOffset = poolIndex << 4;
-          if ((*((s32 *) (((s8 *) (&gAssetSlotHeader)) + poolOffset))) != 0)
+          var_s2 = __block_var_s3 << 4;
+          if ((*((s32 *) (((s8 *) (&D_800C0784)) + var_s2))) != 0)
           {
-            count = *((volatile u32 *) (poolOffset + ((u32) (&gAssetSlotEntryCount))));
-            objects = *((TimerObject * volatile *) (poolOffset + ((u32) (&gAssetSlotEntries))));
+            count = *((volatile u32 *) (var_s2 + ((u32) (&D_800C078C))));
+            objects = *((TimerObject * volatile *) (var_s2 + ((u32) (&D_800C0788))));
             do
             {
-              index = 0;
+              var_s1 = 0;
             }
             while (0);
             if (count != 0)
             {
-              innerOffset = poolOffset;
-              obj = objects;
+              innerOffset = var_s2;
+              var_s0 = objects;
               do
               {
                 {
-                  temp_v1 = *((volatile u8 *) (&obj->timer));
+                  temp_v1 = *((volatile u8 *) (&var_s0->timer));
                   if (!(temp_v1 & 0x80))
                   {
                     temp_v0 = temp_v1 - 1;
                     if (temp_v1 != 0)
                     {
-                      if (poolIndex)
+                      if (__block_var_s3)
                       {
-                        *((volatile u8 *) (&obj->timer)) = temp_v0;
+                        *((volatile u8 *) (&var_s0->timer)) = temp_v0;
                         temp_v0_2 = temp_v0;
                       }
                       else
                       {
-                        *((volatile u8 *) (&obj->timer)) = temp_v0;
+                        *((volatile u8 *) (&var_s0->timer)) = temp_v0;
                         temp_v0_2 = temp_v0;
                       }
                       if (temp_v0_2 == 0)
                       {
-                        freeHeapBlock(obj->handle, 0x2E);
-                        obj->handle = 0;
+                        freeHeapBlock(var_s0->handle, 0x2E);
+                        var_s0->handle = 0;
                       }
                       else
-                        if (clampMode != 0)
+                        if (mode != 0)
                       {
                         if (temp_v0_2 >= 5U)
                         {
-                          *((volatile u8 *) (&obj->timer)) = 0U;
+                          *((volatile u8 *) (&var_s0->timer)) = 0U;
                         }
                       }
                     }
                   }
-                  index += 1;
-                  obj++;
+                  var_s1 += 1;
+                  var_s0++;
                 }
               }
-              while (index < (*((volatile u32 *) (innerOffset + ((u32) (&gAssetSlotEntryCount))))));
+              while (var_s1 < (*((volatile u32 *) (innerOffset + ((u32) (&D_800C078C))))));
             }
           }
-          poolIndex += 1;
+          __block_var_s3 += 1;
         }
       }
-      while (poolIndex < ((u32) D_80100914));
+      while (__block_var_s3 < ((u32) D_80100914));
     }
   }
 }

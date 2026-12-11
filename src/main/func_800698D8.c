@@ -53,7 +53,7 @@ void setActorGlowColor(Outer6D *obj) ;
  
 
 
-f32 normalizeVec3(f32 *v) ;
+f32 func_8009532C(f32 *v) ;
                  
                  
                  
@@ -72,7 +72,7 @@ typedef struct { u8 value; u8 pad[39]; } AudioByte8EF;
 extern AudioWord8EF D_80107EDC[];
 extern AudioWord8EF D_80107EE0[];
 extern AudioByte8EF D_80107EE8[];
-u32 getSequencePlayerFlagBit(s32 channel) ;
+u32 func_8008EF18(s32 channel) ;
                                
                    
                                        
@@ -82,3 +82,4 @@ u32 getSequencePlayerFlagBit(s32 channel) ;
      
                   
  
+

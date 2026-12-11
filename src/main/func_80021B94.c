@@ -22,12 +22,13 @@ extern u8 sPickupSlotTable[];
 extern u8 gPickupSavedByte;
 extern char gPickupSearchBox[];
 
-/* Resets the object pool, applies the saved pickup slot's state, clears the saved slot, then frees track/cursor markers and the cache block. */ void func_80021B94(void) {
-    u8 *savedSlotPtr;
+void func_80021B94(void) {
+    u8 *__base_D_801002AD;
     resetObjectPool(gPickupSearchBox);
-    savedSlotPtr = &gPickupSavedByte;
-    setBonusSlotState((*savedSlotPtr), *(sPickupSlotTable + ((*savedSlotPtr) * 0x18)));
-    (*savedSlotPtr) = 0;
+    __base_D_801002AD = &gPickupSavedByte;
+    setBonusSlotState((*__base_D_801002AD), *(sPickupSlotTable + ((*__base_D_801002AD) * 0x18)));
+    (*__base_D_801002AD) = 0;
     freeMenuMarkers();
     releaseTextPopupNode();
 }
+

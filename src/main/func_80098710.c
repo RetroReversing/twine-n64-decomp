@@ -15,31 +15,31 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 gVoiceSerialCounter;
-extern s32 *gVoicePool;
+extern s32 *D_800FD974;
 extern char D_800FD978[];
 extern s32 gVoiceListHead;
 extern s32 *gVoiceListTail;
 
-/* Resets the voice list and links the 32 16-byte voice pool nodes into a chain. */ void func_80098710(void) {
-    s32 *nextNode;
-    s32 *prevNode;
-    s32 byteIndex;
+void func_80098710(void) {
+    s32 *var_a1;
+    s32 *var_v1;
+    s32 var_a0;
 
-    prevNode = NULL;
+    var_v1 = NULL;
     gVoiceSerialCounter = 0;
     gVoiceListHead = 0;
-    gVoiceListTail = &gVoicePool;
-    nextNode = &gVoicePool;
-    byteIndex = 0;
+    gVoiceListTail = &D_800FD974;
+    var_a1 = &D_800FD974;
+    var_a0 = 0;
     do {
-        *(s32 *)(D_800FD978 + byteIndex) = prevNode;
-        if (prevNode != NULL) {
-            *prevNode = nextNode;
+        *(s32 *)(D_800FD978 + var_a0) = var_v1;
+        if (var_v1 != NULL) {
+            *var_v1 = var_a1;
         }
-        prevNode = nextNode;
-        byteIndex += 0x10;
-        nextNode = (s8 *) prevNode + 0x10;
-    } while (byteIndex < 0x200);
-    *prevNode = NULL;
+        var_v1 = var_a1;
+        var_a0 += 0x10;
+        var_a1 = (s8 *) var_v1 + 0x10;
+    } while (var_a0 < 0x200);
+    *var_v1 = NULL;
 }
 

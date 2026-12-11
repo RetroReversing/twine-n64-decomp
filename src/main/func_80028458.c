@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initMenuSlot(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK initBonusObjectIfActive();                            /* extern */
-M2C_UNK replaceMenuMarker(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK selectMenuItem(u16);                         /* extern */
+M2C_UNK func_800269B4(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK func_80027D60(u16);                         /* extern */
 extern s8 D_800BD690;
 extern M2C_UNK D_800BDB1C;
 extern M2C_UNK D_800BDBF8;
@@ -37,10 +37,11 @@ extern void *D_80109BB0;
     } else {
         M2C_FIELD(D_80109BB0, M2C_UNK **, 0xC) = &D_800BDBF8;
     }
-    replaceMenuMarker(D_80109BB0 + 0x1C, 3, 0x2A);
+    func_800269B4(D_80109BB0 + 0x1C, 3, 0x2A);
     initMenuSlot(0, 1);
     initMenuSlot(1, 1);
     initMenuSlot(2, 1);
     initMenuSlot(3, 1);
-    selectMenuItem(M2C_FIELD(D_80102F2C, u16 *, 0x7A));
+    func_80027D60(M2C_FIELD(D_80102F2C, u16 *, 0x7A));
 }
+

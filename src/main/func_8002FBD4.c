@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Stores the new state into the state machine at offset 0x7A, if the machine exists. */ void func_8002FBD4(void *machine, s16 state) {
-    if (machine != NULL) {
-        M2C_FIELD(machine, s16 *, 0x7A) = state;
+void func_8002FBD4(void *arg0, s16 arg1) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s16 *, 0x7A) = arg1;
     }
 }
+

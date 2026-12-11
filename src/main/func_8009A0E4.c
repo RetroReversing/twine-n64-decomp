@@ -2,8 +2,8 @@
 #line 1 "func.c"
 s32 setClipSlotValue();
 s32 audioUpdateClipSelection();
-extern char gVoiceSlotTable[];
-extern u8 gVoiceIdTable[];
+extern char D_801007D9[];
+extern u8 D_80100C7C[];
 /* Adds the event's signed delta to the voice level (clamped 0..127), then refreshes the clip selection. */ s32 func_8009A0E4(void *voice, u32 *event)
 {
   volatile s32 stack_pad[4];
@@ -70,11 +70,11 @@ extern u8 gVoiceIdTable[];
         u8 clip = clipId;
         if (temp_v0_2 == 0xFF)
         {
-          lookedUp = clip; temp_v0 = gVoiceIdTable[clip];
+          lookedUp = clip; temp_v0 = D_80100C7C[clip];
         }
         else
         {
-          base = gVoiceSlotTable; lookedUp = (u8) *(((temp_v0_2 * 0x10) + base) + temp_a1); temp_v0 = clip;
+          base = D_801007D9; lookedUp = (u8) *(((temp_v0_2 * 0x10) + base) + temp_a1); temp_v0 = clip;
         }
       }
       if (lookedUp == temp_v0)

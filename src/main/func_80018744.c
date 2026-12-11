@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 vec3Add();
 s32 spawnActorEffect();
 s32 buildRotationMatrixS16();
-s32 multiplyMat3ByVec3();
+s32 func_800839F0();
 extern char gEffectLocalOffset[];
 extern char D_800C795C[];
 
@@ -34,7 +34,7 @@ extern char D_800C795C[];
     __repair_frame.f52 = (s16) (s32) M2C_FIELD(actor, f32 *, 0x40);
     __repair_frame.f54 = (s16) (s32) M2C_FIELD(actor, f32 *, 0x44);
     buildRotationMatrixS16(&__repair_frame, rotMatrix);
-    multiplyMat3ByVec3(rotMatrix, gEffectLocalOffset, worldPos);
+    func_800839F0(rotMatrix, gEffectLocalOffset, worldPos);
     vec3Add(actor + 0x24, worldPos, worldPos);
     spawnActorEffect(-1, actor, D_800C795C, worldPos, actor + 0x3C, 0, 0x3E000);
 }

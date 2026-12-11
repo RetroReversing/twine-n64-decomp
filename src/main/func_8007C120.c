@@ -14,15 +14,15 @@ typedef struct
 } Ent7C120;
 extern f32 gSightRangeTable[];
 extern s16 gSightRangeIndex;
-s8 isTargetWithinReach(Ent7C120 *, s32, f32);
-/* Computes the sight range from the global table and the actor's state/flags (reduced when not in states 9-11), then calls the sight check with it. */ s8 func_8007C120(Ent7C120 *entity, s32 target, f32 rangeMod)
+s8 func_8007C094(Ent7C120 *, s32, f32);
+s8 func_8007C120(Ent7C120 *arg0, s32 arg1, f32 arg2)
 {
-  Obj7C120 *obj = entity->obj;
+  Obj7C120 *obj = arg0->obj;
   f32 scale;
   if (((obj->state == 9) || (obj->state == 10)) || (obj->state == 11))
   {
     scale = gSightRangeTable[gSightRangeIndex];
-    scale *= rangeMod;
+    scale *= arg2;
   }
   else
   {
@@ -45,15 +45,15 @@ s8 isTargetWithinReach(Ent7C120 *, s32, f32);
     }
     scale = gSightRangeTable[idx];
     scale *= f;
-    scale *= rangeMod;
+    scale *= arg2;
   }
   if (scale)
   {
-    return isTargetWithinReach(entity, target, scale);
+    return func_8007C094(arg0, arg1, scale);
   }
   else
   {
-    return isTargetWithinReach(entity, target, scale);
+    return func_8007C094(arg0, arg1, scale);
   }
 }
 

@@ -3,7 +3,7 @@
 extern s32 formatTextEntry(s32, const char *, s32);
 extern s32 resetObjectPool(s32 *);
 extern s32 setMenuActiveState(s32 *, s32);
-extern s32 drawMenuList(s32 *);
+extern s32 func_8002ACB4(s32 *);
 extern s32 lookupDataEntry(s32);
 extern s32 refreshSaveSlotMenu(u8);
 extern s32 selectItemAndUpdateAmount(s32 *, u8);
@@ -12,7 +12,7 @@ extern u8 gPickupSavedByte;
 extern s32 gPickupSearchBox;
 extern void *gSaveMenuState;
 extern u8 sPickupSlotTable[];
-extern const char sStringFormat[];
+extern const char D_800D2AA0[];
 
 /* Refreshes the pickup search menu: writes the selected slot's name text and reselects the saved item. */ void func_80022044(void) {
     updateActiveMenuState();
@@ -25,11 +25,12 @@ extern const char sStringFormat[];
         if (slot >= 8U) {
             slot = 7;
         }
-        formatTextEntry(textDest, sStringFormat, lookupDataEntry((u16)(slot + 0x96)));
+        formatTextEntry(textDest, D_800D2AA0, lookupDataEntry((u16)(slot + 0x96)));
         resetObjectPool(&gPickupSearchBox);
         refreshSaveSlotMenu(slot);
         setMenuActiveState(&gPickupSearchBox, 1);
         selectItemAndUpdateAmount(&gPickupSearchBox, *savedIndexPtr);
-        drawMenuList(&gPickupSearchBox);
+        func_8002ACB4(&gPickupSearchBox);
     }
 }
+

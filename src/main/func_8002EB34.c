@@ -17,23 +17,24 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeMenuItemRecords(s32);                         /* extern */
 M2C_UNK freeMenuItemSlots(s32);                         /* extern */
 
-/* Frees the menu data attached to the object (slots for kinds 0x37/0x38, records for 0x39), then sets bit 0 of its flags at 0x60. */ void func_8002EB34(void *object) {
-    u16 kind;
+void func_8002EB34(void *arg0) {
+    u16 temp_v1;
 
-    if (object != NULL) {
-        kind = M2C_FIELD(object, u16 *, 0x78);
-        switch (kind) {
+    if (arg0 != NULL) {
+        temp_v1 = M2C_FIELD(arg0, u16 *, 0x78);
+        switch (temp_v1) {
                           /* irregular */
         case 0x38:
-            freeMenuItemSlots(M2C_FIELD(object, s32 *, 0x6C));
+            freeMenuItemSlots(M2C_FIELD(arg0, s32 *, 0x6C));
             break;
         case 0x37:
-            freeMenuItemSlots(M2C_FIELD(object, s32 *, 0x6C));
+            freeMenuItemSlots(M2C_FIELD(arg0, s32 *, 0x6C));
             break;
         case 0x39:
-            freeMenuItemRecords(M2C_FIELD(object, s32 *, 0x6C));
+            freeMenuItemRecords(M2C_FIELD(arg0, s32 *, 0x6C));
             break;
         }
-        M2C_FIELD(object, s32 *, 0x60) = (s32) (M2C_FIELD(object, s32 *, 0x60) | 1);
+        M2C_FIELD(arg0, s32 *, 0x60) = (s32) (M2C_FIELD(arg0, s32 *, 0x60) | 1);
     }
 }
+

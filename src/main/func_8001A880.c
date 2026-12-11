@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK formatTextEntry(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK updateActiveMenuState();                            /* extern */
-s32 formatTimeToScratchBuffer(u32 *);                           /* extern */
+s32 func_8002B248(u32 *);                           /* extern */
 s32 timerGetTotalSeconds(u32 *);                           /* extern */
 s32 lookupDataEntry(M2C_UNK);                         /* extern */
 extern u32 gMenuTimerSetting;
@@ -61,8 +61,9 @@ extern void *gSaveMenuState;
             entryId = lookupDataEntry(0x5F);
         
         formatTextEntry(M2C_FIELD(gSaveMenuState, s32 *, 0x18) + 0x28, sFmtEntryName, entryId);} else {
-            entryId = formatTimeToScratchBuffer(&gMenuTimerSetting);
+            entryId = func_8002B248(&gMenuTimerSetting);
         
         formatTextEntry(M2C_FIELD(gSaveMenuState, s32 *, 0x18) + 0x28, sFmtEntryName, entryId);}
     }
 }
+

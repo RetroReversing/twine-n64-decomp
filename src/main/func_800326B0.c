@@ -16,6 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gTextureEntryCount;
 
-/* Sets the texture entry count to zero. */ void func_800326B0(void) {
+void func_800326B0(void) {
     gTextureEntryCount = 0;
 }
+
