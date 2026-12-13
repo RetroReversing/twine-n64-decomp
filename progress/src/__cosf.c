@@ -3399,7 +3399,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_800D6E00;
+extern float	gSinCosFallbackValue;
 
 
 
@@ -3499,7 +3499,7 @@ int	expBits;
 
 
 
-		return ( D_800D6E00 );
+		return ( gSinCosFallbackValue );
 	}
 
 	 

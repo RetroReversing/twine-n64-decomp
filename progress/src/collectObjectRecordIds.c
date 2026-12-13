@@ -7,8 +7,8 @@ extern struct CommandRef {
 extern struct CommandDef {
     s16 id;
     char padding[230];
-} D_800C4708[];
-extern s16 D_800E0740;
+} gAssetRecordId[];
+extern s16 gSceneMainObjectId;
 extern s16 sObjectIdList[];
 
 /* Walks the object record command stream and collects the object ids it references into sObjectIdList, -1 terminated. */
@@ -19,7 +19,7 @@ void collectObjectRecordIds(void) {
     s32 running = 1;
 
     out = sObjectIdList;
-    D_800E0740 = -1;
+    gSceneMainObjectId = -1;
     cmdCursor = *gCutscene;
 
     do {
@@ -34,7 +34,7 @@ void collectObjectRecordIds(void) {
         case 36: break;
         case 0:
             objId = **(u16 **)cmdCursor;
-            D_800E0740 = objId;
+            gSceneMainObjectId = objId;
         case 9: case 10: case 14: case 22: case 23: case 28:
             skipWords = 1; break;
         case 26: skipWords = 2; break;
@@ -44,7 +44,7 @@ void collectObjectRecordIds(void) {
         case 17: skipWords = 6; break;
         case 33:
             if ((cmdArgs & 255) == 0x69) {
-                objId = D_800C4708[remapIndex((cmdArgs >> 8) & 255)].id;
+                objId = gAssetRecordId[remapIndex((cmdArgs >> 8) & 255)].id;
             }
             break;
         case 18: case 19:

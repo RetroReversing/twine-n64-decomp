@@ -1,10 +1,10 @@
-extern u8 sDataBankInitialised, sDataBankFlags[];
+extern u8 sDataBankInitialised, sDataBankSlotState[];
 extern char sDataBankSlots[];
 static __inline__ s32 lookup_8845C(s32 key) {
     u32 i = 0;
     s32 offset = 0;
     do {
-        if (sDataBankFlags[offset] && *(s32 *)(sDataBankSlots + offset) == key) return i;
+        if (sDataBankSlotState[offset] && *(s32 *)(sDataBankSlots + offset) == key) return i;
         offset += 0x1228;
     } while (++i < 2);
     return -1;
@@ -13,7 +13,7 @@ s32 isSlotActiveById(s32 key) {
     s32 found;
     if (sDataBankInitialised) {
         found = lookup_8845C(key);
-        if (found != -1) return sDataBankFlags[found * 0x1228] != 0;
+        if (found != -1) return sDataBankSlotState[found * 0x1228] != 0;
     }
     return 0;
 }
@@ -21,10 +21,10 @@ s32 isSlotActiveById(s32 key) {
 extern void formatTextEntry(void *, s32, ...);
 extern void updateActiveMenuState(void);
 extern char *lookupDataEntry(s32);
-extern s16 D_80109B9C;
+extern s16 gDisplayModeSetting;
 extern void *gSaveMenuState;
-extern u8 D_8010A4FF;
-extern char sStringFormat[];
+extern u8 gOptionFlagB;
+extern char sFormatPlainString[];
 void updateSaveMenuText(void) {
     s32 id;
     u8 flag;
@@ -32,13 +32,13 @@ void updateSaveMenuText(void) {
     char *buffer;
     updateActiveMenuState();
     if (*((u8 *)gSaveMenuState + 0x2D)) {
-        flag = D_8010A4FF;
-        D_80109B9C = !flag;
+        flag = gOptionFlagB;
+        gDisplayModeSetting = !flag;
         id = 0x1B3;
         if (flag) id = 0x1D;
         text = lookupDataEntry(id);
         buffer = *(char **)((u8 *)gSaveMenuState + 0x18);
-        formatTextEntry(buffer + 0x28, (s32)sStringFormat, text);
+        formatTextEntry(buffer + 0x28, (s32)sFormatPlainString, text);
     }
 }
 

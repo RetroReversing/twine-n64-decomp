@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomIntBelow(M2C_UNK);                         /* extern */
-extern u16 gEntryTableValue;
+extern u16 gDistanceSoundRequestId;
 
 /* Picks a random one of 13 twelve-byte table entries and returns its halfword at offset 2. */ s32 getRandomTableEntryValue( arg0) {
-    return *(u16 *)((u8 *)&gEntryTableValue + randomIntBelow(0xD) * 0xC);
+    return *(u16 *)((u8 *)&gDistanceSoundRequestId + randomIntBelow(0xD) * 0xC);
 }

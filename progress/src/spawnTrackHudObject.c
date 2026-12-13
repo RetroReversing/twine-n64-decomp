@@ -1,13 +1,13 @@
 extern u16 D_800BFC92;
-extern s16 D_800BFCBC;
-extern s16 D_800BFCE0;
-extern s16 D_800BFD04;
+extern s16 gTrackTitleTextTrackId;
+extern s16 gTrackSubtitleTextTrackId;
+extern s16 gTrackValueTextTrackId;
 extern char D_800BFD08[];
-extern s16 D_800BFD70;
+extern s16 gMenuTextRecordTrackId;
 extern s32 D_800BFD74;
-extern s16 D_800BFD94;
-extern s16 D_800BFDB8;
-extern s16 D_800BFDDC;
+extern s16 gCounterTextTrackId;
+extern s16 gHudLastSpawnedTrackId;
+extern s16 gLapTextTrackId;
 extern char D_800E1584[];
 extern char sMenuAnimSlots[];
 extern u8 gPendingMenuCommand;
@@ -69,12 +69,12 @@ void *spawnTrackHudObject(s32 trackIndex) {
     (((TrackHudState *)objState)->subtitleNode) = NULL;
     (((TrackHudState *)objState)->lapNode) = NULL;
     {
-        s16 *argsIndex = &D_800BFDDC;
+        s16 *argsIndex = &gLapTextTrackId;
         *argsIndex = trackIndex;
         (((TrackHudState *)objState)->lapNode) = spawnTextNode((char *)argsIndex - 0x20);
     }
     descriptorDst = (char *)&D_800BFD74;
-    D_800BFD70 = trackIndex;
+    gMenuTextRecordTrackId = trackIndex;
     descriptorTable = D_800BFD08;
     descriptorSrc = (void *) ((((D_800BFC92 & 1) * 0x24)) + (s32) descriptorTable);
     {
@@ -82,9 +82,9 @@ void *spawnTrackHudObject(s32 trackIndex) {
         *(MenuDescriptor *)descriptorDst = *(MenuDescriptor *)descriptorSrc;
     }
     {
-        s16 *descriptorMode = &D_800BFD94;
+        s16 *descriptorMode = &gCounterTextTrackId;
         *descriptorMode = trackIndex;
-        D_800BFDB8 = trackIndex;
+        gHudLastSpawnedTrackId = trackIndex;
         D_800BFC92 += 1;
         descriptorArg = (char *)descriptorMode - 0x20;
         if (gPendingMenuCommand != 0) {
@@ -93,7 +93,7 @@ void *spawnTrackHudObject(s32 trackIndex) {
     }
     (((TrackHudState *)objState)->counterNode) = spawnTextNode(descriptorArg);
     {
-        s16 *argsIndex = &D_800BFD04;
+        s16 *argsIndex = &gTrackValueTextTrackId;
         *argsIndex = trackIndex;
         textNode = spawnTextNode((char *)argsIndex - 0x20);
     }
@@ -134,7 +134,7 @@ void *spawnTrackHudObject(s32 trackIndex) {
             fillRandomCodeString((i * 0xC) + sMenuAnimSlots, 0xB, (s32) slotPtr);
         }
     }
-    argsBase = &D_800BFCBC;
+    argsBase = &gTrackTitleTextTrackId;
     (*argsBase) = (s32)trackIndex;
     (((TrackHudState *)objState)->titleNode) = spawnTextNode((char *)argsBase - 0x20);
     markerObj = spawnEffectObject(0, 0, 0);
@@ -155,7 +155,7 @@ void *spawnTrackHudObject(s32 trackIndex) {
         setObjectLayerFlag((((TrackHudState *)objState)->markerObj), trackIdx);
         objectListInsert((((TrackHudState *)objState)->markerObj), (*(s32 *)((char *)(*(s32 *)(gTrackMarkerParents + (trackIdx * 4))) + 0xF4)));
         {
-            s16 *argsIndex = &D_800BFCE0;
+            s16 *argsIndex = &gTrackSubtitleTextTrackId;
             *argsIndex = trackIndex;
             (((TrackHudState *)objState)->subtitleNode) = spawnTextNode((char *)argsIndex - 0x20);
         }

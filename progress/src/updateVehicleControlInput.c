@@ -34,11 +34,11 @@ typedef struct
   u8 pad[0xE6];
 } EnemyDefRow;
 extern EnemyDefRow sEnemyDefTable[];
-extern char D_800C46A0[];
-extern char D_800C46FC[];
-extern char D_800C4738[];
+extern char gEnemyDefHasLink[];
+extern char gActorKindFlagTable[];
+extern char gVehicleControlRecordBase[];
 extern u8 gWheelsGrounded;
-extern f32 D_800E1A1C;
+extern f32 gVehicleSteerAccumulator;
 extern s32 D_801002C0;
 extern s32 D_80102ED8;
 extern char D_80109688[];
@@ -248,7 +248,7 @@ typedef struct
     {
       temp_a2 = *((void **) (((char *) actor) + 0x68));
       temp_v0_2 = *((s8 *) (((char *) temp_a2) + 0xE));
-      temp_v1_4 = *((s8 *) (D_800C46A0 + (temp_v0_2 * 0xE8)));
+      temp_v1_4 = *((s8 *) (gEnemyDefHasLink + (temp_v0_2 * 0xE8)));
       if (temp_v1_4)
       {
         *((s8 *) (((char *) temp_a2) + 0xE)) += temp_v1_4;
@@ -267,14 +267,14 @@ typedef struct
         setEffectPairAnimFrames(actor);
         temp_v1_6 = *((void **) (((char *) actor) + 0x68));
         *((u8 *) (((char *) temp_v1_6) + 0xF)) = (u8) (*((s8 *) (((char *) temp_v1_6) + 0xE)));
-        temp_a1_3 = *((u16 *) (D_800C4738 + ((*((s8 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0xE))) * 0xE8)));
+        temp_a1_3 = *((u16 *) (gVehicleControlRecordBase + ((*((s8 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0xE))) * 0xE8)));
         if (temp_a1_3 != 0)
         {
           func_80002D30(*((void **) (((char *) player) + 0xA8)), temp_a1_3);
           *((s16 *) (((char *) (*((void **) (((char *) player) + 0xA8)))) + 0x7A)) = 6;
         }
         updateActorSpeedScale(actor);
-        if ((*((s32 *) (D_800C46FC + ((*((s8 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0xE))) * 0xE8)))) & 4)
+        if ((*((s32 *) (gActorKindFlagTable + ((*((s8 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0xE))) * 0xE8)))) & 4)
         {
           func_8000A894(0x1DF);
         }
@@ -631,7 +631,7 @@ typedef struct
       temp_fs1_2 *= 0.4f;
       var_fs0_3 *= 0.7f;
     }
-    D_800E1A1C -= temp_fs1_2 * 1024.0f;
+    gVehicleSteerAccumulator -= temp_fs1_2 * 1024.0f;
     ((Field_f32 *) (((char *) player) + 0x34))->v += var_fs0_3;
   }
   else
@@ -766,7 +766,7 @@ typedef struct
     {
       ((Field_f32 *) (((char *) player) + 0x34))->v = 0.3f;
     }
-    D_800E1A1C = 0.0f;
+    gVehicleSteerAccumulator = 0.0f;
     break;
   }
   updateAimReticle(actor);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK listInsertAfter(M2C_UNK *, void *);           /* extern */
 extern s32 gNodeObjectCount;
-extern M2C_UNK D_8010D268;
+extern M2C_UNK gFreeEntryListHead;
 
 typedef struct { void * field_0; void * field_4; } __repair_record_arg0;
 /* Unlinks a menu item record from its list, decrements the node count and returns it to the pool. */ void freeMenuItemRecord(void * record, void * arg1) {
@@ -33,6 +33,6 @@ typedef struct { void * field_0; void * field_4; } __repair_record_arg0;
         if (next != NULL) {
             *next = prev;
         }
-        listInsertAfter(&D_8010D268, record);
+        listInsertAfter(&gFreeEntryListHead, record);
     }
 }

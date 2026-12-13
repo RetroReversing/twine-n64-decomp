@@ -16,7 +16,7 @@ M2C_UNK formatTextEntry(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK updateActiveMenuState();                            /* extern */
 s32 lookupDataEntry(M2C_UNK);                         /* extern */
 extern void *gSaveMenuState;
-extern u8 D_8010D2B1;
+extern u8 gSaveSlotOptionFlag;
 
 /* Updates the active menu and, if it shows text, formats the on/off status string (entry 0x11 or 0x12) into its buffer. */ void updateMenuStatusText(void) {
     M2C_UNK textId;
@@ -24,7 +24,7 @@ extern u8 D_8010D2B1;
     updateActiveMenuState();
     if (M2C_FIELD(gSaveMenuState, u8 *, 0x2D) != 0) {
         textId = 0x12;
-        if (D_8010D2B1 == 0) {
+        if (gSaveSlotOptionFlag == 0) {
             textId = 0x11;
         }
         formatTextEntry(M2C_FIELD(gSaveMenuState, s32 *, 0x18) + 0x28, "%s", lookupDataEntry(textId));

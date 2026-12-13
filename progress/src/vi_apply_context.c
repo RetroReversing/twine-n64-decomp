@@ -7,7 +7,7 @@ typedef struct Mode {
     struct { u32 origin, yscale, vvideo, vburst, vintr; } f[2];
 } Mode;
 extern ViContext *gViCurrentContext, *gViPendingContext;
-extern s32 D_800CFEBC;
+extern s32 gViVerticalAdjust;
 extern volatile u32 D_A4400000;
 extern s32 osVirtualToPhysical(s32);
 
@@ -48,7 +48,7 @@ void vi_apply_context(void) {
         ctx->yscale = scaled | (mode->f[field].yscale & ~0xFFFu);
     } else ctx->yscale = mode->f[field].yscale;
     hvideo = mode->hvideo;
-    vvideo = mode->f[field].vvideo - (D_800CFEBC << 16) + D_800CFEBC;
+    vvideo = mode->f[field].vvideo - (gViVerticalAdjust << 16) + gViVerticalAdjust;
     hvideo &= -((ctx->flags & 0x20) == 0);
     if (ctx->flags & 0x40) { ctx->yscale = 0; origin = osVirtualToPhysical(ctx->buffer); }
     if (ctx->flags & 0x80) {

@@ -16,11 +16,11 @@ M2C_UNK flushWorkerCallback();                            /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, s8 *, M2C_UNK);       /* extern */
 M2C_UNK osYieldThread();                            /* extern */
 extern u8 gWorkerThreadActive;
-extern s32 D_800E4140;
+extern s32 gAudioSilenceThreadStack;
 extern M2C_UNK gWorkerMsgQueue;
 extern s32 gAudioBufferPtrs;
-extern u16 gAudioBufferCount;
-extern s32 D_800E41E0;
+extern u16 gAudioRingBufferCount;
+extern s32 sAudioVoiceAlloc;
 extern volatile u8 sWorkerBusy;
 extern u8 D_800E4215;
 extern s32 sMixBufferA;
@@ -36,14 +36,14 @@ extern volatile u16 sWorkerAckCounter;
 extern M2C_UNK (*gWorkerFlushCallback)();
 extern M2C_UNK (*D_80100170)(M2C_UNK *);
 extern M2C_UNK (*gDataBankFree)(s32);
-extern s32 sSlotLog;
+extern s32 sSlotLogBuffer;
 extern M2C_UNK updateAudioFrame;
 
 /* Stops the worker thread: flushes pending work, then sends a 0xFF quit message on its queue. */ void stopWorkerThread(void) {
     u8 quitMsg;
 
     if (gWorkerThreadActive != 0) {
-        sWorkerAckCounter = gAudioBufferCount;
+        sWorkerAckCounter = gAudioRingBufferCount;
         do {
 
         } while ((sWorkerAckCounter << 0x10) > 0);
@@ -64,18 +64,18 @@ extern M2C_UNK updateAudioFrame;
         do {
 
         } while (sWorkerBusy != 0);
-        gDataBankFree(sSlotLog);
+        gDataBankFree(sSlotLogBuffer);
         gDataBankFree(D_800E4244);
         gDataBankFree(sSlotPool);
         gDataBankFree(sPoolNodes);
         gDataBankFree(sPoolBufferBase);
         gDataBankFree(sMixBufferA);
         gDataBankFree(sMixBufferB);
-        gDataBankFree(D_800E41E0);
+        gDataBankFree(sAudioVoiceAlloc);
         gDataBankFree(D_800E422C);
         quitMsg = 0xFF;
         osSendMesg(&gWorkerMsgQueue, &quitMsg, 1);
         gDataBankFree(gAudioBufferPtrs);
-        gDataBankFree(D_800E4140);
+        gDataBankFree(gAudioSilenceThreadStack);
     }
 }

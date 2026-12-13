@@ -30,14 +30,14 @@ s32 updateActorPartnerLink();
 s32 getViewportCenter();
 s32 findLinkedObjectByFlagMask();
 s32 sprintf();
-extern char D_800C7CAC[];
-extern s16 D_800C7CB4;
-extern s16 D_800C7CC0;
-extern char gPlayerNames[];
+extern char gTextNodeScreenPos[];
+extern s16 gActorTextIdScratch;
+extern s16 gLastFinishedActorSlot;
+extern char gPlayerNameTable[];
 extern s32 gBorderSkipActive;
 
-extern char D_800D42E0[];
-extern char D_800D42E8[];
+extern char gConcatStringFmt[];
+extern char gSpaceJoinStringFmt[];
 s32 actorFinishIfMatch(void *arg0, s32 arg1) {
     s32 *var_a1_2;
     s32 var_a1;
@@ -96,9 +96,9 @@ s32 actorFinishIfMatch(void *arg0, s32 arg1) {
                 if (M2C_FIELD(M2C_FIELD(temp_s3, void **, 0xB4), s32 *, 8) == 0) {
                     temp_s0 = findLinkedObjectByFlagMask(M2C_FIELD(temp_s3, s32 *, 4));
                     updateActorPartnerLink(arg0);
-                    D_800C7CC0 = (s16) (s8) M2C_FIELD(temp_s3, u8 *, 0x182);
+                    gLastFinishedActorSlot = (s16) (s8) M2C_FIELD(temp_s3, u8 *, 0x182);
                     temp_a0_3 = (s8) M2C_FIELD(temp_s3, u8 *, 0x182) + 0x4013;
-                    D_800C7CB4 = temp_a0_3;
+                    gActorTextIdScratch = temp_a0_3;
                     if ((temp_s0 != 0) & (temp_s0 != (s32) temp_s3)) {
 void *var_a2;
 
@@ -107,9 +107,9 @@ void *var_a0;
                         temp_s1 = lookupDataEntry(temp_a0_3 & 0xFFFF);
                         temp_s0_2 = lookupDataEntry(0x1B1);
                         var_a0 = temp_s1;
-                        var_a1_2 = D_800D42E0;
+                        var_a1_2 = gConcatStringFmt;
                         var_a2 = temp_s0_2;
-                        var_a3 = ((getSaveSlotIndex((s8) M2C_FIELD(temp_s0, volatile u8 *, 0x182) & 0xFFFF) & 0xFFFF) * 0x18) + gPlayerNames;
+                        var_a3 = ((getSaveSlotIndex((s8) M2C_FIELD(temp_s0, volatile u8 *, 0x182) & 0xFFFF) & 0xFFFF) * 0x18) + gPlayerNameTable;
                     
                     sprintf(var_a0, var_a1_2, var_a2, var_a3);} else {
 void *var_a2;
@@ -117,15 +117,15 @@ void *var_a2;
 void *var_a0;
 
                         temp_s1_2 = lookupDataEntry(temp_a0_3 & 0xFFFF);
-                        temp_s0_3 = ((getSaveSlotIndex((s8) M2C_FIELD(temp_s3, volatile u8 *, 0x182) & 0xFFFF) & 0xFFFF) * 0x18) + gPlayerNames;
+                        temp_s0_3 = ((getSaveSlotIndex((s8) M2C_FIELD(temp_s3, volatile u8 *, 0x182) & 0xFFFF) & 0xFFFF) * 0x18) + gPlayerNameTable;
                         var_a0 = temp_s1_2;
-                        var_a1_2 = D_800D42E8;
+                        var_a1_2 = gSpaceJoinStringFmt;
                         var_a2 = temp_s0_3;
                         var_a3 = lookupDataEntry(0x1B2);
                     
                     sprintf(var_a0, var_a1_2, var_a2, var_a3);}
-                    getViewportCenter(D_800C7CAC, D_800C7CAC + 2, M2C_FIELD(temp_s3, u8 *, 0x182));
-                    M2C_FIELD(M2C_FIELD(temp_s3, void **, 0xB4), s32 *, 8) = spawnTextNode(D_800C7CAC - 0xC);
+                    getViewportCenter(gTextNodeScreenPos, gTextNodeScreenPos + 2, M2C_FIELD(temp_s3, u8 *, 0x182));
+                    M2C_FIELD(M2C_FIELD(temp_s3, void **, 0xB4), s32 *, 8) = spawnTextNode(gTextNodeScreenPos - 0xC);
                 }
                 M2C_FIELD(arg0, s32 *, 0x5C) &= ~0x200;
             }

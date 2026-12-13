@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s8 gMenuAnyController;
-extern s16 D_800BD9BA;
+extern s16 gMenuPhase;
 
 /* Sets a menu flag to 1 and clears the any-controller menu selection. */ void resetMenuControllerState(void) {
-    D_800BD9BA = 1;
+    gMenuPhase = 1;
     gMenuAnyController = 0;
 }

@@ -20,7 +20,7 @@ extern s32 gSaveExtraSlotCount;
 extern s32 gVisibleSaveSlotCount;
 extern u8 gValidSaveSlotCount;
 
-extern char D_800D2858[];
+extern char sFmtDecimal[];
 /* Sets up the two save-slot menus: slot counts, row flags and label text */ void initSaveSlotMenus(void *menuA, void *menuB) {
     s32 *totalSlotsPtr;
     M2C_UNK *slotFormat;
@@ -67,7 +67,7 @@ extern char D_800D2858[];
         } else {
             M2C_FIELD(menuB, s32 *, 0x14) = 4 - gSaveSlotCount;
         }
-        slotFormat = D_800D2858;
+        slotFormat = sFmtDecimal;
         formatTextEntry(menuA + 0x28, slotFormat, gSaveSlotCount);
         formatTextEntry(menuB + 0x28, slotFormat, gSaveExtraSlotCount);
     }

@@ -19,14 +19,14 @@ s32 func_800A3940(f32 *, f32, f32, f32);
 s32 guTranslateF(f32 *, f32, f32, f32);
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct RS { u8 p0[0x74C]; s32 s74c; } RS;
-extern s32 D_800B1CA8;
+extern s32 gRdpPipeSyncLightFlareDL;
 extern u32 sMatrixPoolLimit;
-extern s32 D_800C0670[];
-extern f32 D_800C0698[];
-extern u8 D_800C06C4[];
-extern u8 D_800C06D0[];
-extern u8 D_800C06DC[];
-extern u8 D_800C06E8[];
+extern s32 sLightFlareScales[];
+extern f32 gLensFlareScales[];
+extern u8 sLightFlareModelIndex[];
+extern u8 gLensFlareColorR[];
+extern u8 gLensFlareColorG[];
+extern u8 gLensFlareColorB[];
 extern u8 gDefaultModelFlags;
 extern s32 gCurCombineSetup;
 typedef struct Ent {
@@ -67,8 +67,8 @@ extern Obj *gObjectListHead;
 extern u32 sMatrixPoolUsed;
 extern u8 gTrackMarkerDone[];
 extern f32 sParentMatrixF[];
-extern Gfx *D_80109CB8;
-extern s32 D_8010A4D8;
+extern Gfx *gOverlayGfxWritePtr;
+extern s32 gRequestedFogColorMode;
 extern u32 gCurGeometryModeSetup;
 extern s32 sCurrentMatrixSlot;
 extern s32 gRenderMode;
@@ -104,7 +104,7 @@ extern RS *sRenderState;
     gp = sDisplayListCursor;
     sDisplayListCursor = gp + 1;
     gp->w0 = 0xDE000000;
-    gp->w1 = (u32)&D_800B1CA8;
+    gp->w1 = (u32)&gRdpPipeSyncLightFlareDL;
   }
   if (gCurCombineSetup != 2) {
     Gfx *gp;
@@ -167,7 +167,7 @@ extern RS *sRenderState;
       v28[2] *= ratio;
       vec3Subtract(v60, v28, v70);
       for (i = 0; i < 10; i++) {
-        vec3Scale(v70, D_800C0670[i], v80);
+        vec3Scale(v70, sLightFlareScales[i], v80);
         vec3Add(v28, v80, v80);
         if (i == 0) {
           dist = approxHypot2D(v80[0], v80[1]);
@@ -184,7 +184,7 @@ extern RS *sRenderState;
         if (dist < 127.0f) {
           f32 sc;
           s32 *ta;
-          sc = D_800C0698[i];
+          sc = gLensFlareScales[i];
           if (sMatrixPoolUsed >= sMatrixPoolLimit) return;
           sMatrixPoolUsed++;
           sCurrentMatrixSlot = sRenderState->s74c + (sMatrixPoolUsed << 6);
@@ -195,33 +195,33 @@ extern RS *sRenderState;
           {
           Gfx *p1;
           Gfx *p2;
-          p1 = D_80109CB8++;
+          p1 = gOverlayGfxWritePtr++;
           p1->w0 = 0xDA380003;
           p1->w1 = sCurrentMatrixSlot - 0x80000000;
-          p2 = D_80109CB8++;
+          p2 = gOverlayGfxWritePtr++;
           p2->w0 = 0xFA000000;
-          p2->w1 = (D_800C06D0[i] << 24) | (D_800C06DC[i] << 16) | (D_800C06E8[i] << 8) | ((u32)zero & 0xFF);
+          p2->w1 = (gLensFlareColorR[i] << 24) | (gLensFlareColorG[i] << 16) | (gLensFlareColorB[i] << 8) | ((u32)zero & 0xFF);
           }
-          ta = tbl[D_800C06C4[i]];
-          if (*ta != 0 || (buildModelDisplayList(ta), *tbl[D_800C06C4[i]] != 0)) {
-            u8 *q = (u8 *)tbl[D_800C06C4[i]];
+          ta = tbl[sLightFlareModelIndex[i]];
+          if (*ta != 0 || (buildModelDisplayList(ta), *tbl[sLightFlareModelIndex[i]] != 0)) {
+            u8 *q = (u8 *)tbl[sLightFlareModelIndex[i]];
             Gfx *gp;
             if (!(q[0x46] & 0x80)) q[0x46] = gDefaultModelFlags;
-            gp = D_80109CB8;
-            D_80109CB8 = gp + 1;
+            gp = gOverlayGfxWritePtr;
+            gOverlayGfxWritePtr = gp + 1;
             gp->w0 = 0xDE000000;
-            gp->w1 = *tbl[D_800C06C4[i]];
+            gp->w1 = *tbl[sLightFlareModelIndex[i]];
           }
         }
       }
       {
-      Gfx *gp = D_80109CB8;
-      D_80109CB8 = gp + 1;
+      Gfx *gp = gOverlayGfxWritePtr;
+      gOverlayGfxWritePtr = gp + 1;
       gp->w0 = 0xFA000000;
       gp->w1 = -1;
       }
     next_entity: ;
     }
   }
-  applyFogColorMode(arg0, D_8010A4D8);
+  applyFogColorMode(arg0, gRequestedFogColorMode);
 }

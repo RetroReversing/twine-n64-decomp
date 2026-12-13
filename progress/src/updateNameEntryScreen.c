@@ -12,7 +12,7 @@ s32 menuResolveCursorItem(void *, void *, void *);
 s32 requestSound(s32);
 s32 sprintf(s8 *, const s8 *, ...);
 u32 strlen(const s8 *);
-extern const s8 D_800D285C[];
+extern const s8 sFmtNameAndNumber[];
 extern u16 gNameEntryLength;
 extern void *gNameEntryState;
 extern u8 gPickupSavedByte;
@@ -171,14 +171,14 @@ while (temp_v1_2 != 0);
           {
             var_a2_2 = lookupDataEntry(0xAD);
             out = nameBuffer;
-            fmt = D_800D285C;
+            fmt = sFmtNameAndNumber;
             sprintf(out, fmt, var_a2_2, (*slot) + 1);
           }
           else
           {
             var_a2_2 = lookupDataEntry(0x158);
             out = nameBuffer;
-            fmt = D_800D285C;
+            fmt = sFmtNameAndNumber;
             sprintf(out, fmt, var_a2_2, (*slot) - 3);
           }
           gNameEntryLength = strlen(nameBuffer);

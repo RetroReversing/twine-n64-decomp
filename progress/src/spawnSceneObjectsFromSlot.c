@@ -70,33 +70,33 @@ void *spawnSurfaceLinkedEffect(f32 *, f32 *, s32, M2C_UNK, s32, s32); /* extern 
 void *spawnTrackMarkerObject(f32 *, u16 *, M2C_UNK); /* extern */
 void *spawnTrackTriggerEffect(f32 *, f32 *, s32, u16 *); /* extern */
 extern M2C_UNK D_54D910;
-extern f32 kRayNoHitDistance;
+extern f32 gFarClipDistance;
 extern M2C_UNK gAssetSlotHeader;
 extern M2C_UNK gAssetSlotEntries;
 extern u8 gSkipActorSpawns;
-extern M2C_UNK D_800D393C;
-extern f64 D_800D3948;
-extern s32 D_801003D8;
+extern M2C_UNK kDefaultPlacementVec;
+extern f64 kRecordAngleScale;
+extern s32 sExtraDisplayList;
 extern s8 D_80100774;
-extern s8 D_80100775;
-extern s8 D_80100776;
-extern s8 D_80100777;
-extern s8 D_80100778;
-extern s8 D_80100779;
-extern s8 D_8010077A;
-extern s8 D_8010077B;
-extern s8 D_8010077C;
+extern s8 gFogRangeStart;
+extern s8 gFogEnd;
+extern s8 gEnvColorR;
+extern s8 gEnvColorG;
+extern s8 gEnvColorB;
+extern s8 gSceneFogColorR;
+extern s8 gSceneBaseColorG;
+extern s8 gSceneFogColorB;
 extern f32 D_801007C8;
-extern s8 D_801007CC;
-extern u8 D_801007CD;
-extern s8 D_801007CE;
-extern s8 D_801007CF;
-extern s8 D_801007D0;
-extern s8 D_801007D1;
-extern s8 D_801007D5;
-extern s8 D_801096A0;
+extern s8 gFogScaleLevel;
+extern u8 gFogFadeStart;
+extern s8 gFogEndLevel;
+extern s8 gLightColorR;
+extern s8 gLightColorG;
+extern s8 gLightColorB;
+extern s8 gChannelFadeLock;
+extern s8 gSceneLightThreshold;
 extern f32 gTimeStepB;
-extern s32 D_8010D450;
+extern s32 gActiveLightingAssetEntry;
 extern f32 gTimeStepA;
 extern s32 gBorderSkipActive;
 extern s32 gDefaultOrderObj;
@@ -184,9 +184,9 @@ static inline short __repair_spill_normalize(int x){x=(unsigned int)x<<16;x=(int
             locals.sp40 = M2C_FIELD(rec, f32 *, 0xC);
             locals.sp44 = M2C_FIELD(rec, f32 *, 0x10);
             locals.sp48 = M2C_FIELD(rec, f32 *, 0x14);
-            locals.sp50 = (f32) ((f64) M2C_FIELD(rec, f32 *, 0x18) * D_800D3948);
-            locals.sp54 = (f32) ((f64) M2C_FIELD(rec, f32 *, 0x1C) * D_800D3948);
-            locals.sp58 = (f32) ((f64) M2C_FIELD(rec, f32 *, 0x20) * D_800D3948);
+            locals.sp50 = (f32) ((f64) M2C_FIELD(rec, f32 *, 0x18) * kRecordAngleScale);
+            locals.sp54 = (f32) ((f64) M2C_FIELD(rec, f32 *, 0x1C) * kRecordAngleScale);
+            locals.sp58 = (f32) ((f64) M2C_FIELD(rec, f32 *, 0x20) * kRecordAngleScale);
             temp_v1 = M2C_FIELD(M2C_FIELD(rec, u16 **, 0x24), u8 *, 0x1E);
             switch (temp_v1) {                      /* switch 1 */
             case 0x39:                              /* switch 1 */
@@ -471,7 +471,7 @@ block_80:
             case 0x4E:                              /* switch 1 */
                 temp_v0 = findNearestSurfaceActor(gDefaultOrderObj, &locals.sp40);
                 if (temp_v0 != NULL) {
-                    *(PlacementVec *)&locals.spB8 = *(PlacementVec *)&D_800D393C;
+                    *(PlacementVec *)&locals.spB8 = *(PlacementVec *)&kDefaultPlacementVec;
                     temp_v0_2 = heapAllocTagged(0x2C, 0x10);
                     M2C_FIELD(temp_v0_2, u16 **, 0) = (u16 *) M2C_FIELD(M2C_FIELD(temp_v0, void **, 0x20), u16 **, 0x50);
                     M2C_FIELD(M2C_FIELD(temp_v0, void **, 0x20), u16 **, 0x50) = temp_v0_2;
@@ -513,28 +513,28 @@ block_80:
                 break;
             case 0x69:                              /* switch 1 */
                 D_80100774 = (s8) M2C_FIELD(rec, u16 *, 0x2C);
-                D_80100775 = (s8) M2C_FIELD(rec, u16 *, 0x2E);
-                D_80100776 = (s8) M2C_FIELD(rec, u16 *, 0x30);
-                D_80100777 = (s8) M2C_FIELD(rec, u16 *, 0x32);
-                D_80100778 = (s8) M2C_FIELD(rec, u16 *, 0x34);
-                D_80100779 = (s8) M2C_FIELD(rec, u16 *, 0x36);
-                D_8010077A = (s8) M2C_FIELD(rec, u16 *, 0x38);
-                D_8010077B = (s8) M2C_FIELD(rec, u16 *, 0x3A);
-                D_8010077C = (s8) M2C_FIELD(rec, s32 *, 0x3C);
+                gFogRangeStart = (s8) M2C_FIELD(rec, u16 *, 0x2E);
+                gFogEnd = (s8) M2C_FIELD(rec, u16 *, 0x30);
+                gEnvColorR = (s8) M2C_FIELD(rec, u16 *, 0x32);
+                gEnvColorG = (s8) M2C_FIELD(rec, u16 *, 0x34);
+                gEnvColorB = (s8) M2C_FIELD(rec, u16 *, 0x36);
+                gSceneFogColorR = (s8) M2C_FIELD(rec, u16 *, 0x38);
+                gSceneBaseColorG = (s8) M2C_FIELD(rec, u16 *, 0x3A);
+                gSceneFogColorB = (s8) M2C_FIELD(rec, s32 *, 0x3C);
                 break;
             case 0x29:                              /* switch 1 */
             case 0x2A:                              /* switch 1 */
-                D_801007CC = (s8) M2C_FIELD(rec, u16 *, 0x2C);
-                D_801007CD = (u8) M2C_FIELD(rec, u16 *, 0x2E);
-                D_801007CE = (s8) M2C_FIELD(rec, u16 *, 0x30);
-                D_801007CF = (s8) M2C_FIELD(rec, u16 *, 0x32);
-                D_801007D0 = (s8) M2C_FIELD(rec, u16 *, 0x34);
-                D_801007D1 = (s8) M2C_FIELD(rec, u16 *, 0x36);
-                D_801007D5 = 0;
+                gFogScaleLevel = (s8) M2C_FIELD(rec, u16 *, 0x2C);
+                gFogFadeStart = (u8) M2C_FIELD(rec, u16 *, 0x2E);
+                gFogEndLevel = (s8) M2C_FIELD(rec, u16 *, 0x30);
+                gLightColorR = (s8) M2C_FIELD(rec, u16 *, 0x32);
+                gLightColorG = (s8) M2C_FIELD(rec, u16 *, 0x34);
+                gLightColorB = (s8) M2C_FIELD(rec, u16 *, 0x36);
+                gChannelFadeLock = 0;
                 temp_v0_3 = M2C_FIELD(rec, s32 *, 0x3C);
-                D_801096A0 = (s8) temp_v0_3;
+                gSceneLightThreshold = (s8) temp_v0_3;
                 if (!(temp_v0_3 & 0xFF)) {
-                    *(u8 *)&D_801096A0 = 0xFF;
+                    *(u8 *)&gSceneLightThreshold = 0xFF;
                 }
                 temp_v0_4 = M2C_FIELD(rec, u16 *, 0x38);
                 if (temp_v0_4 != 0) {
@@ -544,12 +544,12 @@ block_80:
                 }
                 temp_v0_5 = M2C_FIELD(rec, u16 *, 0x3A);
                 if (temp_v0_5 != 0) {
-                    kRayNoHitDistance = (f32) temp_v0_5;
+                    gFarClipDistance = (f32) temp_v0_5;
                     updateAllCameraProjections(60.0f);
                 }
-                D_801007C8 = kRayNoHitDistance * 0.003921569f * (f32) D_801007CD;
+                D_801007C8 = gFarClipDistance * 0.003921569f * (f32) gFogFadeStart;
                 if (M2C_FIELD(M2C_FIELD(rec, u16 **, 0x24), u8 *, 0x1E) == 0x29) {
-                    D_8010D450 = getActiveAssetSlotEntry(*rec, *M2C_FIELD(rec, s16 **, 0x28));
+                    gActiveLightingAssetEntry = getActiveAssetSlotEntry(*rec, *M2C_FIELD(rec, s16 **, 0x28));
                 }
                 break;
             case 0x2B:                              /* switch 1 */
@@ -561,7 +561,7 @@ block_80:
                 } else {
                     gTimeStepB = 0.0f;
                 }
-                D_801003D8 = getActiveAssetSlotEntry(*rec, *M2C_FIELD(rec, s16 **, 0x28));
+                sExtraDisplayList = getActiveAssetSlotEntry(*rec, *M2C_FIELD(rec, s16 **, 0x28));
                 break;
             case 0x56:                              /* switch 1 */
                 openSaveMenu(0);

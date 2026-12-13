@@ -19,7 +19,7 @@ s32 lookupDataEntry(M2C_UNK);                         /* extern */
 extern void *gSaveMenuState;
 extern u8 gOptionFlagA;
 
-extern char sStringFormat[];
+extern char sFormatPlainString[];
 /* If the save menu has its flag set, formats the option on/off text entry into the menu's text buffer and starts the 60-frame timer. */ void showOptionStatusText(void) {
     M2C_UNK textEntry;
 
@@ -27,7 +27,7 @@ extern char sStringFormat[];
     if (M2C_FIELD(gSaveMenuState, u8 *, 0x2D) != 0) {
         if (gOptionFlagA == 0) textEntry = lookupDataEntry(0x1A);
         else textEntry = lookupDataEntry(0x1B);
-        formatTextEntry(M2C_FIELD(gSaveMenuState, s32 *, 0x18) + 0x28, sStringFormat, textEntry);
+        formatTextEntry(M2C_FIELD(gSaveMenuState, s32 *, 0x18) + 0x28, sFormatPlainString, textEntry);
         updateAllCameraProjections(60.0f);
     }
 }

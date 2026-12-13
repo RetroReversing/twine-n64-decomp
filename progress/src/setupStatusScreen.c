@@ -27,10 +27,10 @@ s32 lookupDataEntry(s32);                           /* extern */
 M2C_UNK menuSetItemLabelIndices(void *, M2C_UNK, void *, void *, s32, s32); /* extern */
 extern s16 D_800B5B24;
 extern s16 D_800B5B26;
-extern s16 D_800BD9BA;
-extern M2C_UNK D_800E0C60;
-extern u8 D_80100768;
-extern M2C_UNK D_80100870;
+extern s16 gMenuPhase;
+extern M2C_UNK gStatusScreenMapArgs;
+extern u8 gCurrentMapId;
+extern M2C_UNK gMenuListEntryBuffer;
 extern s8 gSaveMenuFlag;
 extern M2C_UNK gMenuWindow;
 extern M2C_UNK layoutSaveMenuEntrySprites;
@@ -52,11 +52,11 @@ extern char sFmtEntryName[];
     void *menuState;
 
     if (M2C_FIELD(&selectBonusSurvivorSlot, u8 *, 0x3C) != 0) {
-        loadMapEntries(M2C_FIELD(&D_800E0C60, u8 *, 0), M2C_FIELD(&D_800E0C60, u8 *, 1));
+        loadMapEntries(M2C_FIELD(&gStatusScreenMapArgs, u8 *, 0), M2C_FIELD(&gStatusScreenMapArgs, u8 *, 1));
         resetEntryTable();
     } else {
-        M2C_FIELD(&D_800E0C60, u8 *, 0) = (u8) D_80100768;
-        M2C_FIELD(&D_800E0C60, u8 *, 1) = getEntryLevelLimitTopNibble();
+        M2C_FIELD(&gStatusScreenMapArgs, u8 *, 0) = (u8) gCurrentMapId;
+        M2C_FIELD(&gStatusScreenMapArgs, u8 *, 1) = getEntryLevelLimitTopNibble();
     }
     entryTable = M2C_FIELD(gSaveMenuState, void **, 0x10);
     gMenuAnyController = 0;
@@ -65,8 +65,8 @@ extern char sFmtEntryName[];
     infoLineEntry = findEntryById(M2C_FIELD(gSaveMenuState, void **, 0x10), 0x4001);
     listEntry = findEntryById(M2C_FIELD(gSaveMenuState, void **, 0x10), 0x55);
     entry0B = findEntryById(M2C_FIELD(gSaveMenuState, void **, 0x10), 0xB);
-    initMenuWindow(&gMenuWindow, &D_80100870, 0x90, 0xA, 0x45, 0xB4, 0x4B, 0xB, 0, &layoutSaveMenuEntrySprites, &destroyMenuItemPair);
-    D_800BD9BA = 0x10;
+    initMenuWindow(&gMenuWindow, &gMenuListEntryBuffer, 0x90, 0xA, 0x45, 0xB4, 0x4B, 0xB, 0, &layoutSaveMenuEntrySprites, &destroyMenuItemPair);
+    gMenuPhase = 0x10;
     if (((mapNameEntry != NULL) & (entry0E != NULL)) && ((listEntry != NULL) & (entry0B != NULL)) && (infoLineEntry != NULL)) {
         D_800B5B24 = 0;
         D_800B5B26 = 1;

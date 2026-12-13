@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 s16 findEntryIndexById();
 s32 *lookupDataEntry();
 s32 sprintf();
-extern s32 gEntryTable;
-extern char D_800E1610[];
+extern s32 gCurrentMapEntries;
+extern char gTrackMarkerLabelBuf[];
 
-extern char D_800D2DD0[];
+extern char sTrackMarkerLabelFormat[];
 
 /* Builds the track marker label "<name> <letter> <text>" into a shared buffer and returns it; index 0 or 1 uses the raw index, others are looked up first */
 s32 *formatTrackMarkerLabel(s16 markerIndex, s32 mode) {
@@ -37,13 +37,13 @@ s32 *formatTrackMarkerLabel(s16 markerIndex, s32 mode) {
     if (entryIndex < 0) {
         return lookupDataEntry(3);
     }
-    temp_v1 = M2C_FIELD(((entryIndex * 8) + gEntryTable), u16 *, 2) & 0xF;
+    temp_v1 = M2C_FIELD(((entryIndex * 8) + gCurrentMapEntries), u16 *, 2) & 0xF;
     if (temp_v1 == 1) {
         var_s0 = 0xA0;
     } else {
         var_s0 = (-(temp_v1 == 2) & 0x9F) | 0x9E;
     }
     nameText = lookupDataEntry(0xA4);
-    sprintf(D_800E1610, D_800D2DD0, nameText, (s8) (M2C_FIELD((((s32) (entryIndex << 0x10) >> 0xD) + gEntryTable), u8 *, 1) + 0x41), lookupDataEntry(var_s0));
-    return D_800E1610;
+    sprintf(gTrackMarkerLabelBuf, sTrackMarkerLabelFormat, nameText, (s8) (M2C_FIELD((((s32) (entryIndex << 0x10) >> 0xD) + gCurrentMapEntries), u8 *, 1) + 0x41), lookupDataEntry(var_s0));
+    return gTrackMarkerLabelBuf;
 }

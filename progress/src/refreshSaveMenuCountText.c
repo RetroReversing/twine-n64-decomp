@@ -17,15 +17,15 @@ M2C_UNK updateActiveMenuState();                            /* extern */
 typedef struct { u8 f0; u8 pad[23]; } Slot_801001A0;
 extern Slot_801001A0 D_801001A0[];
 extern u8 gPickupSavedByte;
-extern u8 D_80104311;
+extern u8 gSaveMenuCountTens;
 extern void *gSaveMenuState;
 
-/* Updates the menu state; if the save menu is active, stores the value (D_80104311 * 10) in the current slot and formats it as a "%d" text entry. */ void refreshSaveMenuCountText(void) {
+/* Updates the menu state; if the save menu is active, stores the value (gSaveMenuCountTens * 10) in the current slot and formats it as a "%d" text entry. */ void refreshSaveMenuCountText(void) {
     u8 *slotIndexPtr;
     do { updateActiveMenuState(); } while (0);
     if (M2C_FIELD(gSaveMenuState, u8 *, 0x2D) != 0) {
         slotIndexPtr = &gPickupSavedByte;
-        D_801001A0[(*slotIndexPtr)].f0 = D_80104311 * 0xA;
+        D_801001A0[(*slotIndexPtr)].f0 = gSaveMenuCountTens * 0xA;
         formatTextEntry(M2C_FIELD(gSaveMenuState, s32 *, 0x18) + 0x28, "%d", D_801001A0[(*slotIndexPtr)].f0);
     }
 }

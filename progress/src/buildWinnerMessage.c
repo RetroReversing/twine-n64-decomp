@@ -1,10 +1,10 @@
 extern char *lookupDataEntry(s32);
 extern s32 getSaveSlotIndex(s32);
 extern s32 sprintf(char *, const char *, ...);
-extern char D_800D2AB4[], D_800D2ABC[];
-extern s16 gPlayerScores[], D_800E107E, D_800E1080;
-extern char gPlayerNames[];
-extern u8 gSceneType, gSaveKeyRelaxed, gBonusGoalReached;
+extern char sWinnerMessageFormat[], sPlainStringFormat[];
+extern s16 gPlayerScores[], gRelaxedResultScoreA, gRelaxedResultScoreB;
+extern char gPlayerNameTable[];
+extern u8 gSceneType, gSaveMenuColorMode, gBonusGoalReached;
 extern s32 gSaveTotalSlots;
 
 typedef struct { u8 pad[0x11]; u8 active; } ResultState;
@@ -24,19 +24,19 @@ extern ResultPlayer *gSaveSlots[];
 
     text = lookupDataEntry(0x4000);
     best = -9999;
-    if (gSaveKeyRelaxed) {
-        if (D_800E107E > D_800E1080)
+    if (gSaveMenuColorMode) {
+        if (gRelaxedResultScoreA > gRelaxedResultScoreB)
             message = 0x6E;
-        else if (D_800E107E < D_800E1080)
+        else if (gRelaxedResultScoreA < gRelaxedResultScoreB)
             message = 0x6F;
         else
             goto draw;
         name = lookupDataEntry(message);
         suffix = lookupDataEntry(0xEE);
-        sprintf(text, D_800D2AB4, name, suffix);
+        sprintf(text, sWinnerMessageFormat, name, suffix);
         return text;
 draw:
-        sprintf(text, D_800D2ABC, lookupDataEntry(0xEF));
+        sprintf(text, sPlainStringFormat, lookupDataEntry(0xEF));
         return text;
     }
     player = 0;
@@ -91,7 +91,7 @@ decided:
     if (best > 0)
         goto draw;
     suffix = lookupDataEntry(0xEE);
-    name = gPlayerNames + player * 24;
-    sprintf(text, D_800D2AB4, name, suffix);
+    name = gPlayerNameTable + player * 24;
+    sprintf(text, sWinnerMessageFormat, name, suffix);
     return text;
 }

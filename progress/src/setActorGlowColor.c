@@ -23,13 +23,13 @@ void func_80017E14(ColorFields *object, s16 dr, s16 dg, s16 db) {
 
 
 extern u8 D_800C471C[];
-extern s8 D_800C46A0[];
+extern s8 gEnemyDefHasLink[];
 extern u8 D_800C469E[];
 s16 resolveEnemyDefLink(s32 arg0) {
     s32 index = (s16)arg0;
     s32 scaled = (index * 8 - index) * 4 + index;
     s32 offset = scaled * 8;
-    s32 present = D_800C46A0[offset];
+    s32 present = gEnemyDefHasLink[offset];
     s32 next = *(u16 *)(D_800C469E + offset);
     if (present != 0) {
         s32 nextIndex = (s16)next;

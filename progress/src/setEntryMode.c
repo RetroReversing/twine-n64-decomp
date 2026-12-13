@@ -1,5 +1,5 @@
 extern s32 getEntryStatus(void);
-extern s32 gEntryTable, gEntryMode;
+extern s32 gCurrentMapEntries, gEntryMode;
 extern u16 gEntryCount;
 
 /* Sets the current entry mode and updates the low state nibble of each table entry's flags. */
@@ -13,7 +13,7 @@ void setEntryMode(s32 mode) {
         count = gEntryCount;
         index = 0;
         if (count) {
-        base = gEntryTable;
+        base = gCurrentMapEntries;
         do {
             flagsPtr = (u16 *)(index * 8 + base + 2);
             flags = *flagsPtr;
@@ -29,7 +29,7 @@ void setEntryMode(s32 mode) {
     case 5: {
         s32 base;
         u16 *flagsPtr;
-        base = gEntryTable;
+        base = gCurrentMapEntries;
         gEntryMode = mode;
         if (base) {
             u16 limit = gEntryCount;
@@ -53,7 +53,7 @@ void setEntryMode(s32 mode) {
         count = gEntryCount;
         index = 0;
         if (count) {
-        base = gEntryTable;
+        base = gCurrentMapEntries;
         do {
             flagsPtr = (u16 *)(index * 8 + base + 2);
             flags = *flagsPtr;

@@ -14,7 +14,7 @@ s32 setStateMachineState();
 s32 loadMapEntries();
 s32 getUpdatePendingFlag();
 s32 loadNextMenuBackdrop();
-extern u16 sMenuAnimFlags;
+extern u16 sMenuAnimToggle;
 extern char sMenuTextTemplates[];
 extern s32 sMenuTextRecord;
 extern s8 gMenuOutcome;
@@ -71,12 +71,12 @@ void updateMenuStateMachine(void *arg0, void *arg1) {
         return;
     case 7:
         if (decayObjectTimers(arg0) & 0xFF) {
-            nextFrame = sMenuAnimFlags + 1;
-            sMenuAnimFlags = nextFrame;
+            nextFrame = sMenuAnimToggle + 1;
+            sMenuAnimToggle = nextFrame;
             *(__W36 *)&sMenuTextRecord = *(__W36 *)(sMenuTextTemplates + (nextFrame & 1) * 0x24);
             {
             s32 t = *(s32 *)((char *)arg0 + 0x2C);
-            sMenuAnimFlags += 1;
+            sMenuAnimToggle += 1;
             initTextFromTemplate(t, &sMenuTextRecord);
             }
             setStateMachineState(arg1, 0);

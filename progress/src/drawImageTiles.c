@@ -1,4 +1,4 @@
-extern f64 D_800D2EF0;
+extern f64 kHalfPixelOffset;
 extern s32 gHiResScreen;
 typedef struct { u32 w0; u32 w1; } Gfx;
 #define SHIFTL(v, s, w) (((u32) (v) & ((1 << (w)) - 1)) << (s))

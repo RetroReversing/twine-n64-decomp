@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK listUnlinkFree(s32);                         /* extern */
 M2C_UNK setSoundVolume(s32, s32);                    /* extern */
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 s32 updateDistanceSound(s32 arg0, s32 arg1) {
-    if (sDistanceSoundsActive != 0) {
+    if (gDistanceSoundsEnabled != 0) {
         if (arg0 == -1) {
             return -1;
         }

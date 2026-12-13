@@ -89,7 +89,7 @@ f32 randomFloatMinusOffset(f32 scale, f32 offset);
 s32 func_800819EC(s32 bank, s32 index);
 s32 seqReadIndirectVar(void *arg0, s32 arg1);
 
-extern char D_800D2D44[];
+extern char gSaveFileNameTwine[];
 
 typedef s32 (*TwineDisplayUpdateCallback)(u32, u32, u32, u32, void *);
 
@@ -99,7 +99,7 @@ void playRandomMarkerSoundForActor(f32 *);
 
 s32 testRayCapsulePart(void *, void *, void *, void *, void *, void *, f32, f32);
 
-extern f64 D_800D66C0;
+extern f64 gBurstRandomScale;
 extern f32 D_800CEE98[6];
 extern s32 gBurstParticleOffsets[18];
 

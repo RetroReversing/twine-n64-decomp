@@ -1,6 +1,6 @@
 typedef struct { u16 a; u16 flags; u32 b; } Ent30C7C;
 extern u32 gEntryMode;
-extern Ent30C7C *gEntryTable;
+extern Ent30C7C *gCurrentMapEntries;
 extern u16 gEntryCount;
 extern u16 gEntryLevelLimit;
 
@@ -15,8 +15,8 @@ extern u16 gEntryLevelLimit;
     case 9:
         return 0x75;
     }
-    for (index = 0; gEntryTable != NULL && index < gEntryCount; index++) {
-        u16 entryFlags = gEntryTable[index].flags;
+    for (index = 0; gCurrentMapEntries != NULL && index < gEntryCount; index++) {
+        u16 entryFlags = gCurrentMapEntries[index].flags;
         if ((entryFlags & 0xF000) <= gEntryLevelLimit && !(entryFlags & 0x200)) {
             if ((entryFlags & 0xF) == 2) {
                 return 0x9F;

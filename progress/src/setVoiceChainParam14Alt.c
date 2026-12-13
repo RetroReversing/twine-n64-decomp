@@ -5,7 +5,7 @@ extern char D_8010D734[];
 extern char D_8010D748[];
 extern char D_8010D784[];
 extern unsigned char D_8010D76F[];
-extern unsigned char D_8010D779[];
+extern unsigned char sVoiceParamSlotFlagged[];
 /* Walks a chain of linked voices and stores a 14-bit value on each as two 7-bit halves (high then low). Returns 0 if any voice was updated, -1 otherwise. */ s32 setVoiceChainParam14Alt(s32 byteOffset, s32 value)
 {
   s32 status = -1;
@@ -24,8 +24,8 @@ extern unsigned char D_8010D779[];
     }
     if ((*((s32 *) (D_8010D748 + byteOffset))) & 2)
     {
-      func_80095A80(128, voiceIndex, D_8010D779[byteOffset], ((u32)(value & 0xffff)) >> 7);
-      func_80095A80(129, voiceIndex, D_8010D779[byteOffset], value & 0x7f);
+      func_80095A80(128, voiceIndex, sVoiceParamSlotFlagged[byteOffset], ((u32)(value & 0xffff)) >> 7);
+      func_80095A80(129, voiceIndex, sVoiceParamSlotFlagged[byteOffset], value & 0x7f);
     }
     else
     {

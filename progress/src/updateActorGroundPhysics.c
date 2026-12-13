@@ -27,11 +27,11 @@ M2C_UNK resolveActorCollisionOffset(s32, void *, s32, s32);       /* extern */
 M2C_UNK func_8006F634(s32, void *, s32, s32);       /* extern */
 M2C_UNK playFootstepSound(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK playNearestMarkerSoundAtActor(f32 *);                       /* extern */
-extern M2C_UNK D_800D4658;
-extern f64 D_800D4698;
-extern f64 D_800D46A0;
+extern M2C_UNK kZeroVec3Padded;
+extern f64 kGroundContactTolerance;
+extern f64 kGroundSnapBlendRate;
 extern s8 gBonusSequenceReady;
-extern s32 D_80103F00;
+extern s32 gLastGroundHitObject;
 extern void *gReferenceActor;
 extern void *gSweepHitActor;
 extern s32 gGameMode;
@@ -221,8 +221,8 @@ block_35:
             groundActor = NULL;
             physics2 = M2C_FIELD(actor, void **, 0x6C);
             modelHeight = M2C_FIELD(M2C_FIELD(actor, void **, 0x68), f32 *, 0x38);
-            vec90.xyz = M2C_FIELD(&D_800D4658, Vec3 *, 0);
-            vecA0.xyz = M2C_FIELD(&D_800D4658, Vec3 *, 0);
+            vec90.xyz = M2C_FIELD(&kZeroVec3Padded, Vec3 *, 0);
+            vecA0.xyz = M2C_FIELD(&kZeroVec3Padded, Vec3 *, 0);
             if ((raycastDownAgainstScene(scene, actor + 0x24, &vecB0.words[0], 2.0f) << 0x18) != 0) {
                 groundActor = gSweepHitActor;
             } else {
@@ -239,7 +239,7 @@ block_35:
             M2C_FIELD(actor, f32 *, 0x28) = (f32) (M2C_FIELD(actor, f32 *, 0x28) + (temp_fv0 * 0.033333335f));
             {
                 u16 flags = M2C_FIELD(temp_v1_6, u16 *, 0xC);
-                D_80103F00 = 0;
+                gLastGroundHitObject = 0;
                 M2C_FIELD(temp_v1_6, u16 *, 0xC) = flags & 0xFF77;
             }
             vec50.xyz = M2C_FIELD(actor, Vec3 *, 0x24);
@@ -269,7 +269,7 @@ block_35:
             }
             temp_v1_7 = gSweepHitActor;
             M2C_FIELD(M2C_FIELD(actor, void **, 0x68), f32 *, 8) = vec60.words[1];
-            if ((temp_v1_7 != NULL) && ((f64) M2C_FIELD(actor, f32 *, 0x28) <= ((f64) (vec60.words[1] + modelHeight) + D_800D4698))) {
+            if ((temp_v1_7 != NULL) && ((f64) M2C_FIELD(actor, f32 *, 0x28) <= ((f64) (vec60.words[1] + modelHeight) + kGroundContactTolerance))) {
                 M2C_FIELD(temp_v1_7, s32 *, 0x60) = (s32) (M2C_FIELD(temp_v1_7, s32 *, 0x60) | 0x200);
             }
             temp_fv0_2 = vec60.words[1] + modelHeight;
@@ -277,7 +277,7 @@ block_35:
             if (temp_ft0_2 <= temp_fv0_2) {
                 if (M2C_FIELD(actor, s16 *, 0x7C) == 2) {
                     var_fv0 = (temp_fv0_2 - temp_ft0_2) * 30.0f;
-                    M2C_FIELD(physics2, f32 *, 0xCC) += (var_fv0 - M2C_FIELD(physics2, f32 *, 0xCC)) * D_800D46A0;
+                    M2C_FIELD(physics2, f32 *, 0xCC) += (var_fv0 - M2C_FIELD(physics2, f32 *, 0xCC)) * kGroundSnapBlendRate;
                 } else {
                     if (M2C_FIELD(physics2, f32 *, 0xCC) < -12.0f) {
                         M2C_FIELD(physics2, f32 *, 0xCC) = -12.0f;
@@ -331,7 +331,7 @@ block_35:
                     M2C_FIELD(actor, Vec3 *, 0x24) = M2C_FIELD(actor, Vec3 *, 0x30);
                 }
             }
-            var_v0 = D_80103F00;
+            var_v0 = gLastGroundHitObject;
             M2C_FIELD(physics2, f32 *, 0xE0) = (f32) M2C_FIELD(actor, f32 *, 0x24);
             M2C_FIELD(physics2, f32 *, 0xE8) = (f32) M2C_FIELD(actor, f32 *, 0x2C);
             if ((var_v0 != 0) && (vec70.words[1] > M2C_FIELD(M2C_FIELD(actor, void **, 0x68), f32 *, 8)) && (randomIntBelow(4) == 0)) {

@@ -7,7 +7,7 @@ s32 randomIntBelow(s32);                             /* extern */
 void rotateVec3ByMat3(f32 *, f32 *);   /* extern */
 s32 spawnDriftEffect(void *, s32 *);            /* extern */
 typedef struct { f32 x, y, z; } DriftVector;
-extern DriftVector D_800D4240;
+extern DriftVector kDriftDefaultVector;
 extern u8 gTrackMarkerDone[];
 
 void updateDriftEmitterActor(void *arg0) {
@@ -30,7 +30,7 @@ void updateDriftEmitterActor(void *arg0) {
         temp_s2 = (*(void **)((char *)(arg0) + 0x6C));
         switch (temp_v1) {
             case 0:
-                *(DriftVector *)sp10 = D_800D4240;
+                *(DriftVector *)sp10 = kDriftDefaultVector;
                 sp50[0] = (s16) (s32) (*(f32 *)((char *)(arg0) + 0x3C));
                 sp50[1] = (s16) (s32) (*(f32 *)((char *)(arg0) + 0x40));
                 sp50[2] = (s16) (s32) (*(f32 *)((char *)(arg0) + 0x44));

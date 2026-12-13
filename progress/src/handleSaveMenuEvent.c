@@ -6,7 +6,7 @@ u16 getSaveSlotHeadersLow16();
 extern s16 gSaveStatus;
 extern s32 sActiveMenu;
 extern u8 *gSaveMenuState;
-extern u8 D_8010A950;
+extern u8 sSaveMenuEntryBuffer;
 
 /* Handles a save menu event code (0 = confirm, 0x2000 = apply option, 0x4000 = check slot, 0x8000 = refresh labels) and returns the next menu state code. */
 u16 handleSaveMenuEvent(u16 event, u8 arg1) {
@@ -21,7 +21,7 @@ u16 handleSaveMenuEvent(u16 event, u8 arg1) {
         setSaveMenuState(sActiveMenu, 0x18);
         return 0x4003;
     case 0x4000:
-        if ((u8)getSaveEntryByteD(&D_8010A950) == 1) {
+        if ((u8)getSaveEntryByteD(&sSaveMenuEntryBuffer) == 1) {
             return 0x2003;
         }
         return 0x8003;

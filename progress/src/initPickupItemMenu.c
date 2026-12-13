@@ -36,23 +36,23 @@ extern u8 D_800BF688;
 extern s32 gAssetSlotTable;
 extern u8 D_801001A0;
 extern u8 sSaveSlotInfo;
-extern u8 D_801001A3;
+extern u8 sSaveSlotPickupCount;
 extern u8 gPickupSavedByte;
 extern s32 gSaveTotalSlots;
-extern s8 D_801002E6;
+extern s8 gMenuRowSnapshot;
 extern s8 D_801002E7;
 extern s8 D_801002E8;
 extern s8 D_801002E9;
-extern s32 D_80100408;
+extern s32 gPickupSearchMenuEntries;
 extern s32 D_80102EBC;
-extern s32 D_80102EC0;
+extern s32 gMenuHighlightWord;
 extern s32 D_80102EC4;
-extern s32 D_80102F48[];
-extern s8 D_80104311;
-extern s32 gPickupSearchBox;
+extern s32 gSlotMarkerHandles[];
+extern s8 gSaveMenuCountTens;
+extern s32 gPickupSearchMenuWindow;
 extern s32 releaseMenuItemAndMarkers;
 extern s32 bindMenuItemRecord;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 extern void *gSaveMenuState;
 extern void * volatile gPickupActor;
 extern volatile long *gDefaultOrderObj;
@@ -61,8 +61,8 @@ extern s32 gSaveSlotInfo;
 extern s16 gSharedItemArg;
 extern s8 gSharedItemBusy;
 extern u16 gSharedItemId;
-extern char D_800D2858[];
-extern char D_800D285C[];
+extern char sFmtDecimal[];
+extern char sFmtNameAndNumber[];
 extern char sFmtEntryName[];
 inline static int inline_fn(volatile u8 *arg0)
 {
@@ -133,17 +133,17 @@ inline static int inline_fn(volatile u8 *arg0)
   sp34 = findEntryById(*((s32 *) (((char *) gSaveMenuState) + 0x10)), 0x400C);
   if ((((nameLabel != NULL) & (descLabel != NULL)) && ((temp_s6 != NULL) & (typeLabel != NULL))) && sp34)
   {
-    initMenuWindow(&gPickupSearchBox, &D_80100408, 0x1A4, 0xB, 0x2C, 0xB4, 0x32, 0xE, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
-    setCursorMarker(sMenuListKind, 0x27, 0x2E, 0x3C, 0x98);
+    initMenuWindow(&gPickupSearchMenuWindow, &gPickupSearchMenuEntries, 0x1A4, 0xB, 0x2C, 0xB4, 0x32, 0xE, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
+    setCursorMarker(sCursorMarkerType, 0x27, 0x2E, 0x3C, 0x98);
     slotIdx = 0;
     if (gSaveTotalSlots > 0)
     {
-      slotMarkers = D_80102F48;
+      slotMarkers = gSlotMarkerHandles;
       do
       {
         var_s0_1 = (u16) slotIdx;
         temp_s3 = getSaveSlotIndex(var_s0_1);
-        temp_v0 = spawnTrackMarker(sMenuListKind);
+        temp_v0 = spawnTrackMarker(sCursorMarkerType);
         var_s0_2 = (var_s0_1 * 4) + (s32) slotMarkers;
         *((s32 *) var_s0_2) = temp_v0;
         if (temp_v0 != 0)
@@ -152,11 +152,11 @@ inline static int inline_fn(volatile u8 *arg0)
           temp_s0 = temp_s3 & 0xFFFF;
           if (4U > temp_s0)
           {
-            sprintf(temp_s1, D_800D285C, lookupDataEntry(0xAD), temp_s0 + 1);
+            sprintf(temp_s1, sFmtNameAndNumber, lookupDataEntry(0xAD), temp_s0 + 1);
           }
           else
           {
-            sprintf(temp_s1, D_800D285C, lookupDataEntry(0x158), temp_s0 - 3);
+            sprintf(temp_s1, sFmtNameAndNumber, lookupDataEntry(0x158), temp_s0 - 3);
           }
           initTextWidget(*((slotIdx & 0xFFFF) + slotMarkers), temp_s1, 0x40);
         }
@@ -165,17 +165,17 @@ inline static int inline_fn(volatile u8 *arg0)
         slotIdx += 1;
         temp_a0 = *temp_s0_2;
         markerFlags = getTextLength(temp_a0);
-        appendWeightedListEntry(&gPickupSearchBox, *temp_s0_2, temp_s3 & 0xFF, markerFlags & 0xFF);
+        appendWeightedListEntry(&gPickupSearchMenuWindow, *temp_s0_2, temp_s3 & 0xFF, markerFlags & 0xFF);
         var_s0_4 = slotIdx & 0xFFFF;
       }
       while (((s32) ((u16) slotIdx)) < gSaveTotalSlots);
     }
-    showTextPopup(sMenuListKind);
-    updateTrackMarker(sMenuListKind);
+    showTextPopup(sCursorMarkerType);
+    updateTrackMarker(sCursorMarkerType);
     savedByte = &gPickupSavedByte;
-    selectItemAndUpdateAmount(&gPickupSearchBox, wrapSaveSlotIndex(*savedByte));
-    setMenuActiveState(&gPickupSearchBox, 1);
-    drawMenuList(&gPickupSearchBox);
+    selectItemAndUpdateAmount(&gPickupSearchMenuWindow, wrapSaveSlotIndex(*savedByte));
+    setMenuActiveState(&gPickupSearchMenuWindow, 1);
+    drawMenuList(&gPickupSearchMenuWindow);
     temp_s0_3 = sFmtEntryName;
     formatTextEntry(nameLabel, temp_s0_3, loadSpawnEntryData(*((s32 *) (((u8 *) (&gSaveSlotInfo)) + inline_fn(savedByte)))));
     entry = sp34;
@@ -186,8 +186,8 @@ inline static int inline_fn(volatile u8 *arg0)
     formatTextEntry(descLabel, temp_s0_3, mult + temp_s0_4);
     *((void **) (((char *) descLabel) + (-0x18))) = (void *) (inline_fn(savedByte) + temp_s0_4);
     temp_v1 = inline_fn(savedByte);
-    D_80104311 = (*((&D_801001A0) + temp_v1)) / 10U;
-    formatTextEntry(temp_s6, D_800D2858, (void *) (*((&D_801001A0) + temp_v1)));
+    gSaveMenuCountTens = (*((&D_801001A0) + temp_v1)) / 10U;
+    formatTextEntry(temp_s6, sFmtDecimal, (void *) (*((&D_801001A0) + temp_v1)));
     *((void **) (((char *) typeLabel) + (-0x18))) = (void *) (inline_fn(savedByte) + (off10b = savedByte - 0x10B));
     temp_v1_2 = *((&sSaveSlotInfo) + inline_fn(savedByte));
     switch (temp_v1_2)
@@ -280,7 +280,7 @@ inline static int inline_fn(volatile u8 *arg0)
           {
             s32 var_a0_3_2;
             s32 var_v0_2_2;
-            var_v0_2_2 = D_80102EC0; var_a0_3_2 = *((u8 *) (((char *) temp_a1) + 0x13));
+            var_v0_2_2 = gMenuHighlightWord; var_a0_3_2 = *((u8 *) (((char *) temp_a1) + 0x13));
             *((s32 *) (((char *) temp_a1) + 0x10)) = (s32) ((var_v0_2_2 & (~0xFF)) | var_a0_3_2);
           }
         }
@@ -295,13 +295,13 @@ inline static int inline_fn(volatile u8 *arg0)
       *((s8 *) (((char *) nameLabel) + (-2))) = 1;
       D_801002E8 = 7;
       D_801002E9 = 7;
-      D_801002E6 = 1;
+      gMenuRowSnapshot = 1;
       D_801002E7 = 1;
       setMenuItemState(temp_a0_3, 0xD);
       do { setMenuItemState(temp_s6, 0xD); } while (0);
       setMenuItemState(typeLabel - 0x28, 0xD);
       setMenuItemState(typeLabel, 0xD);
-      formatTextEntry(temp_s6, D_800D2858, (void *) ((*((&D_800BF688) + ((*((s32 *) (((u8 *) (&gSaveSlotInfo)) + inline_fn(savedByteLate)))) * 0xC))) * 5));
+      formatTextEntry(temp_s6, sFmtDecimal, (void *) ((*((&D_800BF688) + ((*((s32 *) (((u8 *) (&gSaveSlotInfo)) + inline_fn(savedByteLate)))) * 0xC))) * 5));
       formatTextEntry(typeLabel, sFmtEntryName, lookupDataEntry(0x13));
     }
     else
@@ -309,7 +309,7 @@ inline static int inline_fn(volatile u8 *arg0)
 
       {
         *((s8 *) (((char *) descLabel) + (-1))) = 3;
-        *((s8 *) (((char *) nameLabel) + (-2))) = 5; D_801002E8 = 7; D_801002E9 = 3; D_801002E6 = 1;
+        *((s8 *) (((char *) nameLabel) + (-2))) = 5; D_801002E8 = 7; D_801002E9 = 3; gMenuRowSnapshot = 1;
         D_801002E7 = 1;
         setMenuItemState(temp_a0_3, 0);
         setMenuItemState(temp_s6, 0);
@@ -352,7 +352,7 @@ inline static int inline_fn(volatile u8 *arg0)
       model = *((s32 *) (((u8 *) (&gSaveSlotInfo)) + inline_fn(savedByteLate2)));
       gSharedItemBusy = 0;
       model = getItemTableByte(model);
-      allocActorAnimData(*((s32 *) actorSlot), model, 0, *((&D_801001A3) + inline_fn(savedByteLate2)));
+      allocActorAnimData(*((s32 *) actorSlot), model, 0, *((&sSaveSlotPickupCount) + inline_fn(savedByteLate2)));
       setActorCommandState(*((s32 *) actorSlot), 0x14D);
       *((f32 *) (((char *) (*((void **) (((char *) gPickupActor) + 0x68)))) + 0x34)) = 0.05f;
       if (!(getKeyEntryFlag(*((s32 *) (((u8 *) (&gSaveSlotInfo)) + inline_fn(savedByteLate2)))) & 0xFF))

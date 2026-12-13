@@ -117,25 +117,25 @@ extern u8 D_80109A60[];
 extern f32 gMinTargetValue;
 extern u8 *D_8010A500;
 extern E8 D_800C469C[];
-extern u16 D_800C9BAC[];
+extern u16 sEnemyActorScaleTable[];
 extern u8 gDemoRecordingActive;
 extern u8 D_80102EE8;
-extern u16 D_801176E0;
-extern u16 D_801176E2;
-extern u16 D_801176EA;
+extern u16 gEnemyEventCountA;
+extern u16 gEnemyEventCountB;
+extern u16 gEnemyAnimFinishedCount;
 extern s32 *D_800CA31C;
 extern u8 gTrackSpecialMarkerFlag;
-extern u16 D_80102F2A;
-extern CE D_800CEB34[];
-extern u16 D_800C9D38[];
+extern u16 gTargetSearchPendingCount;
+extern CE gTrackMarkerRecords[];
+extern u16 sEnemyCommandStateChoices[];
 extern s32 D_80109688;
-extern u16 D_80113020;
+extern u16 gActiveEnemyCount;
 extern s32 D_8010302C;
-extern u8 D_80117734;
+extern u8 gEnemySpawnStateFlag;
 extern s32 D_80108F78;
 extern u8 *D_80108788;
 extern s8 D_80115319;
-extern u16 D_8010090A;
+extern u16 gEnemyActiveFlagCount;
 
 /* Per-frame update for an enemy actor: handles surface link, hit/defeat reactions, health, and the per-animation-state AI behaviour. */ void updateEnemyActor(u8 *a) {
     u8 *s;
@@ -332,7 +332,7 @@ extern u16 D_8010090A;
                         d = F(s,0x60);
                         F(s,0x60) = 0.0f;
                     } else {
-                        d = F(s,0x60) * D_800C9BAC[BF17];
+                        d = F(s,0x60) * sEnemyActorScaleTable[BF17];
                         if (gDemoRecordingActive == 2) d *= 2.0f;
                         F(s,0x60) = 0.0f;
                         switch (UB(&D_80102EE8,0)) {
@@ -355,7 +355,7 @@ extern u16 D_8010090A;
             if (F(a,0x74) <= 0.0f) {
                 flag = 0;
                 if (UH(a,0x78) == 1 && (W(s,0x68) & 0x1000) && BF21 == 1 && !(W(a,0x60) & 0x40)) {
-                    { u16 *cp = &D_801176E0; (*cp)++; }
+                    { u16 *cp = &gEnemyEventCountA; (*cp)++; }
                 }
                 W(a,0x5C) &= ~0x200;
                 if (BF17 != 0xE) {
@@ -999,7 +999,7 @@ skip:
         break;
     case 0x85:
         if (BF21 == 1) {
-            { u16 *cp = &D_801176E2; (*cp)++; }
+            { u16 *cp = &gEnemyEventCountB; (*cp)++; }
         }
         setActorAnimation(a, 0xA2);
     case 0xA2:
@@ -1051,7 +1051,7 @@ skip:
             break;
         }
         if (UB(s,0x82) == 4) {
-            D_80102F2A--;
+            gTargetSearchPendingCount--;
         }
         W(a,0x60) |= 1;
         return;
@@ -1490,7 +1490,7 @@ skip:
         snapActorToBonusObject(a);
         func_8007C72C(a, D_8010A500, 0);
         if (UB(s,0x81)) {
-            registerTrackMarkers(a, D_800CEB34[UB(s,0x81)].a, D_800CEB34[UB(s,0x81)].b);
+            registerTrackMarkers(a, gTrackMarkerRecords[UB(s,0x81)].a, gTrackMarkerRecords[UB(s,0x81)].b);
             setActorCommandState(a, 0x2F0);
             UB(s,0x81) = 0;
             break;
@@ -1649,7 +1649,7 @@ skip:
                 setActorAssetIndex(a, 4);
             }
             setActorCommandState(a, 0x14D);
-            if (D_80117734 == 0 && !canActorSeeTarget(a, P(s,0x40))) {
+            if (gEnemySpawnStateFlag == 0 && !canActorSeeTarget(a, P(s,0x40))) {
                 triggerMarkerSound(a);
             }
             if (UB(s,0x82) == 0x1E) {
@@ -1671,7 +1671,7 @@ skip:
             func_8007C72C(a, t, 0);
         } else {
             Pt *pp = (Pt *)P(s,0x44);
-            D_80113020--;
+            gActiveEnemyCount--;
             D_8010302C++;
             { s32 *pD = &D_80109688; spawnCaptionMessage(0, *pD, func_80087100(0xF1), -1, -1, 1, 0, 0, 3, 0, 0); }
             if (pp) {
@@ -1708,7 +1708,7 @@ skip:
         break;
     case 0xA8:
         if ((W(a,0x58) & 4) && func_80045CF8(0x96) == 0) {
-            setActorCommandState(a, D_800C9D38[func_80045CF8(2)]);
+            setActorCommandState(a, sEnemyCommandStateChoices[func_80045CF8(2)]);
             func_800847D4(a + 0x24, a);
         }
     case 0x88:
@@ -1731,7 +1731,7 @@ done:
     moved = 1;
 post:
     if (updateActorAnimation(a)) {
-        D_801176EA++;
+        gEnemyAnimFinishedCount++;
     }
     switch (H(a,0x7A)) {
     case 0x1B: case 0x1C: case 0x1D:
@@ -1813,7 +1813,7 @@ post:
             W(a,0x58) |= 1;
         }
         if (W(a,0x58) & 1) {
-            D_8010090A++;
+            gEnemyActiveFlagCount++;
         }
     }
     if (D_80115319) {

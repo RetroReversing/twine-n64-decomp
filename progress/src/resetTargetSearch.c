@@ -1,4 +1,4 @@
-extern u16 gFrameEventFlags, gTargetSearchEnabled, D_80100786, D_80102F2A, D_80113020, gPrevFrameEventFlags;
+extern u16 gFrameEventFlags, gTargetSearchEnabled, D_80100786, gTargetSearchPendingCount, gActiveEnemyCount, gPrevFrameEventFlags;
 extern u8 sDifficultyLevel;
 extern f32 gMinTargetValue;
 /* Resets target-search state and sets the minimum target value from the difficulty level. */ void resetTargetSearch(void) {
@@ -6,9 +6,9 @@ extern f32 gMinTargetValue;
     u16 savedValue = gFrameEventFlags;
     gTargetSearchEnabled = 0;
     D_80100786 = 0;
-    D_80102F2A = 0;
+    gTargetSearchPendingCount = 0;
     gFrameEventFlags = 0;
-    D_80113020 = 0;
+    gActiveEnemyCount = 0;
     gPrevFrameEventFlags = savedValue;
     switch (sDifficultyLevel) {
     case 0:

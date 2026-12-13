@@ -16,10 +16,10 @@ extern char sSoundGroupKeys[];
 extern char sSoundGroupQueueHeads[];
 extern char sSoundGroupAuxList[];
 extern u8 sSoundGroupCount;
-extern char D_800EE1FC[];
-extern char D_800EE200[];
+extern char sSoundEntryPool[];
+extern char sSoundEntryPriority[];
 extern char D_800EE204[];
-extern u8 D_800EE37C;
+extern u8 sSoundEntryPoolCount;
 
 typedef struct { unsigned char pad[56]; int value; } __repair_field_38;
 void soundGroupAddEntry(void *arg0, f32 arg1) {
@@ -72,13 +72,13 @@ loop_7:
         }
     }
     if (var_a0 == NULL) {
-        *((s32 *)((s8 *)sSoundGroupAuxList + (var_a1 * 0xC))) = (D_800EE37C * 0xC) + D_800EE1FC;
+        *((s32 *)((s8 *)sSoundGroupAuxList + (var_a1 * 0xC))) = (sSoundEntryPoolCount * 0xC) + sSoundEntryPool;
     } else {
-        *var_a0 = (D_800EE37C * 0xC) + D_800EE1FC;
+        *var_a0 = (sSoundEntryPoolCount * 0xC) + sSoundEntryPool;
     }
-    temp_v0_2 = D_800EE37C * 0xC;
-    *((s32 *)((s8 *)D_800EE1FC + temp_v0_2)) = var_a2;
+    temp_v0_2 = sSoundEntryPoolCount * 0xC;
+    *((s32 *)((s8 *)sSoundEntryPool + temp_v0_2)) = var_a2;
     *((s32 *)((s8 *)D_800EE204 + temp_v0_2)) = arg0;
-    D_800EE37C += 1;
-    *((f32 *)((s8 *)D_800EE200 + temp_v0_2)) = arg1;
+    sSoundEntryPoolCount += 1;
+    *((f32 *)((s8 *)sSoundEntryPriority + temp_v0_2)) = arg1;
 }

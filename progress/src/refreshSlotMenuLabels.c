@@ -2,8 +2,8 @@ typedef struct { u8 pad0[0x18]; char *text; u16 len; } Txt4D78;
 typedef struct { Txt4D78 *txt; s32 f4; } Item4D78;
 typedef struct { u8 pad0[0x10]; s32 f10; } Sys4D78;
 extern s32 gSaveMenuObjectPool;
-extern char D_800D2AD0[];
-extern char D_800D2AE0[];
+extern char sSlotRowTextFormat[];
+extern char sFooterInfoFormat[];
 extern Sys4D78 *gSaveMenuState;
 Item4D78 **getMenuEntry(s32 *, s8);
 s8 getDataEntryByte(u16);
@@ -48,7 +48,7 @@ s16 strlen(const char *);
         } else {
             marker[0] = ' ';
         }
-        sprintf(entry->txt->text, D_800D2AD0, slotIdx + 1, touchSaveSlotEntry(slotIdx), marker, getSaveSlotValue16(slotIdx));
+        sprintf(entry->txt->text, sSlotRowTextFormat, slotIdx + 1, touchSaveSlotEntry(slotIdx), marker, getSaveSlotValue16(slotIdx));
         label = entry->txt;
         label->len = strlen(label->text);
         if (isSaveSlotUsed16(slotIdx)) {
@@ -60,6 +60,6 @@ s16 strlen(const char *);
     footerEntry = findEntryById(gSaveMenuState->f10, 0x4010);
     if (footerEntry != 0) {
         footerId = lookupDataEntry(0x300E);
-        formatTextEntry(footerEntry, D_800D2AE0, footerId, getGlobalValueHigh16Masked());
+        formatTextEntry(footerEntry, sFooterInfoFormat, footerId, getGlobalValueHigh16Masked());
     }
 }

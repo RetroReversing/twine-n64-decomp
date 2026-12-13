@@ -17,7 +17,7 @@ s32 spawnActorEffect();
 s32 buildRotationMatrixS16();
 s32 func_800839F0();
 extern char gEffectLocalOffset[];
-extern char D_800C795C[];
+extern char gRotatedOffsetEffectConfig[];
 
 /* Rotates a fixed local offset by the actor's rotation, adds the actor position, and spawns an effect there. */ void spawnRotatedOffsetEffect(void *actor) {
     char rotMatrix[0x30];
@@ -34,5 +34,5 @@ extern char D_800C795C[];
     buildRotationMatrixS16(&__repair_frame, rotMatrix);
     func_800839F0(rotMatrix, gEffectLocalOffset, worldPos);
     vec3Add(actor + 0x24, worldPos, worldPos);
-    spawnActorEffect(-1, actor, D_800C795C, worldPos, actor + 0x3C, 0, 0x3E000);
+    spawnActorEffect(-1, actor, gRotatedOffsetEffectConfig, worldPos, actor + 0x3C, 0, 0x3E000);
 }

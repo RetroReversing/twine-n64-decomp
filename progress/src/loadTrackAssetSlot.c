@@ -19,7 +19,7 @@ extern char gAssetSlotEntryCount[];
 extern f32 gSavedActorVelX;
 extern f32 gSavedActorVelY;
 extern f32 gSavedActorVelZ;
-extern s8 D_80109A35;
+extern s8 sTrackAssetPendingFlag;
 extern s16 gExpansionPakPresent;
 extern u8 gSharedItemBusy;
 /* Loads a track asset slot once: reads its header and mesh table from ROM, DMAs and decompresses each mesh's data into the slot's entries, then frees the temporary buffers. */ void loadTrackAssetSlot(s32 trackId, s32 slot, u8 loadFlag)
@@ -165,7 +165,7 @@ extern u8 gSharedItemBusy;
         }
         if ((*((u8 *) (((char *) (((*var_s2) * 0x4C) + var_s1)) + 0x46))) == 0)
         {
-          D_80109A35 = 1;
+          sTrackAssetPendingFlag = 1;
         }
         dmaRomToRamUnaligned((u16 *) (&header), (*((u32 *) (((char *) var_s0_2) + 0))) + ((u32) (&D_54D910)), 0x20U);
         *((u16 **) (((char *) var_s0_2) + 0)) = (u16 *) (&header);

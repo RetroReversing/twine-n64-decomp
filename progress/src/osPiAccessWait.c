@@ -5,7 +5,7 @@ s32 osSendMesg();
 extern s32 gPiAccessQueueInitialized;
 extern char D_800F8340[];
 extern char gOrderStateBase[];
-extern char D_80117710[];
+extern char sPiAccessMesgQueue[];
 
 /* Blocks until the PI access queue (at gOrderStateBase+0x87A8) receives a message. The first call
    creates that queue, with a one-message buffer, and posts the initial token. */
@@ -16,7 +16,7 @@ extern char D_80117710[];
     if (gPiAccessQueueInitialized == 0) {
         gPiAccessQueueInitialized = 1;
         osCreateMesgQueue(gOrderStateBase + 0x87A8, D_800F8340 + 0x6AF0, 1);
-        osSendMesg(D_80117710, 0, 0);
+        osSendMesg(sPiAccessMesgQueue, 0, 0);
     }
     osRecvMesg(gOrderStateBase + 0x87A8, &dummyMsg, 1);
 }

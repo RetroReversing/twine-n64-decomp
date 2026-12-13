@@ -16,15 +16,15 @@ s32 releaseTextPopupNode();
 s32 freeMenuMarkers();
 s32 resetObjectPool();
 s32 setBonusSlotState();
-extern u8 sPickupSlotTable[];
+extern u8 gSaveSlotLabelIndex[];
 extern u8 gPickupSavedByte;
-extern char gPickupSearchBox[];
+extern char gPickupSearchMenuWindow[];
 
 void resetPickupState(void) {
     u8 *__base_D_801002AD;
-    resetObjectPool(gPickupSearchBox);
+    resetObjectPool(gPickupSearchMenuWindow);
     __base_D_801002AD = &gPickupSavedByte;
-    setBonusSlotState((*__base_D_801002AD), *(sPickupSlotTable + ((*__base_D_801002AD) * 0x18)));
+    setBonusSlotState((*__base_D_801002AD), *(gSaveSlotLabelIndex + ((*__base_D_801002AD) * 0x18)));
     (*__base_D_801002AD) = 0;
     freeMenuMarkers();
     releaseTextPopupNode();

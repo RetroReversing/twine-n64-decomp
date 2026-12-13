@@ -11,11 +11,11 @@ s32 clearActorLinkedPairFields();
 s32 setTrackMarkerActive();
 s32 setTrackMarkerMode();
 extern s32 *gDefaultOrderObj;
-extern s8 D_800E1A0C;
-extern s32 D_800E1A10;
+extern s8 gPlayerVehicleState;
+extern s32 gVehicleWobblePhase;
 extern s16 gAirTimeGauge;
 extern s8 gWheelsGrounded;
-extern s8 D_80100B18;
+extern s8 gActorDamageState;
 extern char gTrackMarkerParents[];
 
 typedef struct { unsigned char pad_0[12]; unsigned short field_C; unsigned char pad_E[2]; int field_10; int field_14; int field_18; unsigned char pad_1C[12]; int field_28; int field_2C; int field_30; } __repair_record_temp_a2_2;
@@ -46,8 +46,8 @@ void actorInitFromSpawn(void *actor, void *spawnPos, void *spawnVel) {
     (*(s8 *)((char *)(state) + 0x188)) = 0;
     (*(s8 *)((char *)(state) + 0x17F)) = 1;
     (*(s8 *)((char *)(state) + 0x19C)) = 0;
-    D_80100B18 = 0;
-    D_800E1A0C = 0;
+    gActorDamageState = 0;
+    gPlayerVehicleState = 0;
     (*(s8 *)((char *)(state) + 0x190)) = 0;
     (*(s32 *)((char *)(state) + 0x7C)) = 0;
     (*(s16 *)((char *)(state) + 0x17C)) = 0;
@@ -59,7 +59,7 @@ void actorInitFromSpawn(void *actor, void *spawnPos, void *spawnVel) {
     (((__repair_record_temp_a2_2*)linkedRecord)->field_C) &= 0xFDFF;
     (*(f32 *)((char *)(state) + 0x94)) = 1.0f;
     (*(s8 *)((char *)(state) + 0x196)) = 0;
-    D_800E1A10 = 0;
+    gVehicleWobblePhase = 0;
     (*(s8 *)((char *)(state) + 0x180)) = 0;
     setTrackMarkerActive(0, state);
     setTrackMarkerMode(0, state);

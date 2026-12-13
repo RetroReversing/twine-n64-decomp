@@ -18,8 +18,8 @@ M2C_UNK func_8007560C();                            /* extern */
 extern s8 gExpansionModeEnabled;
 extern M2C_UNK gSceneLoaded;
 extern s32 D_8010A4EC;
-extern s32 D_8010A4F0;
-extern s32 D_8010A4F4;
+extern s32 gStandardModeFlag;
+extern s32 sExpansionModeActive;
 extern s32 D_8010A4F8;
 extern s16 gExpansionPakPresent;
 extern s32 gHiResScreen;
@@ -48,8 +48,8 @@ extern s32 gHiResScreen;
     } else {
         gHiResScreen = 0;
         D_8010A4EC = 1;
-        D_8010A4F0 = 0;
-        D_8010A4F4 = 1;
+        gStandardModeFlag = 0;
+        sExpansionModeActive = 1;
         D_8010A4F8 = 0;
     }
     func_80007160();

@@ -37,11 +37,11 @@ M2C_UNK func_801181B0();                            /* extern */
 M2C_UNK func_80118228();                            /* extern */
 M2C_UNK updateSaveSlotSceneFrame();                            /* extern */
 M2C_UNK objectListInsert(void *, s32);              /* extern */
-extern M2C_UNK (*D_800B35C0[])(void *);
+extern M2C_UNK (*gActorUpdateHandlers[])(void *);
 extern s16 D_800C9D42;
-extern u8 D_800CA310;
+extern u8 gSightOverlayActive;
 extern u8 gSkipActorSpawns;
-extern u8 D_801002AE;
+extern u8 gTransitionBusy;
 extern M2C_UNK sProbeTimer;
 extern s8 gBonusSequenceReady;
 extern s32 gGameMode;
@@ -72,17 +72,17 @@ typedef struct { s32 x, y, z; } PositionWords;
 
     D_80115319 = frameFlag;
     startBonusSequenceForActor();
-    if ((D_801002AE == 0) && (gSkipActorSpawns == 0) && (gBonusSequenceReady != 0)) {
+    if ((gTransitionBusy == 0) && (gSkipActorSpawns == 0) && (gBonusSequenceReady != 0)) {
         advanceTimerRecord(&sProbeTimer, 1);
     }
     cursor.count = 0;
     if (D_800C9D42 == 0) {
         endActorsFrameReset();
         cursor.actor = gActorList;
-        if (D_801002AE == 0) {
-            var_s2 = D_800B35C0;
+        if (gTransitionBusy == 0) {
+            var_s2 = gActorUpdateHandlers;
             if (gSkipActorSpawns != 0) {
-                var_s2 = D_800B35C0 + 1;
+                var_s2 = gActorUpdateHandlers + 1;
             }
             if (cursor.actor != NULL) {
                 do {
@@ -245,7 +245,7 @@ next_actor:
             cursor.actor = nextActor;
         } while (cursor.actor != NULL);
     }
-    if ((gBorderSkipActive != 0) && (D_800CA310 != 0)) {
+    if ((gBorderSkipActive != 0) && (gSightOverlayActive != 0)) {
         updateSaveSlotSceneFrame();
     }
 }

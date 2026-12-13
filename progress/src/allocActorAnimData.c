@@ -20,12 +20,12 @@ s32 func_80084180(void *, s32, s16);
 void *heapAllocTagged(s32, s32);
 s32 memset(void *, s32, s32);
 s32 randomIntBelow(s32);
-extern f32 D_800AE4D8;
-extern s16 *D_800AE4DC;
-extern s16 D_800AE53C;
+extern f32 gActorYBias;
+extern s16 *gGlyphStrokeTable;
+extern s16 gGlyphStrokeData;
 extern s32 D_800C3928;
-extern s32 D_800C392A;
-extern s32 D_800C3CF4;
+extern s32 gActorTypeEntryTable;
+extern s32 gShapeEntryTable;
 extern s32 gAssetSlotTable;
 extern s32 D_800C3CFC;
 extern u8 D_800CA338;
@@ -126,7 +126,7 @@ typedef struct { void * v; } Field_void;
   sp2C = 0;
   if (arg0 != NULL)
   {
-    temp_v0 = *((s16 *) (((char *) (&D_800C3CF4)) + (arg1 * 0xC)));
+    temp_v0 = *((s16 *) (((char *) (&gShapeEntryTable)) + (arg1 * 0xC)));
     do { sp24 = inline_fn(temp_v0); } while (0);
     temp_v1 = *((void **) (((char *) arg0) + 0x68));
     temp_s1 = *((s16 *) (((char *) (&D_800C3928)) + (temp_v0 * 8)));
@@ -228,7 +228,7 @@ typedef struct { void * v; } Field_void;
       ((Field_s16 *) (((char *) var_s3) + 0x7A))->v = 0;
       var_a1 = ((__repair_field_0 *) var_s3)->value & 3;
       ((__repair_field_0 *) var_s3)->value = var_a1 | 0x8010;
-      if ((*((s16 *) (((char *) (&D_800C392A)) + (sp24 * 8)))) == 0)
+      if ((*((s16 *) (((char *) (&gActorTypeEntryTable)) + (sp24 * 8)))) == 0)
       {
         setActorMeshFrame(arg0, 0x71, 0);
       }
@@ -243,7 +243,7 @@ typedef struct { void * v; } Field_void;
       ((Field_s32 *) (((char *) var_s3) + 0x28))->v = 0;
       ((Field_s32 *) (((char *) var_s3) + 0x2C))->v = 0;
       ((Field_s32 *) (((char *) var_s3) + 0x30))->v = 0;
-((Field_f32 *) (((char *) var_s3) + 0x24))->v = temp_fv1; ((Field_f32 *) (((char *) var_s3) + 0x24))->v = (f32) (temp_fv1 + D_800AE4D8);
+((Field_f32 *) (((char *) var_s3) + 0x24))->v = temp_fv1; ((Field_f32 *) (((char *) var_s3) + 0x24))->v = (f32) (temp_fv1 + gActorYBias);
       ((Field_u8 *) (((char *) var_s3) + 0x9D))->v = (u8) arg1;
       ((Field_u8 *) (((char *) var_s3) + 0x9E))->v = (u8) sp24;
       if ((*((u16 *) (((char *) func_8002BC4C(arg1)) + 6))) & 0x40)
@@ -279,8 +279,8 @@ typedef struct { void * v; } Field_void;
         arg3 &= (-(D_800CA338 == 0));
         if ((arg3 != 0) && ((sp10 = (s32) ((int) temp_s5_2), ((u32)(temp_s5_2 - 0x2B) < 0x5EU) != 0)))
         {
-          var_s5 = &D_800AE4DC;
-          var_r = (RuleQ *) &D_800AE53C;
+          var_s5 = &gGlyphStrokeTable;
+          var_r = (RuleQ *) &gGlyphStrokeData;
           var_a0_2 = 0;
           for (;;)
           {

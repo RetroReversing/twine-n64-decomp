@@ -20,12 +20,12 @@ s32 setMenuActiveState();
 u8 countValidSaveSlots();
 s32 lookupDataEntry();
 s32 sprintf();
-extern char D_800D285C[];
+extern char sFmtNameAndNumber[];
 extern char D_800D2864[];
 extern u8 gCurrentSaveSlot;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 extern s8 D_800BD690;
-extern char D_800BD914[];
+extern char sPickupSearchMenuEntryTable[];
 typedef struct 
 {
   u8 f0;
@@ -33,19 +33,19 @@ typedef struct
 } Slot_80100198;
 extern Slot_80100198 D_80100198[];
 extern u8 gPickupSavedByte;
-extern char D_80100408[];
-extern u8 D_801007C1;
-extern u8 D_80102EB0;
+extern char gPickupSearchMenuEntries[];
+extern u8 gSaveSlotStagedByte1;
+extern u8 gSaveSlotStagedByte0;
 extern u8 gValidSaveSlotCount;
-extern char D_80102F48[];
-extern u8 D_80104310;
-extern u8 D_80108960;
+extern char gSlotMarkerHandles[];
+extern u8 gSaveSlotStagedByte2;
+extern u8 sStagedZoneModeByte;
 extern void *gSaveMenuState;
-extern u8 D_80109E20;
-extern u8 D_8010A394;
-extern char gPickupSearchBox[];
-extern u8 D_8010D2B1;
-extern u8 D_8010D454;
+extern u8 gCurrentSlotStatus;
+extern u8 sStagedSaveSlotByte;
+extern char gPickupSearchMenuWindow[];
+extern u8 gSaveSlotOptionFlag;
+extern u8 sStagedSlotMarkerByte;
 extern char gSlotTable[];
 extern char gSlotMarkerActive[];
 extern char D_8011508A[];
@@ -94,7 +94,7 @@ extern s32 bindMenuItemRecord;
   u8 temp_v0_7;
   s32 temp_v1_2;
   s32 temp_v1_3;
-  char *menuEntryTable = D_800BD914;
+  char *menuEntryTable = sPickupSearchMenuEntryTable;
   D_800BD690 = 1;
   widget0 = findEntryPayload(menuEntryTable, 0x78);
   widget1 = findEntryPayload(menuEntryTable, 0x79);
@@ -114,7 +114,7 @@ extern s32 bindMenuItemRecord;
     temp_v1 = gPickupSavedByte & 0xFF;
     D_80100198[temp_v1].f0 = *(D_80115091 + (temp_v1 * 0xA0));
     temp_v0 = *(gSlotTable + (gCurrentSaveSlot * 0xA0));
-    D_80109E20 = temp_v0;
+    gCurrentSlotStatus = temp_v0;
     var_a0 = 0x10;
     if (temp_v0 != 0)
     {
@@ -132,14 +132,14 @@ extern s32 bindMenuItemRecord;
       goto __repair_rows;
     }
     temp_v0_2 = *(gSlotMarkerActive + (gCurrentSaveSlot * 0xA0));
-    D_8010D454 = temp_v0_2;
+    sStagedSlotMarkerByte = temp_v0_2;
     var_a0_2 = 0xA;
     if (temp_v0_2 != 0)
     {
       var_a0_2 = 9;
     }
     formatTextEntry(widget1, D_800D2864, lookupDataEntry(var_a0_2));
-    D_8010D2B1 = *(D_8011508A + (gCurrentSaveSlot * 0xA0));
+    gSaveSlotOptionFlag = *(D_8011508A + (gCurrentSaveSlot * 0xA0));
     temp_v1_2 = D_80100198[gCurrentSaveSlot].f0;
     temp_a0 = widget2 - 0x28;
     if (((s32) __repair_inline(2, temp_v1_2)) && (((s32) temp_v1_2) >= 0))
@@ -150,14 +150,14 @@ extern s32 bindMenuItemRecord;
     {
       func_80025D84(temp_a0, widget2, widget1 - 0x28, widget3 - 0x28, 0x7A, 1);
       var_a0_3 = 0x11;
-      if (D_8010D2B1 != 0)
+      if (gSaveSlotOptionFlag != 0)
       {
         var_a0_3 = 0x12;
       }
       formatTextEntry(widget2, D_800D2864, lookupDataEntry(var_a0_3));
     }
     temp_v0_3 = *(D_80115090 + (gCurrentSaveSlot * 0xA0));
-    D_80102EB0 = temp_v0_3;
+    gSaveSlotStagedByte0 = temp_v0_3;
     var_a0_4 = 0xA;
     if (temp_v0_3 != 0)
     {
@@ -165,7 +165,7 @@ extern s32 bindMenuItemRecord;
     }
     formatTextEntry(widget3, D_800D2864, lookupDataEntry(var_a0_4));
     temp_v0_4 = *(D_8011508D + (gCurrentSaveSlot * 0xA0));
-    D_801007C1 = temp_v0_4;
+    gSaveSlotStagedByte1 = temp_v0_4;
     var_a0_5 = 0xA;
     if (temp_v0_4 != 0)
     {
@@ -175,14 +175,14 @@ extern s32 bindMenuItemRecord;
       formatTextEntry(widget4, D_800D2864, lookupDataEntry(var_a0_5));
     }
     temp_v0_5 = *(D_8011508C + (gCurrentSaveSlot * 0xA0));
-    D_8010A394 = temp_v0_5;
+    sStagedSaveSlotByte = temp_v0_5;
     var_a0_6 = 0xA;
     if (temp_v0_5 != 0)
     {
       var_a0_6 = 9;
     }
     formatTextEntry(widget5, D_800D2864, lookupDataEntry(var_a0_6));
-    D_80108960 = *(gZoneModeEntries + (gCurrentSaveSlot * 0xA0));
+    sStagedZoneModeByte = *(gZoneModeEntries + (gCurrentSaveSlot * 0xA0));
     temp_v1_3 = D_80100198[gCurrentSaveSlot].f0;
     if (((s32) temp_v1_3) >= 0)
     {
@@ -224,22 +224,22 @@ extern s32 bindMenuItemRecord;
 
 
       var_a0_8 = 0xA;
-      if (D_80108960 != 0)
+      if (sStagedZoneModeByte != 0)
       {
         var_a0_8 = 9;
       }
       formatTextEntry(widget6, D_800D2864, lookupDataEntry(var_a0_8));
     }
     temp_v0_6 = *(D_8011508E + (gCurrentSaveSlot * 0xA0));
-    D_80104310 = temp_v0_6;
+    gSaveSlotStagedByte2 = temp_v0_6;
     var_a0_9 = 0xA;
     if (temp_v0_6 != 0)
     {
       var_a0_9 = 9;
     }
     formatTextEntry(widget7, D_800D2864, lookupDataEntry(var_a0_9));
-    initMenuWindow(gPickupSearchBox, D_80100408, 0x1A4, 0xB, 0x25, 0xB4, 0x34, 0xE, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
-    setCursorMarker(sMenuListKind, 0x23, 0x2C, 0x33, 0x9A);
+    initMenuWindow(gPickupSearchMenuWindow, gPickupSearchMenuEntries, 0x1A4, 0xB, 0x25, 0xB4, 0x34, 0xE, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
+    setCursorMarker(sCursorMarkerType, 0x23, 0x2C, 0x33, 0x9A);
     temp_v0_7 = countValidSaveSlots(0xA3);
     gValidSaveSlotCount = temp_v0_7;
     slotIdx = 0;
@@ -248,8 +248,8 @@ extern s32 bindMenuItemRecord;
       do
       {
         slotIdxMasked = slotIdx & 0xFFFF;
-        temp_v0_8 = func_800162BC(sMenuListKind);
-        *((s32 *) ((slotIdxMasked * 4) + D_80102F48)) = temp_v0_8;
+        temp_v0_8 = func_800162BC(sCursorMarkerType);
+        *((s32 *) ((slotIdxMasked * 4) + gSlotMarkerHandles)) = temp_v0_8;
         if (temp_v0_8 != 0)
         {
           __repair_result_temp_s5 = lookupDataEntry((slotIdx + 0x400D) & 0xFFFF);
@@ -257,25 +257,25 @@ extern s32 bindMenuItemRecord;
           {
             var_a2 = lookupDataEntry(0xAD);
             var_a3 = slotIdxMasked + 1;
-            sprintf(__repair_result_temp_s5, D_800D285C, var_a2, var_a3);
+            sprintf(__repair_result_temp_s5, sFmtNameAndNumber, var_a2, var_a3);
           }
           else
           {
             var_a2 = lookupDataEntry(0x158);
             var_a3 = slotIdxMasked - 3;
-            sprintf(__repair_result_temp_s5, D_800D285C, var_a2, var_a3);
+            sprintf(__repair_result_temp_s5, sFmtNameAndNumber, var_a2, var_a3);
           }
-          initTextWidget(*((s32 *) (((slotIdx & 0xFFFF) * 4) + D_80102F48)), __repair_result_temp_s5, 0x40);
+          initTextWidget(*((s32 *) (((slotIdx & 0xFFFF) * 4) + gSlotMarkerHandles)), __repair_result_temp_s5, 0x40);
         }
-        appendWeightedListEntry(gPickupSearchBox, *((s32 *) (((slotIdx & 0xFFFF) * 4) + D_80102F48)), slotIdx & 0xFF, 1);
+        appendWeightedListEntry(gPickupSearchMenuWindow, *((s32 *) (((slotIdx & 0xFFFF) * 4) + gSlotMarkerHandles)), slotIdx & 0xFF, 1);
         slotIdx += 1;
       }
       while (((u32) (slotIdx & 0xFFFF)) < ((u8) gValidSaveSlotCount));
     }
-    showTextPopup(sMenuListKind);
-    updateTrackMarker(sMenuListKind);
-    func_8002A9A8(gPickupSearchBox, gPickupSavedByte);
-    setMenuActiveState(gPickupSearchBox, 1);
+    showTextPopup(sCursorMarkerType);
+    updateTrackMarker(sCursorMarkerType);
+    func_8002A9A8(gPickupSearchMenuWindow, gPickupSavedByte);
+    setMenuActiveState(gPickupSearchMenuWindow, 1);
   }
 }
 

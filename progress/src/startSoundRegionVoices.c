@@ -3,7 +3,7 @@ s32 voiceLookupSlot(s32, s32);
 void *findSceneGroupByKey(u32, u16 *);
 s32 allocVoiceSerial(void *);
 s32 startVoice(u32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_8010D738[];
+extern u8 sVoicePrevLink[];
 extern u8 gVoiceChannelTable[];
 extern u8 sVoiceTable[];
 /* Starts a voice for each region of a sound whose key range contains the note, chaining the started voices together; returns the first voice handle or -1. */ s32 startSoundRegionVoices(u32 soundId, u16 flags, u8 note, int velocity, u8 volumeOffset, u8 group, u8 subGroup, u16 arg7, u16 arg8, u8 arg9)

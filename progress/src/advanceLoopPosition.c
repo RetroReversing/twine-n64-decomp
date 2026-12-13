@@ -1,14 +1,14 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 f64 truncToU32Float();
-extern f64 D_800D6720;
-extern f64 D_800D6728;
-extern f64 D_800D6730;
-extern f64 D_800D6738;
-extern f64 D_800D6740;
-extern f64 D_800D6748;
-extern f64 D_800D6750;
-extern f64 D_800D6758;
+extern f64 kInv4096F64;
+extern f64 kNegWrapAdd2Pow32C;
+extern f64 kNegWrapAdd2Pow32D;
+extern f64 kNegWrapAdd2Pow32A;
+extern f64 kNegWrapAdd2Pow32E;
+extern f64 kNegWrapAddStartF64;
+extern f64 kNegWrapAdd2Pow32F;
+extern f64 kNegWrapAdd2Pow32G;
 
 /* Advances a looping position by speed*frames, wrapping in the loop range or clamping at the end. */ void advanceLoopPosition(void *obj, s32 frames) {
     register f64 posNext;
@@ -35,19 +35,19 @@ extern f64 D_800D6758;
 
     loopLen = (*(s32 *)((char *)(obj) + 0x38));
     frameCount = frames & 0xFFFF;
-    step = (f64) ((*(u16 *)((char *)(obj) + 4)) * frameCount) * D_800D6720;
+    step = (f64) ((*(u16 *)((char *)(obj) + 4)) * frameCount) * kInv4096F64;
     if ((loopLen) && (((*(u8 *)((char *)(obj) + 1)) != 0) || ((*(s32 *)((char *)(obj) + 0x3C)) == 0))) {
         loopEndRaw = (*(s32 *)((char *)(obj) + 0x34)) + loopLen;
         loopEnd = (f64) loopEndRaw;
         if (loopEndRaw < 0) {
-            loopEnd += D_800D6728;
+            loopEnd += kNegWrapAdd2Pow32C;
         }
         if (truncToU32Float(*(f64 *)((char *)obj + 8)) <= loopEnd) {
             loopLenB = (*(s32 *)((char *)(obj) + 0x38));
             loopEndRawB = (*(s32 *)((char *)(obj) + 0x34)); loopEndRawB += loopLenB;
             loopEndF = (f64) loopEndRawB;
             if (0 > loopEndRawB) {
-                loopEndF += D_800D6730;
+                loopEndF += kNegWrapAdd2Pow32D;
             }
             pos = (*(f64 *)((char *)(obj) + 8));
             newPos = pos + step;
@@ -58,19 +58,19 @@ extern f64 D_800D6758;
                 loopLenF = (f64) loopLenB;
                 step = step - (loopEndF - pos);
                 if (loopLenB < 0) {
-                    loopLenF += D_800D6738;
+                    loopLenF += kNegWrapAdd2Pow32A;
                 }
                 wraps = truncToU32Float(step / loopLenF);
                 loopLenC = (*(s32 *)((char *)(obj) + 0x38));
                 loopLenCF = (f64) (s32)loopLenC;
                 if (0 > loopLenC) {
-                    loopLenCF += D_800D6740;
+                    loopLenCF += kNegWrapAdd2Pow32E;
                 }
                 step -= wraps * loopLenCF;
                 startRaw = (*(s32 *)((char *)(obj) + 0x34));
                 startF = (f64) startRaw;
                 if (startRaw < 0) {
-                    startF += D_800D6748;
+                    startF += kNegWrapAddStartF64;
                 }
                 (*(f64 *)((char *)(obj) + 8)) = (f64) (startF + step);
                 return;
@@ -83,13 +83,13 @@ block_19:
     endF = (f64) endRaw;
     posNext = (*(f64 *)((char *)(obj) + 8)) + step;
     if (0 > endRaw) {
-        endF += D_800D6750;
+        endF += kNegWrapAdd2Pow32F;
     }
     lastFrame = endRaw - 1;
     if (posNext >= endF) {
         lastFrameF = (f64) lastFrame;
         if (0 > lastFrame) {
-            lastFrameF += D_800D6758;
+            lastFrameF += kNegWrapAdd2Pow32G;
         }
         (*(f64 *)((char *)(obj) + 8)) = lastFrameF;
         return;

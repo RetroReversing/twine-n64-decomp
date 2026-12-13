@@ -21,7 +21,7 @@ s32 findReachableBoundsCorner(void *, void *, M2C_UNK, M2C_UNK); /* extern */
 s32 canActorSeeTarget(void *, void *);                  /* extern */
 s32 randomIntBelow(M2C_UNK);                        /* extern */
 s32 updateTrackMarkerTargets(void *);               /* extern */
-extern f64 D_800D5120;
+extern f64 kF64Pow2_32SignFix2;
 extern u8 gTrackSpecialMarkerFlag;
 
 /* Picks a point near the actor's target to move toward (with random jitter), starting a speech line or movement state; returns 1 if it acted. */ s8 updateActorChaseTarget(u8 * actor, s32 force) {
@@ -89,7 +89,7 @@ interpolate:
                         temp_v0 = randomIntBelow(0);
                         var_ft0 = (f64) temp_v0;
                         if (temp_v0 < 0) {
-                            var_ft0 += D_800D5120;
+                            var_ft0 += kF64Pow2_32SignFix2;
                         }
                         dx = M2C_FIELD(M2C_FIELD(ai, void **, 0x40), f32 *, 0x24) - M2C_FIELD(actor, f32 *, 0x24);
                         *(volatile f32 *)&delta[0] = dx;

@@ -5,8 +5,8 @@ void updateSwayPosition(void *, f32 *);               /* extern */
 f32 absFloat(f32);                             /* extern */
 f32 sinTableLookup(f32);                             /* extern */
 f32 cosTableLookup(f32);                             /* extern */
-extern f64 D_800D4498;
-extern f64 D_800D44A0;
+extern f64 kSwayDriftThreshold;
+extern f64 kSwayDecayFactor;
 
 /* Advances an object's sway: decays velocity and angle, adds drift from the linked object, then applies the wobble offset. */ void updateSwayMotion(void *obj) {
     f32 offset[3];
@@ -24,7 +24,7 @@ extern f64 D_800D44A0;
     offset[1] = 0.0f;
     offset[2] = 0.0f;
     offset[0] = (*(f32 *)((char *)(sway) + 0x50)) * 0.15f;
-    if (D_800D4498 < (f64) absFloat((*(f32 *)((char *)(sway) + 0x48)))) {
+    if (kSwayDriftThreshold < (f64) absFloat((*(f32 *)((char *)(sway) + 0x48)))) {
         drift = (*(f32 *)((char *)(sway) + 0x48)) * 0.0012077295f;
     }
     linked = (*(void **)((char *)(sway) + 0xB8));
@@ -38,7 +38,7 @@ extern f64 D_800D44A0;
     offset[0] += sinTableLookup(*(f32 *)((char *)sway + 0x6C)) * speed;
     offset[1] += absFloat(cosTableLookup(*(f32 *)((char *)sway + 0x6C))) * speed;
     offset[2] += (*(f32 *)((char *)(sway) + 0x70));
-    decay = D_800D44A0;
+    decay = kSwayDecayFactor;
     wobble = 0.001f;
     angle = (*(f32 *)((char *)(sway) + 0x78)) + 0.052359883f;
     (*(f32 *)((char *)(sway) + 0x70)) = (f32) ((f64) (*(f32 *)((char *)(sway) + 0x70)) * decay);

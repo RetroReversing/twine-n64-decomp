@@ -18,13 +18,13 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK gDmaRequest;
 extern M2C_UNK gDmaDoneMsgQueue;
-extern M2C_UNK D_801083E0;
-extern M2C_UNK D_80112FD4;
+extern M2C_UNK gDmaIdleMsgBuffer;
+extern M2C_UNK sDmaDoneMsgBuf;
 extern M2C_UNK gDmaIdleMsgQueue;
 
 /* DMA thread: waits for completion messages, starts the next queued DMA entry, and signals the requester's queue when all entries are done. */ void dmaThreadMain(void) {
-    osCreateMesgQueue(&gDmaIdleMsgQueue, &D_801083E0, 8);
-    osCreateMesgQueue(&gDmaDoneMsgQueue, &D_80112FD4, 1);
+    osCreateMesgQueue(&gDmaIdleMsgQueue, &gDmaIdleMsgBuffer, 8);
+    osCreateMesgQueue(&gDmaDoneMsgQueue, &sDmaDoneMsgBuf, 1);
     M2C_FIELD(&gDmaRequest, u8 *, 0) = 0U;
     for (;;) {
         osRecvMesg(&gDmaDoneMsgQueue, 0, 1);

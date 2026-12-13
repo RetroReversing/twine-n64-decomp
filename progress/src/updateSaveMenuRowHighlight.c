@@ -10,8 +10,8 @@ s32 menuItemIsActive(s32);
 s32 requestSound(s32);
 extern s32 D_80000001;
 extern s32 sMenuMarkerColor;
-extern f64 D_800D2CD0;
-extern f64 D_800D2CD8;
+extern f64 kMenuRowWrapBias;
+extern f64 kRowHighlightWrapBias;
 extern void *gSaveMenuState;
 extern s32 sSaveMenuColorActive;
 extern s32 sSaveMenuColorIdle;
@@ -212,7 +212,7 @@ extern s32 sSaveMenuColorIdle;
         temp_a0 = temp_v1_2;
         if (temp_v0 < 0)
         {
-          var_ft0 += D_800D2CD0;
+          var_ft0 += kMenuRowWrapBias;
         }
         temp_fv1 = (*((f32 *) (((char *) row) + 0xC))) * ((f32) var_ft0);
         var_v0_4 = ((u32) temp_fv1) + 1;
@@ -228,7 +228,7 @@ extern s32 sSaveMenuColorIdle;
         var_ft0_2 = (f64) temp_v0_2;
         if (temp_v0_2 < 0)
         {
-          var_ft0_2 += D_800D2CD8;
+          var_ft0_2 += kRowHighlightWrapBias;
         }
         temp_fv1_2 = (*((f32 *) (((char *) row) + 0x10))) * ((f32) var_ft0_2);
         if (!(temp_fv1_2 >= 2147483648.0f))

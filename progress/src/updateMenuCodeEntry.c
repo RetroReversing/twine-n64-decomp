@@ -20,7 +20,7 @@ M2C_UNK requestSound(M2C_UNK);                      /* extern */
 M2C_UNK setMenuTextRequest(M2C_UNK *);              /* extern */
 extern M2C_UNK D_800BD854;
 extern u8 D_800BD855;
-extern s32 D_80102EC0;
+extern s32 gMenuHighlightWord;
 extern void *gSaveMenuState;
 extern void *sActiveMenu;
 extern M2C_UNK sMenuCodeSequence;
@@ -80,7 +80,7 @@ finish:
         setMenuTextRequest(&D_800BD854);
         M2C_FIELD(sActiveMenu, u16 *, 0x7A) = (u16) D_800BD855;
         M2C_FIELD(sActiveMenu, s16 *, 0x7C) = 0x78;
-        setSaveMenuPage(1, D_80102EC0 & ~0xFF, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
+        setSaveMenuPage(1, gMenuHighlightWord & ~0xFF, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
         func_8002778C();
         M2C_FIELD(gSaveMenuState, s8 *, 0x2C) = 0;
     }

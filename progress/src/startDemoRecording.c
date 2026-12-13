@@ -29,26 +29,26 @@ extern u8 *gDemoInputRecords;
     gMenuOutcome = 2;
 }
 
-extern f32 D_80102E6C, D_80102E70, D_80102E74[], D_80102E78;
-extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, gSurfaceQueryPosX;
+extern f32 gTransformInputY, gTransformInputZ, D_80102E74[], gTransformOutputY;
+extern f32 gSurfaceQueryMat_00, gSurfaceQueryMat_01, gSurfaceQueryMat_02, gSurfaceQueryMat_03, gSurfaceQueryPosX;
 
 void transformGlobalVec3(void) {
     f32 *out = D_80102E74;
-    f32 ax = D_80102E80 * out[-3];
-    f32 ay = D_80102E84 * D_80102E6C;
-    f32 az = D_80102E88 * D_80102E70;
-    f32 bx = D_80102E8C * out[-3];
-    f32 by = out[7] * D_80102E6C;
-    f32 bz = out[8] * D_80102E70;
+    f32 ax = gSurfaceQueryMat_00 * out[-3];
+    f32 ay = gSurfaceQueryMat_01 * gTransformInputY;
+    f32 az = gSurfaceQueryMat_02 * gTransformInputZ;
+    f32 bx = gSurfaceQueryMat_03 * out[-3];
+    f32 by = out[7] * gTransformInputY;
+    f32 bz = out[8] * gTransformInputZ;
     f32 cx = out[9] * out[-3];
-    f32 cy = out[10] * D_80102E6C;
-    f32 cz = out[11] * D_80102E70;
+    f32 cy = out[10] * gTransformInputY;
+    f32 cz = out[11] * gTransformInputZ;
     f32 x = ax + ay + az + gSurfaceQueryPosX;
     f32 y = bx + by + bz + out[13];
     f32 z = cx + cy + cz + out[14];
 
     out[0] = x;
-    D_80102E78 = y;
+    gTransformOutputY = y;
     out[2] = z;
 }
 

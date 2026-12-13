@@ -21,7 +21,7 @@ typedef struct {
 } Actor862BC;
 
 extern Actor862BC *spawnEffectObject(s32, s32, s32);
-extern f64 D_800D63E8;
+extern f64 gEffectRangeMinSpan;
 
 /* Spawns an effect actor (type 0x1C) from an init record, picks its sub-type and seeds its range and lifetime fields. */ Actor862BC *spawnEffectActor(s32 objectParam, ActorInit862BC *init) {
     Actor862BC *actor;
@@ -60,7 +60,7 @@ extern f64 D_800D63E8;
             data->field19 = 0xFF;
         }
         if (data->lower == data->upper) {
-            data->upper = data->lower + D_800D63E8;
+            data->upper = data->lower + gEffectRangeMinSpan;
             if (data->upper == 0.0f) {
                 data->upper = 10.0f;
             }

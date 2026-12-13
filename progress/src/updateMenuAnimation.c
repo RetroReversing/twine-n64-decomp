@@ -2,7 +2,7 @@
 
 s32 fillRandomCodeString();
 s32 generateFireTexture();
-extern u16 sMenuAnimFlags;
+extern u16 sMenuAnimToggle;
 extern u16 sMenuAnimPhase;
 extern char sMenuAnimSlots[];
 extern u8 gPendingMenuCommand;
@@ -17,7 +17,7 @@ extern u8 gPendingMenuCommand;
     s32 i;
 
     owner = (*(void **)((char *)(anim) + 0x34));
-    if (((*(u8 *)((char *)(owner) + 0x13)) != 0) && (!gPendingMenuCommand) && (sMenuAnimFlags & 1)) {
+    if (((*(u8 *)((char *)(owner) + 0x13)) != 0) && (!gPendingMenuCommand) && (sMenuAnimToggle & 1)) {
         generateFireTexture(owner, anim + 0x40, anim + 0x42);
     }
     frame = (*(u16 *)((char *)(anim) + 0x40)) + 1;

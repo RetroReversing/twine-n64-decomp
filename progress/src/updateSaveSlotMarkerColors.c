@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8011E95C(void *, s32, void *, s32);    /* extern */
 extern s32 D_800BD644;
-extern s32 D_800BD650;
-extern s32 D_800BD678;
+extern s32 gColorMenuSelectedRGBA;
+extern s32 gSaveSlotMarkerColors;
 extern s32 D_801002C0;
 extern M2C_UNK D_8010A500;
 extern u8 D_8011F118[];
@@ -51,10 +51,10 @@ extern M2C_UNK D_8011F338;
         state = M2C_FIELD((&sProbeEffectObjects)[i], s16 *, 0x7C);
         switch (state) {                  /* irregular */
         case 0:
-        M2C_FIELD(marker, s32 *, 0x10) = (s32) D_800BD678;
+        M2C_FIELD(marker, s32 *, 0x10) = (s32) gSaveSlotMarkerColors;
         break;
         case 1:
-        M2C_FIELD(marker, s32 *, 0x10) = (s32) D_800BD650;
+        M2C_FIELD(marker, s32 *, 0x10) = (s32) gColorMenuSelectedRGBA;
         break;
         default:
         M2C_FIELD(marker, s32 *, 0x10) = (s32) D_800BD644;

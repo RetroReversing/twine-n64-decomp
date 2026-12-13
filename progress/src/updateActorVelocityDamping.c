@@ -15,7 +15,7 @@ M2C_UNK vec3Add(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK vec3Subtract(M2C_UNK *, void *, M2C_UNK *); /* extern */
 f32 vec3NormalizeLength(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK vec3Scale(M2C_UNK *, f32, M2C_UNK *);   /* extern */
-extern f64 D_800D51E8;
+extern f64 kVelocityDampThreshold;
 
 /* Per-frame actor velocity update: scales the motion vector by 0.95, and when flags 0x22 are set adds a capped push from the surface normal */
 void updateActorVelocityDamping(void *actor) {
@@ -34,7 +34,7 @@ void updateActorVelocityDamping(void *actor) {
         vec3Scale(sp10, 0.075f, sp10);
         vec3Add(sp10, motion, motion);
         var_ft0 = vec3NormalizeLength(motion, motion);
-        if (D_800D51E8 < (f64) var_ft0) {
+        if (kVelocityDampThreshold < (f64) var_ft0) {
             var_ft0 = 0.075f;
         }
         vec3Scale(motion, var_ft0, motion);

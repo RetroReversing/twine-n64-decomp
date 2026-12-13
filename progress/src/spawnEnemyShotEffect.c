@@ -24,9 +24,9 @@ f32 sinAngle(f32);                                  /* extern */
 void *spawnEffectObject(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern u8 sEnemyDefTable[];
 typedef struct { f32 x, y, z; } LaunchVec;
-extern LaunchVec D_800D3FE8;
-extern LaunchVec D_800D3FF4;
-extern LaunchVec D_800D4000;
+extern LaunchVec kEnemyShotVecA;
+extern LaunchVec kEnemyShotVecB;
+extern LaunchVec kEnemyShotVecC;
 extern void *gTrackMarkerParents[];
 
 /* Spawn an effect at an enemy's marker-relative position, orienting its basis vectors from the track marker angles and adding randomized velocity. */ void spawnEnemyShotEffect(void *arg0, void *arg1) {
@@ -102,9 +102,9 @@ extern void *gTrackMarkerParents[];
         temp_s1 = M2C_FIELD(owner, void **, 0x6C);
         temp_s7 = M2C_FIELD(temp_v0, void **, 0x6C);
         temp_s2 = M2C_FIELD(temp_s1, s8 *, 0x182);
-        *(LaunchVec *)&local.at98 = D_800D3FE8;
-        *(LaunchVec *)&local.atA8 = D_800D3FF4;
-        *(LaunchVec *)&local.atB8 = D_800D4000;
+        *(LaunchVec *)&local.at98 = kEnemyShotVecA;
+        *(LaunchVec *)&local.atA8 = kEnemyShotVecB;
+        *(LaunchVec *)&local.atB8 = kEnemyShotVecC;
         {
             s32 index = M2C_FIELD(M2C_FIELD(owner, void **, 0x68), s8 *, 0xE);
             void **markers;

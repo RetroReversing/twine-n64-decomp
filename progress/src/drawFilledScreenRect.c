@@ -3,14 +3,14 @@ typedef struct { u8 pad0[0x50]; f32 x0, x1, y0, y1, ox, oy; u8 pad68[0x100 - 0x6
 s32 emitRdpFramebufferSetup();
 s32 osVirtualToPhysical(s32);
 extern s32 gFramebuffers[];
-extern u8 D_80100777;
-extern u8 D_80100778;
-extern u8 D_80100779;
-extern u8 D_801007CF;
-extern u8 D_801007D0;
-extern u8 D_801007D1;
-extern s32 D_80109A54;
-extern s16 D_8010A4B0;
+extern u8 gEnvColorR;
+extern u8 gEnvColorG;
+extern u8 gEnvColorB;
+extern u8 gLightColorR;
+extern u8 gLightColorG;
+extern u8 gLightColorB;
+extern s32 gDepthBufferAddr;
+extern s16 gCurrentFrameSlot;
 extern s32 gFogColorOverrideEnabled[];
 extern s16 gScreenWidth;
 extern s32 gBorderSkipActive[];
@@ -46,10 +46,10 @@ extern Gfx *sDisplayListCursor;
   lrx = (s32)(rect->ox + rect->x1 - 1.0f);
   lry = (s32)(rect->oy + rect->y1 - 1.0f);
   gDPPipeSync(PKT);
-  gDPSetDepthImage(PKT, osVirtualToPhysical(D_80109A54));
+  gDPSetDepthImage(PKT, osVirtualToPhysical(gDepthBufferAddr));
   gSPSetOtherMode(PKT, 0xE3, 20, 2, 0x300000);
   gSPSetOtherMode(PKT, 0xE2, 3, 29, 0x0F0A4000);
-  gDPSetColorImage(PKT, 0, 2, gScreenWidth, osVirtualToPhysical(D_80109A54));
+  gDPSetColorImage(PKT, 0, 2, gScreenWidth, osVirtualToPhysical(gDepthBufferAddr));
   gp = sDisplayListCursor;
   rw0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(lrx, 14, 10) | _SHIFTL(lry, 2, 10);
   rw1 = _SHIFTL(ulx, 14, 10) | _SHIFTL(uly, 2, 10);
@@ -63,7 +63,7 @@ extern Gfx *sDisplayListCursor;
   sDisplayListCursor++;
   sz = 2;
   if (mode != 0) sz = ((-(gHiResScreen == 0)) & 3) | 2;
-  gDma(PKT, 0xFF000000 | (sz << 0x13) | ((gScreenWidth - 1) & 0xFFF), osVirtualToPhysical(gFramebuffers[D_8010A4B0]));
+  gDma(PKT, 0xFF000000 | (sz << 0x13) | ((gScreenWidth - 1) & 0xFFF), osVirtualToPhysical(gFramebuffers[gCurrentFrameSlot]));
   if (gBorderSkipActive[0])
   {
     if (rect->state == 3 && gVisibleSaveSlotCount == rect->state)
@@ -79,22 +79,22 @@ extern Gfx *sDisplayListCursor;
     color = 0;
     if (gFogColorOverrideEnabled[0])
     {
-      if (rect->flags & 2) color = (D_801007CF + D_801007D0 + D_801007D1) << 16;
+      if (rect->flags & 2) color = (gLightColorR + gLightColorG + gLightColorB) << 16;
       else
       {
-        if (rect->flags & 1) color = (D_801007CF << 24) + (D_801007D0 << 16) + (D_801007D1 << 8);
+        if (rect->flags & 1) color = (gLightColorR << 24) + (gLightColorG << 16) + (gLightColorB << 8);
         else if (rect->flags & 4) color = 0x4000;
-        if (rect->flags & 8) color = (D_80100777 << 24) + (D_80100778 << 16) + (D_80100779 << 8);
+        if (rect->flags & 8) color = (gEnvColorR << 24) + (gEnvColorG << 16) + (gEnvColorB << 8);
       }
     }
     else
     {
-      if (rect->flags & 2) c = (((D_801007CF + D_801007D0 + D_801007D1) / 3) * 8) & 0x7C0;
+      if (rect->flags & 2) c = (((gLightColorR + gLightColorG + gLightColorB) / 3) * 8) & 0x7C0;
       else
       {
-        if (rect->flags & 1) { red = D_801007CF; green = D_801007D0; blue = D_801007D1; flg = ((red << 8) & 0xF800) | ((green << 3) & 0x7C0); c = ((blue >> 2) & 0x3E) | flg; }
+        if (rect->flags & 1) { red = gLightColorR; green = gLightColorG; blue = gLightColorB; flg = ((red << 8) & 0xF800) | ((green << 3) & 0x7C0); c = ((blue >> 2) & 0x3E) | flg; }
         if (rect->flags & 4) c = 0x10;
-        if (rect->flags & 8) { red = D_80100777; green = D_80100778; blue = D_80100779; d = ((red << 8) & 0xF800) | ((green << 3) & 0x7C0); c = ((blue >> 2) & 0x3E) | d; }
+        if (rect->flags & 8) { red = gEnvColorR; green = gEnvColorG; blue = gEnvColorB; d = ((red << 8) & 0xF800) | ((green << 3) & 0x7C0); c = ((blue >> 2) & 0x3E) | d; }
       }
       c |= 1;
       t = c & 0xFFFF;

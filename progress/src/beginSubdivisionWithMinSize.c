@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 subdivideDisplayListTriangles();
 extern u8 sSubdivideFlags;
-extern f64 D_800D4830;
+extern f64 gU32ToF64Bias;
 extern s32 sSubdivideMode;
 extern f32 gSubdivideMinSize;
 extern u32 sSubdivideBank;
@@ -26,7 +26,7 @@ extern s32 sSubdivideCount;
     minSizeF = (f64) minSize;
     sSubdivideBank = (u32) M2C_FIELD(object, u32 *, 0x30) >> 0x14;
     if (minSize < 0) {
-        minSizeF += D_800D4830;
+        minSizeF += gU32ToF64Bias;
     }
     gSubdivideMinSize = (f32) minSizeF;
     sSubdivideMode = mode;

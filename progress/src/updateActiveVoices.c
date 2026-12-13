@@ -12,11 +12,11 @@ void copyVoiceParamsAndWriteback(void *, s32);
 
 void initMenuSlot(s32, s16);
 void resetSlotState(s32);
-extern s16 D_800E1A80[];
+extern s16 gPadHoldCounter[];
 extern s8 gDemoSticks[], D_8010D436[], D_80115108[], D_8011510C[];
 void resetMenuSlots(void) {
     s32 i = 0;
-    s16 *slot = D_800E1A80;
+    s16 *slot = gPadHoldCounter;
     s32 src = 0;
     s32 dst = 0;
     do {

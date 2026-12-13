@@ -24,13 +24,13 @@ typedef struct MenuEntry22F
   u8 slot;
 } MenuEntry22F;
 extern void setMenuMarkersPalette(s32);
-extern s32 D_800BD650;
-extern s32 D_800BD65C;
+extern s32 gColorMenuSelectedRGBA;
+extern s32 gColorRedAlert;
 extern s32 sMenuItemParamTable;
 extern s32 sSaveMenuColorActive;
 extern s32 sSaveMenuColorIdle;
 extern s32 sSaveSlotTable;
-extern u8 gSaveKeyRelaxed[1];
+extern u8 gSaveMenuColorMode[1];
 extern void *gSaveMenuState;
 /* Positions and colors a menu entry's sprite pair by slot state, then refreshes the menu. */
 void setMenuEntrySprites(MenuEntry22F *entry, u8 enabled)
@@ -49,16 +49,16 @@ void setMenuEntrySprites(MenuEntry22F *entry, u8 enabled)
   if (sprites->first)
   {
     sprites->first->mode = 1 | ((-(enabled == 0)) & 7); sprites->first->x = entry->x; sprites->first->y = entry->y;
-    if (gSaveKeyRelaxed[0])
+    if (gSaveMenuColorMode[0])
     {
       switch (entry->slot)
       {
         case 0:
-          SET_COLOR(first, D_800BD65C);
+          SET_COLOR(first, gColorRedAlert);
           break;
 
         case 1:
-          SET_COLOR(first, D_800BD650);
+          SET_COLOR(first, gColorMenuSelectedRGBA);
           break;
 
         case 255:
@@ -87,16 +87,16 @@ void setMenuEntrySprites(MenuEntry22F *entry, u8 enabled)
   if (sprites->second)
   {
     sprites->second->mode = 1 | ((-(enabled == 0)) & 7);
-    if (gSaveKeyRelaxed[0])
+    if (gSaveMenuColorMode[0])
     {
       switch (entry->slot)
       {
         case 0:
-          SET_COLOR(second, D_800BD65C);
+          SET_COLOR(second, gColorRedAlert);
           break;
 
         case 1:
-          SET_COLOR(second, D_800BD650);
+          SET_COLOR(second, gColorMenuSelectedRGBA);
           break;
 
         case 255:

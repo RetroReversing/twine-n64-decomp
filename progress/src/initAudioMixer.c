@@ -1,20 +1,20 @@
 void audioInitVoices(u16, u32);
 void audioSetupRateBuffer(u16, u32, u8);
 extern const char sMixerVersionString[];
-extern f64 D_800D6798;
-extern s32 D_800E41E8;
-extern s32 D_800E41EC;
+extern f64 kNegWrapAdd2Pow32H;
+extern s32 gAudioTickCountdown;
+extern s32 gAudioTickPeriod;
 extern s32 gAudioStreamInfo;
 extern s32 gAudioStreamBuffer;
 extern s32 gAudioStreamBufferSize;
 extern u16 sAudioReadIndex;
-extern s32 (*D_8010016C)(s32 *);
+extern s32 (*gAudioRegisterFrameCallback)(s32 *);
 extern s32 gAudioUpdateRate;
 extern s32 gWorkerBuffer;
-extern s8 D_8010309C;
+extern s8 gAudioMixerReady;
 extern volatile char D_8010309D;
 extern u8 gMixerVersionCopy[];
-extern s32 D_8010D428;
+extern s32 gAudioUpdateCallback;
 extern s32 dmaHandlerInit;
 extern s32 updateAudioFrame;
 extern s32 (*gDataBankHandler)(s32, s32, s32);
@@ -73,24 +73,24 @@ void initAudioMixer(u32 *sampleRatePtr, s32 maxVoices, s32 streamBufferMs, s32 r
   }
   sAudioReadIndex = 0xFFFF;
   dmaHandlerInit = 0;
-  D_8010D428 = 0;
-  D_8010016C(&updateAudioFrame);
+  gAudioUpdateCallback = 0;
+  gAudioRegisterFrameCallback(&updateAudioFrame);
   __repair_temp_v0_1 = *sampleRatePtr;
   var_ft0 = (f64) __repair_temp_v0_1;
   if (__repair_temp_v0_1 < 0)
   {
-    var_ft0 += D_800D6798;
+    var_ft0 += kNegWrapAdd2Pow32H;
   }
   temp_fv1 = ((((f32) var_ft0) * 0.016666668f) * 0.0052083335f) + 0.5f;
   framesPerTick = (u32) temp_fv1;
   var_v0 = framesPerTick * 2;
-  D_800E41EC = framesPerTick;
-  D_800E41E8 = framesPerTick;
+  gAudioTickPeriod = framesPerTick;
+  gAudioTickCountdown = framesPerTick;
   gAudioUpdateRate = (var_v0 + framesPerTick) << 6;
   rate = *sampleRatePtr;
   first = sMixerVersionString[0];
   D_8010309D = 0x10;
-  D_8010309C = 1;
+  gAudioMixerReady = 1;
   gWorkerBuffer = rate;
   /*__repair_loop_weight*/do { i = 0; } while (0);
   if (first != 0) {

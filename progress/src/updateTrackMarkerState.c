@@ -16,8 +16,8 @@ s32 releaseMarkerListEntry();
 s32 spawnRotatedOffsetEffect();
 s32 aimTrackMarkerAngles();
 s32 playSoundAtPos();
-extern u16 D_800C79AA;
-extern f64 D_800D27E0;
+extern u16 gTrackMarkerSoundId;
+extern f64 kTrackMarkerEaseFactor;
 extern char gTrackMarkerDone[];
 
 void updateTrackMarkerState(void *arg0) {
@@ -34,9 +34,9 @@ void updateTrackMarkerState(void *arg0) {
     switch (temp_v1) {
     case 0:
         temp_fv1 = M2C_FIELD(arg0, f32 *, 0x3C);
-        M2C_FIELD(arg0, f32 *, 0x3C) = (f32) ((f64) temp_fv1 + ((f64) (M2C_FIELD(temp_s1, f32 *, 0xC) - temp_fv1) * D_800D27E0));
+        M2C_FIELD(arg0, f32 *, 0x3C) = (f32) ((f64) temp_fv1 + ((f64) (M2C_FIELD(temp_s1, f32 *, 0xC) - temp_fv1) * kTrackMarkerEaseFactor));
         temp_fv1_2 = M2C_FIELD(arg0, f32 *, 0x40);
-        M2C_FIELD(arg0, f32 *, 0x40) = (f32) ((f64) temp_fv1_2 + ((f64) (M2C_FIELD(temp_s1, f32 *, 0x10) - temp_fv1_2) * D_800D27E0));
+        M2C_FIELD(arg0, f32 *, 0x40) = (f32) ((f64) temp_fv1_2 + ((f64) (M2C_FIELD(temp_s1, f32 *, 0x10) - temp_fv1_2) * kTrackMarkerEaseFactor));
         return;
     case 1:
         temp_v0 = M2C_FIELD(arg0, u16 *, 0x7C) - 1;
@@ -51,7 +51,7 @@ void updateTrackMarkerState(void *arg0) {
         return;
     case 3:
         aimTrackMarkerAngles(arg0);
-        M2C_FIELD(temp_s1, s32 *, 0x18) = playSoundAtPos(D_800C79AA, arg0 + 0x24);
+        M2C_FIELD(temp_s1, s32 *, 0x18) = playSoundAtPos(gTrackMarkerSoundId, arg0 + 0x24);
         M2C_FIELD(arg0, s16 *, 0x7A) = 4;
         return;
     case 4:
@@ -69,7 +69,7 @@ void updateTrackMarkerState(void *arg0) {
         return;
     case 6:
         aimTrackMarkerAngles(arg0);
-        M2C_FIELD(temp_s1, s32 *, 0x18) = playSoundAtPos(D_800C79AA, arg0 + 0x24);
+        M2C_FIELD(temp_s1, s32 *, 0x18) = playSoundAtPos(gTrackMarkerSoundId, arg0 + 0x24);
         M2C_FIELD(arg0, s16 *, 0x7A) = 7;
         return;
     case 7:

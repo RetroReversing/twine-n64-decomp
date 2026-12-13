@@ -1,9 +1,9 @@
 extern void shiftLeft8InPlace(u32 *);
 extern u8 D_80107EE8;
-extern s32 D_80107EEC;
-extern s32 D_80107EF0;
-extern s32 D_80107EF4;
-extern s32 D_80107EF8;
+extern s32 sChannelVolumeRampLevel;
+extern s32 sChannelRampTarget;
+extern s32 sChannelRampStep;
+extern s32 sChannelVolumeRampTicks;
 
 /* Sets a ramp toward (level << 16) over duration ticks for one channel (0x28-byte entries),
    or for a group of channels selected by codes 0xFA-0xFF. */
@@ -41,15 +41,15 @@ void setChannelRamp(u8 level, u16 duration, u8 channelSel) {
         value = (level & 0xFF) << 0x10;
         tick = startTick;
         divisor = (u16)safeDuration;
-        targetPtr = &D_80107EF0;
+        targetPtr = &sChannelRampTarget;
         offset = 0;
         do {
             if ((u8) *(&D_80107EE8 + offset) < 2U) {
                 *targetPtr = value;
-                *((s32 *)((u8 *)&D_80107EF8 + offset)) = tick;
+                *((s32 *)((u8 *)&sChannelVolumeRampTicks + offset)) = tick;
                 current = *targetPtr;
-                previous = *((s32 *)((u8 *)&D_80107EEC + offset));
-                *((s32 *)((u8 *)&D_80107EF4 + offset)) = (current - previous) / divisor;
+                previous = *((s32 *)((u8 *)&sChannelVolumeRampLevel + offset));
+                *((s32 *)((u8 *)&sChannelRampStep + offset)) = (current - previous) / divisor;
             }
             targetPtr += 0xA;
             i += 1;
@@ -64,15 +64,15 @@ void setChannelRamp(u8 level, u16 duration, u8 channelSel) {
         value = (level & 0xFF) << 0x10;
         tick = startTick;
         divisor = (u16)safeDuration;
-        targetPtr2 = &D_80107EF0;
+        targetPtr2 = &sChannelRampTarget;
         offset2 = 0;
         do {
             if ((u32) (*(&D_80107EE8 + offset2) - 2) < 2U) {
                 *targetPtr2 = value;
-                *((s32 *)((u8 *)&D_80107EF8 + offset2)) = tick;
+                *((s32 *)((u8 *)&sChannelVolumeRampTicks + offset2)) = tick;
                 current = *targetPtr2;
-                previous = *((s32 *)((u8 *)&D_80107EEC + offset2));
-                *((s32 *)((u8 *)&D_80107EF4 + offset2)) = (current - previous) / divisor;
+                previous = *((s32 *)((u8 *)&sChannelVolumeRampLevel + offset2));
+                *((s32 *)((u8 *)&sChannelRampStep + offset2)) = (current - previous) / divisor;
             }
             targetPtr2 += 0xA;
             i2 += 1;
@@ -99,15 +99,15 @@ block_18: {
         value = (level & 0xFF) << 0x10;
         tick = startTick;
         divisor = (u16)safeDuration;
-        targetPtr3 = &D_80107EF0;
+        targetPtr3 = &sChannelRampTarget;
         offset3 = 0;
         do {
             if (*(&D_80107EE8 + offset3) == groupSel) {
                 *targetPtr3 = value;
-                *((s32 *)((u8 *)&D_80107EF8 + offset3)) = tick;
+                *((s32 *)((u8 *)&sChannelVolumeRampTicks + offset3)) = tick;
                 current = *targetPtr3;
-                previous = *((s32 *)((u8 *)&D_80107EEC + offset3));
-                *((s32 *)((u8 *)&D_80107EF4 + offset3)) = (current - previous) / divisor;
+                previous = *((s32 *)((u8 *)&sChannelVolumeRampLevel + offset3));
+                *((s32 *)((u8 *)&sChannelRampStep + offset3)) = (current - previous) / divisor;
             }
             targetPtr3 += 0xA;
             i3 += 1;
@@ -118,12 +118,12 @@ block_18: {
     default: {
         s32 previous, current, quotient;
         entryOffset = selector * 0x28;
-        *((volatile s32 *)((u8 *)&D_80107EF0 + entryOffset)) = (level & 0xFF) << 0x10;
-        current = *((volatile s32 *)((u8 *)&D_80107EF0 + entryOffset));
-        previous = *((s32 *)((u8 *)&D_80107EEC + entryOffset));
+        *((volatile s32 *)((u8 *)&sChannelRampTarget + entryOffset)) = (level & 0xFF) << 0x10;
+        current = *((volatile s32 *)((u8 *)&sChannelRampTarget + entryOffset));
+        previous = *((s32 *)((u8 *)&sChannelVolumeRampLevel + entryOffset));
         quotient = (current - previous) / durationWide;
-        *((s32 *)((u8 *)&D_80107EF8 + entryOffset)) = startTick;
-        *((s32 *)((u8 *)&D_80107EF4 + entryOffset)) = quotient;
+        *((s32 *)((u8 *)&sChannelVolumeRampTicks + entryOffset)) = startTick;
+        *((s32 *)((u8 *)&sChannelRampStep + entryOffset)) = quotient;
         return;
     }
     }

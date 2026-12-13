@@ -94,8 +94,8 @@ typedef struct
 } CollisionVec;
 f32 segmentClosestPoint(CollisionVec *, const CollisionVec *, const CollisionVec *, const CollisionVec *);
 s32 segmentOverlapsBox(s32, f32 *, f32 *);
-extern CollisionVec D_800D3E18;
-extern void **D_80103F00;
+extern CollisionVec gGroundProbeDirection;
+extern void **gLastGroundHitObject;
 extern void **gSweepHitObject;
 extern void *gSweepHitActor;
 typedef struct 
@@ -279,7 +279,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
   u8 *tri8;
   gSweepHitActor = NULL;
   gSweepHitObject = NULL;
-  D_80103F00 = NULL;
+  gLastGroundHitObject = NULL;
   var_fs2 = arg4;
   found = NULL;
   if (arg0 == NULL)
@@ -336,7 +336,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
                   temp_s0 = temp_s4 + 0x18;
                   if ((segmentOverlapsBox(temp_s0, sp1C4, sp1CC) << 0x18) != 0)
                   {
-                    *((CollisionVec *) (&spA0)) = D_800D3E18;
+                    *((CollisionVec *) (&spA0)) = gGroundProbeDirection;
                     temp_v0 = (u16) computeGridCellMask(temp_s0, sp1C4, sp1CC); temp_v0 = (u16) temp_v0;
                     temp_t3 = temp_v0 & 0xFF;
                     temp_t2 = temp_v0 & 0xFF00;
@@ -483,7 +483,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
                 temp_s0_2 = temp_s2_2 + 0x18;
                 if ((boxTestPointPair(temp_s0_2, sp1CC, sp1EC) << 0x18) != 0)
                 {
-                  *((CollisionVec *) (&spE0)) = D_800D3E18;
+                  *((CollisionVec *) (&spE0)) = gGroundProbeDirection;
                   temp_v0_2 = computeGridCellMask(temp_s0_2, sp1CC, (f32 *) sp1EC);
                   sp1F6 = temp_v0_2 & 0xFF;
                   sp1FE = temp_v0_2 & 0xFF00;
@@ -513,7 +513,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
                                   {
                                     ((Field_f32 *) (((char *) arg3) + 0))->v = (f32) ((Field_f32 *) (((char *) arg1) + 0))->v;
                                     ((Field_f32 *) (((char *) arg3) + 4))->v = (f32) (((Field_f32 *) (((char *) arg1) + 4))->v - distance);
-                                    D_80103F00 = var_s7;
+                                    gLastGroundHitObject = var_s7;
                                     ((Field_f32 *) (((char *) arg3) + 8))->v = (f32) ((Field_f32 *) (((char *) arg1) + 8))->v;
                                   }
                                 }
@@ -619,7 +619,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
                                   {
                                     ((Field_f32 *) (((char *) arg3) + 0))->v = (f32) ((Field_f32 *) (((char *) arg1) + 0))->v;
                                     ((Field_f32 *) (((char *) arg3) + 4))->v = (f32) (((Field_f32 *) (((char *) arg1) + 4))->v - distance);
-                                    D_80103F00 = var_s7;
+                                    gLastGroundHitObject = var_s7;
                                     ((Field_f32 *) (((char *) arg3) + 8))->v = (f32) ((Field_f32 *) (((char *) arg1) + 8))->v;
                                   }
                                 }
@@ -753,7 +753,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
                                   {
                                     ((Field_f32 *) (((char *) arg3) + 0))->v = (f32) ((Field_f32 *) (((char *) arg1) + 0))->v;
                                     ((Field_f32 *) (((char *) arg3) + 4))->v = (f32) (((Field_f32 *) (((char *) arg1) + 4))->v - distance);
-                                    D_80103F00 = var_s7;
+                                    gLastGroundHitObject = var_s7;
                                     ((Field_f32 *) (((char *) arg3) + 8))->v = (f32) ((Field_f32 *) (((char *) arg1) + 8))->v;
                                   }
                                 }
@@ -869,7 +869,7 @@ typedef struct { f32 v[4]; } PlaneCopy;
                                   {
                                     *((f32 *) (((char *) arg3) - (-0))) = (f32) ((Field_f32 *) (((char *) arg1) + 0))->v;
                                     ((Field_f32 *) (((char *) arg3) + 4))->v = (f32) (((Field_f32 *) (((char *) arg1) + 4))->v - distance);
-                                    D_80103F00 = var_s7;
+                                    gLastGroundHitObject = var_s7;
                                     ((Field_f32 *) (((char *) arg3) + 8))->v = (f32) ((Field_f32 *) (((char *) arg1) + 8))->v;
                                   }
                                 }

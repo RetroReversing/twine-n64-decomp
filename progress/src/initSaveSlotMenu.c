@@ -10,17 +10,17 @@ s32 refreshSlotMenuLabels();
 s32 selectItemAndUpdateAmount();
 s32 spawnTextNode();
 s32 updateSaveMenuSprites();
-extern u16 D_800B81A8;
-extern u8 D_800B81AB;
+extern u16 gSaveMenuSpriteX;
+extern u8 gSaveMenuSpriteY;
 extern char D_800BD5D0[];
 extern char gSaveMenuObjectPool[];
-extern char D_80109C18[];
-extern char D_80109C1C[];
-extern char D_8010D478[];
+extern char sSaveSlotMenuEntries[];
+extern char sSaveSlotMenuSubEntries[];
+extern char sSaveSlotMenuTextBuffer[];
 extern s32 freeMenuPair;
 extern s8 gMenuAnyController;
 extern void *gSaveMenuState;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 extern volatile u16 sSaveMenuAction;
 extern s8 sSaveMenuRefresh;
 extern s32 sSaveMenuSpriteFirst;
@@ -57,8 +57,8 @@ inline static s32 inline_fn2(char *arg0, int arg1)
   void *headerNode;
   setSaveMenuFlag();
   gMenuAnyController = 0;
-  initMenuWindow(gSaveMenuObjectPool, D_8010D478, 0xC0, 6, 0x58, 0xB2, 0x3C, 0x14, 1, &updateSaveMenuEntries, &freeMenuPair);
-  setCursorMarker(sMenuListKind, 0x20, 0x3C, 0xF8, 0x78);
+  initMenuWindow(gSaveMenuObjectPool, sSaveSlotMenuTextBuffer, 0xC0, 6, 0x58, 0xB2, 0x3C, 0x14, 1, &updateSaveMenuEntries, &freeMenuPair);
+  setCursorMarker(sCursorMarkerType, 0x20, 0x3C, 0xF8, 0x78);
   slot = 0;
   __base_D_800BD5D0 = D_800BD5D0;
   headerNode = __base_D_800BD5D0 - 0x4C;
@@ -70,12 +70,12 @@ inline static s32 inline_fn2(char *arg0, int arg1)
   do
   {
     temp_a0 = slot & 0xFFFF;
-    ((__repair_record_temp_s2 *) headerNode)->field_0 = (s16) sMenuListKind;
+    ((__repair_record_temp_s2 *) headerNode)->field_0 = (s16) sCursorMarkerType;
     do
     {
-      (*((__repair_record_temp_s2 *) headerNode)).field_24 = (s16) sMenuListKind; temp_v0 = temp_a0 * 8;
-      *((s32 *) (D_80109C18 + temp_v0)) = 0;
-      *((s32 *) (D_80109C1C + temp_v0)) = 0;
+      (*((__repair_record_temp_s2 *) headerNode)).field_24 = (s16) sCursorMarkerType; temp_v0 = temp_a0 * 8;
+      *((s32 *) (sSaveSlotMenuEntries + temp_v0)) = 0;
+      *((s32 *) (sSaveSlotMenuSubEntries + temp_v0)) = 0;
       if (isSaveSlotUsed16(temp_a0) & 0xFFFF)
       {
         *((s32 *) (((char *) headerNode) + (-8))) = usedSprite;
@@ -85,9 +85,9 @@ inline static s32 inline_fn2(char *arg0, int arg1)
         *((s32 *) (((char *) headerNode) + (-8))) = emptySprite;
       }
       *slotNode = slot + 0x4000;
-      *((s32 *) (D_80109C18 + (entryOffset = (slot & 0xFFFF) * 8))) = inline_fn2(slotNode, 0x14);
-      *((s32 *) (D_80109C1C + entryOffset)) = inline_fn2(slotNode, 0x38);
-      appendWeightedListEntry(gSaveMenuObjectPool, entryOffset + D_80109C18, slot & 0xFF, 1);
+      *((s32 *) (sSaveSlotMenuEntries + (entryOffset = (slot & 0xFFFF) * 8))) = inline_fn2(slotNode, 0x14);
+      *((s32 *) (sSaveSlotMenuSubEntries + entryOffset)) = inline_fn2(slotNode, 0x38);
+      appendWeightedListEntry(gSaveMenuObjectPool, entryOffset + sSaveSlotMenuEntries, slot & 0xFF, 1);
       slot += 1;
     }
     while (0);
@@ -96,7 +96,7 @@ inline static s32 inline_fn2(char *arg0, int arg1)
   refreshSlotMenuLabels();
   sSaveMenuRefresh = 0;
   sSaveMenuAction = 1;
-  updateTrackMarker(sMenuListKind);
+  updateTrackMarker(sCursorMarkerType);
   temp_v1 = *inline_fn(gSaveMenuState);
   switch (temp_v1)
   {
@@ -114,7 +114,7 @@ inline static s32 inline_fn2(char *arg0, int arg1)
   sSaveMenuAction = action;
   do
   {
-    updateSaveMenuSprites(sSaveMenuAction, D_800B81A8, D_800B81AB, 1);
+    updateSaveMenuSprites(sSaveMenuAction, gSaveMenuSpriteX, gSaveMenuSpriteY, 1);
   }
   while (0);
   selectItemAndUpdateAmount(gSaveMenuObjectPool, 0);

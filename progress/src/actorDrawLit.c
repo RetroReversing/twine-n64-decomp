@@ -12,34 +12,34 @@ s32 func_80039068();
 s32 resolveBorderCollision();
 s32 rotateVec3ByMat3();
 s32 guPositionF(void *, f32, f32, f32, f32, f32, f32, f32);
-extern char D_800B1A50[];
+extern char gRdpPipeSyncDL[];
 extern u32 sMatrixPoolLimit;
-extern u8 D_801002E4;
-extern u8 D_80103020;
-extern u8 D_8010302A;
-extern u8 D_80103041;
-extern u8 D_801032AC;
-extern u8 D_80103EB1;
+extern u8 gActorEnvColorG;
+extern u8 gActorPrimColorB;
+extern u8 gPrimColorB;
+extern u8 gActorPrimColorR_Alt;
+extern u8 gActorPrimColorG_Alt;
+extern u8 gActorEnvColorB;
 extern u32 sMatrixPoolUsed;
-extern u8 D_80107ECD;
-extern u8 D_80107ECE;
-extern u8 D_80108F94;
-extern u8 D_8010957C;
+extern u8 gActorEnvColorB_Alt;
+extern u8 gActorPrimColorR_Alt2;
+extern u8 gActorPrimColorG_Alt2;
+extern u8 gActorEnvColorR;
 extern u8 sPrimTintB;
 extern u8 sPrimTintG;
 extern s32 gCurGeometryModeSetup;
 extern s32 gCurFogModeSetup;
-extern u8 D_8010D36C;
-extern u8 D_8010D374;
+extern u8 gActorEnvColorR_Alt;
+extern u8 gActorEnvColorG_Alt;
 extern s32 D_8010D538;
 extern s32 gRenderMode;
 extern f32 D_80112F90;
-extern f32 D_80112F94;
-extern f32 D_80112F98;
-extern f32 D_80112FB0;
-extern f32 D_80112FB4;
-extern f32 D_80112FB8;
-extern u8 D_80113022;
+extern f32 sObjectMatrixF_e1;
+extern f32 sObjectMatrixF_e2;
+extern f32 sObjectMatrixF_r0c2;
+extern f32 gObjCachedMatrixElem1;
+extern f32 sObjectCachedMatrixElem_0x20;
+extern u8 gBeamChainDrawCount;
 extern u8 sPrimTintR;
 extern s32 *D_80115328;
 extern void *sRenderState;
@@ -197,8 +197,8 @@ typedef struct { u32 w0; u32 w1; } Gfx;
             temp_a0_2 = *((u8 *) (((char *) arg0) + 0x80));
             *((u8 *) (((char *) arg0) + 0x80)) = (u8) (temp_a0_2 + ((sp24 >> 1) - (temp_a0_2 >> 1)));
             *((u8 *) (((char *) arg0) + 0x81)) = (u8) (temp_a2_2 + ((sp25 >> 1) - (temp_a2_2 >> 1)));
-            { Gfx *g1 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g1 + 1); g1->w0 = 0xFA000000; g1->w1 = (s32) ((((D_80103041 << 0x18) | (D_801032AC << 0x10)) | (D_8010302A << 8)) | (*((u8 *) (((char *) arg0) + 0x82)))); }
-            { Gfx *g2 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g2 + 1); g2->w0 = 0xFB000000; g2->w1 = (s32) ((((D_8010957C << 0x18) | (D_8010D374 << 0x10)) | (D_80103EB1 << 8)) | 0xFF); }
+            { Gfx *g1 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g1 + 1); g1->w0 = 0xFA000000; g1->w1 = (s32) ((((gActorPrimColorR_Alt << 0x18) | (gActorPrimColorG_Alt << 0x10)) | (gPrimColorB << 8)) | (*((u8 *) (((char *) arg0) + 0x82)))); }
+            { Gfx *g2 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g2 + 1); g2->w0 = 0xFB000000; g2->w1 = (s32) ((((gActorEnvColorR << 0x18) | (gActorEnvColorG_Alt << 0x10)) | (gActorEnvColorB << 8)) | 0xFF); }
             buildActorSkeletonMatrices(arg0, arg1, 0, 0, 0, arg3);
             temp_a1_2 = D_80115328;
             D_80115328 = temp_a1_2 + 2;
@@ -206,7 +206,7 @@ typedef struct { u32 w0; u32 w1; } Gfx;
             *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) (((((*((u8 *) (((char *) arg1) + 0x143))) << 0x18) | ((*((u8 *) (((char *) arg1) + 0x144))) << 0x10)) | ((*((u8 *) (((char *) arg1) + 0x145))) << 8)) | 0xFF);
             if ((arg3 == 0) && ((*((u8 *) (((char *) arg0) + 0x82))) == 0xFF))
             {
-              if (D_80113022 < 0xAU) { D_80113022++; drawActorBeamChain(arg0, temp_v0_2, arg1, sp23, sp24, sp25); }
+              if (gBeamChainDrawCount < 0xAU) { gBeamChainDrawCount++; drawActorBeamChain(arg0, temp_v0_2, arg1, sp23, sp24, sp25); }
             }
           }
         }
@@ -226,8 +226,8 @@ typedef struct { u32 w0; u32 w1; } Gfx;
               *((u8 *) (((char *) arg0) + 0x80)) = (u8) (temp_a1 + ((sp27 >> 1) - (temp_a1 >> 1)));
 
               *((u8 *) (((char *) arg0) + 0x81)) = (u8) (temp_a2_3 + ((sp28 >> 1) - (temp_a2_3 >> 1)));
-              { Gfx *g1 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g1 + 1); g1->w0 = 0xFA000000; g1->w1 = (s32) ((((D_80107ECE << 0x18) | (D_80108F94 << 0x10)) | (D_80103020 << 8)) | (*((u8 *) (((char *) arg0) + 0x82)))); }
-              { Gfx *g2 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g2 + 1); g2->w0 = 0xFB000000; g2->w1 = (s32) ((((D_8010D36C << 0x18) | (D_801002E4 << 0x10)) | (D_80107ECD << 8)) | 0xFF); }
+              { Gfx *g1 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g1 + 1); g1->w0 = 0xFA000000; g1->w1 = (s32) ((((gActorPrimColorR_Alt2 << 0x18) | (gActorPrimColorG_Alt2 << 0x10)) | (gActorPrimColorB << 8)) | (*((u8 *) (((char *) arg0) + 0x82)))); }
+              { Gfx *g2 = (Gfx *) D_80115328; D_80115328 = (s32 *) (g2 + 1); g2->w0 = 0xFB000000; g2->w1 = (s32) ((((gActorEnvColorR_Alt << 0x18) | (gActorEnvColorG << 0x10)) | (gActorEnvColorB_Alt << 8)) | 0xFF); }
               buildActorSkeletonMatrices(arg0, arg1, 0, 0, 0, (s32) arg3);
               temp_a1_3 = D_80115328;
               D_80115328 = temp_a1_3 + 2;
@@ -235,7 +235,7 @@ typedef struct { u32 w0; u32 w1; } Gfx;
               *((s32 *) (((char *) temp_a1_3) + 4)) = (s32) (((((*((u8 *) inline_fn(arg1))) << 0x18) | ((*((u8 *) (((char *) arg1) + 0x144))) << 0x10)) | ((*((u8 *) (((char *) arg1) + 0x145))) << 8)) | 0xFF);
               if ((arg3 == 0) && ((*((u8 *) (((char *) arg0) + 0x82))) == 0xFF))
               {
-                if (D_80113022 < 0xAU) { D_80113022++; drawActorBeamChain(arg0, temp_v0_3, arg1, sp26, sp27, sp28); }
+                if (gBeamChainDrawCount < 0xAU) { gBeamChainDrawCount++; drawActorBeamChain(arg0, temp_v0_3, arg1, sp26, sp27, sp28); }
               }
             }
           }
@@ -263,9 +263,9 @@ typedef struct { u32 w0; u32 w1; } Gfx;
               { u32 col = (s32) (((((inline_fn2((*((u8 *) (((char *) arg0) + 0x7F))) * (*((u8 *) (((char *) temp_t2) + 0x64)))) >> 8) << 0x18) | ((inline_fn2((*((u8 *) (((char *) arg0) + 0x80))) * (*((u8 *) (((char *) temp_t2) + 0x65)))) >> 8) << 0x10)) | (((temp_t1_2 & 0xFF) * (*((u8 *) (((char *) temp_t2) + 0x66)))) & 0xFF00)));
                 Gfx *gg = (Gfx *) D_80115328; D_80115328 = (s32 *) (gg + 1); gg->w0 = 0xFA000000; gg->w1 = col | (*((u8 *) (((char *) arg0) + 0x82))); }
               buildActorSkeletonMatrices(arg0, arg1, 0, 0, 0, (s32) arg3);
-              if ((arg3 == 0) && (((u8) D_80113022) < 0xAU))
+              if ((arg3 == 0) && (((u8) gBeamChainDrawCount) < 0xAU))
               {
-                D_80113022 += 1;
+                gBeamChainDrawCount += 1;
                 temp_v0_4 = *((u8 *) (((char *) arg0) + 0x82));
                 drawActorBeamChain(arg0, temp_s1_2, arg1, inline_fn2(sp29 * temp_v0_4) >> 8, inline_fn2(sp2A * temp_v0_4) >> 8, inline_fn2(sp2B * temp_v0_4) >> 8);
               }
@@ -352,11 +352,11 @@ typedef struct { u32 w0; u32 w1; } Gfx;
             {
               buildObjectMatrix(arg0, 0.015625f);
               {
-                f32 *scaleX = &D_80112FB0;
+                f32 *scaleX = &sObjectMatrixF_r0c2;
                 *scaleX *= *((f32 *) (((char *) arg0) + 0x54));
               }
-              D_80112FB4 *= *((f32 *) (((char *) arg0) + 0x54));
-              D_80112FB8 *= *((f32 *) (((char *) arg0) + 0x54));
+              gObjCachedMatrixElem1 *= *((f32 *) (((char *) arg0) + 0x54));
+              sObjectCachedMatrixElem_0x20 *= *((f32 *) (((char *) arg0) + 0x54));
             }
             else
             {
@@ -368,15 +368,15 @@ typedef struct { u32 w0; u32 w1; } Gfx;
                 f32 *matrixX = &D_80112F90;
                 *matrixX = -(*matrixX);
               }
-              D_80112F94 = -D_80112F94;
-              D_80112F98 = -D_80112F98;
+              sObjectMatrixF_e1 = -sObjectMatrixF_e1;
+              sObjectMatrixF_e2 = -sObjectMatrixF_e2;
               if (gCurGeometryModeSetup != 0xB)
               {
                 temp_v1_9 = D_80115328;
                 gCurGeometryModeSetup = 0xB;
                 D_80115328 = temp_v1_9 + 2;
                 ((__repair_field_0 *) temp_v1_9)->value = 0xDE000000;
-                *((s32 **) (((char *) temp_v1_9) + 4)) = D_800B1A50;
+                *((s32 **) (((char *) temp_v1_9) + 4)) = gRdpPipeSyncDL;
               }
             }
             func_80008598(temp_s1);
@@ -444,11 +444,11 @@ typedef struct { u32 w0; u32 w1; } Gfx;
               {
                 buildObjectMatrix(arg0, 0.015625f);
                 {
-                  f32 *scaleX = &D_80112FB0;
+                  f32 *scaleX = &sObjectMatrixF_r0c2;
                   *scaleX *= *((f32 *) (((char *) arg0) + 0x54));
                 }
-                D_80112FB4 *= *((f32 *) (((char *) arg0) + 0x54));
-                D_80112FB8 *= *((f32 *) (((char *) arg0) + 0x54));
+                gObjCachedMatrixElem1 *= *((f32 *) (((char *) arg0) + 0x54));
+                sObjectCachedMatrixElem_0x20 *= *((f32 *) (((char *) arg0) + 0x54));
               }
               else
               {

@@ -17,13 +17,13 @@ M2C_UNK drawObjectPart(void *);                      /* extern */
 M2C_UNK emitPrimColor(s32, void *);                 /* extern */
 M2C_UNK emitScissorFromWindow(void *);                      /* extern */
 M2C_UNK emitObjectMatrixCmd(void *, s32);                 /* extern */
-extern M2C_UNK D_800B1AA0;
-extern void *D_801003D8;
+extern M2C_UNK gRdpPipeSyncDLAlt;
+extern void *sExtraDisplayList;
 extern s32 gCurCombineSetup;
 extern s32 gElapsedTimeB;
 extern s32 gCurGeometryModeSetup;
 extern s32 gElapsedTimeA;
-extern void *D_8010D450;
+extern void *gActiveLightingAssetEntry;
 extern s32 gRenderMode;
 extern void *sDisplayListCursor;
 
@@ -38,9 +38,9 @@ typedef struct { unsigned char pad[256]; int value; } __repair_field_100;
     void *cmdHi;
 
     objectFlags = ((__repair_field_100 *)object)->value;
-    if (!(objectFlags & 4) && (D_8010D450 != NULL)) {
+    if (!(objectFlags & 4) && (gActiveLightingAssetEntry != NULL)) {
         if (!(objectFlags & 0x20)) {
-            displayList = D_8010D450;
+            displayList = gActiveLightingAssetEntry;
             emitPrimColor(M2C_FIELD(object, s32 *, 0xF4), object);
             emitScissorFromWindow(object);
             if (gCurGeometryModeSetup != 2) {
@@ -48,7 +48,7 @@ typedef struct { unsigned char pad[256]; int value; } __repair_field_100;
                 gCurGeometryModeSetup = 2;
                 sDisplayListCursor = cmd + 8;
                 M2C_FIELD(cmd, s32 *, 0) = 0xDE000000;
-                M2C_FIELD(cmd, M2C_UNK **, 4) = &D_800B1AA0;
+                M2C_FIELD(cmd, M2C_UNK **, 4) = &gRdpPipeSyncDLAlt;
             }
             if (gCurCombineSetup != 1) {
                 gCurCombineSetup = 1;
@@ -69,8 +69,8 @@ typedef struct { unsigned char pad[256]; int value; } __repair_field_100;
                 emitObjectMatrixCmd(object, gElapsedTimeA);
             }
             drawObjectPart(displayList);
-            if (D_801003D8 != NULL) {
-                displayList = D_801003D8;
+            if (sExtraDisplayList != NULL) {
+                displayList = sExtraDisplayList;
                 alpha = M2C_FIELD(displayList, u8 *, 0x45);
                 if (alpha != 1) {
                     setupRenderModeCombiner(object, alpha, 0);

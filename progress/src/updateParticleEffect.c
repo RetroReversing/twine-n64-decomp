@@ -1,7 +1,7 @@
 void vec3Add(void *, void *, void *);
 void spawnConfiguredEffect(void *, void *, int, int, f32, f32, int, int, int, int, int);
-extern f64 D_800D4138;
-extern f64 D_800D4140;
+extern f64 kParticleAgeStep;
+extern f64 kParticleDecay095;
 
 /* Advances one particle effect: ages it, drifts it with its velocity, applies gravity and damping, and kills it on ground contact or expiry */ void updateParticleEffect(void *effect) {
     void *particle;
@@ -12,7 +12,7 @@ extern f64 D_800D4140;
     particle = *(void **)((char *)effect + 0x6C);
     parent = *(void **)((char *)effect + 0x20);
     *(unsigned short *)((char *)particle + 0x1C) = *(unsigned short *)((char *)particle + 0x1C) - 1;
-    *(f32 *)((char *)effect + 0x54) = (f32)(*(f32 *)((char *)effect + 0x54) + D_800D4138);
+    *(f32 *)((char *)effect + 0x54) = (f32)(*(f32 *)((char *)effect + 0x54) + kParticleAgeStep);
     if (parent == 0) {
         *(int *)((char *)effect + 0x60) = *(int *)((char *)effect + 0x60) | 1;
         return;
@@ -35,10 +35,10 @@ extern f64 D_800D4140;
         f32 t0;
         f32 t12;
         f32 t8;
-        t4 = (f32)(*(f32 *)((char *)particle + 4) * D_800D4140);
+        t4 = (f32)(*(f32 *)((char *)particle + 4) * kParticleDecay095);
         *(f32 *)((char *)particle + 4) = t4;
         t0 = *(f32 *)((char *)effect + 0x54) * 0.001f + 0.0012760417f;
-        t12 = (f32)(*(f32 *)((char *)particle + 0xC) * D_800D4140);
+        t12 = (f32)(*(f32 *)((char *)particle + 0xC) * kParticleDecay095);
         t8 = *(f32 *)((char *)particle + 8) + t0;
         *(f32 *)((char *)particle + 0xC) = t12;
         *(f32 *)((char *)particle + 8) = t8;

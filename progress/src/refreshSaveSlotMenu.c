@@ -23,16 +23,16 @@ u8 countValidSaveSlots(M2C_UNK);                          /* extern */
 s8 *lookupDataEntry(u16);                             /* extern */
 M2C_UNK sprintf(s8 *, M2C_UNK *, s8 *, s32);        /* extern */
 s16 strlen(s8 *);                                   /* extern */
-extern u8 sMenuListKind;
-extern u8 sPickupSlotTable[];
+extern u8 sCursorMarkerType;
+extern u8 gSaveSlotLabelIndex[];
 extern u8 gPickupSavedByte;
 extern s32 gSaveSlotCount;
 extern u8 D_80102EB8;
 extern M2C_UNK gBorderSkipActive;
 extern u8 gMenuUseTextList;
-extern M2C_UNK D_80102F48[];
+extern M2C_UNK gSlotMarkerHandles[];
 extern void *gSaveMenuState;
-extern M2C_UNK gPickupSearchBox;
+extern M2C_UNK gPickupSearchMenuWindow;
 
 /* Refreshes the save-slot menu: label text, slot-name strings and per-slot entries */ void refreshSaveSlotMenu(u8 arg0) {
     M2C_UNK yPos;
@@ -57,7 +57,7 @@ extern M2C_UNK gPickupSearchBox;
     labelEntry = menuEntry;
     if (labelEntry != NULL) {
         labelEntry += 0x28;
-        labelId = *(sPickupSlotTable + gPickupSavedByte * 0x18) + 0x185;
+        labelId = *(gSaveSlotLabelIndex + gPickupSavedByte * 0x18) + 0x185;
         M2C_FIELD(labelEntry, u16 *, 0) = labelId;
         if (M2C_FIELD(labelEntry, void **, 8) != NULL) {
             M2C_FIELD(M2C_FIELD(labelEntry, void **, 8), s8 **, 0x18) = lookupDataEntry(labelId);
@@ -86,7 +86,7 @@ extern M2C_UNK gPickupSearchBox;
             }
         }
         labelEntry += 0x28; nextEntry = labelEntry;
-        labelIdB = *(sPickupSlotTable + gPickupSavedByte * 0x18) + 0x18D;
+        labelIdB = *(gSaveSlotLabelIndex + gPickupSavedByte * 0x18) + 0x18D;
         M2C_FIELD(labelEntry, u16 *, 0) = labelIdB;
         if (M2C_FIELD(nextEntry, void **, 8) != NULL) {
             M2C_FIELD(M2C_FIELD(nextEntry, void **, 8), s8 **, 0x18) = lookupDataEntry(labelIdB);
@@ -96,10 +96,10 @@ extern M2C_UNK gPickupSearchBox;
         if (gMenuUseTextList != 0) {
             yPos = 0x37;
         
-        func_80022A30(sMenuListKind, 0x19, 0x30, yPos, 0x50);} else {
+        func_80022A30(sCursorMarkerType, 0x19, 0x30, yPos, 0x50);} else {
             yPos = 0x33;
         
-        func_80022A30(sMenuListKind, 0x19, 0x30, yPos, 0x50);}
+        func_80022A30(sCursorMarkerType, 0x19, 0x30, yPos, 0x50);}
         if ((gMenuUseTextList == 0) || (M2C_FIELD(&gBorderSkipActive, s32 *, 0) != 0)) {
             D_80102EB8 = countValidSaveSlots(0xA3);
             if (M2C_FIELD(&gBorderSkipActive, s32 *, 0) != 0) {
@@ -112,8 +112,8 @@ extern M2C_UNK gPickupSearchBox;
             if (D_80102EB8 != 0) {
                 do {
                     slotIndexU16 = slotIndex & 0xFFFF;
-                    slotHandle = spawnTrackMarker(sMenuListKind);
-                    D_80102F48[slotIndexU16] = slotHandle;
+                    slotHandle = spawnTrackMarker(sCursorMarkerType);
+                    gSlotMarkerHandles[slotIndexU16] = slotHandle;
                     if (slotHandle != 0) {
                         slotText = lookupDataEntry((slotIndex + 0x4008) & 0xFFFF);
                         if (slotIndexU16 < 4U) {
@@ -125,15 +125,15 @@ extern M2C_UNK gPickupSearchBox;
                             slotNumber = slotIndexU16 - 3;
                         
                         sprintf(slotText, "%s %d", slotPrefix, slotNumber);}
-                        func_800160FC(D_80102F48[slotIndex & 0xFFFF], slotText, 0x40);
+                        func_800160FC(gSlotMarkerHandles[slotIndex & 0xFFFF], slotText, 0x40);
                     }
-                    appendWeightedListEntry(&gPickupSearchBox, D_80102F48[slotIndex & 0xFFFF], slotIndex & 0xFF, 1);
+                    appendWeightedListEntry(&gPickupSearchMenuWindow, gSlotMarkerHandles[slotIndex & 0xFFFF], slotIndex & 0xFF, 1);
                     slotIndex += 1;
                 } while ((u32) (slotIndex & 0xFFFF) < (u8) D_80102EB8);
             }
-            func_80022E18(sMenuListKind);
+            func_80022E18(sCursorMarkerType);
         }
-        func_80022AD8(sMenuListKind);
+        func_80022AD8(sCursorMarkerType);
     }
 }
 

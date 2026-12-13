@@ -1,14 +1,14 @@
 extern u8 D_800B269F[];
-extern u8 D_800B26BF[];
-extern u16 D_800B27E0[];
-extern s8 D_800B281C[];
-extern u32 D_800B283C[];
-extern u32 D_800B2CB8[];
-extern u32 D_800B3134[];
-extern u16 D_801032B0[];
-extern u16 D_80108970[];
-extern u8 D_80108FA0[];
-extern u32 D_80112EE0[];
+extern u8 gLzLengthExtraBits[];
+extern u16 gLzDistanceBase[];
+extern s8 gLzDistExtraBits[];
+extern u32 gHuffCodeLengthBuf[];
+extern u32 gHuffCodeWords[];
+extern u32 gHuffSortedSymbols[];
+extern u16 gLzLitLenHuffTable[];
+extern u16 gLzDistHuffTable[];
+extern u8 gLzHuffPrefixMaxLen[];
+extern u32 gHuffLengthCounts[];
 
 #define RD(dst, c, mask) \
   bits -= (c); \
@@ -55,7 +55,7 @@ extern u32 D_80112EE0[];
 
   out = *(u8 **)((char *)arg0 + 0);
   sp1C = 0;
-  H = D_80112EE0;
+  H = gHuffLengthCounts;
   in = *(u32 **)((char *)arg0 + 4);
   word = in[3];
   nxt = in[4];
@@ -75,10 +75,10 @@ extern u32 D_80112EE0[];
 /*@Rs*/
       phase = 1;
       do {
-        tab = D_80108970;
+        tab = gLzDistHuffTable;
         tb = 8;
         if (phase-- != 0) {
-          tab = D_801032B0;
+          tab = gLzLitLenHuffTable;
           tb = 10;
         }
         RD(a, 9, 0x1FF);
@@ -88,7 +88,7 @@ extern u32 D_80112EE0[];
             H[i] = 0;
           }
           i = 0;
-          q1 = D_800B283C;
+          q1 = gHuffCodeLengthBuf;
           do {
             RD(a, 1, 1);
             if (a == 1) {
@@ -99,13 +99,13 @@ extern u32 D_80112EE0[];
             q1++;
           } while (i < n9);
 /*@R2*/
-          D_80112EE0[0] = 0;
+          gHuffLengthCounts[0] = 0;
           k = 0;
           for (i = 1; i < 16; i++) {
             y_n29 = 0;
             if (y_n29 < n9) {
-              q1b = D_800B283C;
-              r_n1 = D_800B3134 + k;
+              q1b = gHuffCodeLengthBuf;
+              r_n1 = gHuffSortedSymbols + k;
               do {
                 if (*q1b == i) {
                   *r_n1++ = y_n29;
@@ -122,7 +122,7 @@ extern u32 D_80112EE0[];
             i = 1;
             if (H[c] != 0) {
               u32 *lim = H + c;
-              r_n1 = D_800B283C + k;
+              r_n1 = gHuffCodeLengthBuf + k;
               do {
                 *r_n1++ = c;
                 i++;
@@ -131,30 +131,30 @@ extern u32 D_80112EE0[];
             }
           }
 /*@R4*/
-          D_800B283C[k] = 0;
-          c = D_800B283C[0];
+          gHuffCodeLengthBuf[k] = 0;
+          c = gHuffCodeLengthBuf[0];
           i = 0;
           k = 0;
           if (c != 0) {
             do {
-              while (D_800B283C[k] == c) {
+              while (gHuffCodeLengthBuf[k] == c) {
                 y_n29 = i | (1 << c);
                 i++;
-                D_800B2CB8[k] = 0;
+                gHuffCodeWords[k] = 0;
                 do {
-                  D_800B2CB8[k] = D_800B2CB8[k] * 2 + (y_n29 & 1);
+                  gHuffCodeWords[k] = gHuffCodeWords[k] * 2 + (y_n29 & 1);
                   y_n29 >>= 1;
                 } while (y_n29 != 1);
                 k++;
               }
               i *= 2;
               c++;
-            } while (*(u32 *)((char *)D_800B283C + (k << 2)) != 0);
+            } while (*(u32 *)((char *)gHuffCodeLengthBuf + (k << 2)) != 0);
             i = 0;
           }
           {
 /*@R5*/
-            u8 *bz = D_80108FA0;
+            u8 *bz = gLzHuffPrefixMaxLen;
             g158: {
               *bz++ = 0;
               i++;
@@ -170,11 +170,11 @@ extern u32 D_80112EE0[];
               i = 1;
               if (*q3 != 0) {
                 u32 t5 = 1 << c; u32 t6;
-                u32 *lim; gp = D_80112EE0; lim = (u32 *)((char *)gp + off);
+                u32 *lim; gp = gHuffLengthCounts; lim = (u32 *)((char *)gp + off);
                 do {
-                  a = D_800B2CB8[k];
+                  a = gHuffCodeWords[k];
                   do {
-                    tab[a] = (D_800B3134[k] << 7) + c;
+                    tab[a] = (gHuffSortedSymbols[k] << 7) + c;
                     a += t5;
                   } while ((a >> tb) == 0);
                   i++;
@@ -192,15 +192,15 @@ extern u32 D_80112EE0[];
             do {
               i = 1;
               if (H[c] != 0) {
-                u32 *lim; gp = D_80112EE0; lim = (u32 *)((char *)gp + off);
+                u32 *lim; gp = gHuffLengthCounts; lim = (u32 *)((char *)gp + off);
                 do {
                   u32 ix;
-                  a = D_800B2CB8[k];
+                  a = gHuffCodeWords[k];
                   ix = a & mk;
-                  y_n29 = D_800B283C[k];
+                  y_n29 = gHuffCodeLengthBuf[k];
                   i++;
-                  if (D_80108FA0[ix] < y_n29) {
-                    D_80108FA0[ix] = y_n29;
+                  if (gLzHuffPrefixMaxLen[ix] < y_n29) {
+                    gLzHuffPrefixMaxLen[ix] = y_n29;
                   }
                   k++;
                 } while (*lim >= i);
@@ -214,11 +214,11 @@ extern u32 D_80112EE0[];
             a = 0;
             i = 0;
             do {
-              u8 b = D_80108FA0[i];
+              u8 b = gLzHuffPrefixMaxLen[i];
               if (b != 0) {
                 if ((u32)(b - tb) < 8) {
                   tab[i] = (a << 7) + ((b - tb) << 4);
-                  a += 1 << (D_80108FA0[i] - tb);
+                  a += 1 << (gLzHuffPrefixMaxLen[i] - tb);
                 } else {
                   *(s32 *)((char *)arg0 + 0x1C) = -8;
                   return;
@@ -240,19 +240,19 @@ extern u32 D_80112EE0[];
               do {
                 i = 1;
                 if (H[c] != 0) {
-                  u32 *lim; gp = D_80112EE0; lim = (u32 *)((char *)gp + off);
+                  u32 *lim; gp = gHuffLengthCounts; lim = (u32 *)((char *)gp + off);
                   do {
                     u16 ent; u32 vx, vy;
-                    a = D_800B2CB8[k];
+                    a = gHuffCodeWords[k];
                     ent = tab[a & mask];
                     y_n29 = a >> tb;
                     do {
                       u32 o2 = y_n29 * 2;
                       u32 o1 = ((ent >> 7) + t5) * 2;
-                      vx = D_800B3134[k];
-                      vy = D_800B283C[k];
+                      vx = gHuffSortedSymbols[k];
+                      vy = gHuffCodeLengthBuf[k];
                       *(u16 *)(o2 + (u32)((char *)tab + o1)) = (vx << 7) + vy;
-                      y_n29 += 1 << (D_800B283C[k] - tb);
+                      y_n29 += 1 << (gHuffCodeLengthBuf[k] - tb);
                     } while ((y_n29 >> (a = ((ent >> 4) % 8))) == 0);
                     i++;
                     k++;
@@ -272,10 +272,10 @@ extern u32 D_80112EE0[];
         } else {
           x_n31 = word;
         }
-        c = D_801032B0[x_n31 & 0x3FF];
+        c = gLzLitLenHuffTable[x_n31 & 0x3FF];
         zz3 = c & 0xF;
         if (zz3 == 0) {
-          c = (D_801032B0 + 0x400 + (c >> 7))[(x_n31 >> 10) & ((1 << ((c >> 4) & 7)) - 1)];
+          c = (gLzLitLenHuffTable + 0x400 + (c >> 7))[(x_n31 >> 10) & ((1 << ((c >> 4) & 7)) - 1)];
           zz3 = c & 0xF;
         }
         bits -= zz3;
@@ -295,7 +295,7 @@ extern u32 D_80112EE0[];
           break;
         }
 /*@Re1*/
-        eb = D_800B26BF[c];
+        eb = gLzLengthExtraBits[c];
         a = 0;
         if (eb != 0) {
           RD(a, eb, (1 << eb) - 1);
@@ -307,10 +307,10 @@ extern u32 D_80112EE0[];
         } else {
           x_n31 = word;
         }
-        y_n29 = D_80108970[x_n31 & 0xFF];
+        y_n29 = gLzDistHuffTable[x_n31 & 0xFF];
         zz3 = y_n29 & 0xF;
         if (zz3 == 0) {
-          y_n29 = (D_80108970 + 0x100 + (y_n29 >> 7))[(x_n31 >> 8) & ((1 << ((y_n29 >> 4) & 7)) - 1)];
+          y_n29 = (gLzDistHuffTable + 0x100 + (y_n29 >> 7))[(x_n31 >> 8) & ((1 << ((y_n29 >> 4) & 7)) - 1)];
           zz3 = y_n29 & 0xF;
         }
         bits -= zz3;
@@ -323,12 +323,12 @@ extern u32 D_80112EE0[];
         }
         y_n29 = y_n29 >> 7;
 /*@Re2*/
-        eb = D_800B281C[y_n29];
+        eb = gLzDistExtraBits[y_n29];
         a = 0;
         if (eb != 0) {
           RD(a, eb, (1 << eb) - 1);
         }
-        y_n29 = D_800B27E0[y_n29] + a;
+        y_n29 = gLzDistanceBase[y_n29] + a;
 /*@Rc*/
         src = out - y_n29 - 1;
         if (y_n29 == 0) {

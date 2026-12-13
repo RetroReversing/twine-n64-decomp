@@ -1,7 +1,7 @@
 s32 setSoundChannelVolumeFromLevel(); s32 setSoundVolumeTenths(); s32 clearSoundRequestQueue(); s32 heapAllocBlock(); s32 sumUsedHeapBlockSizes(); s32 romDmaRead(); s32 loadDataBank(); s32 initDataBankBuffers(); s32 pushSceneGroup(); s32 func_80095820(); s32 setSoundRecordLevel(); s32 rampSoundChannelLocked(); s32 setupAudioStreamIfWorkerActive();
-extern char D_14CD630[],D_14D0ED0[],D_14DDC00[],D_14E2500[],D_1D69630[],D_800B2488[],D_800B256C[],D_800DD7D0[];
+extern char D_14CD630[],D_14D0ED0[],D_14DDC00[],D_14E2500[],D_1D69630[],gDistanceSoundGroupId[],gAudioStreamParams[],sDistanceSoundBuffer[];
 extern char D_014D0ED0[], D_014DDC00[], D_014E2500[];
-extern s32 D_800B2480,sCurrentDistanceSoundId,D_800E06FC,D_800E0700,D_800E0704,sDistanceSoundResult; extern s32 *sDistanceSoundArg; extern s16 gExpansionPakPresent;
+extern s32 gDistanceSoundRomStart,sCurrentDistanceSoundId,sDataBankBlockIdA,sDataBankBlockIdB,sDataBankBlockIdC,sDistanceSoundResult; extern s32 *sDistanceSoundArg; extern s16 gExpansionPakPresent;
 /* Sets up the game's data banks and tables from ROM ranges, then loads the main data bank. */ s32 initGameDataBanks(void) {
     s32 result;
     s32 bankSize;
@@ -14,28 +14,28 @@ extern s32 D_800B2480,sCurrentDistanceSoundId,D_800E06FC,D_800E0700,D_800E0704,s
     }
     bankSize = D_014D0ED0 - D_14CD630;
     bankId = heapAllocBlock(bankSize, 0);
-    D_800E06FC = bankId;
+    sDataBankBlockIdA = bankId;
     romDmaRead(bankId, (s32)D_14CD630 & 0x0FFFFFFF, bankSize);
     bankSize = D_014DDC00 - D_14D0ED0;
     bankId = heapAllocBlock(bankSize, 0);
-    D_800E0700 = bankId;
+    sDataBankBlockIdB = bankId;
     romDmaRead(bankId, (s32)D_14D0ED0 & 0x0FFFFFFF, bankSize);
     bankSize = D_014E2500 - D_14DDC00;
     bankId = heapAllocBlock(bankSize, 0);
-    D_800E0704 = bankId;
+    sDataBankBlockIdC = bankId;
     romDmaRead(bankId, (s32)D_14DDC00 & 0x0FFFFFFF, bankSize);
-    pushSceneGroup(D_800E06FC, 0, D_14E2500, D_800E0704, D_800E0700);
+    pushSceneGroup(sDataBankBlockIdA, 0, D_14E2500, sDataBankBlockIdC, sDataBankBlockIdB);
     entryOffset = 0;
-    if (D_800B2480 != 0) {
+    if (gDistanceSoundRomStart != 0) {
         do {
-            s32 tableA = D_800E06FC;
-            u16 entryId = *(u16 *)(D_800B2488 + entryOffset);
-            s32 tableC = D_800E0704;
-            s32 tableB = D_800E0700;
+            s32 tableA = sDataBankBlockIdA;
+            u16 entryId = *(u16 *)(gDistanceSoundGroupId + entryOffset);
+            s32 tableC = sDataBankBlockIdC;
+            s32 tableB = sDataBankBlockIdB;
             char *romTable = D_14E2500;
             pushSceneGroup(tableA, entryId, romTable, tableC, tableB);
             entryOffset += 0xC;
-        } while (*(s32 *)((char *)&D_800B2480 + entryOffset) != 0);
+        } while (*(s32 *)((char *)&gDistanceSoundRomStart + entryOffset) != 0);
     }
     setSoundRecordLevel(0xE7, 0);
     setSoundRecordLevel(0xE8, 0);
@@ -49,9 +49,9 @@ extern s32 D_800B2480,sCurrentDistanceSoundId,D_800E06FC,D_800E0700,D_800E0704,s
     setSoundRecordLevel(0x1B8, 1);
     initDataBankBuffers(1);
     loadDataBank(D_1D69630, 0);
-    setupAudioStreamIfWorkerActive(D_800B256C);
+    setupAudioStreamIfWorkerActive(gAudioStreamParams);
     sDistanceSoundResult = -1;
-    sDistanceSoundArg = (s32 *)D_800DD7D0;
+    sDistanceSoundArg = (s32 *)sDistanceSoundBuffer;
     clearSoundRequestQueue();
     sCurrentDistanceSoundId = -1;
     result = sumUsedHeapBlockSizes();

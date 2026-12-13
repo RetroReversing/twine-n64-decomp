@@ -19,8 +19,8 @@ u32 randomIntBelow(s32);              /* extern */
 void *spawnConfiguredEffect(s32, M2C_UNK, M2C_UNK, f32 *, f32, f32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK addScaledVelocityToPosition(void *, f32 *);               /* extern */
 typedef struct { u32 a,b,c; } __attribute__((packed)) Words;
-extern Words D_800D42C8;
-extern s16 D_80109A58;
+extern Words kSphereBurstSpriteIds;
+extern s16 gSfxFadeLevel;
 
 /* Spawns a burst of sprites at random points on a sphere of radius arg2 around arg0, each with a random size and tint. */ /* Spawns a burst of sprites at random points on a sphere of radius arg2 around arg0, each with a random size and tint. */ void spawnSpriteBurstOnSphere(void *arg0, M2C_UNK arg1, f32 arg2, s32 arg3) {
     f32 vec[3];
@@ -41,7 +41,7 @@ extern s16 D_80109A58;
     u32 burst_i;
     void *spawned;
 
-    sp40 = D_800D42C8;
+    sp40 = kSphereBurstSpriteIds;
     temp_v0 = randomIntBelow(0x30);
     temp_a1 = temp_v0 >> 3;
     clamped_idx = temp_a1 & ((s32) ~(s16) temp_a1 >> 0x1F);
@@ -51,7 +51,7 @@ extern s16 D_80109A58;
     if (clamped_idx >= 6) {
         word_idx = 5;
     }
-    startAndQueueDistanceSound(M2C_FIELD(((s8 *)&sp40 + (word_idx * 2)), s16 *, 0), D_80109A58, 0xFF);
+    startAndQueueDistanceSound(M2C_FIELD(((s8 *)&sp40 + (word_idx * 2)), s16 *, 0), gSfxFadeLevel, 0xFF);
     burst_i = 0;
     if (burst_count != 0) {
         f32 zero = 0.0f;

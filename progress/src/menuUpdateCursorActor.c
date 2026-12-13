@@ -42,19 +42,19 @@ extern MenuCursorActor *D_800B7CE8;
 extern u8 D_800B7CEC;
 extern M2C_UNK D_800C4478;
 extern M2C_UNK D_800C447A;
-extern M2C_UNK D_800C472E;
-extern M2C_UNK D_800C473A;
+extern M2C_UNK gMenuCursorRecordBase;
+extern M2C_UNK gMenuCursorAnimIdBase;
 extern f32 D_800C4774;
 extern f32 D_800C4778;
-extern f32 D_800C477C;
-extern f32 D_800C4780;
-extern f64 D_800D2A98;
+extern f32 gMenuCursorEntryScale;
+extern f32 gMenuCursorEntryYaw;
+extern f64 kMenuCursorScaleFactor;
 extern void *D_80109698;
 extern M2C_UNK D_8010A500;
 extern s32 gBootState;
 extern void *gMenuList;
 extern u16 gMenuMode;
-extern u8 gMenuSlot;
+extern u8 gSaveMenuSlot;
 extern void *gSaveMenuState;
 
 /* Spawns/updates the menu cursor effect actor for the selected menu entry, setting its animation, transform and flags, then registers it in the object list. */ void menuUpdateCursorActor(s16 arg0, s16 arg1) {
@@ -70,14 +70,14 @@ extern void *gSaveMenuState;
         menuEntry = getMenuEntry(gMenuList, M2C_FIELD(gMenuList, s8 *, 0x18));
         if (menuEntry != NULL) {
             if (gMenuMode == 0) {
-                animId = *(u8 *)((u8 *)&D_800C473A + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8);
+                animId = *(u8 *)((u8 *)&gMenuCursorAnimIdBase + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8);
                 if ((s32) animId < 0) {
                     animId = -1U;
                 }
                 animFrame = 1;
                 goto block_9;
             }
-            if (*(&D_8010A500 + gMenuSlot) != 0) {
+            if (*(&D_8010A500 + gSaveMenuSlot) != 0) {
                 tableOffset = M2C_FIELD(menuEntry, u8 *, 8) * 0x10;
                 animId = *(s16 *)((u8 *)&D_800C4478 + tableOffset);
                 animFrame = *(s16 *)((u8 *)&D_800C447A + tableOffset);
@@ -106,20 +106,20 @@ block_9:
                     D_800B7CE8->yaw = -113.77778f;
                     D_800B7CE8->flags = (s32) (D_800B7CE8->flags & ~0x400);
                     D_800B7CE8->z = 0.5f;
-                    D_800B7CE8->scale = (f32) ((f64) ((one / D_800B7CE8->divisor) * 0.09f) * D_800D2A98);
+                    D_800B7CE8->scale = (f32) ((f64) ((one / D_800B7CE8->divisor) * 0.09f) * kMenuCursorScaleFactor);
                     D_800B7CE8->roll = -1877.3334f;
                 } else {
                     D_800B7CE8->flags = (s32) (D_800B7CE8->flags | 0x400);
                     gBootState = 1;
                     allocActorAnimData(D_800B7CE8, animId, 2, 0);
-                    clearProbeState(D_800B7CE8, *(u16 *)((u8 *)&D_800C472E + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8));
+                    clearProbeState(D_800B7CE8, *(u16 *)((u8 *)&gMenuCursorRecordBase + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8));
                     updateActorAnimation(D_800B7CE8);
                     D_800B7CE8->x = (f32) *(f32 *)((u8 *)&D_800C4774 + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8);
                     M2C_FIELD(D_800B7CE8, f32 *, 0x28) = (f32) *(f32 *)((u8 *)&D_800C4778 + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8);
-                    D_800B7CE8->scale = (f32) *(f32 *)((u8 *)&D_800C477C + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8);
+                    D_800B7CE8->scale = (f32) *(f32 *)((u8 *)&gMenuCursorEntryScale + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8);
                     D_800B7CE8->z = 0.022f;
                     D_800B7CE8->pitch = 2048.0f;
-                    D_800B7CE8->yaw = (f32) ((*(f32 *)((u8 *)&D_800C4780 + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8) * 11.377778f) + -1024.0f);
+                    D_800B7CE8->yaw = (f32) ((*(f32 *)((u8 *)&gMenuCursorEntryYaw + M2C_FIELD(menuEntry, u8 *, 8) * 0xE8) * 11.377778f) + -1024.0f);
                     D_800B7CE8->roll = 0;
                 }
                 D_800B7CE8->field82 = 0xFF;

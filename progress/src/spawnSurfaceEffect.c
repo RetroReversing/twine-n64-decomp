@@ -16,7 +16,7 @@ void *spawnEffectObject(M2C_UNK, s32, M2C_UNK);         /* extern */
 M2C_UNK actorLinkToSurface(s32, void *, M2C_UNK);        /* extern */
 s32 sweepGroundRaycast(s32, void *, M2C_UNK *, M2C_UNK *, f32, s32, s32, s32); /* extern */
 extern s32 *gDefaultOrderObj;
-extern s32 D_80103F00;
+extern s32 gLastGroundHitObject;
 
 typedef struct { float field_0; float field_4; } __repair_record_temp_s1;
 s32 spawnSurfaceEffect(s32 arg0, void *arg1) {
@@ -43,7 +43,7 @@ s32 spawnSurfaceEffect(s32 arg0, void *arg1) {
         if ((sweepGroundRaycast(M2C_FIELD(temp_v0, s32 *, 0x20), temp_v0 + 0x24, &m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp30.value, 150.0f, 0, 0, 0) << 0x18) != 0) {
             ((__repair_record_temp_s1*)temp_s1)->field_4 = m2c_initial_frame.view_sp24.value;
         }
-        if ((D_80103F00 != 0) && (m2c_initial_frame.view_sp34.value > ((__repair_record_temp_s1*)temp_s1)->field_4)) {
+        if ((gLastGroundHitObject != 0) && (m2c_initial_frame.view_sp34.value > ((__repair_record_temp_s1*)temp_s1)->field_4)) {
             ((__repair_record_temp_s1*)temp_s1)->field_4 = m2c_initial_frame.view_sp34.value;
         }
         M2C_FIELD(temp_v0, s16 *, 0x78) = 0x4A;

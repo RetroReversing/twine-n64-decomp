@@ -3,7 +3,7 @@ s32 setSoundVolume(s32 sound, u8 volume);
 extern u8 sDistanceNearRange[];
 extern u8 sDistanceFarRange[];
 extern f64 kMaxSoundVolume;
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 /* Sets a sound's volume from its distance (quadratic falloff between near/far range); stops the sound beyond the far range. Returns the handle, or -1 if inactive. */ s32 updateDistanceSoundVolume(s32 sound, s32 rangeIndex, f32 distance)
 {
@@ -11,7 +11,7 @@ extern s32 sDistanceSoundsActive;
     f32 farDistance;
     f32 attenuation;
 
-    if (sDistanceSoundsActive != 0) {
+    if (gDistanceSoundsEnabled != 0) {
         if (sound != -1) {
             nearDistance = sDistanceNearRange[rangeIndex];
             attenuation = distance - nearDistance;

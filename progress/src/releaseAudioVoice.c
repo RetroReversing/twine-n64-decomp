@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 voiceReleaseHandles();
-extern u8 D_801002EA;
-extern u8 D_8010A930;
-extern u8 D_8010D720;
-extern u8 D_80110DB0;
+extern u8 sVoiceFreeListHead;
+extern u8 gActiveVoiceCount;
+extern u8 gSecondaryVoiceCount;
+extern u8 sVoiceFreeListTail;
 extern char sVoiceFreeList[];
 extern char D_80117389[];
 
@@ -32,20 +32,20 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
     slotEntry = (slotIndex * 4) + sVoiceFreeList;
     if (((__repair_record_temp_a0*)slotEntry)->field_2 == 0) {
         ((__repair_record_temp_a0*)slotEntry)->field_2 = 1U;
-        if (D_801002EA != 0xFF) {
+        if (sVoiceFreeListHead != 0xFF) {
             ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;
-            ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) D_80110DB0;
-            *(D_80117389 + (D_80110DB0 * 4)) = slotIndex;
+            ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) sVoiceFreeListTail;
+            *(D_80117389 + (sVoiceFreeListTail * 4)) = slotIndex;
         } else {
             ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;
             ((__repair_record_temp_a0*)slotEntry)->field_0 = 0xFFU;
-            D_801002EA = slotIndex;
+            sVoiceFreeListHead = slotIndex;
         }
-        D_80110DB0 = slotIndex;
+        sVoiceFreeListTail = slotIndex;
         if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {
-            D_8010A930 -= 1;
+            gActiveVoiceCount -= 1;
         } else {
-            D_8010D720 -= 1;
+            gSecondaryVoiceCount -= 1;
         }
     }
     M2C_FIELD(voice, s32 *, 0x60) = -1;

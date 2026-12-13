@@ -13,9 +13,9 @@ s32 func_800AB9B0(s32 *, s32);
 void *spawnEffectObject(s32, s32, s32);
 u16 strlen(s32 *);
 extern s32 gCurrentTextId;
-extern f64 D_800D4860;
-extern f64 D_800D4868;
-extern void *D_8010969C;
+extern f64 kTwoPow32CaptionBias;
+extern f64 kCaptionScaleFactor;
+extern void *gCaptionMessageHandle;
 extern s32 gBonusTotalCount[][7];
 extern s32 D_8010D2CC;
 extern s32 D_8010D38C;
@@ -25,7 +25,7 @@ extern s32 gTrackMarkerSerial;
 extern s32 gVisibleSaveSlotCount;
 extern s32 sBonusObjectTable;
 extern void *gTrackMarkerParents[];
-extern s32 D_800C7EE0[];
+extern s32 sDefaultCaptionText[];
 typedef struct 
 {
   unsigned char pad[36];
@@ -100,7 +100,7 @@ void *spawnCaptionMessage(void *arg0, void *arg1, s32 *arg2, u16 arg3, u16 arg4,
   sp137 = arg7;
   if (pstr == NULL)
   {
-    pstr = D_800C7EE0;
+    pstr = sDefaultCaptionText;
   }
   sp13C = sp114;
   if (gBorderSkipActive != 0)
@@ -118,7 +118,7 @@ void *spawnCaptionMessage(void *arg0, void *arg1, s32 *arg2, u16 arg3, u16 arg4,
   }
   if (gTrackMarkerParents[0] == sp13C)
   {
-    sp114 = D_8010969C;
+    sp114 = gCaptionMessageHandle;
   }
   block_10:
   temp_s3 = spawnEffectObject(0x138, 0, 0);
@@ -351,7 +351,7 @@ void *spawnCaptionMessage(void *arg0, void *arg1, s32 *arg2, u16 arg3, u16 arg4,
       ((Field_s16 *) (((char *) temp_s1) + 0x30))->v = (s16) var_fp;
       if (var_fp < 0)
       {
-        var_fv1 += D_800D4860;
+        var_fv1 += kTwoPow32CaptionBias;
       }
       ((Field_f32 *) (((char *) temp_s1) + 0x14))->v = (f32) (4096.0f / ((f32) var_fv1));
     }
@@ -365,7 +365,7 @@ void *spawnCaptionMessage(void *arg0, void *arg1, s32 *arg2, u16 arg3, u16 arg4,
       {
         effectSetAnimFrame(temp_s3, (s16) sp11E, (s16) sp126);
       }
-      scale = ((f64) (0.0625f / ((Field_f32 *) (((char *) temp_s3) + 0x64))->v)) * D_800D4868;
+      scale = ((f64) (0.0625f / ((Field_f32 *) (((char *) temp_s3) + 0x64))->v)) * kCaptionScaleFactor;
       ((__repair_field_24 *) temp_s3)->value = 0;
       ((Field_s32 *) (((char *) temp_s3) + 0x28))->v = 0;
       ((Field_s32 *) (((char *) temp_s3) + 0x3C))->v = 0;

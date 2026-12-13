@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 typedef struct { s16 v; s16 pad; s32 pad2; } R8;
-extern R8 *gEntryTable;
+extern R8 *gCurrentMapEntries;
 extern u16 gEntryCount;
 
 /* Counts table entries whose value is non-negative. */ s16 countValidEntries(void) {
@@ -21,12 +21,12 @@ extern u16 gEntryCount;
     s16 count;
 
     index = 0;
-    if (gEntryTable == 0) {
+    if (gCurrentMapEntries == 0) {
         return 0;
     }
     count = 0;
     for (; index < gEntryCount; index++) {
-        if (gEntryTable[index].v >= 0) {
+        if (gCurrentMapEntries[index].v >= 0) {
             count++;
         }
     }

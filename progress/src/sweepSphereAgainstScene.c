@@ -11,7 +11,7 @@ s32 rotateVec3InPlaceByMat3(f32 *, s16 *);
 s32 rayHitsTriangleXZ(f32 *, f32 *, s32, s32, s32, f32 *);
 s32 rotateVec3ByMat3(f32 *, f32 *);
 s32 segmentOverlapsBox(s32, f32 *, f32 *);
-extern s32 D_800D3E18;
+extern s32 gGroundProbeDirection;
 extern void **gSweepHitObject;
 extern void *gSweepHitActor;
 typedef struct 
@@ -237,7 +237,7 @@ inline static float inline_fn(f32 *arg0, f32 arg1)
                   rotateVec3ByMat3(sp154, sp164);
                   if ((segmentOverlapsBox(temp_s0, sp15C, sp164) << 0x18) != 0)
                   {
-                    scratch.first.direction = *((SweepVec *) (&D_800D3E18));
+                    scratch.first.direction = *((SweepVec *) (&gGroundProbeDirection));
                     temp_v0 = computeGridCellMask(temp_s0, sp15C, sp164);
                     temp_t2 = temp_v0 & 0xFF;
                     temp_fp = temp_v0 & 0xFF00;
@@ -332,7 +332,7 @@ inline static float inline_fn(f32 *arg0, f32 arg1)
         {
           if (((((Field_s32 *) (((char *) var_s6) + 0x50))->v & 0x200) && (((u8) ((((u32) ((Field_u32 *) (((char *) var_s6) + 0x5C))->v) >> 0x11) & 0x3F)) & arg7)) && ((sphereContainsPoint((void **) (((u8 *) var_s6) + 0x40), arg1, arg3) << 0x18) != 0))
           {
-            vec48 = *((SweepVec *) (&D_800D3E18));
+            vec48 = *((SweepVec *) (&gGroundProbeDirection));
             temp_s1 = *((void **) (((char *) var_s6) + 0x3C));
             scratch.point = *((SweepVec *) arg1);
             result.second.end = vec28;

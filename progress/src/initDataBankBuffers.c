@@ -22,13 +22,13 @@ extern char D_800E1AC0[];
 extern char D_800E2CC0[];
 extern s32 D_800E3F10;
 extern s32 sDataBankTable;
-extern s32 D_800E3F24;
+extern s32 sDataBankBuffers;
 extern s32 D_800E3F2C;
 extern char D_800E3F30[];
 extern char D_800E3F48[];
 extern s32 (*gDataBankHandler)(s32, s32);
-extern u8 D_8010086C;
-extern s32 *D_8010D428;
+extern u8 gAudioLargeBufferMode;
+extern s32 *gAudioUpdateCallback;
 extern s32 updateDataBankVoices;
 
 /* Resets both data bank buffers, creates their message queue and enables data banks. */ void initDataBankBuffers(s32 mode) {
@@ -47,7 +47,7 @@ extern s32 updateDataBankVoices;
     sDataBankTable = 0;
     do {
         initAudioStreamState(bank, 0, 0, 0, 0);
-        if (D_8010086C != 0) {
+        if (gAudioLargeBufferMode != 0) {
             M2C_FIELD(bank, u8 *, 0x11DE) = (u8) (M2C_FIELD(bank, u8 *, 0x11DE) * 2);
         }
         *(D_800E2CC0 + bankOffset) = 0;
@@ -61,7 +61,7 @@ extern s32 updateDataBankVoices;
     if (D_800E3F2C & 1) {
         bufSize = offsetToDoubledIndex(0x10E0);
         j = 0;
-        slot = &D_800E3F24;
+        slot = &sDataBankBuffers;
         do {
             buf = gDataBankHandler(bufSize, 0);
             j += 1;
@@ -70,7 +70,7 @@ extern s32 updateDataBankVoices;
             slot += 4;
         } while (j < 2);
     }
-    D_8010D428 = &updateDataBankVoices;
+    gAudioUpdateCallback = &updateDataBankVoices;
     sDataBankInitialised = 1;
     D_800E3F10 = 0;
 }

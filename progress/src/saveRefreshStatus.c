@@ -1,12 +1,12 @@
 #define ENTB(t, i) ((i) * 104 + (t))
 #define CP32(d, s) __builtin_memcpy((d), (s), 32)
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern u8 gRumblePaks[];
 extern u8 gSaveHeaderCopy[];
 extern u32 gSaveBackup[];
 extern s16 gSaveStatus;
 extern volatile s32 gSaveCmdResult;
-extern u8 D_80102D60;
+extern u8 gSavePakPendingFlag;
 extern s16 gSaveSlotValid[];
 extern s32 saveSubmitCommand(s32, void *, s32, s32, s32, s32, s32, s32);
 extern s32 saveWaitCommand(void);
@@ -30,9 +30,9 @@ typedef struct
   s32 r3;
   u8 flag;
   b0 = gRumblePaks;
-  saveSubmitCommand(7, ENTB(b0, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(7, ENTB(b0, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   saveWaitCommand();
-  if (gSaveSlot != 0)
+  if (gSaveScanSlot != 0)
   {
     return 0;
   }
@@ -74,17 +74,17 @@ typedef struct
     d18:
     saveSubmitCommand(0xC, ENTB(b0, 0), 0, 0, 0, 0, 0, 0);
     if (saveWaitCommand() == 0) { goto l11434; }
-    saveSubmitCommand(0xE, ENTB(b0, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+    saveSubmitCommand(0xE, ENTB(b0, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
     if (saveWaitCommand() == 0) { goto l113d8; }
     {
     u32 *backup = gSaveBackup;
     u8 *payload = (b0) + 12;
-    s32 copyIdx = gSaveSlot;
+    s32 copyIdx = gSaveScanSlot;
     CP32(backup, payload + (copyIdx * 104));
-    saveSubmitCommand(7, ENTB(b0, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+    saveSubmitCommand(7, ENTB(b0, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
     if (saveWaitCommand() != 0) { goto fa4; }
-    D_80102D60 = 0;
-    CP32(backup, payload + (gSaveSlot * 104));
+    gSavePakPendingFlag = 0;
+    CP32(backup, payload + (gSaveScanSlot * 104));
     }
     goto fa4;
   }
@@ -102,19 +102,19 @@ typedef struct
     }
     d64:
     b1 = gRumblePaks;
-    saveSubmitCommand(0xC, ENTB(b1, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+    saveSubmitCommand(0xC, ENTB(b1, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
     if (saveWaitCommand() == 0) { goto l11434; }
-    saveSubmitCommand(0xE, ENTB(b1, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+    saveSubmitCommand(0xE, ENTB(b1, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
     if (saveWaitCommand() == 0) { goto l113d8; }
     {
     u32 *backup = gSaveBackup;
     u8 *payload = (b1) + 12;
-    s32 copyIdx = gSaveSlot;
+    s32 copyIdx = gSaveScanSlot;
     CP32(backup, payload + (copyIdx * 104));
-    saveSubmitCommand(7, ENTB(b1, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+    saveSubmitCommand(7, ENTB(b1, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
     if (saveWaitCommand() != 0) { goto fa4; }
-    D_80102D60 = 0;
-    CP32(backup, payload + (gSaveSlot * 104));
+    gSavePakPendingFlag = 0;
+    CP32(backup, payload + (gSaveScanSlot * 104));
     }
     goto fa4;
   }
@@ -136,25 +136,25 @@ typedef struct
     goto d110e4;
   }
   b2 = gRumblePaks;
-  saveSubmitCommand(0xE, ENTB(b2, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(0xE, ENTB(b2, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   if (saveWaitCommand() == 0)
   {
     goto l113d8;
   }
-  saveSubmitCommand(0xC, ENTB(b2, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(0xC, ENTB(b2, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   if (saveWaitCommand() == 0)
   {
     goto l11434;
   }
-  saveSubmitCommand(7, ENTB(b2, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(7, ENTB(b2, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   saveWaitCommand();
   r2 = gSaveCmdResult;
   if (((r2 == 0) || (r2 == 0xB)) || (r2 == 0xA))
   {
     {
-    s32 entryIndex = gSaveSlot;
+    s32 entryIndex = gSaveScanSlot;
     u8 *payloadBase = (b2) + 12;
-    D_80102D60 = 0;
+    gSavePakPendingFlag = 0;
     CP32(gSaveBackup, (entryIndex * 104) + payloadBase);
     gSaveStatus = 0x12;
     return 0x12;
@@ -170,8 +170,8 @@ typedef struct
   st = gSaveStatus;
   if (((st == 0x10) || (st == 0x63)) || (st == 0xF))
   {
-    idx = gSaveSlot;
-    D_80102D60 = 0;
+    idx = gSaveScanSlot;
+    gSavePakPendingFlag = 0;
     CP32(gSaveBackup, gSaveHeaderCopy + (idx * 104));
     gSaveStatus = 0;
     return 0;
@@ -181,16 +181,16 @@ typedef struct
   {
     u8 *payload;
     s32 i16 = a1;
-    payload = gSaveHeaderCopy + (gSaveSlot * 104);
+    payload = gSaveHeaderCopy + (gSaveScanSlot * 104);
     if (((u8 *) gSaveBackup)[i16] == payload[i16])
     {
       goto equal;
     }
-    flag = D_80102D60;
+    flag = gSavePakPendingFlag;
     CP32(gSaveBackup, payload);
     if (flag != 0)
     {
-      D_80102D60 = 0;
+      gSavePakPendingFlag = 0;
       gSaveStatus = 0;
     }
     else
@@ -211,7 +211,7 @@ typedef struct
     goto l11594;
   }
   b3 = gRumblePaks;
-  saveSubmitCommand(0xE, ENTB(b3, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(0xE, ENTB(b3, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   if (saveWaitCommand() != 0)
   {
     goto l113ec;
@@ -222,14 +222,14 @@ typedef struct
   return 0x63;
   l113ec:
 
-  saveSubmitCommand(0xC, ENTB(b3, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(0xC, ENTB(b3, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   if (saveWaitCommand() != 0)
   {
     goto l11464;
   }
   l11434:
   {
-    s32 entryIndex = gSaveSlot;
+    s32 entryIndex = gSaveScanSlot;
     gSaveStatus = 0x10;
     gSaveSlotValid[entryIndex] = 1;
     return 0x10;
@@ -237,15 +237,15 @@ typedef struct
 
   l11464:
 
-  saveSubmitCommand(7, ENTB(b3, gSaveSlot), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(7, ENTB(b3, gSaveScanSlot), gSaveScanSlot, 0, 0, 0, 0, 0);
   saveWaitCommand();
   r4 = gSaveCmdResult;
   if (((r4 == 0) || (r4 == 0xB)) || (r4 == 0xA))
   {
     {
-    s32 entryIndex = gSaveSlot;
+    s32 entryIndex = gSaveScanSlot;
     u8 *payloadBase = (b3) + 12;
-    D_80102D60 = 0;
+    gSavePakPendingFlag = 0;
     CP32(gSaveBackup, (entryIndex * 104) + payloadBase);
     gSaveStatus = 0x12;
     return 0x12;

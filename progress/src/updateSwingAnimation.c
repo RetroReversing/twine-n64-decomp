@@ -4,8 +4,8 @@ f32 sinTableLookup(f32);
 f32 cosTableLookup(f32);
 f32 atanFloat(f32);
 extern f32 gSwingPhase;
-extern s32 D_800E1A04;
-extern s32 D_800E1A08;
+extern s32 gSwingProjectionOffset;
+extern s32 gVehicleHeightBias;
 
 typedef struct { unsigned char pad_0[40]; float field_28; unsigned char pad_2C[64]; void * field_6C; unsigned char pad_70[12]; short field_7C; } __repair_record_arg0;
 
@@ -35,8 +35,8 @@ void updateSwingAnimation(void *actor, f32 deltaPhase) {
     if (((__repair_record_arg0*)actor)->field_7C != 3) {
         damping = 1.0f;
     } else {
-        D_800E1A04 = 0;
-        D_800E1A08 = 0;
+        gSwingProjectionOffset = 0;
+        gVehicleHeightBias = 0;
         damping = 1.0f - ((pivotHeight - ((__repair_record_arg0*)actor)->field_28) / swingLength);
     }
     xAngle = atanFloat(((phaseSinDouble * 0.05f) / swingLength) * damping);

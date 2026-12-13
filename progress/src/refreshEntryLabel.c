@@ -2,7 +2,7 @@ typedef struct { s16 id; u16 flags; u16 c; u16 d; } E315;
 typedef struct { u8 pad[2]; s8 ch; } O315;
 s16 countValidEntries(void);
 O315 *lookupDataEntry(u16);
-extern E315 *gEntryTable;
+extern E315 *gCurrentMapEntries;
 extern u16 gEntryCount;
 
 /* If the 1-based entry is flagged 0x200, clears the flag, assigns it a new id and writes its letter label into both linked data entries. */ void refreshEntryLabel(s16 entryNumber) {
@@ -10,16 +10,16 @@ extern u16 gEntryCount;
     O315 *obj;
 
     if (index < gEntryCount) {
-        if (index >= 0 && (gEntryTable[index].flags & 0x200)) {
-            gEntryTable[index].flags &= ~0x200;
-            gEntryTable[index].id = countValidEntries();
-            obj = lookupDataEntry(gEntryTable[index].c);
+        if (index >= 0 && (gCurrentMapEntries[index].flags & 0x200)) {
+            gCurrentMapEntries[index].flags &= ~0x200;
+            gCurrentMapEntries[index].id = countValidEntries();
+            obj = lookupDataEntry(gCurrentMapEntries[index].c);
             if (obj != NULL) {
-                obj->ch = ((u8 *)&gEntryTable[index])[1] + 'A';
+                obj->ch = ((u8 *)&gCurrentMapEntries[index])[1] + 'A';
             }
-            obj = lookupDataEntry(gEntryTable[index].d);
+            obj = lookupDataEntry(gCurrentMapEntries[index].d);
             if (obj != NULL) {
-                obj->ch = ((u8 *)&gEntryTable[index])[1] + 'A';
+                obj->ch = ((u8 *)&gCurrentMapEntries[index])[1] + 'A';
             }
         }
     }

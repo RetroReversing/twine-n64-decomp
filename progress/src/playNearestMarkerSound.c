@@ -16,11 +16,11 @@ s32 playDistanceSound(u16, f32, M2C_UNK);               /* extern */
 M2C_UNK updateSfxPanFromMarker(s32, s32, void *, M2C_UNK);   /* extern */
 s32 randomIntBelow(M2C_UNK);                         /* extern */
 f32 findNearestTrackMarker(s32, u16 *);                      /* extern */
-extern M2C_UNK D_800CE5E0;
-extern M2C_UNK D_800CE5F0;
-extern M2C_UNK D_800CE5FC;
-extern M2C_UNK D_800CE60C;
-extern M2C_UNK D_800CE614;
+extern M2C_UNK sNearestMarkerSfxIds;
+extern M2C_UNK sNearestMarkerSfxIdsCase1;
+extern M2C_UNK sNearestMarkerSfxIdsDefault;
+extern M2C_UNK sNearestMarkerSfxIdsType33;
+extern M2C_UNK sNearestMarkerSfxIdsCase29;
 extern u32 gGameMode;
 extern M2C_UNK gTrackMarkerParents;
 
@@ -35,20 +35,20 @@ extern M2C_UNK gTrackMarkerParents;
     dist = findNearestTrackMarker(obj + 0x24, &markerIdx);
     switch (gGameMode) {                           /* switch 1; irregular */
     case 29:                                        /* switch 1 */
-        sfxId = *((u16 *)((s8 *)&D_800CE614 + (randomIntBelow(9) * 2)));
+        sfxId = *((u16 *)((s8 *)&sNearestMarkerSfxIdsCase29 + (randomIntBelow(9) * 2)));
         goto block_15;
     case 38:                                        /* switch 1 */
         if (M2C_FIELD(M2C_FIELD(obj, void **, 0x68), u8 *, 0xB1) != 0x33) {
-            sfxId = *((u16 *)((s8 *)&D_800CE5FC + (randomIntBelow(7) * 2)));
+            sfxId = *((u16 *)((s8 *)&sNearestMarkerSfxIdsDefault + (randomIntBelow(7) * 2)));
             channel = playDistanceSound(sfxId, dist, 0xFF);
             break;
         } else {
-            sfxId = *((u16 *)((s8 *)&D_800CE60C + (randomIntBelow(3) * 2)));
+            sfxId = *((u16 *)((s8 *)&sNearestMarkerSfxIdsType33 + (randomIntBelow(3) * 2)));
             channel = playDistanceSound(sfxId, dist, 0xFF);
             break;
         }
     case 1:                                         /* switch 1 */
-        sfxId = *((u16 *)((s8 *)&D_800CE5F0 + (randomIntBelow(6) * 2)));
+        sfxId = *((u16 *)((s8 *)&sNearestMarkerSfxIdsCase1 + (randomIntBelow(6) * 2)));
         {
         channel = playDistanceSound(sfxId, dist, 0xFF);break;}
     default:                                        /* switch 1 */
@@ -62,7 +62,7 @@ extern M2C_UNK gTrackMarkerParents;
         case 0x69:                                  /* switch 2 */
         case 0x6A:                                  /* switch 2 */
         case 0x6B:                                  /* switch 2 */
-            sfxId = *((u16 *)((s8 *)&D_800CE60C + (randomIntBelow(3) * 2)));
+            sfxId = *((u16 *)((s8 *)&sNearestMarkerSfxIdsType33 + (randomIntBelow(3) * 2)));
             goto block_15;
         case 0x15:                                  /* switch 2 */
         case 0x2D:                                  /* switch 2 */
@@ -71,7 +71,7 @@ extern M2C_UNK gTrackMarkerParents;
         case 0x36:                                  /* switch 2 */
         case 0x37:                                  /* switch 2 */
         case 0x58:                                  /* switch 2 */
-            sfxId = *((u16 *)((s8 *)&D_800CE5E0 + (randomIntBelow(8) * 2)));
+            sfxId = *((u16 *)((s8 *)&sNearestMarkerSfxIds + (randomIntBelow(8) * 2)));
 block_15:
             channel = playDistanceSound(sfxId, dist, 0xFF);
             break;

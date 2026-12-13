@@ -26,10 +26,10 @@ extern void *D_800B2710;
 extern s8 gTransitionEnabled;
 extern s8 D_800B2715;
 extern u8 D_800E0743;
-extern s8 D_801002AE;
+extern s8 gTransitionBusy;
 extern s8 D_801002AF;
 extern s8 D_801002B0;
-extern s8 D_801002B1;
+extern s8 gTransitionFlagB;
 extern s32 sBonusObjectTable;
 
 /* Per-frame transition state machine; when idle, flags each object's sub-object for redraw. */ void updateTransitionState(void) {
@@ -50,7 +50,7 @@ extern s32 sBonusObjectTable;
             if (temp_v0 < M2C_FIELD(D_800B2710, s16 *, 0x2B92)) {
                 M2C_FIELD(D_800B2710, s16 *, 0x2B90) = (s16) (temp_v0 + 1);
             }
-            __base_D_801002AE = &D_801002AE;
+            __base_D_801002AE = &gTransitionBusy;
             (*__base_D_801002AE) = 1;
             temp_v0_2 = D_800E0743 << 0x18;
             D_800E0743 -= 1;
@@ -60,7 +60,7 @@ extern s32 sBonusObjectTable;
                 (*__base_D_801002AE) = 0;
                 D_801002AF = 0;
                 D_801002B0 = 0;
-                D_801002B1 = 0;
+                gTransitionFlagB = 0;
                 if (D_800B2715 != 2) {
 loop_8:
                     if (runCutsceneScriptStep(1) != 0) {

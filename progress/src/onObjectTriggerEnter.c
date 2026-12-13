@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearPendingMessageEntry(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK requestEnemyDefChange(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK registerTrackMarkers(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800CEC64;
+extern M2C_UNK sTrackMarkerDefs;
 extern s32 gGameMode;
 extern M2C_UNK selectActorTarget;
 
@@ -24,7 +24,7 @@ extern M2C_UNK selectActorTarget;
     if (gGameMode == 2) {
         if (M2C_FIELD(&selectActorTarget, s8 *, 0x55D) == 0) {
             if (M2C_FIELD(&selectActorTarget, s8 *, 0x55E) == 0) {
-                registerTrackMarkers(0, &D_800CEC64, 1);
+                registerTrackMarkers(0, &sTrackMarkerDefs, 1);
             }
             M2C_FIELD(&selectActorTarget, s8 *, 0x55E) = 1;
             M2C_FIELD(&selectActorTarget, s8 *, 0x55C) = 1;

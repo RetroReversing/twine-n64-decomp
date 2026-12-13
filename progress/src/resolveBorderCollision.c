@@ -17,7 +17,7 @@ M2C_UNK scaleVec2(f32 *, f32, f32);             /* extern */
 s32 getBindingAxisValueAlt(s8, M2C_UNK);                     /* extern */
 f32 absFloat(f32);                             /* extern */
 M2C_UNK multiplyMat3ByVec3(void *, M2C_UNK32 *, f32 *);  /* extern */
-extern f32 D_800C7C98;
+extern f32 gBorderDistanceThreshold;
 extern s32 gBorderSkipActive;
 extern s32 gGameMode;
 
@@ -115,7 +115,7 @@ block_29:
                                     height = sp3C;
                                     gameMode = gGameMode;
                                     M2C_FIELD(actor, f32 *, 0x114) = height;
-                                    if (gameMode == 0x19 || sp40 < D_800C7C98) {
+                                    if (gameMode == 0x19 || sp40 < gBorderDistanceThreshold) {
                                         M2C_FIELD(actor, f32 *, 0x110) = sp38;
                                     } else {
                                         M2C_FIELD(actor, f32 *, 0x110) = 0.0f;

@@ -1,5 +1,5 @@
-extern f32 D_80102E6C, D_80102E70, D_80102E74, D_80102E78;
-extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, gSurfaceQueryPosX;
+extern f32 gTransformInputY, gTransformInputZ, D_80102E74, gTransformOutputY;
+extern f32 gSurfaceQueryMat_00, gSurfaceQueryMat_01, gSurfaceQueryMat_02, gSurfaceQueryMat_03, gSurfaceQueryPosX;
 
 f32 *transformGlobalVec3(void) ;
                            
@@ -92,7 +92,7 @@ typedef s32 M2C_UNK32;
 s32 resetTextureLoadState();
 extern char gAssetSlotHeader[];
 extern char gAssetSlotEntries[];
-extern s32 D_80100914;
+extern s32 gAssetSlotCount;
 
 /* Sets the asset slot count to 0x1FC and zeroes the first word of every 16-byte header and entry slot, then calls resetTextureLoadState. */ void clearAssetSlots(void) {
     u32 byteOffset;
@@ -101,7 +101,7 @@ extern s32 D_80100914;
     u32 endOffset;
     byteOffset = 0;
     endOffset = slotCount * 0x10;
-    D_80100914 = slotCount;
+    gAssetSlotCount = slotCount;
     __repair_rows: {
         *(s32 *)(gAssetSlotHeader + byteOffset) = 0;
         *(s32 *)(gAssetSlotEntries + byteOffset) = 0;

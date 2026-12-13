@@ -7,9 +7,9 @@ void objectListInsert(void *, void *);
 s32 requestSound(s32);
 void showTrackMarker(u32);
 void *spawnTextNode(s16 *);
-extern s16 D_800C7EA0;
-extern s32 D_800C7EA4;
-extern s32 D_800C7EC4;
+extern s16 sBonusTextParam;
+extern s32 gBonusPickupSoundIds;
+extern s32 gBonusTintColors;
 extern void *gBonusTextNodes[];
 extern s32 gBonusTextActiveIndex;
 extern s32 gBonusTotalCount[][7];
@@ -111,12 +111,12 @@ void updateBonusObject(void *actor)
 }
         else
         {
-          *((s32 *) (((char *) visual) + 0x10)) = (s32) ((*((&D_800C7EC4) + temp_v1_4)) | 0xF0);
+          *((s32 *) (((char *) visual) + 0x10)) = (s32) ((*((&gBonusTintColors) + temp_v1_4)) | 0xF0);
           
             *((s16 *) (((char *) actor) + 0x7A)) = 7;
 }
         *((void **) (((char *) actor) + 0x18)) = (void *) (*((void **) (((char *) bonus) + 0)));
-        if (((*((s8 *) (((char *) bonus) + 0x135))) != 0) && (((*((volatile s16 *) (&D_800C7EA0)) = (s16) (*((u8 *) (((char *) bonus) + 0x33))), gBonusTextNodes[*((u8 *) (((char *) bonus) + 0x34))] != 0)) || ((gBonusTextNodes[*((u8 *) (((char *) bonus) + 0x34))] = spawnTextNode((s16 *) (((s8 *) (&D_800C7EA0)) - 0x20)), gBonusTextNodes[*((u8 *) (((char *) bonus) + 0x34))] != 0))))
+        if (((*((s8 *) (((char *) bonus) + 0x135))) != 0) && (((*((volatile s16 *) (&sBonusTextParam)) = (s16) (*((u8 *) (((char *) bonus) + 0x33))), gBonusTextNodes[*((u8 *) (((char *) bonus) + 0x34))] != 0)) || ((gBonusTextNodes[*((u8 *) (((char *) bonus) + 0x34))] = spawnTextNode((s16 *) (((s8 *) (&sBonusTextParam)) - 0x20)), gBonusTextNodes[*((u8 *) (((char *) bonus) + 0x34))] != 0))))
         {
           void *temp_a0_2_a1;
           *((s8 *) (((char *) gBonusTextNodes[inline_fn(bonus)]) + 0x29)) = 0x1C;
@@ -132,7 +132,7 @@ void updateBonusObject(void *actor)
         }
         if ((*((s32 *) (((char *) bonus) + 0x24))) >= 0)
         {
-          temp_a0_4 = *((&D_800C7EA4) + (*((u8 *) (((char *) bonus) + 0x34))));
+          temp_a0_4 = *((&gBonusPickupSoundIds) + (*((u8 *) (((char *) bonus) + 0x34))));
           if (temp_a0_4)
           {
             requestSound(temp_a0_4);
@@ -146,11 +146,11 @@ void updateBonusObject(void *actor)
       temp_a0_2 = *((void **) (((char *) bonus) + 4));
       if (((*((u16 *) (((char *) actor) + 0x7C))) & 2) && ((*((s8 *) (((char *) bonus) + 0x136))) != 0))
     {
-      var_v0_2 = (*((&D_800C7EC4) + (*((u8 *) (((char *) bonus) + 0x34))))) | 0x10;
+      var_v0_2 = (*((&gBonusTintColors) + (*((u8 *) (((char *) bonus) + 0x34))))) | 0x10;
     }
     else
     {
-      var_v0_2 = (*((&D_800C7EC4) + (*((u8 *) (((char *) bonus) + 0x34))))) | 0xF0;
+      var_v0_2 = (*((&gBonusTintColors) + (*((u8 *) (((char *) bonus) + 0x34))))) | 0xF0;
     }
       *((s32 *) (((char *) temp_a0_2) + 0x10)) = var_v0_2;
       temp_v0_3 = (*((u16 *) (((char *) actor) + 0x7C))) + 1;

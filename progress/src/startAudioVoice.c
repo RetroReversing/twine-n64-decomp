@@ -20,13 +20,13 @@ M2C_UNK func_8008C4C0(s32, s32);                    /* extern */
 M2C_UNK func_8008C524(s32, s32, s32, s32, s32);     /* extern */
 s32 startVoiceInGroup(s32);                             /* extern */
 extern u8 gWorkerThreadActive;
-extern f64 D_800D6840;
+extern f64 kNegWrapAdd2Pow32P;
 extern M2C_UNK gVoiceTable;
-extern M2C_UNK D_801096EC;
-extern M2C_UNK D_801096F0;
-extern M2C_UNK D_801096F4;
+extern M2C_UNK sVoiceLoopStart;
+extern M2C_UNK sVoiceSampleStart;
+extern M2C_UNK sVoiceSampleEnd;
 extern M2C_UNK D_801096F8;
-extern M2C_UNK D_801096FC;
+extern M2C_UNK sVoiceLoopEnd;
 extern s32 gAudioOutputRate;
 
 /* Starts an audio voice: records its sample range and loop in the voice table, then sends the start commands. */ s32 startAudioVoice(u8 voiceId, s32 dataStart, s32 dataEnd, s32 freq, u8 gain0, u8 gain1, u8 gain2, u8 gain3, s32 loopStart, s32 loopEnd) {
@@ -44,12 +44,12 @@ extern s32 gAudioOutputRate;
         voice = startVoiceInGroup(voiceId & 0xFF);
         if (voice != -1) {
             voiceOffset = voice * 0x6;
-            *(&D_801096F0 + voiceOffset) = dataStart;
-            *(&D_801096F4 + voiceOffset) = dataEnd;
-            *(&D_801096EC + voiceOffset) = loopStart;
+            *(&sVoiceSampleStart + voiceOffset) = dataStart;
+            *(&sVoiceSampleEnd + voiceOffset) = dataEnd;
+            *(&sVoiceLoopStart + voiceOffset) = loopStart;
             *(u8 *)(&gVoiceTable + voiceOffset) = 1;
             *(&D_801096F8 + voiceOffset) = 0;
-            *(&D_801096FC + voiceOffset) = loopEnd;
+            *(&sVoiceLoopEnd + voiceOffset) = loopEnd;
             sp18s.w[0] = freq | 0x400000;
             sp18s.w[1] = dataStart;
             sp18s.w[2] = 0;

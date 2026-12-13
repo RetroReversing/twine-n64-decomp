@@ -2,7 +2,7 @@ typedef struct { s32 a; s32 b; u32 c; u32 max; } EnvA20C;
 typedef struct { u8 pad0[0x24]; s32 f24; u8 pad28[8]; u16 h30; u8 pad32[0x26]; s32 f58; s32 f5C; u8 pad60[3]; u8 b63; } VoiceA20C;
 typedef struct { u32 w0; s32 w4; } EvA20C;
 extern s32 D_800FDB80;
-extern s32 D_800FDB84;
+extern s32 sKeyRecordField4;
 extern u32 sAudioVoiceVolume;
 extern u32 sAudioVolumeMax;
 s32 findKeyRecord(u16, s32 *);
@@ -44,7 +44,7 @@ s32 audioVoiceApplyEnvelope(VoiceA20C *voice, EvA20C *envelope) {
         voice->f5C = D_800FDB80;
     }
     voice->f24 |= 0x20;
-    voice->f58 = D_800FDB84;
+    voice->f58 = sKeyRecordField4;
 __shared_return_0:
     return 0;
 }

@@ -4,14 +4,14 @@ void *spawnTrackMarker(u8);                            /* extern */
 s32 freeMenuItemRecord(void *);                      /* extern */
 s32 initObjectFromBankEntry(void *, s32, s32);    /* extern */
 extern s32 sMenuMarkerColor;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 
 /* Frees the marker in the slot, spawns a new menu marker, initialises it from a bank entry and stores it in the slot. */ void replaceMenuMarker(void **markerSlot, s32 bankIndex, s32 entryIndex) {
     register void *marker;
 
     freeMenuItemRecord(*markerSlot);
     *markerSlot = NULL;
-    marker = spawnTrackMarker(sMenuListKind);
+    marker = spawnTrackMarker(sCursorMarkerType);
     if (marker != NULL) {
         (*(s16 *)((char *)(marker) + 0x1E)) = 0;
         (*(s32 *)((char *)(marker) + 0x28)) = (s32) (((*(s32 *)((char *)(marker) + 0x28)) & ~0xFC) | 0xC);

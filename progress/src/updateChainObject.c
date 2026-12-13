@@ -61,4 +61,4 @@ void updateChainObject(s32 probeCtx, Obj *obj, s32 colArg2, s32 colArg3) {
     obj->pos.z += pushOffset[2];
 }
 
-const u32 D_800D46E4 = 0xA0;
+const u32 gBorderCornerXTemplate = 0xA0;

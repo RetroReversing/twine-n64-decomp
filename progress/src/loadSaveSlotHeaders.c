@@ -7,8 +7,8 @@ extern s32 getSaveErrorStatus(s32);
 extern void decodeTextField(char *, char *, s32);
 extern void saveDataEncodeName(char *, char *, s32);
 extern s32 stringCompare(char *, char *);
-extern char D_800E096C[];
-extern char D_800E0970[];
+extern char sPakQueryWordA[];
+extern char sPakQueryWordB[];
 extern char gPackedValue[];
 extern char gSaveFileName[];
 extern char D_80115308[];
@@ -19,7 +19,7 @@ extern SaveName gSaveSlotHeaders[];
 extern SaveRaw gSaveRawSlots[];
 extern u16 gSkipSaveNameCheck;
 extern u16 gSaveStatus;
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern s16 gSaveFoundSlot;
 extern s32 gSaveCmdResult;
 /* Reads all 16 save-slot headers from the save device, decodes names/codes, and picks a unique code byte for the current name. */ u16 loadSaveSlotHeaders(s32 arg0)
@@ -29,23 +29,23 @@ extern s32 gSaveCmdResult;
   u16 unique;
   char *np;
   char *cp;
-  gSaveSlot = 0;
+  gSaveScanSlot = 0;
   gSaveFoundSlot = -1;
   if (saveRefreshStatus())
   {
     return gSaveStatus;
   }
-  saveSubmitCommand(7, (s32) (gRumblePaks + (gSaveSlot * 104)), gSaveSlot, 0, 0, 0, 0, 0);
+  saveSubmitCommand(7, (s32) (gRumblePaks + (gSaveScanSlot * 104)), gSaveScanSlot, 0, 0, 0, 0, 0);
   if (saveWaitCommand())
   {
     return getSaveErrorStatus(gSaveCmdResult);
   }
-  saveSubmitCommand(3, (s32) (gRumblePaks + (gSaveSlot * 104)), (s32) D_800E096C, (s32) D_800E0970, 0, 0, 0, 0);
+  saveSubmitCommand(3, (s32) (gRumblePaks + (gSaveScanSlot * 104)), (s32) sPakQueryWordA, (s32) sPakQueryWordB, 0, 0, 0, 0);
   if (saveWaitCommand())
   {
     return getSaveErrorStatus(gSaveCmdResult);
   }
-  saveSubmitCommand(4, (s32) (gRumblePaks + (gSaveSlot * 104)), (s32) gPackedValue, 0, 0, 0, 0, 0);
+  saveSubmitCommand(4, (s32) (gRumblePaks + (gSaveScanSlot * 104)), (s32) gPackedValue, 0, 0, 0, 0, 0);
   if (saveWaitCommand())
   {
     return getSaveErrorStatus(gSaveCmdResult);
@@ -53,7 +53,7 @@ extern s32 gSaveCmdResult;
   slot = 0;
   do
   {
-    saveSubmitCommand(5, (s32) (gRumblePaks + (gSaveSlot * 104)), slot, (s32) &gSaveRawSlots[slot], 0, 0, 0, 0);
+    saveSubmitCommand(5, (s32) (gRumblePaks + (gSaveScanSlot * 104)), slot, (s32) &gSaveRawSlots[slot], 0, 0, 0, 0);
     if (saveWaitCommand() == 5)
     {
       gSaveSlotHeaders[slot].used = 0;

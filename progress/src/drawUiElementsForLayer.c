@@ -5,9 +5,9 @@ s32 drawSprite();
 s32 drawSprite8bpp();
 s32 drawTextBox();
 s32 setScissorRect();
-extern s8 D_800C0738;
+extern s8 gTextShadowPassActive;
 extern s8 gTextureFilterEnabled;
-extern s32 D_8010A4D8;
+extern s32 gRequestedFogColorMode;
 extern s32 gHiResScreen;
 extern void *sDisplayListCursor;
 typedef struct 
@@ -111,7 +111,7 @@ void drawUiElementsForLayer(void *uiContext, s32 arg1, s32 layer)
           {
             disableTextureFilterAndSetUiDisplayList();
             sp1F = 0;
-            applyFogColorMode(uiContext, D_8010A4D8);
+            applyFogColorMode(uiContext, gRequestedFogColorMode);
           }
           if (fillColor & 0xFF)
           {
@@ -140,13 +140,13 @@ if ((*((s32 *) (((char *) element) + 0x18))) != 0)
 {
 if ((*((u16 *) (((char *) element) + 0x1E))) & 0x20)
 {
-                __base_D_800C0738 = &D_800C0738;
+                __base_D_800C0738 = &gTextShadowPassActive;
                 *__base_D_800C0738 = 1;
                 GFX(0xFA000000, var_v0);
                 GFX(0xFB000000, 0);
                 drawTextBox((s32) (originX + 1.0f), (s32) (originY + 1.0f), element);
               }
-              D_800C0738 = 0;
+              gTextShadowPassActive = 0;
               GFX(0xFA000000, (((((fillColor >> 0x18) << 0x18) | ((((fillColor) >> 0x10) & 0xFF) << 0x10)) | (fillColor & 0xFF00)) | var_v0));
               GFX(0xFB000000, (((outlineColor >> 0x18) << 0x18) | ((((outlineColor) >> 0x10) & 0xFF) << 0x10) | (outlineColor & 0xFF00)));
 drawTextBox(((s32) originX), ((s32) originY), element);

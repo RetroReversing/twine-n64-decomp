@@ -1,5 +1,5 @@
 extern s16 sCacheNextSlot, sCacheLastSlot, sCacheBlockIds[6];
-extern s16 sNextEvictSlot, sLastFoundSlot, sStreamSlotIds[8];
+extern s16 sNextEvictSlot, sStreamLastFoundSlot, sStreamSlotIds[8];
 extern s16 sLargeCacheNextSlot, sLargeCacheLastSlot;
 extern s32 sLargeCacheBlockIds[6];
 
@@ -22,7 +22,7 @@ void initResourceCaches(void) {
     count = 0;
     emptyId = 0x7fff;
     idOut = sStreamSlotIds;
-    sLastFoundSlot = 0;
+    sStreamLastFoundSlot = 0;
     sNextEvictSlot = 0;
     do {
         *idOut++ = emptyId;

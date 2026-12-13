@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 s32 osVirtualToPhysical(s32);
 extern s32 gFramebuffers[];
 extern s16 gScreenHeight;
-extern s16 D_8010A4B0;
+extern s16 gCurrentFrameSlot;
 extern s32 D_8010A4E8;
 extern s32 gFogColorOverrideEnabled[];
 extern s16 gScreenWidth;
@@ -35,7 +35,7 @@ typedef struct { int field_0; int field_4; int field_8; int field_C; int field_1
     }
     ((__repair_record_temp_s0*)temp_s0)->field_18 = 0xFF000000 | (colorImageSize << 0x13) | (maxX & 0xFFF);
     D_80115328 = temp_s0 + 0x20;
-    framebufferPhys = osVirtualToPhysical(gFramebuffers[D_8010A4B0]);
+    framebufferPhys = osVirtualToPhysical(gFramebuffers[gCurrentFrameSlot]);
     temp_a1 = D_80115328;
     ((__repair_record_temp_s0*)temp_s0)->field_1C = framebufferPhys;
     D_80115328 = temp_a1 + 8;

@@ -19,7 +19,7 @@ void *getSelectedMenuEntry(M2C_UNK *);                     /* extern */
 M2C_UNK drawMenuList(M2C_UNK *);                   /* extern */
 extern void *volatile gPickupActor;
 extern u8 gPickupSavedByte;
-extern M2C_UNK gPickupSearchBox;
+extern M2C_UNK gPickupSearchMenuWindow;
 extern void *gSaveMenuState;
 extern s32 gTrackMarkerParents;
 
@@ -31,7 +31,7 @@ extern s32 gTrackMarkerParents;
     s32 *trackMarkers;
     u8 *savedBytePtr;
 
-    drawMenuList(&gPickupSearchBox);
+    drawMenuList(&gPickupSearchMenuWindow);
     actorNow = *actor;
     if (actorNow != NULL) {
         updateActorAnimation(actorNow);
@@ -42,10 +42,10 @@ extern s32 gTrackMarkerParents;
         trackMarkers = &gTrackMarkerParents;
         updateActorHeadLook(*actor, *trackMarkers + 0x10, 1, 0x80);
         updateActorHeadLook(*actor, *trackMarkers + 0x10, 0, 0x800);
-        if (updateSaveMenuRowHighlight(&gPickupSearchBox, 0, 0) & 0xFFFF) {
+        if (updateSaveMenuRowHighlight(&gPickupSearchMenuWindow, 0, 0) & 0xFFFF) {
             savedBytePtr = &gPickupSavedByte;
             savedByte = *savedBytePtr;
-            foundEntry = getSelectedMenuEntry(&gPickupSearchBox);
+            foundEntry = getSelectedMenuEntry(&gPickupSearchMenuWindow);
             if (foundEntry != NULL) {
                 savedByte = M2C_FIELD(foundEntry, u8 *, 8);
             }

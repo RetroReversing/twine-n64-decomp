@@ -17,8 +17,8 @@ extern void updateSaveMenuFade(void);
 extern void handleMenuInputResult(void);
 extern void updateSaveMenuState(void);
 extern void updateSaveRecoveryMenu(void);
-extern u8 sMenuListKind;
-extern u8 gMenuSlot;
+extern u8 sCursorMarkerType;
+extern u8 gSaveMenuSlot;
 extern u8 gMenuActiveController;
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
@@ -30,9 +30,9 @@ extern void *gSaveMenuState;
     if (!(*(s32 *)((u8 *)menu + 0x60) & 1)) {
         stateData = *(void **)((u8 *)menu + 0x6C);
         stateId = *(s16 *)((u8 *)menu + 0x7A);
-        gMenuSlot = *(u8 *)((u8 *)stateData + 4);
+        gSaveMenuSlot = *(u8 *)((u8 *)stateData + 4);
         gMenuActiveController = *(u8 *)((u8 *)stateData + 5);
-        sMenuListKind = *(u8 *)((u8 *)stateData + 6);
+        sCursorMarkerType = *(u8 *)((u8 *)stateData + 6);
         sActiveMenu = menu;
         gSaveMenuState = stateData;
         switch (stateId) {

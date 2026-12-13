@@ -139,15 +139,15 @@ extern u8 D_800B1FE0[];
 extern u8 D_800B2230[];
 extern ProbeList *D_800CA31C;
 extern s8 D_800E0742;
-extern u8 D_800E0744;
+extern u8 gCutsceneCameraCutPending;
 extern u8 D_800E0746;
-extern s8 D_800E0747;
-extern Obj *D_800E0748;
-extern Obj *D_800E074C;
-extern u8 D_800E0758;
+extern s8 gCutsceneEffectTimer;
+extern Obj *gCutsceneSpecialObj;
+extern Obj *gCutscenePairParentObj;
+extern u8 gCutsceneSfxFadeActive;
 extern u8 D_80102EE8;
 extern Camera *gSceneState[2];
-extern s16 D_80109A58;
+extern s16 gSfxFadeLevel;
 extern u8 D_80109A60[];
 extern void *D_8010A500[4];
 
@@ -339,15 +339,15 @@ void offsetObjectPairPositions(void);
                         attachObjectToParent(idx);
                         func_8003E6EC(D_800CA31C->unk0, obj, 0);
                         if (special) {
-                            D_800E0748 = obj;
+                            gCutsceneSpecialObj = obj;
                             func_801181EC(obj);
                         }
                         if (model == 1 && type == 0x167) {
-                            D_800E074C = obj;
+                            gCutscenePairParentObj = obj;
                             spawnPositionedObjectPair(obj);
                         }
                         if (model == 3 && type == 0x167) {
-                            D_800E074C = obj;
+                            gCutscenePairParentObj = obj;
                             spawnPositionedObjectPair(obj);
                         }
                         G->tracks[idx].pos = G->tracks[idx].to = G->tracks[idx].from;
@@ -697,7 +697,7 @@ void offsetObjectPairPositions(void);
                     break;
                 case 101:
                     if (skipMode == 0) {
-                        D_800E0744 = 1;
+                        gCutsceneCameraCutPending = 1;
                     }
                     break;
                 case 105:
@@ -754,7 +754,7 @@ void offsetObjectPairPositions(void);
                 case 112:
                     i = (cmdArg >> 8) & 0xFF;
                     G->tracks[i].unk86 = 1;
-                    D_800E0747 = 0;
+                    gCutsceneEffectTimer = 0;
                     break;
                 case 113:
                     i = (cmdArg >> 8) & 0xFF;
@@ -778,7 +778,7 @@ void offsetObjectPairPositions(void);
                     }
                     break;
                 case 118:
-                    D_800E0758 = 1;
+                    gCutsceneSfxFadeActive = 1;
                     break;
                 }
                 break;
@@ -859,7 +859,7 @@ void offsetObjectPairPositions(void);
                     }
                 }
                 if (G->tracks[i].unk86 != 0) {
-                    if (D_800E0747 <= 0) {
+                    if (gCutsceneEffectTimer <= 0) {
                         if (skipMode == 0) {
                             func_800617D8(obj->unk20, &obj->pos, &obj->rot, 0, 0.2f, 1.02f, 0x1B, 0xFB, 0x17, 0xD2, 0x80808002);
                         }
@@ -895,8 +895,8 @@ void offsetObjectPairPositions(void);
             gSceneState[0]->unk34 = -v4.x;
             gSceneState[0]->unk38 = v4.y;
             gSceneState[0]->unk3C = 3.1415927f;
-            if (D_800E0744) {
-                D_800E0744 = 0;
+            if (gCutsceneCameraCutPending) {
+                gCutsceneCameraCutPending = 0;
                 func_8004830C(gSceneState[0]);
                 func_8002B4D4(0, 0);
             }
@@ -914,19 +914,19 @@ void offsetObjectPairPositions(void);
             G->tracks[i].moveT++;
         }
     }
-    if (D_800E0748 != NULL) {
-        func_8011842C(D_800E0748);
+    if (gCutsceneSpecialObj != NULL) {
+        func_8011842C(gCutsceneSpecialObj);
     }
-    if (D_800E074C != NULL) {
+    if (gCutscenePairParentObj != NULL) {
         offsetObjectPairPositions();
     }
-    if (D_800E0747-- == 0) {
-        D_800E0747 = 7;
+    if (gCutsceneEffectTimer-- == 0) {
+        gCutsceneEffectTimer = 7;
     }
-    if (D_800E0758) {
-        D_80109A58 -= 3;
-        if (D_80109A58 < 0) {
-            D_80109A58 = 0;
+    if (gCutsceneSfxFadeActive) {
+        gSfxFadeLevel -= 3;
+        if (gSfxFadeLevel < 0) {
+            gSfxFadeLevel = 0;
         }
     }
     G->frame++;

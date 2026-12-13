@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gEntryTable;
+extern s32 gCurrentMapEntries;
 extern s32 gEntryMode;
 extern u16 gEntryCount;
 extern u16 gEntryLevelLimit;
@@ -27,7 +27,7 @@ extern u16 gEntryLevelLimit;
 
 
     status = 7;
-    table = gEntryTable;
+    table = gCurrentMapEntries;
     if (table != 0) {
         if ((gEntryMode == 7) || (index = 0, (gEntryMode == 9))) {
             return gEntryMode;

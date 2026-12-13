@@ -5,7 +5,7 @@ s32 setActorCommandState(void *, s32);
 void setSubStructModeFlag(void *, s32);
 u32 randomIntBelow(s32);
 void setActorAnimation(void *, s32);
-extern u16 D_800C9D34[2];
+extern u16 sActorAnimChoicesKind1[2];
 
 /* Resets an actor and starts the action and animation matching its kind; sets flag 0x40000000 for kinds that need it. */ void actorStartKindState(Actor7C93C *actor) {
     s32 actionState;
@@ -18,7 +18,7 @@ extern u16 D_800C9D34[2];
     setFlagOn = 0;
     switch (data->kind) {
     case 1:
-        animId = D_800C9D34[randomIntBelow(2)];
+        animId = sActorAnimChoicesKind1[randomIntBelow(2)];
         actionState = 0xAD;
         setFlagOn = 1;
         break;

@@ -3,7 +3,7 @@ typedef struct { u16 *id; u32 unknown[2]; } ItemMap;
 typedef struct { u8 pad[8]; u8 index; } Pickup;
 extern ItemMap gAssetSlotTable[];
 extern void *volatile gPickupActor;
-extern s32 gPickupSearchBox;
+extern s32 gPickupSearchMenuWindow;
 extern void *gSaveMenuState;
 extern s16 gSharedItemArg;
 extern s8 gSharedItemBusy;
@@ -28,7 +28,7 @@ extern s32 lookupDataEntry(u16);
 #define ACTOR gPickupActor
 /* Reconfigures the existing pickup actor, shows the selected item's name and id, and activates it */
 void actorSetupItemPickup(void) {
-    s32 *searchBox = &gPickupSearchBox;
+    s32 *searchBox = &gPickupSearchMenuWindow;
     void **actor;
     Pickup *pickupEntry;
     s32 entryTextId;

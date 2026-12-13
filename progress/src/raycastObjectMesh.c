@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 f32 vec3NormalizeLength(f32 *, f32 *);
 s8 rayTriangleIntersect(void *, f32 *, s32, s32, s32, f32 *);
 s32 sphereContainsPoint(void *, void *, f32);
-extern f64 D_800D3E08;
+extern f64 kRaycastNodeBias;
 
 
 /* Casts a ray from rayOrigin toward rayTarget against the meshes of object's node list.
@@ -52,7 +52,7 @@ void *raycastObjectMesh(void *object, void *rayOrigin, void *rayTarget, void *hi
         m2c_initial_frame.view_sp30.value = M2C_FIELD(rayTarget, f32 *, 8) - M2C_FIELD(rayOrigin, f32 *, 8);
         rayLength = vec3NormalizeLength(&m2c_initial_frame.view_sp18.value, &m2c_initial_frame.view_sp28.value);
         if (node != NULL) {
-            bias = D_800D3E08;
+            bias = kRaycastNodeBias;
 loop_3:
             item = M2C_FIELD(node, void **, 4);
             if ((sphereContainsPoint((s8 *)item + 0x40, rayOrigin, rayLength) << 24) != 0) {

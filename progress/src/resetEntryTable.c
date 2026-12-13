@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK clearEntryHeader(M2C_UNK *);                   /* extern */
-extern s32 gEntryTable;
+extern s32 gCurrentMapEntries;
 extern s16 gEntryCount;
 extern M2C_UNK sProbeTimer;
 
 /* Clears the entry table pointer and count, then resets the probe timer. */ void resetEntryTable(void) {
-    gEntryTable = 0;
+    gCurrentMapEntries = 0;
     gEntryCount = 0;
     clearEntryHeader(&sProbeTimer);
 }

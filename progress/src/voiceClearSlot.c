@@ -6,7 +6,7 @@ typedef struct VoiceSlotRef {
     s32 voiceId;
 } VoiceSlotRef;
 
-extern char gVoiceSlotTable[];
+extern char gVoiceChannelSlotTable[];
 extern u8 gVoiceIdTable[];
 
 /* Releases the voice's id from its slot table entry (or the id table when it has no row), if it still owns it. */
@@ -27,7 +27,7 @@ void voiceClearSlot(VoiceSlotRef *voice) {
             }
             return;
         }
-        slotBase = gVoiceSlotTable;
+        slotBase = gVoiceChannelSlotTable;
         slotEntry = (u8 *)((row * 0x10) + slotBase + column);
         if (*slotEntry == idByte) {
             *slotEntry = 0xFF;

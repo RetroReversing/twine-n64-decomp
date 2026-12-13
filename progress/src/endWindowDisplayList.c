@@ -4,7 +4,7 @@ f32 sqrtf32(f32 x) {
     return result;
 }
 
-extern u8 sDataBankInitialised, sDataBankFlags;
+extern u8 sDataBankInitialised, sDataBankSlotState;
 extern s32 sDataBankSlots;
 s32 isSlotActiveById(s32 id) {
     u32 i;
@@ -13,7 +13,7 @@ s32 isSlotActiveById(s32 id) {
         i = 0;
         offset = 0;
         do {
-            if (*(&sDataBankFlags + offset) && *(s32 *)((s8 *)&sDataBankSlots + offset) == id) {
+            if (*(&sDataBankSlotState + offset) && *(s32 *)((s8 *)&sDataBankSlots + offset) == id) {
                 index = i;
                 goto found;
             }
@@ -22,7 +22,7 @@ s32 isSlotActiveById(s32 id) {
         } while (i < 2);
         index = -1;
 found:
-        if (index != -1) return *(&sDataBankFlags + index * 0x1228) != 0;
+        if (index != -1) return *(&sDataBankSlotState + index * 0x1228) != 0;
     }
     return 0;
 }

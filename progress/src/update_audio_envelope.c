@@ -14,7 +14,7 @@ typedef struct AudioEnvelope {
     u8 state5C;
 } AudioEnvelope;
 
-extern f64 D_800D6718;
+extern f64 kNegWrapAdd2Pow32B;
 extern u32 gAudioSampleRate;
 
 /* Advances an audio envelope's fade one tick: it starts a new ramp from its peak when
@@ -68,7 +68,7 @@ block_18:
             temp_v0 = env->timer50;
             var_ft0 = (f64) temp_v0;
             if (temp_v0 < 0) {
-                var_ft0 += D_800D6718;
+                var_ft0 += kNegWrapAdd2Pow32B;
             }
             var_ft0_2 = (f32) var_ft0 / ((f32) env->stepCount48 * 65536.0f);
         } else {

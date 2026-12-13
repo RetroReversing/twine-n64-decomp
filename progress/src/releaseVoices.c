@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 s32 voiceResetSlot();
 s32 voiceListRemove();
 s32 voiceReleaseHandles();
-extern u8 D_801002EA;
-extern u8 D_8010A930;
-extern u8 D_8010D720;
+extern u8 sVoiceFreeListHead;
+extern u8 gActiveVoiceCount;
+extern u8 gSecondaryVoiceCount;
 extern char sVoiceTable[];
 extern s32 D_8010D748;
 extern u8 sVoiceKeepFlags[];
-extern u8 D_80110DB0;
+extern u8 sVoiceFreeListTail;
 extern char sVoiceFreeList[];
 extern struct { char value; char pad[3]; } D_80117389[];
 extern u8 sVoiceCount;
@@ -61,20 +61,20 @@ slotId = 0;
                     slotRecord = (slotId * 4) + sVoiceFreeList;
                     if (((__repair_record_temp_a0*)slotRecord)->field_2 == 0) {
                         ((__repair_record_temp_a0*)slotRecord)->field_2 = 1U;
-                        if (D_801002EA != noSlot) {
+                        if (sVoiceFreeListHead != noSlot) {
                             ((__repair_record_temp_a0*)slotRecord)->field_1 = noSlot;
-                            ((__repair_record_temp_a0*)slotRecord)->field_0 = (u8) D_80110DB0;
-                            D_80117389[D_80110DB0].value = slotId;
+                            ((__repair_record_temp_a0*)slotRecord)->field_0 = (u8) sVoiceFreeListTail;
+                            D_80117389[sVoiceFreeListTail].value = slotId;
                         } else {
                             ((__repair_record_temp_a0*)slotRecord)->field_1 = noSlot;
                             ((__repair_record_temp_a0*)slotRecord)->field_0 = noSlot;
-                            D_801002EA = slotId;
+                            sVoiceFreeListHead = slotId;
                         }
-                        D_80110DB0 = slotId;
+                        sVoiceFreeListTail = slotId;
                         if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {
-                            D_8010A930 -= 1;
+                            gActiveVoiceCount -= 1;
                         } else {
-                            D_8010D720 -= 1;
+                            gSecondaryVoiceCount -= 1;
                         }
                     }
                     M2C_FIELD(voice, s32 *, 0x60) = -1;

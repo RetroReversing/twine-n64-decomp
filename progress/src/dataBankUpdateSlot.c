@@ -4,11 +4,11 @@ s32 setVoiceGainsLocked();
 s32 osRecvMesg();
 s32 osSendMesg();
 extern u8 sDataBankInitialised;
-extern u8 sDataBankFlags[];
-extern char D_800E2CC1[];
+extern u8 sDataBankSlotState[];
+extern char gDataBankVoiceGain1[];
 extern char D_800E2CC2[];
 extern char D_800E2CC3[];
-extern char D_800E2CCC[];
+extern char gDataBankVoiceHandle[];
 extern char sDataBankSlots[];
 extern char sDataBankMesgQueue[];
 
@@ -20,7 +20,7 @@ extern char sDataBankMesgQueue[];
 
     if (sDataBankInitialised != 0) {
         for (i = 0, slotOffset = 0; i < 2U; ++i, slotOffset += 0x1228) {
-            if (*(sDataBankFlags + slotOffset) != 0 && *(s32 *)(sDataBankSlots + slotOffset) == id) {
+            if (*(sDataBankSlotState + slotOffset) != 0 && *(s32 *)(sDataBankSlots + slotOffset) == id) {
                 slotIndex = i;
                 goto found;
             }
@@ -30,13 +30,13 @@ found:
         if (slotIndex != -1) {
             osRecvMesg(sDataBankMesgQueue, 0, 1);
             slotIndex *= 0x1228;
-            oldHandle = *(s32 *)(D_800E2CCC + slotIndex);
+            oldHandle = *(s32 *)(gDataBankVoiceHandle + slotIndex);
             if (oldHandle != -1) {
                 setVoiceGainsLocked(oldHandle, value1 & 0xFF, value2 & 0xFF, value3 & 0xFF, (s32) value4);
             }
             *(D_800E2CC2 + slotIndex) = value2;
             *(D_800E2CC3 + slotIndex) = value3;
-            *(D_800E2CC1 + slotIndex) = value1;
+            *(gDataBankVoiceGain1 + slotIndex) = value1;
             osSendMesg(sDataBankSlots + 0x124C, 0, 0);
             return 1;
         }

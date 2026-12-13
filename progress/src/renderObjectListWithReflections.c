@@ -36,9 +36,9 @@ extern void appendProjectionViewportCommands(void);
 extern void guMtxF2L(f32 *, u32);
 extern void func_800A3940(f32 *, f32, f32, f32);
 extern void guMtxIdentF(f32 *);
-extern RenderCommand D_800B1A00[];
-extern RenderCommand D_800B1A78[];
-extern RenderCommand D_800B1B18[];
+extern RenderCommand gStaticRenderStateDL[];
+extern RenderCommand gRdpStateResetDL[];
+extern RenderCommand gStaticRenderStateDLAlt[];
 extern u32 sMatrixPoolLimit[3];
 extern s32 gCurCombineSetup;
 extern s32 gCurGeometryModeSetup;
@@ -47,7 +47,7 @@ extern RenderNode *gObjectListHead;
 extern u32 sMatrixPoolUsed;
 extern u32 D_8010D538;
 extern f32 D_80112F90[16];
-extern f32 D_80112FC4;
+extern f32 gReflectionOffsetY;
 extern RenderCommand *D_80115328;
 extern RenderFrame *sRenderState;
 /* Emits display-list commands for every object in the list, then a second pass drawing mirrored copies for flagged objects. */ void renderObjectListWithReflections(RenderView *view)
@@ -76,11 +76,11 @@ extern RenderFrame *sRenderState;
     gCurGeometryModeSetup = 0;
     if (view->flags & 3)
     {
-      EMIT(0xDE000000, (u32) D_800B1A00);
+      EMIT(0xDE000000, (u32) gStaticRenderStateDL);
     }
     else
     {
-      EMIT(0xDE000000, (u32) D_800B1B18);
+      EMIT(0xDE000000, (u32) gStaticRenderStateDLAlt);
     }
   }
   cmd = D_80115328;
@@ -101,7 +101,7 @@ extern RenderFrame *sRenderState;
   if (gCurGeometryModeSetup != 3)
   {
     gCurGeometryModeSetup = 3;
-    EMIT(0xDE000000, (u32) D_800B1A78);
+    EMIT(0xDE000000, (u32) gRdpStateResetDL);
   }
   node = gObjectListHead;
   if (node != NULL)
@@ -123,7 +123,7 @@ extern RenderFrame *sRenderState;
         D_8010D538 = sRenderState->matrices + ((++sMatrixPoolUsed) << 6);
         guMtxIdentF(reflectMtx);
         func_800A3940(reflectMtx, unitScale, -1.0f, unitScale);
-        D_80112FC4 = offsetY * fixedScale;
+        gReflectionOffsetY = offsetY * fixedScale;
         guMtxF2L(reflectMtx, D_8010D538);
         D_80115328->w0 = 0xDA380003;
         D_80115328->w1 = D_8010D538 - 0x80000000;

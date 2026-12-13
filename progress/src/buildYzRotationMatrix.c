@@ -28,17 +28,17 @@ s32 func_800819EC(s32 bank, s32 slot) {
 }
 
 extern void cordicSinCos(f64, f64 *, f64 *);
-extern f64 D_800D6FE0, D_800D6FE8, D_800D6FF0, D_800D6FF8;
+extern f64 kPiAlt, kNegHalf, kHalfForCos, kPiAlt2;
 
 f64 func_800AB330(f64 x) {
     f64 sine, cosine;
-    f64 turns = x / D_800D6FE0;
-    f64 bias = D_800D6FE8;
+    f64 turns = x / kPiAlt;
+    f64 bias = kNegHalf;
     s32 n;
     if (x >= 0.0)
-        bias = D_800D6FF0;
+        bias = kHalfForCos;
     n = (s32)(turns + bias);
-    cordicSinCos(x - (f64)n * D_800D6FF8, &sine, &cosine);
+    cordicSinCos(x - (f64)n * kPiAlt2, &sine, &cosine);
     if (n & 1)
         cosine = -cosine;
     return cosine;

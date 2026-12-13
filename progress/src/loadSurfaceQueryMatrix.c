@@ -12,25 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80102E80;
-extern f32 D_80102E84;
-extern f32 D_80102E88;
-extern f32 D_80102E8C;
-extern f32 D_80102E90;
-extern f32 D_80102E94;
-extern f32 D_80102E98;
-extern f32 D_80102E9C;
-extern f32 D_80102EA0;
+extern f32 gSurfaceQueryMat_00;
+extern f32 gSurfaceQueryMat_01;
+extern f32 gSurfaceQueryMat_02;
+extern f32 gSurfaceQueryMat_03;
+extern f32 gSurfaceQueryMat_04;
+extern f32 gSurfaceQueryMat_05;
+extern f32 gSurfaceQueryMat_06;
+extern f32 gSurfaceQueryMat_07;
+extern f32 gSurfaceQueryMat_08;
 
 typedef struct { float field_0; float field_4; float field_8; float field_C; float field_10; float field_14; float field_18; float field_1C; float field_20; } __repair_record_arg0;
 /* Copies a 3x3 float matrix (9 floats) into the surface query globals. */ void loadSurfaceQueryMatrix(s32 matrix, s32 arg1) {
-    D_80102E80 = ((__repair_record_arg0*)matrix)->field_0;
-    D_80102E84 = ((__repair_record_arg0*)matrix)->field_4;
-    D_80102E88 = ((__repair_record_arg0*)matrix)->field_8;
-    D_80102E8C = ((__repair_record_arg0*)matrix)->field_C;
-    D_80102E90 = ((__repair_record_arg0*)matrix)->field_10;
-    D_80102E94 = ((__repair_record_arg0*)matrix)->field_14;
-    D_80102E98 = ((__repair_record_arg0*)matrix)->field_18;
-    D_80102E9C = ((__repair_record_arg0*)matrix)->field_1C;
-    D_80102EA0 = ((__repair_record_arg0*)matrix)->field_20;
+    gSurfaceQueryMat_00 = ((__repair_record_arg0*)matrix)->field_0;
+    gSurfaceQueryMat_01 = ((__repair_record_arg0*)matrix)->field_4;
+    gSurfaceQueryMat_02 = ((__repair_record_arg0*)matrix)->field_8;
+    gSurfaceQueryMat_03 = ((__repair_record_arg0*)matrix)->field_C;
+    gSurfaceQueryMat_04 = ((__repair_record_arg0*)matrix)->field_10;
+    gSurfaceQueryMat_05 = ((__repair_record_arg0*)matrix)->field_14;
+    gSurfaceQueryMat_06 = ((__repair_record_arg0*)matrix)->field_18;
+    gSurfaceQueryMat_07 = ((__repair_record_arg0*)matrix)->field_1C;
+    gSurfaceQueryMat_08 = ((__repair_record_arg0*)matrix)->field_20;
 }

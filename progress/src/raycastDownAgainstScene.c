@@ -12,7 +12,7 @@ typedef struct
 {
   f32 v[3];
 } RayVec;
-extern RayVec D_800D3E24;
+extern RayVec kRayDirectionUp;
 extern void **gSweepHitObject;
 extern void *gSweepHitActor;
 typedef struct 
@@ -169,7 +169,7 @@ typedef struct
             rotateVec3ByMat3(sp104, sp114);
             if ((func_800488D4(temp_s0, sp10C, sp114) << 0x18) != 0)
             {
-              scratch.actor.direction = D_800D3E24;
+              scratch.actor.direction = kRayDirectionUp;
               temp_v0 = (u16) computeGridCellMask(temp_s0, sp10C, sp114); temp_v0 = (u16) temp_v0;
               temp_s7 = temp_v0 & 0xFF;
               temp_s6 = temp_v0 & 0xFF00;
@@ -287,7 +287,7 @@ typedef struct
             temp_s0_2 = actorNode + 0x18;
             if ((func_800488D4(temp_s0_2, (f32 *) sp134, sp13C) << 0x18) != 0)
             {
-              objectDirection = D_800D3E24;
+              objectDirection = kRayDirectionUp;
               temp_v0_2 = computeGridCellMask(temp_s0_2, (f32 *) sp134, sp13C);
               temp_s4 = temp_v0_2 & 0xFF;
               temp_s3_2 = temp_v0_2 & 0xFF00;

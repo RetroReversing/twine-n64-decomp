@@ -7,9 +7,9 @@ extern s32 gAudioBufferPtrs[24];
 extern volatile u8 gAudioBufferIndex;
 extern u32 gAudioSampleRate;
 extern u8 gStartupFlag;
-extern volatile u16 gAudioBufferCount;
+extern volatile u16 gAudioRingBufferCount;
 extern s32 (*gDataBankHandler)(s32, s32);
-extern u8 D_8010086C;
+extern u8 gAudioLargeBufferMode;
 
 /* Audio worker thread: allocates a ring of 0x300-byte buffers and advances it on each queued message until shutdown */ void audioSilenceThread(void) {
     u8 *msg;
@@ -20,13 +20,13 @@ extern u8 D_8010086C;
     u32 bufferCount;
     u8 quit;
 
-    bufferCount = (-(D_8010086C != 0) & 0x18) | 0x10;
-    gAudioBufferCount = bufferCount;
+    bufferCount = (-(gAudioLargeBufferMode != 0) & 0x18) | 0x10;
+    gAudioRingBufferCount = bufferCount;
     if (gAudioSampleRate < 0x5623U) {
-        gAudioBufferCount = bufferCount >> 1;
+        gAudioRingBufferCount = bufferCount >> 1;
     }
-    gAudioBufferPtrs[0] = gDataBankHandler(gAudioBufferCount * 0x300, 0x80);
-    ringCount = *(u16 *)&gAudioBufferCount;
+    gAudioBufferPtrs[0] = gDataBankHandler(gAudioRingBufferCount * 0x300, 0x80);
+    ringCount = *(u16 *)&gAudioRingBufferCount;
     i = 1;
     if (i < ringCount) {
         s32 ringLimit = ringCount;
@@ -35,9 +35,9 @@ extern u8 D_8010086C;
             i++;
         } while (i < ringLimit);
     }
-    bzero((void *)gAudioBufferPtrs[0], gAudioBufferCount * 0x300);
+    bzero((void *)gAudioBufferPtrs[0], gAudioRingBufferCount * 0x300);
     quit = 0;
-    osWritebackDCache(gAudioBufferPtrs[0], gAudioBufferCount * 0x300);
+    osWritebackDCache(gAudioBufferPtrs[0], gAudioRingBufferCount * 0x300);
     gAudioBufferIndex = 0;
     osAiSetNextBuffer(gAudioBufferPtrs[0], 0x300);
     do {
@@ -45,7 +45,7 @@ extern u8 D_8010086C;
         if (!gStartupFlag) {
             switch (*msg) {
             case 1:
-                gAudioBufferIndex = (gAudioBufferIndex + 1) % (s32)gAudioBufferCount;
+                gAudioBufferIndex = (gAudioBufferIndex + 1) % (s32)gAudioRingBufferCount;
                 osAiSetNextBuffer(gAudioBufferPtrs[gAudioBufferIndex], 0x300);
                 break;
             case 255:

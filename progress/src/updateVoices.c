@@ -21,18 +21,18 @@ s32 evalVoiceModulator3(s32 *);
 s32 evalVoiceModulator(s32 *);
 s32 func_8009AF94(s32 *);
 s32 sndStopEntity(s32);
-extern s32 D_80102FDC;
-extern u8 D_801032AD;
-extern s32 D_80107ED4;
+extern s32 gSoundSlotVolume;
+extern u8 gAudioFlagByte;
+extern s32 sChannelRampLevel;
 extern s32 D_80107ED8;
 extern s32 D_80107EDC;
 extern s32 D_80107EE0;
 extern s32 D_80107EE4;
-extern s32 D_80107EE9;
-extern s32 D_80107EEC;
-extern s32 D_80107EF0;
-extern s32 D_80107EF4;
-extern s32 D_80107EF8;
+extern s32 sRampSlotCompleteAction;
+extern s32 sChannelVolumeRampLevel;
+extern s32 sChannelRampTarget;
+extern s32 sChannelRampStep;
+extern s32 sChannelVolumeRampTicks;
 extern s32 gAudioTickStep;
 extern u8 sVoiceCount;
 extern s32 sVoiceTable;
@@ -365,8 +365,8 @@ extern s32 sVoiceTable;
           }
           temp_v1_9 = (*((u8 *) (((char *) voiceEnd) + (-4)))) * 0x28;
           var_s0_4 = *((s32 *) (((char *) voiceEnd) + (-0x92)));
-          var_s0_4 = (var_s0_4 >> 7) * (*((s16 *) (((char *) (&D_80107EEC)) + temp_v1_9)));
-          var_s0_4 = (var_s0_4 >> 7) * (*((s16 *) (((char *) (&D_80107ED4)) + temp_v1_9)));
+          var_s0_4 = (var_s0_4 >> 7) * (*((s16 *) (((char *) (&sChannelVolumeRampLevel)) + temp_v1_9)));
+          var_s0_4 = (var_s0_4 >> 7) * (*((s16 *) (((char *) (&sChannelRampLevel)) + temp_v1_9)));
           var_s2 = *((s32 *) (((char *) voiceEnd) + (-0x8A)));
           temp_s4 = *((u8 *) (((char *) voiceEnd) + (-0x78)));
           tsh0 = var_s0_4 >> 7;
@@ -376,12 +376,12 @@ extern s32 sVoiceTable;
             var_a0_4 = 0x370;
           }
           temp_a0_5 = *((u8 *) (((char *) voiceEnd) + (-0x93)));
-          var_s0_4 = tsh0 * (*((s16 *) (((char *) (&D_80107ED4)) + var_a0_4)));
+          var_s0_4 = tsh0 * (*((s16 *) (((char *) (&sChannelRampLevel)) + var_a0_4)));
           if (temp_a0_5 != 0xFF)
           {
-            var_s0_4 = (var_s0_4 >> 7) * (*((u8 *) (((char *) (&D_80102FDC)) + temp_a0_5)));
+            var_s0_4 = (var_s0_4 >> 7) * (*((u8 *) (((char *) (&gSoundSlotVolume)) + temp_a0_5)));
           }
-          if (D_801032AD == 0)
+          if (gAudioFlagByte == 0)
           {
             if (temp_s4 != 0xFF)
             {
@@ -473,19 +473,19 @@ extern s32 sVoiceTable;
       }
       while (0);
       temp_v0_7 = (*((s32 *) (((char *) (&D_80107ED8)) + fadeOffset))) - (tsh * (*((s32 *) (((char *) (&D_80107EDC)) + fadeOffset))));
-      *((s32 *) (((char *) (&D_80107ED4)) + fadeOffset)) = temp_v0_7;
+      *((s32 *) (((char *) (&sChannelRampLevel)) + fadeOffset)) = temp_v0_7;
       if (temp_v0_7 < 0)
       {
-        *((s32 *) (((char *) (&D_80107ED4)) + fadeOffset)) = 0;
+        *((s32 *) (((char *) (&sChannelRampLevel)) + fadeOffset)) = 0;
       }
       temp_v1_11 = (*((s32 *) (((char *) (&D_80107EE0)) + fadeOffset))) - gAudioTickStep;
       *((s32 *) (((char *) (&D_80107EE0)) + fadeOffset)) = temp_v1_11;
       if (temp_v1_11 <= 0)
       {
         temp_v0_7 = *((s32 *) (((char *) (&D_80107ED8)) + fadeOffset));
-        temp_v1_12 = *((u8 *) (((char *) (&D_80107EE9)) + fadeOffset));
+        temp_v1_12 = *((u8 *) (((char *) (&sRampSlotCompleteAction)) + fadeOffset));
         *((s32 *) (((char *) (&D_80107EE0)) + fadeOffset)) = 0;
-        *((s32 *) (((char *) (&D_80107ED4)) + fadeOffset)) = temp_v0_7;
+        *((s32 *) (((char *) (&sChannelRampLevel)) + fadeOffset)) = temp_v0_7;
         switch (temp_v1_12)
         {
           case 1:
@@ -504,21 +504,21 @@ extern s32 sVoiceTable;
 
       }
     }
-    temp_v1_13 = *((s32 *) (((char *) (&D_80107EF8)) + fadeOffset));
+    temp_v1_13 = *((s32 *) (((char *) (&sChannelVolumeRampTicks)) + fadeOffset));
     if (temp_v1_13 != 0)
     {
-      temp_v0_8 = (*((s32 *) (((char *) (&D_80107EF0)) + fadeOffset))) - ((temp_v1_13 >> 8) * (*((s32 *) (((char *) (&D_80107EF4)) + fadeOffset))));
-      *((s32 *) (((char *) (&D_80107EEC)) + fadeOffset)) = temp_v0_8;
+      temp_v0_8 = (*((s32 *) (((char *) (&sChannelRampTarget)) + fadeOffset))) - ((temp_v1_13 >> 8) * (*((s32 *) (((char *) (&sChannelRampStep)) + fadeOffset))));
+      *((s32 *) (((char *) (&sChannelVolumeRampLevel)) + fadeOffset)) = temp_v0_8;
       if (temp_v0_8 < 0)
       {
-        *((s32 *) (((char *) (&D_80107EEC)) + fadeOffset)) = 0;
+        *((s32 *) (((char *) (&sChannelVolumeRampLevel)) + fadeOffset)) = 0;
       }
-      temp_v1_14 = (*((s32 *) (((char *) (&D_80107EF8)) + fadeOffset))) - gAudioTickStep;
-      *((s32 *) (((char *) (&D_80107EF8)) + fadeOffset)) = temp_v1_14;
+      temp_v1_14 = (*((s32 *) (((char *) (&sChannelVolumeRampTicks)) + fadeOffset))) - gAudioTickStep;
+      *((s32 *) (((char *) (&sChannelVolumeRampTicks)) + fadeOffset)) = temp_v1_14;
       if (temp_v1_14 <= 0)
       {
-        *((s32 *) (((char *) (&D_80107EF8)) + fadeOffset)) = 0;
-        *((s32 *) (((char *) (&D_80107EEC)) + fadeOffset)) = *((s32 *) (((char *) (&D_80107EF0)) + fadeOffset));
+        *((s32 *) (((char *) (&sChannelVolumeRampTicks)) + fadeOffset)) = 0;
+        *((s32 *) (((char *) (&sChannelVolumeRampLevel)) + fadeOffset)) = *((s32 *) (((char *) (&sChannelRampTarget)) + fadeOffset));
       }
     }
     voiceIdx += 1;

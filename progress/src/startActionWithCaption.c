@@ -19,8 +19,8 @@ s32 func_80087100(s32);                             /* extern */
 M2C_UNK setActionSlot(void *, s32, s32, M2C_UNK);   /* extern */
 extern M2C_UNK D_800C4478;
 extern M2C_UNK D_800C447A;
-extern M2C_UNK D_800C447C;
-extern M2C_UNK D_800C4484;
+extern M2C_UNK gActionHandlerTable;
+extern M2C_UNK gActionSoundIdTable;
 extern s32 D_8010302C;
 extern M2C_UNK gTrackMarkerParents;
 
@@ -40,7 +40,7 @@ extern M2C_UNK gTrackMarkerParents;
     setActionSlot(temp_s6, temp_s0 & 0xFF, arg2 & 0xFF, 0);
     temp_s1 = temp_s0 & 0xFFFF;
     do { temp_s0 = temp_s1 * 0x10; } while (0);
-    do { do { do { temp_v0 = *(M2C_UNK (**)(void *))((u8 *)&D_800C447C + temp_s0); } while (0); } while (0); } while (0);
+    do { do { do { temp_v0 = *(M2C_UNK (**)(void *))((u8 *)&gActionHandlerTable + temp_s0); } while (0); } while (0); } while (0);
     var_s7 = -1;
     var_s4 = -1;
     if (temp_v0 != NULL) {
@@ -61,9 +61,9 @@ extern M2C_UNK gTrackMarkerParents;
         goto loop_goto_1;
     }
     if (M2C_FIELD(actor, u16 *, 0x78) == 3) {
-        do { do { do { playSoundAtPos(*(u16 *)((u8 *)&D_800C4484 + temp_s0), actor + 0x24); } while (0); } while (0); } while (0);
+        do { do { do { playSoundAtPos(*(u16 *)((u8 *)&gActionSoundIdTable + temp_s0), actor + 0x24); } while (0); } while (0); } while (0);
         return;
     }
-    do { do { do { func_8000A894(*(u16 *)((u8 *)&D_800C4484 + temp_s0)); } while (0); } while (0); } while (0);
+    do { do { do { func_8000A894(*(u16 *)((u8 *)&gActionSoundIdTable + temp_s0)); } while (0); } while (0); } while (0);
 }
 

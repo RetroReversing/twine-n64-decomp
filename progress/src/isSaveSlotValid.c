@@ -19,9 +19,9 @@ typedef struct { u16 f0; u8 pad[22]; } Slot_80107B68;
 extern Slot_80107B68 gSaveSlotHeaders[];
 extern u8 D_80107B6A[];
 extern char D_8010840C[];
-extern char D_80108410[];
+extern char gSaveSlotMagicB[];
 
-extern char D_800D2520[];
+extern char kBlankSaveNameStr[];
 /* Returns 1 if the save slot is in use, carries the expected game ID and version tags, and (unless skipped) its name strings match; else 0. */ s32 isSaveSlotValid(s32 slot) {
     u8 *__base_D_80107B6A;
     s32 slotOffset32;
@@ -33,13 +33,13 @@ extern char D_800D2520[];
     slotOffset32 = slot << 5;
     if (gSaveSlotHeaders[slot].f0 != 0) {
         if (*(s32 *)(D_8010840C + slotOffset32) != 0x4E4F3745) goto fail;
-        if (*(u16 *)(D_80108410 + slotOffset32) != 0x3639) goto fail;
+        if (*(u16 *)(gSaveSlotMagicB + slotOffset32) != 0x3639) goto fail;
         if (gSkipSaveNameCheck != 0) return 1;
         __base_D_80107B6A = D_80107B6A;
         if (stringCompare(nameOffset + __base_D_80107B6A, gSaveFileName) != 0) goto fail;
         {
             u8 *extName = __base_D_80107B6A + 0x11;
-            if (stringCompare(&extName[nameOffset], D_800D2520) != 0) goto fail;
+            if (stringCompare(&extName[nameOffset], kBlankSaveNameStr) != 0) goto fail;
         }
         return 1;
 fail:

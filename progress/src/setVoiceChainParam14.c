@@ -4,7 +4,7 @@ extern char D_8010D734[];
 extern char D_8010D748[];
 extern char D_8010D784[];
 extern unsigned char D_8010D76F[];
-extern unsigned char D_8010D779[];
+extern unsigned char sVoiceParamSlotFlagged[];
 /* Writes a 14-bit value as high/low 7-bit parameters to every voice in a handle chain; returns -1 if the handle is stale or missing. */ s32 setVoiceChainParam14(s32 arg0, s32 value)
 {
   s32 status = -1;
@@ -23,8 +23,8 @@ extern unsigned char D_8010D779[];
     }
     if ((*((s32 *) (D_8010D748 + arg0))) & 2)
     {
-      func_80095A80(0x84, idx, D_8010D779[arg0], ((u32)(value & 0xffff)) >> 7);
-      func_80095A80(0x85, idx, D_8010D779[arg0], value & 0x7f);
+      func_80095A80(0x84, idx, sVoiceParamSlotFlagged[arg0], ((u32)(value & 0xffff)) >> 7);
+      func_80095A80(0x85, idx, sVoiceParamSlotFlagged[arg0], value & 0x7f);
     }
     else
     {

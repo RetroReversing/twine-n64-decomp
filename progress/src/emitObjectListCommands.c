@@ -6,7 +6,7 @@ s32 emitClippedScissor(void *, void *);              /* extern */
 s32 buildRotationTranslationMatrix(s32 *, s32, s32, s32, f32, f32, f32); /* extern */
 s32 appendProjectionViewportCommands(s32, s32);            /* extern */
 s32 guMtxF2L(s32 *, s32);              /* extern */
-extern s32 D_800B1A78;
+extern s32 gRdpStateResetDL;
 extern u32 sMatrixPoolLimit;
 extern s32 gCurCombineSetup;
 extern void *gObjectListHead;
@@ -16,15 +16,15 @@ extern s32 D_8010D538;
 extern u32 sMatrixPoolUsed;
 extern u32 sMatrixPoolLimit;
 extern s32 D_80112F90;
-extern f32 D_80112F94;
-extern f32 D_80112FA4;
-extern f32 D_80112FB4;
+extern f32 sObjectMatrixF_e1;
+extern f32 sObjectCachedMatrixElem_0x10;
+extern f32 gObjCachedMatrixElem1;
 extern void *sRenderState;
 extern s32 gRenderMode;
 extern s32 D_80112F90;
-extern f32 D_80112F94;
-extern f32 D_80112FA4;
-extern f32 D_80112FB4;
+extern f32 sObjectMatrixF_e1;
+extern f32 sObjectCachedMatrixElem_0x10;
+extern f32 gObjCachedMatrixElem1;
 extern void *D_80115328;
 extern void *sRenderState;
 
@@ -54,7 +54,7 @@ void *temp_v0;
         gCurGeometryModeSetup = 3;
         D_80115328 = temp_v0 + 8;
         ((__repair_field_0 *)temp_v0)->value = 0xDE000000;
-        (*(s32 **)((char *)(temp_v0) + 4)) = &D_800B1A78;
+        (*(s32 **)((char *)(temp_v0) + 4)) = &gRdpStateResetDL;
     }
     if (gCurCombineSetup != 1) {
         s32 flags = *(s32 *)((char *)arg0 + 0x100);
@@ -100,9 +100,9 @@ void *temp_v0;
                             sMatrixPoolUsed = __repair_phase_storage.value + 1;
                             D_8010D538 = base + (sMatrixPoolUsed << 6);
                             buildRotationTranslationMatrix(matrix, ((__repair_record_var_s0*)var_s0)->field_30, ((__repair_record_var_s0*)var_s0)->field_34, ((__repair_record_var_s0*)var_s0)->field_38, x, y, z);
-                            D_80112F94 = -D_80112F94;
-                            D_80112FA4 = -D_80112FA4;
-                            D_80112FB4 = -D_80112FB4;
+                            sObjectMatrixF_e1 = -sObjectMatrixF_e1;
+                            sObjectCachedMatrixElem_0x10 = -sObjectCachedMatrixElem_0x10;
+                            gObjCachedMatrixElem1 = -gObjCachedMatrixElem1;
                             guMtxF2L(matrix, D_8010D538);
                             ((__repair_field_0 *)D_80115328)->value = 0xDA380003;
                             (*(s32 *)((char *)(D_80115328) + 4)) = (s32) (D_8010D538 - 0x80000000);

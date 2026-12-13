@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setSaveMenuAlpha(M2C_UNK);                     /* extern */
 M2C_UNK setSaveMenuPage(s32, s32, u16);               /* extern */
 M2C_UNK updateActiveMenuState();                            /* extern */
-extern s32 gMenuSoundParams;
+extern s32 gMenuPageParams;
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
 
@@ -37,7 +37,7 @@ extern void *gSaveMenuState;
             setSaveMenuAlpha(0xFF);
             soundId = M2C_FIELD(selectedItem, s32 *, 0x14);
             if (soundId != 0) {
-                setSaveMenuPage(soundId & 0xFF, gMenuSoundParams, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
+                setSaveMenuPage(soundId & 0xFF, gMenuPageParams, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
             }
         }
     }

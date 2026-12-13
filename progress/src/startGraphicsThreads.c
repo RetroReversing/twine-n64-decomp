@@ -3,12 +3,12 @@ s32 func_8000B79C();
 s32 func_8009D090();
 s32 osCreateThread();
 s32 osStartThread();
-extern char D_800B2598[];
+extern char gSystemServiceTable[];
 extern char gfxSyncThread[];
 extern s16 gExpansionPakPresent;
 extern char rspTaskOsThread[];
 extern char D_80115040[];
-extern char D_80117330[];
+extern char gGfxSyncThreadStack[];
 extern s32 gfxSyncThreadEntry;
 extern s32 rspTaskThread;
 
@@ -22,8 +22,8 @@ s32 startGraphicsThreads(s32 param) {
     }
     func_8000B580(param, bufferSize);
     func_8000B79C();
-    func_8009D090(D_800B2598);
-    osCreateThread(gfxSyncThread, 8, &gfxSyncThreadEntry, 0, D_80117330, 0x75);
+    func_8009D090(gSystemServiceTable);
+    osCreateThread(gfxSyncThread, 8, &gfxSyncThreadEntry, 0, gGfxSyncThreadStack, 0x75);
     osStartThread(gfxSyncThread);
     osCreateThread(rspTaskOsThread, 7, &rspTaskThread, 0, D_80115040, 0x7A);
     osStartThread(rspTaskOsThread);

@@ -7,7 +7,7 @@ typedef struct {
 
 extern SaveState223E4 *gSaveMenuState;
 extern u8 gBorderFlipFlag;
-extern char sStringFormat[];
+extern char sFormatPlainString[];
 extern void *lookupDataEntry(s32);
 extern void formatTextEntry(void *, s32, ...);
 extern void updateActiveMenuState(void);
@@ -21,6 +21,6 @@ extern void updateActiveMenuState(void);
         } else {
             labelEntry = lookupDataEntry(0x67);
         }
-        formatTextEntry(gSaveMenuState->text + 0x28, (s32)sStringFormat, labelEntry);
+        formatTextEntry(gSaveMenuState->text + 0x28, (s32)sFormatPlainString, labelEntry);
     }
 }

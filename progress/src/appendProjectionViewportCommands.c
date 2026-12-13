@@ -64,14 +64,14 @@ extern u8 *sRenderState;
     }
 }
 
-extern f32 *D_800D93C0, *D_800D93CC, *D_800D93D8, *D_800D9404, *D_800D9408;
+extern f32 *gFrameDistanceTableA, *gFrameDistanceTable_1D1, *gFrameDistanceTableKind16B, *gFrameDistanceTableAlt_94, *gFrameDistanceTableAlt_0C0;
 f32 getKindTableValue(void *a, s32 i, s32 kind) {
     s32 flag = *(s32 *)(*(char **)((char *)a+0x68)+0x14) & 0x200000;
     f32 *p = 0;
     switch (kind) {
-    case 0x15f: p = D_800D93C0; if (flag) p = D_800D9404; break;
-    case 0x165: p = D_800D93CC; if (flag) p = D_800D9408; break;
-    case 0x16b: p = D_800D93D8; break;
+    case 0x15f: p = gFrameDistanceTableA; if (flag) p = gFrameDistanceTableAlt_94; break;
+    case 0x165: p = gFrameDistanceTable_1D1; if (flag) p = gFrameDistanceTableAlt_0C0; break;
+    case 0x16b: p = gFrameDistanceTableKind16B; break;
     default: p = 0; break;
     }
     return ((p == NULL) | (i == 0)) ? 0.0f : p[i+1];

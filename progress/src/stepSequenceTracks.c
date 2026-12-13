@@ -2,7 +2,7 @@ s32 startSoundNote(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 processSoundRequest(void *, s32, s32);
 s32 voiceStoreParam(s32, u8, u8, s32);
 extern u8 gSeqVoiceBank;
-extern u8 D_800EDA88;
+extern u8 sSeqCurPlayerFlagBit;
 typedef struct { s32 w[2]; } Pair;
 typedef struct { u16 hi; u8 mid; u8 lo; u8 pad[4]; } TabEnt;
 typedef struct SndNode {
@@ -132,7 +132,7 @@ s32 stepSequenceTracks(void)
                                     }
                                     m = n;
                                     if (m) {
-                                        pv = startSoundNote(pv, a & 0xFF, b & 0xFF, 0x40, chan, gSeqVoiceBank, 0, key, gSeqPlayer->ctab[key], D_800EDA88 ? -1 : 0);
+                                        pv = startSoundNote(pv, a & 0xFF, b & 0xFF, 0x40, chan, gSeqVoiceBank, 0, key, gSeqPlayer->ctab[key], sSeqCurPlayerFlagBit ? -1 : 0);
                                         if (pv != -1) {
                                             m->id = pv;
                                             { EV *q = (EV *)((char *)gSeqPlayer + k);

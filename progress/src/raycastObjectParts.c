@@ -16,7 +16,7 @@ s32 boundsContainPoint(void *, void *);       /* extern */
 s32 sphereContainsPoint(void *, void *, f32);      /* extern */
 M2C_UNK func_80047E4C(void *, M2C_UNK, M2C_UNK *);  /* extern */
 void rotateVec3InPlaceByMat3(void *, void *);            /* extern */
-extern f32 kRayNoHitDistance;
+extern f32 gFarClipDistance;
 extern void *gSweepHitObject;
 extern s32 gSweepHitActor;
 
@@ -74,7 +74,7 @@ typedef struct { f32 x, y, z; } ProbeVec;
     frame.end.y = M2C_FIELD(rayStart, f32 *, 4) + scaledY;
     scaledZ = M2C_FIELD(rayDir, f32 *, 8) * rayLength;
     frame.end.z = M2C_FIELD(rayStart, f32 *, 8) + scaledZ;
-    nearestDist = kRayNoHitDistance;
+    nearestDist = gFarClipDistance;
     gSweepHitActor = 0;
     gSweepHitObject = NULL;
     if ((boundsContainPoint(rayStart, object) << 0x18) != 0) {
@@ -107,7 +107,7 @@ typedef struct { f32 x, y, z; } ProbeVec;
                         frame.delta.z = temp_ft0;
                         temp_a0 = M2C_FIELD(part, void **, 0x3C);
                         temp_ft1_2 = (M2C_FIELD(temp_a0, f32 *, 0x18) - frame.startTest.x) / temp_ft1;
-                        hitT = kRayNoHitDistance;
+                        hitT = gFarClipDistance;
                         var_v0_2 = 1;
                         if (!(temp_ft1_2 > 0.0f)) {
                             var_v0_2 = 0;
@@ -188,7 +188,7 @@ typedef struct { f32 x, y, z; } ProbeVec;
             } while (part != NULL);
         }
         var_v0 = 1;
-        if (nearestDist == kRayNoHitDistance) {
+        if (nearestDist == gFarClipDistance) {
             goto block_48;
         }
     } else {

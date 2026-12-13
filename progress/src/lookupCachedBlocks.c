@@ -24,10 +24,10 @@ s32 func_800CEEE0();
 extern CacheBlock *gCacheLruTail;
 extern CacheBlock *gCacheLruHead;
 extern CacheBlock *gCacheFreeList;
-extern CacheLoadEntry *sSlotLog;
+extern CacheLoadEntry *sSlotLogBuffer;
 extern u16 sSlotLogCount;
 extern s32 D_80109BA0;
-extern s32 D_80109BF8;
+extern s32 gEventLogOffset;
 /* Looks up an address range in the 0x600-byte block LRU cache, loading missing blocks; outputs up to two (data, length) pieces ordered by address. */
 void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
 {
@@ -64,11 +64,11 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
             offset = t0 - a1;
           else
             offset = ((offset - (a0 + a1)) + 0xFF) & ~0xFF;
-          D_80109BF8 += 0xC;
-          D_80109BA0 = func_800CEEE0(D_80109BA0, D_80109BF8);
-          sSlotLog[sSlotLogCount].addr = node->addr + node->len;
-          sSlotLog[sSlotLogCount].length = offset;
-          sSlotLog[sSlotLogCount].data = node->data + node->len;
+          gEventLogOffset += 0xC;
+          D_80109BA0 = func_800CEEE0(D_80109BA0, gEventLogOffset);
+          sSlotLogBuffer[sSlotLogCount].addr = node->addr + node->len;
+          sSlotLogBuffer[sSlotLogCount].length = offset;
+          sSlotLogBuffer[sSlotLogCount].data = node->data + node->len;
           sSlotLogCount++;
           node->len += offset;
         }
@@ -170,11 +170,11 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
         u32 n;
         u32 m;
         node->len = 0x600;
-        D_80109BF8 += 0xC;
-        D_80109BA0 = func_800CEEE0(D_80109BA0, D_80109BF8);
-        sSlotLog[sSlotLogCount].addr = node->addr;
-        sSlotLog[sSlotLogCount].length = 0x600;
-        sSlotLog[sSlotLogCount].data = node->data;
+        gEventLogOffset += 0xC;
+        D_80109BA0 = func_800CEEE0(D_80109BA0, gEventLogOffset);
+        sSlotLogBuffer[sSlotLogCount].addr = node->addr;
+        sSlotLogBuffer[sSlotLogCount].length = 0x600;
+        sSlotLogBuffer[sSlotLogCount].data = node->data;
         sSlotLogCount++;
         parts[0][(u16) count] = node->data + offset;
         parts[2][(u16) count] = node->addr + offset;
@@ -188,11 +188,11 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
       else
       {
         node->len = (length + offset + 0xFF) & ~0xFF;
-        D_80109BF8 += 0xC;
-        tmp = func_800CEEE0(D_80109BA0, D_80109BF8);
-        sSlotLog[sSlotLogCount].addr = node->addr;
-        sSlotLog[sSlotLogCount].length = node->len;
-        sSlotLog[sSlotLogCount].data = node->data;
+        gEventLogOffset += 0xC;
+        tmp = func_800CEEE0(D_80109BA0, gEventLogOffset);
+        sSlotLogBuffer[sSlotLogCount].addr = node->addr;
+        sSlotLogBuffer[sSlotLogCount].length = node->len;
+        sSlotLogBuffer[sSlotLogCount].data = node->data;
         D_80109BA0 = tmp;
         parts[0][(u16) count] = node->data + offset;
         parts[2][(u16) count] = node->addr + offset;

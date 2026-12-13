@@ -4,7 +4,7 @@ extern s32 soundResolveHandle(s32);
 extern void voiceStoreParam(u8, u8, u8, u8);
 extern u8 gWorkerThreadActive;
 extern s32 gVoiceChannelTable, sSoundVoiceFlags, sSoundVoiceHandle;
-extern u8 D_8010D76F, D_8010D779;
+extern u8 D_8010D76F, sVoiceParamSlotFlagged;
 
 s32 voiceSetParamForHandle(s32 arg0, s32 arg1) {
     register s32 index;
@@ -22,7 +22,7 @@ again:        {
             offset = index * 0x1A0;
             if (*(s32 *)((s8 *)&sSoundVoiceHandle + offset) != handle) goto unlock;
             if (*(s32 *)((s8 *)&sSoundVoiceFlags + offset) & 2) {
-                do { voiceStoreParam(0x5B, index, *(&D_8010D779 + offset), parameter); } while (0);
+                do { voiceStoreParam(0x5B, index, *(&sVoiceParamSlotFlagged + offset), parameter); } while (0);
             } else {
                 voiceStoreParam(0x5B, index, *(&D_8010D76F + index * 0x1A0), parameter);
             }

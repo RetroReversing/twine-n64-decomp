@@ -5,7 +5,7 @@ typedef struct {
 
 f32 approxDistance(void *, void *);
 s8 applyBonusObjectEffect(NearbyObject *, void *);
-extern f64 D_800D41D8;
+extern f64 kBonusTriggerRadius;
 extern s32 gSaveTotalSlots;
 extern s32 sBonusObjectTable;
 
@@ -16,7 +16,7 @@ s32 triggerNearbyBonusObject(void * object) {
         NearbyObject **objects = (NearbyObject **)&sBonusObjectTable;
         s32 excludedA = 0x4D;
         s32 excludedB = 0x61;
-        f64 distance = D_800D41D8;
+        f64 distance = kBonusTriggerRadius;
         do {
             NearbyObject **slot = (NearbyObject **)(((u32)(u16)i << 2) + (u32)objects);
             NearbyObject *other = *slot;

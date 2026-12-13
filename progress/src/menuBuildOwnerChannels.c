@@ -30,17 +30,17 @@ s32 spawnTrackMarker(u8);                           /* extern */
 extern s8 gMenuListActive;
 extern s16 D_800C4478;
 extern s16 D_800C447A;
-extern M2C_UNK D_801003E0;
-extern M2C_UNK D_801093A8;
-extern M2C_UNK D_80109D28;
+extern M2C_UNK gMenuListWindow;
+extern M2C_UNK sMenuListWindowBuf;
+extern M2C_UNK sMenuMarkerObjs;
 extern M2C_UNK styleMenuItemText;
 extern M2C_UNK releaseMenuItemRecord;
 extern M2C_UNK sBonusObjectTable;
 extern M2C_UNK *gMenuList;
 extern s16 gMenuMode;
-extern u8 gMenuSlot;
+extern u8 gSaveMenuSlot;
 extern void *gSaveMenuState;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 
 /* Rebuilds the owner menu channel list: spawns track markers for each entry and sets up the cursor for the selected one. */ void menuBuildOwnerChannels(void) {
     s16 channelIndex;
@@ -58,22 +58,22 @@ extern u8 sMenuListKind;
 
     gMenuMode = 1;
     gMenuListActive = 1;
-    gMenuList = &D_801003E0;
-    initMenuWindow(&D_801003E0, &D_801093A8, 0x1D4, 6, 0x22, 0xB4, 0x46, 0xD, 1, &styleMenuItemText, &releaseMenuItemRecord);
-    ownerObj = *(&sBonusObjectTable + gMenuSlot);
+    gMenuList = &gMenuListWindow;
+    initMenuWindow(&gMenuListWindow, &sMenuListWindowBuf, 0x1D4, 6, 0x22, 0xB4, 0x46, 0xD, 1, &styleMenuItemText, &releaseMenuItemRecord);
+    ownerObj = *(&sBonusObjectTable + gSaveMenuSlot);
     selectedEntry = NULL;
     if (ownerObj != NULL) {
         ownerEntries = M2C_FIELD(ownerObj, void **, 0x6C);
         if (ownerEntries != NULL) {
-            setCursorMarker(sMenuListKind, 0x20, 0x42, 0x72, 0x50);
+            setCursorMarker(sCursorMarkerType, 0x20, 0x42, 0x72, 0x50);
             entryIndex = 0;
             channelIndex = 0;
             do {
                 entryFlags = getSlotByteOrZero(ownerEntries, entryIndex & 0xFF) & 0xFF;
                 if ((entryFlags != 0) || !(entryIndex & 0xFFFF)) {
                     slotIndex = entryIndex & 0xFFFF;
-                    markerObj = spawnTrackMarker(sMenuListKind);
-                    markerSlot = &D_80109D28 + slotIndex;
+                    markerObj = spawnTrackMarker(sCursorMarkerType);
+                    markerSlot = &sMenuMarkerObjs + slotIndex;
                     *markerSlot = markerObj;
                     if (markerObj != 0) {
                         initTextWidget(*markerSlot, lookupDataEntry(entryFlags | 0x7000), 0x40);
@@ -95,8 +95,8 @@ extern u8 sMenuListKind;
                     M2C_FIELD(cursorWidget, s16 *, 0x28) = makeMenuEntryId(2, selectedKind);
                 }
             }
-            showTextPopup(sMenuListKind);
-            updateTrackMarker(sMenuListKind);
+            showTextPopup(sCursorMarkerType);
+            updateTrackMarker(sCursorMarkerType);
             setMenuActiveState(gMenuList, 1);
         }
     }

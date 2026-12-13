@@ -2,14 +2,14 @@ f32 approxDistance(void *, void *);
 f32 readRomTableScaledValue(s32);
 s32 spawnWrappedCaptions(s32, s32, s32, s32, f32, s32);
 s32 lookupDataEntry(u16);
-extern s32 D_800C7EE4;
-extern u8 D_80100310[];
+extern s32 gTrackMarkerState;
+extern u8 gTrackMarkerSlot0Markers[];
 typedef struct 
 {
   s8 f0;
   u8 pad[7];
 } Slot_80100314;
-extern Slot_80100314 D_80100314[];
+extern Slot_80100314 gTrackMarkerCounts[];
 extern void *gCaptionMessages;
 extern int gTrackMarkerSerial;
 extern void *sBonusObjectTable;
@@ -57,7 +57,7 @@ inline static s32 inline_fn()
     var_v1 = 0;
     do
     {
-      if ((*((void **) (D_80100310 + var_v1))) == markers)
+      if ((*((void **) (gTrackMarkerSlot0Markers + var_v1))) == markers)
       {
         alreadyRegistered = 1;
       }
@@ -72,9 +72,9 @@ inline static s32 inline_fn()
     do
     {
       off = gTrackMarkerActiveCount * 8;
-      *((s8 *) ((char *) D_80100314 + off)) = markerCount;
+      *((s8 *) ((char *) gTrackMarkerCounts + off)) = markerCount;
       cnt = gTrackMarkerActiveCount;
-      *((void **) (D_80100310 + off)) = markers;
+      *((void **) (gTrackMarkerSlot0Markers + off)) = markers;
       gTrackMarkerActiveCount = cnt + 1;
     }
     while (0);
@@ -100,7 +100,7 @@ inline static s32 inline_fn()
         captionHeight = readRomTableScaledValue(low);
       }
       captionHeight += 0.5f;
-      spawnWrappedCaptions(gTrackMarkerParents, lookupDataEntry(*((u16 *) (((char *) marker) + 6))), 0x20, 2, captionHeight, D_800C7EE4);
+      spawnWrappedCaptions(gTrackMarkerParents, lookupDataEntry(*((u16 *) (((char *) marker) + 6))), 0x20, 2, captionHeight, gTrackMarkerState);
       if (gCaptionMessageCount)
       {
         do

@@ -32,11 +32,11 @@ typedef struct {
 } Row;
 extern Row sEnemyDefLinkSlot[];
 extern char D_800C471E[];
-extern f32 D_800C7C98;
+extern f32 gBorderDistanceThreshold;
 extern f32 kRayRangeMultiplier;
 extern s8 gSpecialTriggerHit;
 extern unsigned char D_801001A0[];
-extern char D_801001A3[];
+extern char sSaveSlotPickupCount[];
 extern void *gSaveSlots[];
 extern s8 gBonusSequenceReady;
 extern u8 D_80112F6D;
@@ -313,7 +313,7 @@ F(fighterState, void *, 0x484) = m;
     {
       k = (u16) arg0;
       t = getItemTableByte(inline_fn2(k));
-      a3 = *(D_801001A3 + ((getSaveSlotIndex(k) & 0xFFFF) * 0x18));
+      a3 = *(sSaveSlotPickupCount + ((getSaveSlotIndex(k) & 0xFFFF) * 0x18));
       a1 = t;
       allocActorAnimData(fighterObj, a1, 1, a3);
     }
@@ -453,7 +453,7 @@ F(fighterState, u8, 0x18D) = 0x80;
   }
   if (gBorderSkipActive != 0)
   {
-    D_800C7C98 = 10.0f;
+    gBorderDistanceThreshold = 10.0f;
     kRayRangeMultiplier = 16.0f;
   }
   else
@@ -462,15 +462,15 @@ F(fighterState, u8, 0x18D) = 0x80;
     {
       case 0:
       default:
-        D_800C7C98 = 12.0f;
+        gBorderDistanceThreshold = 12.0f;
         kRayRangeMultiplier = 18.0f;
         break;
       case 1:
-        D_800C7C98 = 8.0f;
+        gBorderDistanceThreshold = 8.0f;
         kRayRangeMultiplier = 14.0f;
         break;
       case 2:
-        D_800C7C98 = 0;
+        gBorderDistanceThreshold = 0;
         kRayRangeMultiplier = 0;
         break;
     }

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_800D6800;
-extern f64 D_800D6808;
+extern f64 kU32ConvBias2Pow31D;
+extern f64 kNegWrapAdd2Pow32O;
 
 /* Truncates a double to an unsigned 32-bit integer and returns it as a double. */ f64 truncToU32Float(f64 value) {
     f64 var_fv1;

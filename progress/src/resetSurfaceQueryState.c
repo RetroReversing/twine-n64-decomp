@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadSurfaceQueryMatrix(s32, s32);                    /* extern */
 M2C_UNK setSurfaceQueryPosition(s32);                         /* extern */
 extern u16 gSurfaceQueryStamp;
-extern s32 D_800E09F0;
+extern s32 gPortalVisitCount;
 extern void *gObjectListHead;
 extern s32 gPendingEntryCount;
 extern s32 gSurfaceQueryContext;
@@ -33,7 +33,7 @@ extern s32 gSurfaceQueryContext;
     }
     subContext = context + 0x88;
     gSurfaceQueryContext = context;
-    D_800E09F0 = 0;
+    gPortalVisitCount = 0;
     loadSurfaceQueryMatrix(subContext, context);
     setSurfaceQueryPosition(subContext);
     gPendingEntryCount = 0;

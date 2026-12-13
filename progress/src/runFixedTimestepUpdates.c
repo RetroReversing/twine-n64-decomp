@@ -1,7 +1,7 @@
 extern s32 gColorUpdateStamp;
 extern u8 gSkipActorSpawns;
 extern s64 gTimeAccumulator, sFrameTime, gLastDeltaTime, gUpdateLoopStartTime, gPrevTickTime;
-extern s32 D_8010A4E0;
+extern s32 sFrameCatchupCapEnabled;
 u64 osGetTime(void);
 void clearFlagAndRunUpdate();
 void updateTransitionState();
@@ -16,7 +16,7 @@ void runFixedTimestepUpdates(void) {
     gLastDeltaTime = osGetTime() - gPrevTickTime;
     gPrevTickTime = osGetTime();
     gTimeAccumulator += gLastDeltaTime;
-    if (D_8010A4E0) {
+    if (sFrameCatchupCapEnabled) {
         maxAccum.value = sFrameTime * 8;
         accumHigh = *(volatile s32 *)&gTimeAccumulator;
     } else {

@@ -18,7 +18,7 @@ typedef struct RspTask {
     u32 yieldSize;
 } RspTask;
 
-extern RspTask D_800FEDF0;
+extern RspTask gRspTaskBlock;
 
 void func_800A81E0(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
@@ -31,7 +31,7 @@ s32 __osSpDeviceBusy(void);
 /* Copies the RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */ void rspStartTask(RspTask *arg0) {
     RspTask *task;
 
-    task = &D_800FEDF0;
+    task = &gRspTaskBlock;
     func_800A81E0(arg0, task, 0x40);
     if (task->ucode) {
         task->ucode = osVirtualToPhysical((void *)task->ucode);

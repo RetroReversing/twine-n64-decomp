@@ -17,11 +17,11 @@ s32 advanceTimerRecord();
 s32 formatTimeString();
 s16 timerGetTotalSeconds();
 s16 strlen();
-extern s32 D_800BD65C;
+extern s32 gColorRedAlert;
 extern s32 gMenuTimerColor;
 extern u8 gBonusGoalReached;
 extern char sRaceTimer[];
-extern s16 D_801002D0;
+extern s16 gRaceTimerWarnSuppress;
 extern u8 gMenuUseTextList;
 extern char gMenuTimerText[];
 extern s32 gBonusEndDelayFrames;
@@ -42,13 +42,13 @@ extern void *gMenuItemList;
                     gBonusEndDelayFrames = 0x1E;
                 }
             }
-            if ((timerGetTotalSeconds(sRaceTimer) < 0xB) && (D_801002D0 == 0)) {
+            if ((timerGetTotalSeconds(sRaceTimer) < 0xB) && (gRaceTimerWarnSuppress == 0)) {
                 requestSound(0x123);
             }
             hudElement = gMenuItemList;
             if (hudElement != NULL) {
                 if (timerGetTotalSeconds(sRaceTimer) < 0x3C) {
-                    textColor = D_800BD65C;
+                    textColor = gColorRedAlert;
                 } else {
                     textColor = gMenuTimerColor;
                 }

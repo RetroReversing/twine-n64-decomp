@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 stepSaveMenuFadeIn(M2C_UNK);                         /* extern */
-extern u16 D_800BD68A;
+extern u16 gSaveMenuPageMenuState;
 extern void *gSaveMenuPageEntry;
 extern u8 D_800E1097;
 extern void *sActiveMenu;
@@ -33,6 +33,6 @@ void updateSaveMenuPage(void) {
         }
     } else {
 block_5:
-        M2C_FIELD(sActiveMenu, u16 *, 0x7A) = (u16) D_800BD68A;
+        M2C_FIELD(sActiveMenu, u16 *, 0x7A) = (u16) gSaveMenuPageMenuState;
     }
 }

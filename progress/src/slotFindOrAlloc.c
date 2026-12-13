@@ -3,10 +3,10 @@
 s32 func_800CEEE0(s32, s32);                        /* extern */
 extern s32 *sSlotActiveList;
 extern s32 *sSlotFreeList;
-extern s32 sSlotLog;
+extern s32 sSlotLogBuffer;
 extern u16 sSlotLogCount;
 extern s32 D_80109BA0;
-extern s32 D_80109BF8;
+extern s32 gEventLogOffset;
 
 typedef struct { int field_0; int field_4; int field_8; } __repair_record_temp_v1;
 typedef struct { unsigned char pad[8]; int value; } __repair_field_8;
@@ -50,13 +50,13 @@ loop_11:
             }
         }
     }
-    newLogOffset = D_80109BF8 + 0xC;
+    newLogOffset = gEventLogOffset + 0xC;
     logCursor = D_80109BA0;
     (*(s16 *)((char *)(slot) + 0x10)) = 2;
     (*(s32 *)((char *)(slot) + 0xC)) = key;
-    D_80109BF8 = newLogOffset;
+    gEventLogOffset = newLogOffset;
     logCursor = func_800CEEE0(logCursor, newLogOffset);
-    logRecord = (((sSlotLogCount * 0xC))) + ((sSlotLog));
+    logRecord = (((sSlotLogCount * 0xC))) + ((sSlotLogBuffer));
     (((__repair_record_temp_v1*)logRecord)->field_4) = key;
     (((__repair_record_temp_v1*)logRecord)->field_0) = 0x100;
     D_80109BA0 = logCursor;

@@ -11,7 +11,7 @@ extern u8 sMarkerMessageCount;
 extern u8 D_801007D8;
 extern PlayerActor *gSweepHitActor;
 extern s32 gTrackMarkerParents;
-extern char D_800D4110[];
+extern char gTrackMarkerFmtString[];
 
 /* Shows the track-marker message once the player actor is in the trigger state; returns 1 when shown. */
 static inline s32 showTrackMarkerMessage(void) {
@@ -44,7 +44,7 @@ static inline s32 showTrackMarkerMessage(void) {
     sMarkerMessageCount++;
     idA = lookupDataEntry(0xF3);
     idB = lookupDataEntry(0xFF);
-    sprintf(buf, D_800D4110, idA, sMarkerMessageCount, idB, D_801007D8, lookupDataEntry(0xFD));
+    sprintf(buf, gTrackMarkerFmtString, idA, sMarkerMessageCount, idB, D_801007D8, lookupDataEntry(0xFD));
     spawnCaptionMessage(0, gTrackMarkerParents, buf, none, none, 1, 0, 0, 3, 0, 0);
     *(s16 *)((u8 *)gSweepHitActor + 0x7A) = 1;
     requestSound(0x111);

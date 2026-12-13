@@ -1,7 +1,7 @@
 extern void *gBorderSkipActive;
 extern u8 sOptionCursorIndex;
 extern u8 sEnemyDefTable[];
-extern u8 D_800C447C[];
+extern u8 gActionHandlerTable[];
 void setActionSlot(void *a, s32 b, s32 c, s32 d);
 s32 resolveEnemyDefLink(s32 a, s32 b);
 void requestEnemyDefChange(void *a, s32 b, s32 c);
@@ -72,7 +72,7 @@ void requestEnemyDefChange(void *a, s32 b, s32 c);
         *(u16 *)(actor + (s1[0x80] << 1) + 0x1BC) = s1[0x82] << 1;
     }
     if (s2 != 0) {
-        fn = *(void (**)(void *))(D_800C447C + (s2 << 4));
+        fn = *(void (**)(void *))(gActionHandlerTable + (s2 << 4));
         if (fn != NULL) {
             fn(owner);
         }

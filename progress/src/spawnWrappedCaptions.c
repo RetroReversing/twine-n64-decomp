@@ -7,7 +7,7 @@ s32 spawnCaptionMessage(s32, s32, s8 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 wrapCaptionLine(s8 *, s32);
 volatile unsigned int appendString(s8 *, s8 *);
 volatile unsigned int memcpy(s8 *, s8 *, s32);
-extern s8 D_800D4870;
+extern s8 gCaptionLineBreakString;
 extern void *gCaptionMessages;
 extern u16 gCaptionMessageCount;
 extern s32 gTrackMarkerSerial;
@@ -130,7 +130,7 @@ void spawnWrappedCaptions(s32 actorId, u8 *text, s32 maxLineLen, s32 maxLineChar
       wrapCaptionLine(lineBuf, maxLineLen);
       if (wrapped[0] != 0)
       {
-        appendString(wrapped, &D_800D4870);
+        appendString(wrapped, &gCaptionLineBreakString);
       }
       appendString(wrapped, lineBuf);
       var_a0 = (u8) (*src);

@@ -16,14 +16,14 @@ s32 enqueueSoundRequest();
 s32 setSoundVolume();
 s32 startSound();
 extern u8 sDistanceSoundEnabled[];
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 s32 playDistanceSoundWithVolume(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_s1;
 
     var_s1 = arg1;
-    if (sDistanceSoundsActive != 0) {
+    if (gDistanceSoundsEnabled != 0) {
         if (var_s1 >= 0x80) {
             var_s1 = 0x7F;
         }

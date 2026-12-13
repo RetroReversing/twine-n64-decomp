@@ -16,13 +16,13 @@ s32 runSaveMenuStateMachine(M2C_UNK *, s16);                  /* extern */
 M2C_UNK setSaveMenuState(s32, u16);                    /* extern */
 s16 getSaveStatus();                                /* extern */
 extern u16 gSavedMenuState;
-extern M2C_UNK D_80100910;
+extern M2C_UNK gSaveMenuResult;
 extern s32 sActiveMenu;
 
 /* Polls menu input; the checks as compiled can never both pass, so the menu update call is effectively unreachable. */ void handleMenuInputResult(void) {
     s32 inputResult;
 
-    inputResult = runSaveMenuStateMachine(&D_80100910, getSaveStatus()) & 0xFFFF;
+    inputResult = runSaveMenuStateMachine(&gSaveMenuResult, getSaveStatus()) & 0xFFFF;
     if (!((inputResult != 0x80))) return;
 if (!((inputResult == 0xFF))) return;
 {

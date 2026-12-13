@@ -1,6 +1,6 @@
 f32 approxDistance();
 s8 applyBonusObjectPickup();
-extern const f64 D_800D4190;
+extern const f64 kBonusPickupRadius;
 extern u8 gTrackMarkerDone[];
 extern void *gBonusObjects;
 
@@ -35,7 +35,7 @@ s8 checkBonusObjectPickup(void *actor) {
         if (*(s32 *)((s8 *)object + 0x20) != *(s32 *)((s8 *)actor + 0x20)) {
             continue;
         }
-        if (approxDistance((u8 *) object + 0x24, (u8 *) actor + 0x24) < D_800D4190) {
+        if (approxDistance((u8 *) object + 0x24, (u8 *) actor + 0x24) < kBonusPickupRadius) {
             if (*(u16 *)((s8 *)track + 0x30) == 0) {
                 return applyBonusObjectPickup(*slot, actor);
             }

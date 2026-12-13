@@ -21,8 +21,8 @@ s32 setTextPopupFields();
 s32 func_80087100();
 s16 strlen();
 extern s32 D_800BD64C;
-extern s32 D_800BD654;
-extern s32 D_800BD65C;
+extern s32 gMenuDefaultColorPair;
+extern s32 gColorRedAlert;
 extern s32 sSaveMenuColorHighlight;
 extern u8 D_801001A1[];
 extern u8 D_801002A0;
@@ -72,9 +72,9 @@ extern void *D_80109BB0;
                     s32 entry = D_801001A1[M2C_FIELD(menuItem, u8 *, 8) * 0x18];
                     widget = M2C_FIELD(widgets, void **, 4);
                     if (entry == 0) {
-                        M2C_FIELD(widget, s32 *, 0x10) = (D_800BD65C & ~0xFF) | M2C_FIELD(D_80109BB0, u8 *, 0x30);
+                        M2C_FIELD(widget, s32 *, 0x10) = (gColorRedAlert & ~0xFF) | M2C_FIELD(D_80109BB0, u8 *, 0x30);
                     } else {
-                        M2C_FIELD(widget, s32 *, 0x10) = (D_800BD654 & ~0xFF) | M2C_FIELD(D_80109BB0, u8 *, 0x30);
+                        M2C_FIELD(widget, s32 *, 0x10) = (gMenuDefaultColorPair & ~0xFF) | M2C_FIELD(D_80109BB0, u8 *, 0x30);
                     }
                 }
                 goto color_done;

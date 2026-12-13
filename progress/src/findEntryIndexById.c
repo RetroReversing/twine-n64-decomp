@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gEntryTable;
+extern s32 gCurrentMapEntries;
 extern u16 gEntryCount;
 
-/* Returns the index of the 8-byte entry in gEntryTable whose first halfword equals entryId - 1, or -1 if none. */ s16 findEntryIndexById(s32 entryId, s32 arg1) {
+/* Returns the index of the 8-byte entry in gCurrentMapEntries whose first halfword equals entryId - 1, or -1 if none. */ s16 findEntryIndexById(s32 entryId, s32 arg1) {
     s16 targetId;
     s16 temp_v0_2;
     s16 index;
@@ -23,12 +23,12 @@ extern u16 gEntryCount;
     s16 var_v0;
 
     targetId = entryId - 1;
-    if (gEntryTable != 0) {
+    if (gCurrentMapEntries != 0) {
         if (targetId >= (s32) gEntryCount) {
             return -1;
         }
         for (index = 0; index < (s32) gEntryCount; index++) {
-            if (*(s16 *)((index * 8) + gEntryTable) == targetId) {
+            if (*(s16 *)((index * 8) + gCurrentMapEntries) == targetId) {
                 return index;
             }
         }

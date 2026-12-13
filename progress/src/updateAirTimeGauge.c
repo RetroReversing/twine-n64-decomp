@@ -3,9 +3,9 @@
 s32 listUnlinkFree(s32);                         /* extern */
 s32 requestSound(s32);                     /* extern */
 s32 randomU32Next();                                /* extern */
-extern f64 D_800D4500;
-extern f64 D_800D4508;
-extern f64 D_800D4510;
+extern f64 kAirTimeGaugeTickStep;
+extern f64 kAirTimeDrainDifficulty1;
+extern f64 kAirTimeGaugeTickStepSecondary;
 extern s16 gAirTimeGauge;
 extern u8 gWheelsGrounded;
 extern s32 gBorderSkipActive;
@@ -59,13 +59,13 @@ have_flag:
         switch (sDifficultyLevel) {
         case 0:
         default:
-            gAirTimeGauge = (s16) (s32) ((f64) gAirTimeGauge - D_800D4500);
+            gAirTimeGauge = (s16) (s32) ((f64) gAirTimeGauge - kAirTimeGaugeTickStep);
             break;
         case 1:
-            gAirTimeGauge = (s16) (s32) ((f64) gAirTimeGauge - D_800D4508);
+            gAirTimeGauge = (s16) (s32) ((f64) gAirTimeGauge - kAirTimeDrainDifficulty1);
             break;
         case 2:
-            gAirTimeGauge = (s16) (s32) ((f64) gAirTimeGauge - D_800D4510);
+            gAirTimeGauge = (s16) (s32) ((f64) gAirTimeGauge - kAirTimeGaugeTickStepSecondary);
             break;
         }
         if (gAirTimeGauge <= 0) {

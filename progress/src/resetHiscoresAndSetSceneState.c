@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetSlotsAndRefreshAll();                      /* extern */
-extern s32 D_800B2718;
+extern s32 gPendingSceneObject;
 extern s8 gSceneObjectsLoaded;
 extern s8 gPendingSceneParam;
 
-/* Clears D_800B2718, refreshes hiscores, stores the scene parameter and objects-loaded flag; returns 1. */ s32 resetHiscoresAndSetSceneState(s8 sceneParam, s8 objectsLoaded) {
-    D_800B2718 = 0;
+/* Clears gPendingSceneObject, refreshes hiscores, stores the scene parameter and objects-loaded flag; returns 1. */ s32 resetHiscoresAndSetSceneState(s8 sceneParam, s8 objectsLoaded) {
+    gPendingSceneObject = 0;
     resetSlotsAndRefreshAll();
     gPendingSceneParam = sceneParam;
     gSceneObjectsLoaded = objectsLoaded;

@@ -8,14 +8,14 @@ extern s32 gSaveSlotInfo;
 extern s32 D_801001A0;
 extern s32 D_801001A1;
 extern s32 D_801001A2;
-extern s32 gPlayerNames;
+extern s32 gPlayerNameTable;
 extern u8 gSceneType;
-extern u8 gSaveKeyRelaxed;
+extern u8 gSaveMenuColorMode;
 extern u8 D_801002A2;
-extern u8 D_801002A4;
+extern u8 gSavedSceneId;
 extern s32 gMenuTimerSetting;
-extern u8 gPauseFlag;
-extern u8 D_801002D5;
+extern u8 gPauseState;
+extern u8 gOptionToggleFlag;
 extern s32 D_801002EC;
 extern u8 D_801002F0;
 extern u8 D_801002F1;
@@ -28,10 +28,10 @@ extern u8 gExpansionModeEnabled;
 extern u8 gColorFadeLevel;
 extern u8 gBorderFlipFlag;
 extern u8 gOptionFlagA;
-extern u8 D_8010A4FF;
+extern u8 gOptionFlagB;
 extern s8 gGroupUnlockFlags;
 extern s8 D_80112F7B;
-extern s8 D_80112F7F;
+extern s8 gRewardUnlockFlags;
 extern s8 D_80112F82;
 extern u8 gSlotTable;
 extern u8 gSlotMarkerActive;
@@ -47,8 +47,8 @@ extern s8 D_80117410;
 extern s8 D_80117416;
 extern s8 D_80117428;
 extern s8 D_8011742E;
-extern s8 D_801176C8;
-extern s32 gMenuOptionIndex;
+extern s8 gItemBestTierBySlot;
+extern s32 gOptionsMenuCursor;
 inline static u8 *inline_fn(s8 *arg0)
 {
   return (u8 *) arg0;
@@ -101,7 +101,7 @@ inline static u8 *inline_fn(s8 *arg0)
       u16 slotByte;
       for (slotByte = 0; slotByte < 9; slotByte++)
       {
-        temp_a1 = *((inline_fn(&gPlayerNames) + slotOffset24) + slotByte);
+        temp_a1 = *((inline_fn(&gPlayerNameTable) + slotOffset24) + slotByte);
         writeBitsAdvance(&gSaveBitWriter, temp_a1, 1, 8);
       }
 
@@ -113,15 +113,15 @@ inline static u8 *inline_fn(s8 *arg0)
     writeBitsAdvance(&gSaveBitWriter, gSceneType, 1, 4);
   }
   {
-    writeBitsAdvance(&gSaveBitWriter, gSaveKeyRelaxed, 1, 1);
+    writeBitsAdvance(&gSaveBitWriter, gSaveMenuColorMode, 1, 1);
   }
   {
     writeBitsAdvance(&gSaveBitWriter, D_801002A2, 1, 4);
   }
-  writeBitsAdvance(&gSaveBitWriter, D_801002A4, 1, 8);
-  writeBitsAdvance(&gSaveBitWriter, gPauseFlag, 1, 4);
-  writeBitsAdvance(&gSaveBitWriter, D_801002D5, 1, 1);
-  writeBitsAdvance(&gSaveBitWriter, gMenuOptionIndex, 4, 0x20);
+  writeBitsAdvance(&gSaveBitWriter, gSavedSceneId, 1, 8);
+  writeBitsAdvance(&gSaveBitWriter, gPauseState, 1, 4);
+  writeBitsAdvance(&gSaveBitWriter, gOptionToggleFlag, 1, 1);
+  writeBitsAdvance(&gSaveBitWriter, gOptionsMenuCursor, 4, 0x20);
   writeBitsAdvance(&gSaveBitWriter, gMenuTimerSetting, 4, 0x20);
   writeBitsAdvance(&gSaveBitWriter, gCurrentItemId, 1, 8);
   writeBitsAdvance(&gSaveBitWriter, gSelectedItemId, 4, 0x20);
@@ -130,7 +130,7 @@ inline static u8 *inline_fn(s8 *arg0)
   writeBitsAdvance(&gSaveBitWriter, gColorFadeLevel, 1, 6);
   writeBitsAdvance(&gSaveBitWriter, gBorderFlipFlag, 1, 1);
   writeBitsAdvance(&gSaveBitWriter, gOptionFlagA, 1, 1);
-  writeBitsAdvance(&gSaveBitWriter, D_8010A4FF, 1, 2);
+  writeBitsAdvance(&gSaveBitWriter, gOptionFlagB, 1, 2);
   writeBitsAdvance(&gSaveBitWriter, D_801002EC, 4, 1);
   writeBitsAdvance(&gSaveBitWriter, D_801002F0, 1, 4);
   writeBitsAdvance(&gSaveBitWriter, D_801002F1, 1, 4);
@@ -162,7 +162,7 @@ inline static u8 *inline_fn(s8 *arg0)
         }
 
       }
-      temp_a1_4 = *((&D_801176C8) + ((u32) i));
+      temp_a1_4 = *((&gItemBestTierBySlot) + ((u32) i));
       writeBitsAdvance(&gSaveBitWriter, temp_a1_4, 1, 2);
     }
 
@@ -191,7 +191,7 @@ inline static u8 *inline_fn(s8 *arg0)
     
     for (i = 0; i < 3; i++)
     {
-      temp_a1_7 = *((&D_80112F7F) + i);
+      temp_a1_7 = *((&gRewardUnlockFlags) + i);
       writeBitsAdvance(&gSaveBitWriter, temp_a1_7, 1, 1);
     }
 

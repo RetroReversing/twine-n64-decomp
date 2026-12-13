@@ -2,7 +2,7 @@
 
 s32 romDmaRead();
 typedef struct { u32 f0; u8 pad[4]; } Slot_800C3924;
-extern Slot_800C3924 D_800C3924[];
+extern Slot_800C3924 gStreamAssetRomOffset[];
 typedef struct { s16 f0; u8 pad[6]; } Slot_800C3928;
 extern Slot_800C3928 gShapeTable[];
 extern s16 D_800D94F8;
@@ -57,7 +57,7 @@ loop_1:
             indexBytes = var_s4 * 2;do{
             temp_s0 = (((indexBytes + var_s4) * 8) + var_s4) * 64;}while(0);
             temp_s2 = (void *)((u8 *)sStreamSlotPool); temp_s2 = (void *)((char *)temp_s2 + (s32)(temp_s0));
-            temp_v0 = D_800C3924[arg0].f0;
+            temp_v0 = gStreamAssetRomOffset[arg0].f0;
             D_800D94F8 = var_s4;
             romDmaRead(temp_s2, temp_v0 + D_F8D70, temp_s1 * 32);
             *(s16 *)((temp_s1 * 32 + temp_s0) + (u8 *)sStreamSlotPool) = -1;

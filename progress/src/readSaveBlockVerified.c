@@ -6,7 +6,7 @@ s32 getSaveErrorStatus();
 s32 saveSubmitCommand();
 extern u16 gSaveStatus;
 extern char gRumblePaks[];
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern s32 gSaveBufferSize;
 extern u16 *gSaveBuffer;
 extern s32 gSaveRequestSlot;
@@ -14,7 +14,7 @@ extern s32 gSaveCmdResult;
 
 /* Reads the current save slot's block into the save buffer and verifies its checksum; returns the save status (0x24 on checksum mismatch). */ s32 readSaveBlockVerified(void) {
     gSaveStatus = 0;
-    saveSubmitCommand(9, (gSaveSlot * 0x68) + gRumblePaks, gSaveRequestSlot, 0, 0, gSaveBufferSize, gSaveBuffer, 0);
+    saveSubmitCommand(9, (gSaveScanSlot * 0x68) + gRumblePaks, gSaveRequestSlot, 0, 0, gSaveBufferSize, gSaveBuffer, 0);
     if (saveWaitCommand() != 0) {
         return getSaveErrorStatus(gSaveCmdResult) & 0xFFFF;
     }

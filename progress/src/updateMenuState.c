@@ -21,9 +21,9 @@ s32 spawnTrackHudObject(u8);                              /* extern */
 M2C_UNK setStateMachineState(s32, M2C_UNK);                /* extern */
 s32 createTextMenu(u8);                              /* extern */
 M2C_UNK setGridCellFlag(M2C_UNK, M2C_UNK);            /* extern */
-extern u8 sMenuListKind;
-extern M2C_UNK D_800BF458;
-extern s32 gMenuSoundParams;
+extern u8 sCursorMarkerType;
+extern M2C_UNK gSaveMenuPageTable;
+extern s32 gMenuPageParams;
 extern u8 gMenuUseTextList;
 extern u8 gPendingMenuCommand;
 extern void *sActiveMenu;
@@ -34,9 +34,9 @@ extern void *gSaveMenuState;
 
     if (M2C_FIELD(gSaveMenuState, s32 *, 0x20) == 0) {
         if (gMenuUseTextList == 0) {
-            M2C_FIELD(gSaveMenuState, s32 *, 0x20) = spawnTrackHudObject(sMenuListKind);
+            M2C_FIELD(gSaveMenuState, s32 *, 0x20) = spawnTrackHudObject(sCursorMarkerType);
         } else {
-            M2C_FIELD(gSaveMenuState, s32 *, 0x20) = createTextMenu(sMenuListKind);
+            M2C_FIELD(gSaveMenuState, s32 *, 0x20) = createTextMenu(sCursorMarkerType);
         }
     }
     setupMenuListFlags();
@@ -44,19 +44,19 @@ extern void *gSaveMenuState;
     if (M2C_FIELD(gSaveMenuState, s32 *, 0x10) == 0) {
         command = gPendingMenuCommand;
         if (command == 31) {
-            M2C_FIELD(gSaveMenuState, M2C_UNK **, 0xC) = &D_800BF458;
+            M2C_FIELD(gSaveMenuState, M2C_UNK **, 0xC) = &gSaveMenuPageTable;
             setGridCellFlag(0, 0x2A);
             setGridCellFlag(0, 0x24);
             setGridCellFlag(0, 0x23);
             func_800269B4(gSaveMenuState + 0x1C, 0x26, 0x24);
             setStateMachineState(M2C_FIELD(gSaveMenuState, s32 *, 0x20), 9);
             M2C_FIELD(gSaveMenuState, s16 *, 0x32) = 0;
-            setSaveMenuPage(1U, gMenuSoundParams & ~0xFF, 0x16U);
+            setSaveMenuPage(1U, gMenuPageParams & ~0xFF, 0x16U);
             func_8002778C();
         } else if (command != 0) {
-            setSaveMenuPage(command, gMenuSoundParams & ~0xFF, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
+            setSaveMenuPage(command, gMenuPageParams & ~0xFF, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
         } else {
-            setSaveMenuPage(1, gMenuSoundParams & ~0xFF, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
+            setSaveMenuPage(1, gMenuPageParams & ~0xFF, M2C_FIELD(sActiveMenu, u16 *, 0x7A));
         }
     }
 }

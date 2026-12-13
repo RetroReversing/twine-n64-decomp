@@ -16,8 +16,8 @@ s32 playSoundAtPos(u16, void *);
 s32 listUnlinkFree(s32);
 s32 markObjectsNearPos(s32, s32, s32, void *, s32, s32);
 s32 requestSound(u16);
-extern s32 D_800E1A28;
-extern s32 D_800E1A2C;
+extern s32 gWeaponFireFlags;
+extern s32 gFlagPropagateClearRing;
 extern u8 gWheelsGrounded;
 extern s32 sEnemyDefTable;
 extern void *gTrackMarkerParents[];
@@ -434,9 +434,9 @@ inline static int inline_fn234(void *arg0)
               return;
             }
 
-            D_800E1A28 |= 0x10000;
+            gWeaponFireFlags |= 0x10000;
             actor2 = *((void **) (((char *) arg0) + 0x68));
-            D_800E1A2C = (s32) (*((u8 *) inline_fn2((char *) temp_s4, 0x5E)));
+            gFlagPropagateClearRing = (s32) (*((u8 *) inline_fn2((char *) temp_s4, 0x5E)));
             temp_a0_5 = *((u16 *) inline_fn2((char *) (((*((u8 *) (((char *) inline_fn2(temp_s2, (*((s8 *) inline_fn2((char *) actor2, 0xE))) * 8)) + 0x1FD))) * 2) + temp_s4), 0x4E));
             if ((temp_a0_5 != 0) && ((*((s32 *) inline_fn2((char *) temp_s2, 8))) == (-1)))
             {

@@ -22,10 +22,10 @@ M2C_UNK startDemoRecording(void);                          /* extern */
 M2C_UNK initDemoPlayback(u8);                          /* extern */
 M2C_UNK loadSearchGraphForMap(u8);                          /* extern */
 extern u8 gMenuOutcome;
-extern s8 D_801002AE;
+extern s8 gTransitionBusy;
 extern s8 D_801002AF;
 extern s8 D_801002B0;
-extern s8 D_801002B1;
+extern s8 gTransitionFlagB;
 extern s32 gBorderSkipActive;
 extern u8 gNextSceneId;
 extern s32 gSceneChangePending;
@@ -44,16 +44,16 @@ extern s32 gSceneLoaded;
         DrawScreenBorderLines();
         loadSearchGraphForMap(prevMode);
     }
-    D_801002AE = 0;
+    gTransitionBusy = 0;
     D_801002AF = 0;
     D_801002B0 = 0;
-    D_801002B1 = 0;
+    gTransitionFlagB = 0;
     gSceneChangePending = 0;
     gSceneLoaded = 1;
     resetFrameTimer();
     switch ((*modePtr)) {
     case 36:
-        D_801002AE = 1;
+        gTransitionBusy = 1;
         /* fallthrough */
     default:
         setupParam = -1;

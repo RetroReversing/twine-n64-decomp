@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 clip_verts_z_planes();
 extern void *clip_result_verts;
-extern char clip_buffer_a[];
-extern char D_800E177C[];
-extern char D_800E1780[];
+extern char gClipVertexBufferA[];
+extern char gClipVertexY[];
+extern char gClipDepthBuffer[];
 
 /* Copies vertex positions into the clip buffer, clips against the Z planes, and copies the resulting vertices back out; returns the new count. */ s32 clipPolygonZPlanes(void *outVerts, void *inVerts, s32 vertCount) {
     f32 z;
@@ -36,12 +36,12 @@ char __repair_stack_padding[16];
     if (vertCount > 0) {
         byteOffset = 0;
         do {
-            *(f32 *)(clip_buffer_a + byteOffset) = M2C_FIELD(src, f32 *, 0);
+            *(f32 *)(gClipVertexBufferA + byteOffset) = M2C_FIELD(src, f32 *, 0);
             index += 1;
-            *(f32 *)(D_800E177C + byteOffset) = M2C_FIELD(src, f32 *, 4);
+            *(f32 *)(gClipVertexY + byteOffset) = M2C_FIELD(src, f32 *, 4);
             z = M2C_FIELD(src, f32 *, 8);
             src += 0x24;
-            *(f32 *)(D_800E1780 + byteOffset) = z;
+            *(f32 *)(gClipDepthBuffer + byteOffset) = z;
             byteOffset += 0x24;
         } while (index < vertCount);
     }

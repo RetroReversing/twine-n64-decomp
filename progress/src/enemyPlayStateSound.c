@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80002BD0(void *, M2C_UNK, void *);     /* extern */
 M2C_UNK func_80077960(void *, M2C_UNK);             /* extern */
-extern u8 D_80117734;
+extern u8 gEnemySpawnStateFlag;
 
 /* Picks and plays a sound for the enemy's current state, updating its state and flag byte for some states. */ void enemyPlayStateSound(void *enemy) {
     M2C_UNK soundId;
@@ -43,7 +43,7 @@ extern u8 D_80117734;
     case 4:
         M2C_FIELD(enemy, s16 *, 0x7C) = 1;
         M2C_FIELD(enemyData, s8 *, 0x7F) = 1;
-        if (D_80117734 == 0) {
+        if (gEnemySpawnStateFlag == 0) {
             soundId = 0x129;
         
         func_80002BD0(enemy, soundId, enemyData);} else {

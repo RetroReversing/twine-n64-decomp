@@ -1,6 +1,6 @@
 /* Ray vs. triangle test in the XZ plane: returns 1 and writes the hit distance to *outT when the ray from origin hits triangle (v0, v1, v2). */
 
-extern f64 D_800D3E10;
+extern f64 kOneF64_D3E10;
 
 typedef struct { f32 x, y, z; } Vec3f;
 
@@ -47,6 +47,6 @@ typedef struct { f32 x, y, z; } Vec3f;
     if (((s * qvec.y) < 0.0) || (det < (u + v))) {
         return 0;
     }
-    *outT = ((edge2.x * qvec.x) + (edge2.y * qvec.y) + (edge2.z * qvec.z)) * (f32) (D_800D3E10 / det);
+    *outT = ((edge2.x * qvec.x) + (edge2.y * qvec.y) + (edge2.z * qvec.z)) * (f32) (kOneF64_D3E10 / det);
     return 1;
 }

@@ -1,4 +1,4 @@
-extern const f64 D_800D2008;
+extern const f64 kU32ToF64Bias;
 static inline f32 repair_unsigned_float(u32 x, f64 bias) {
     f64 result = (s32)x;
     if ((s32)x < 0) result += bias;
@@ -113,7 +113,7 @@ extern char D_000F8D70[];
     {
 s32 dstWordIndex;
 
-      f64 repair_conversion_bias = D_800D2008;
+      f64 repair_conversion_bias = kU32ToF64Bias;
       dstWordIndex = totalWords;
       do
       {

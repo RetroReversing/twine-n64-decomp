@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTransitionStateIfAllowed(M2C_UNK);                     /* extern */
-extern void *D_801005AC;
+extern void *gDemoTrackMarker;
 extern s8 gTimeAccumulator;
 extern s32 D_80102CCC;
 extern s8 *gDemoInputRecords;
@@ -71,5 +71,5 @@ block_7:
     if (frameCounter >= 0x20) {
         stickSign = 0x3F - frameCounter;
     }
-    M2C_FIELD(D_801005AC, s32 *, 0x10) = (s32) ((M2C_FIELD(D_801005AC, s32 *, 0x10) & ~0xFF) | ((s32) (stickSign << 0x10) >> 0xD));
+    M2C_FIELD(gDemoTrackMarker, s32 *, 0x10) = (s32) ((M2C_FIELD(gDemoTrackMarker, s32 *, 0x10) & ~0xFF) | ((s32) (stickSign << 0x10) >> 0xD));
 }

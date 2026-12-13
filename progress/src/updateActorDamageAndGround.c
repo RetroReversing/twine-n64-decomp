@@ -44,34 +44,34 @@ f32 sinAngle(f32);
 s32 updateSwingAnimation(void *, f32);
 s32 vec3Add(s32 *, s32 *, s32 *);
 extern s32 D_800BF688;
-extern u8 D_800C7DAC[];
+extern u8 gHitStateDamageScale[];
 typedef struct 
 {
   s32 f0;
   s32 unused;
 } Slot_800C7DC8;
-extern Slot_800C7DC8 D_800C7DC8[];
+extern Slot_800C7DC8 gHitMarkerBankEntries[];
 typedef struct 
 {
   s32 f0;
   s32 unused;
 } Slot_800C7DCC;
-extern Slot_800C7DCC D_800C7DCC[];
+extern Slot_800C7DCC gHitMarkerSpriteFlags[];
 extern f64 D_800D4650;
 extern s8 gSpecialTriggerHit;
-extern f32 D_800E19F8;
-extern f32 D_800E19FC;
-extern s32 D_800E1A04;
-extern s32 D_800E1A08;
-extern s32 D_800E1A24;
-extern u8 D_801002D5;
-extern u8 D_80100B18;
+extern f32 gLedgeTargetHeading;
+extern f32 gSwingDurationSec;
+extern s32 gSwingProjectionOffset;
+extern s32 gVehicleHeightBias;
+extern s32 gGroundSweepFilter;
+extern u8 gOptionToggleFlag;
+extern u8 gActorDamageState;
 extern u8 D_80109A73;
-extern s32 D_80112F68;
+extern s32 gSetupHeader;
 extern u8 gBorderFlipFlag;
 extern s32 gBorderSkipActive;
 extern s32 gGameMode;
-extern u8 gSaveKeyRelaxed;
+extern u8 gSaveMenuColorMode;
 extern s32 gSaveSlotCount;
 extern s32 gSaveSlotInfo;
 extern s32 gSwingPhase;
@@ -209,7 +209,7 @@ typedef struct
   locals.flags3C = 0;
   locals.flags30 = 0;
   groundObj = ((Field_s32 *) (((char *) actor) + 0x20))->v;
-  if (((gBorderSkipActive != 0) && (gSaveKeyRelaxed != 0)) && (D_801002D5 == 0))
+  if (((gBorderSkipActive != 0) && (gSaveMenuColorMode != 0)) && (gOptionToggleFlag == 0))
   {
     temp_v0 = func_8011B3D8(((Field_s32 *) (((char *) actorState) + 0x1B8))->v);
     if ((temp_v0 != NULL) && (((*((u8 *) (((char *) (*((void **) (((char *) actorState) + 0xB4)))) + 0x12))) == (*((u8 *) (((char *) (*((void **) (((char *) temp_v0) + 0xB4)))) + 0x12)))) & (((s32) actorState) != ((s32) temp_v0))))
@@ -217,7 +217,7 @@ typedef struct
       ((Field_s32 *) (((char *) actor) + 0x60))->v = (s32) (((Field_s32 *) (((char *) actor) + 0x60))->v & (~0x62));
     }
   }
-  if ((D_80112F68 == 0) && ((sv = ((Field_s16 *) (((char *) actor) + 0x7A))->v) == 1))
+  if ((gSetupHeader == 0) && ((sv = ((Field_s16 *) (((char *) actor) + 0x7A))->v) == 1))
   {
     if (((Field_s8 *) (((char *) actorState) + 0x198))->v > 0)
     {
@@ -249,7 +249,7 @@ typedef struct
         if (gBorderSkipActive != 0)
         {
           temp_v0_3 = func_8011B3D8(((Field_s32 *) (((char *) actorState) + 4))->v);
-          table = D_800C7DAC;
+          table = gHitStateDamageScale;
           if (temp_v0_3 != NULL)
           {
             temp_a0 = ((Field_s8 *) (((char *) temp_v0_3) + 0x182))->v;
@@ -363,7 +363,7 @@ typedef struct
       {
         if (((Field_u16 *) (((char *) actor) + 0x78))->v == 2)
         {
-          var_a2 = (((*(D_800C7DAC + ((((u32) ((Field_u32 *) (((char *) actorState) + 0x18C))->v) >> 0xC) & 0xF))) * 0x46) / 25) + 0x1E;
+          var_a2 = (((*(gHitStateDamageScale + ((((u32) ((Field_u32 *) (((char *) actorState) + 0x18C))->v) >> 0xC) & 0xF))) * 0x46) / 25) + 0x1E;
           if (var_a2 <= 0)
           {
             var_a2 = 1;
@@ -474,7 +474,7 @@ typedef struct
               temp_s1 = (angleDelta12((s32) (approximateAtan2(((Field_f32 *) (((char *) actor) + 0x24))->v - ((Field_f32 *) (((char *) actorState) + 0x1A0))->v, (*((f32 *) (((char *) actor) - (-0x2C)))) - ((Field_f32 *) (((char *) actorState) + 0x1A8))->v) * 651.8986f), (s32) (((Field_f32 *) (((char *) actor) + 0x40))->v + 256.0f)) >> 9) & 7;
               temp_v0_7 = temp_s1 * 8;
               ((Field_s32 *) (((char *) p6) + 0x28))->v = (s32) ((((Field_s32 *) (((char *) p6) + 0x28))->v & (~0xFC)) | 0x10);
-              initObjectFromBankEntry(p6, D_800C7DC8[temp_s1].f0, 0x1B);
+              initObjectFromBankEntry(p6, gHitMarkerBankEntries[temp_s1].f0, 0x1B);
               linkNodeAfter(*((void **) (((char *) actorState) + 0x414)), gTrackMarkerParents[slotIndex]);
               var_a1 = 0x140;
               var_a0_3 = 0xF0;
@@ -518,7 +518,7 @@ typedef struct
               ((Field_s16 *) (((char *) p6) + 0x22))->v = 0;
               ((Field_s16 *) (((char *) p6) + 0x26))->v = var_a1;
               ((Field_s8 *) (((char *) p6) + 0x29))->v = var_a0_3;
-              ((Field_s16 *) (((char *) p6) + 0x1E))->v = (s16) (D_800C7DCC[temp_s1].f0 | 0x4402);
+              ((Field_s16 *) (((char *) p6) + 0x1E))->v = (s16) (gHitMarkerSpriteFlags[temp_s1].f0 | 0x4402);
             }
           }
           setActorGlowColor(actor);
@@ -584,7 +584,7 @@ typedef struct
     block_130:
     if (groundObj)
     {
-      updateActorGroundPhysics(groundObj, actor, D_800E1A24, &locals.flags30, &locals.out34, &locals.out38, &locals.flags3C, &locals.out40);
+      updateActorGroundPhysics(groundObj, actor, gGroundSweepFilter, &locals.flags30, &locals.out34, &locals.out38, &locals.flags3C, &locals.out40);
     }
 
     temp_a1 = *((void **) (((char *) actorState) + 0x414));
@@ -662,7 +662,7 @@ typedef struct
           }
         }
       }
-      switch (D_80100B18)
+      switch (gActorDamageState)
       {
         case 0:
           if (((Field_s8 *) (((char *) actorState) + 0x19C))->v != 0)
@@ -679,11 +679,11 @@ typedef struct
           {
             var_fv0_2 = 0.4f;
           }
-          D_80100B18 = 1;
-          D_800E19FC = var_fv0_2;
+          gActorDamageState = 1;
+          gSwingDurationSec = var_fv0_2;
           gSwingPhase = 0;
-          D_800E1A04 = 0;
-          D_800E1A08 = 0;
+          gSwingProjectionOffset = 0;
+          gVehicleHeightBias = 0;
           if (((Field_s16 *) (((char *) actor) + 0x7C))->v == 3)
           {
             ((Field_s32 *) (((char *) actorState) + 0xCC))->v = 0;
@@ -696,12 +696,12 @@ typedef struct
         case 1:
           updateSwingAnimation(actor, randomFloatScaled(0.1f) + 0.1f);
           temp_v0_12 = *((void **) (((char *) actorState) + 0xC4));
-          ((Field_f32 *) (((char *) temp_v0_12) + 0x54))->v = (f32) (((Field_f32 *) (((char *) temp_v0_12) + 0x54))->v + (D_800E19FC * 0.016666668f));
+          ((Field_f32 *) (((char *) temp_v0_12) + 0x54))->v = (f32) (((Field_f32 *) (((char *) temp_v0_12) + 0x54))->v + (gSwingDurationSec * 0.016666668f));
           temp_v0_13 = *((void **) (((char *) actorState) + 0xC4));
-          if (D_800E19FC <= ((Field_f32 *) (((char *) temp_v0_13) + 0x54))->v)
+          if (gSwingDurationSec <= ((Field_f32 *) (((char *) temp_v0_13) + 0x54))->v)
         {
-          ((Field_f32 *) (((char *) temp_v0_13) + 0x54))->v = (f32) D_800E19FC;
-          D_80100B18 = 2;
+          ((Field_f32 *) (((char *) temp_v0_13) + 0x54))->v = (f32) gSwingDurationSec;
+          gActorDamageState = 2;
         }
           break;
 
@@ -716,7 +716,7 @@ typedef struct
           {
             temp_fa0_2 = approximateAtan2(((Field_f32 *) (((char *) actor) + 0x24))->v - locals.vec48[0], ((Field_f32 *) (((char *) actor) + 0x2C))->v - locals.vec48[2]) * 651.8986f;
             temp_fv1_3 = (f32) (((s32) ((((s32) ((Field_f32 *) (((char *) actor) + 0x40))->v) - ((s32) temp_fa0_2)) << 0x14)) >> 0x14);
-            D_800E19F8 = temp_fa0_2;
+            gLedgeTargetHeading = temp_fa0_2;
             var_v0_3 = 1;
             if (!(temp_fv1_3 > 1800.0f))
             {
@@ -731,7 +731,7 @@ typedef struct
             {
               ((Field_f32 *) (((char *) actor) + 0x40))->v = (f32) (temp_fa0_2 + 2048.0f);
               locals.vec48[0] = ((Field_f32 *) (((char *) actorState) + 0xEC))->v + (sinAngle(temp_fa0_2) * 0.22500001f);
-              locals.vec48[2] = ((Field_f32 *) (((char *) actorState) + 0xF4))->v + (cosAngle(D_800E19F8) * 0.22500001f);
+              locals.vec48[2] = ((Field_f32 *) (((char *) actorState) + 0xF4))->v + (cosAngle(gLedgeTargetHeading) * 0.22500001f);
               *((HitVec *) (((char *) actor) + 0x24)) = *((HitVec *) locals.vec48);
               clearActorSubstateFields(actor);
               setActorStateAndReset(actor, 3);

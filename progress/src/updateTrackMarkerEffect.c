@@ -4,7 +4,7 @@ extern Obj2B6BC * volatile gTrackMarkerEffectObject;
 extern f32 gTrackMarkerEffectTimer;
 extern u16 gTrackMarkerEffectMode;
 extern u16 gTrackMarkerEffectKind;
-extern char D_800BF5CC[];
+extern char gTrackMarkerSplineControlPoints[];
 extern Def2B6BC *gTrackMarkerParents[];
 s32 *sampleCatmullRomPath(f32, s32, char *);
 void actorUnlinkFromSurface(void *);
@@ -22,7 +22,7 @@ void updateTrackMarkerEffect(s32 arg0) {
         if (*pp == NULL) {
             return;
         }
-        v = (f32 *)sampleCatmullRomPath(gTrackMarkerEffectTimer, 0xE, D_800BF5CC);
+        v = (f32 *)sampleCatmullRomPath(gTrackMarkerEffectTimer, 0xE, gTrackMarkerSplineControlPoints);
         actorUnlinkFromSurface(*pp);
         objectListInsert(*pp, gTrackMarkerParents[gTrackMarkerEffectKind]->fF4);
         gTrackMarkerEffectObject->flags |= 0x1000;

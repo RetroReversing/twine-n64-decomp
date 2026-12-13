@@ -6,7 +6,7 @@ extern u8 sDistanceNearRange[];
 extern u8 sDistanceFarRange[];
 extern u8 sDistanceSoundEnabled[];
 extern f64 gSoundMaxVolume;
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 s32 playDistanceSound(s32 soundId, f32 distance, u8 channel) {
     f32 nearRange;
@@ -16,7 +16,7 @@ s32 playDistanceSound(s32 soundId, f32 distance, u8 channel) {
     s32 voice;
     s32 result;
 
-    if (sDistanceSoundsActive == 0) goto failed;
+    if (gDistanceSoundsEnabled == 0) goto failed;
     {
         nearRange = (f32) sDistanceNearRange[soundId];
         attenuation = distance - nearRange;

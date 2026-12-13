@@ -14,15 +14,15 @@ s32 lookupDataEntry(u16);                             /* extern */
 s32 sprintf(s32, s32 *, s32);               /* extern */
 extern s16 gMenuMode;
 extern s32 *gMenuList;
-extern u16 D_800B60E8;
-extern u8 sMenuListKind;
-extern s32 D_800D2A90;
+extern u16 gMenuGroupIndex;
+extern u8 sCursorMarkerType;
+extern s32 sEntryLabelFormat;
 extern s32 gSaveMenuRows;
-extern s32 D_800E0C98;
-extern s32 D_800E0E40[];
+extern s32 gSaveMenuItemStorage;
+extern s32 gMenuEntrySlots[];
 typedef struct { u8 pad[6]; u16 id; } Entry;
 typedef struct { Entry *entries; u8 count; } Group;
-extern Group D_80100310[];
+extern Group gTrackMarkerSlot0Markers[];
 extern u8 gTrackMarkerActiveCount;
 extern s32 updateMenuItemRecord;
 extern s32 releaseMenuItemRecord;
@@ -36,37 +36,37 @@ extern s32 releaseMenuItemRecord;
 
     gMenuMode = 3;
     gMenuList = &gSaveMenuRows;
-    initMenuWindow(&gSaveMenuRows, &D_800E0C98, 0x1A4, 0xB, 0x2D, 0xB4, 0x4C, 0xB, 0, &updateMenuItemRecord, &releaseMenuItemRecord);
-    D_800B60E8 = 0;
+    initMenuWindow(&gSaveMenuRows, &gSaveMenuItemStorage, 0x1A4, 0xB, 0x2D, 0xB4, 0x4C, 0xB, 0, &updateMenuItemRecord, &releaseMenuItemRecord);
+    gMenuGroupIndex = 0;
     entry_index = 0;
     resetObjectPool(gMenuList);
-    setCursorMarker(sMenuListKind, 0x2D, 0x46, 0xDC, 0x7F);
-    D_800B60E8 = 0;
+    setCursorMarker(sCursorMarkerType, 0x2D, 0x46, 0xDC, 0x7F);
+    gMenuGroupIndex = 0;
     if (gTrackMarkerActiveCount) {
         do {
             group_entry = 0;
-            if (D_80100310[D_800B60E8].count != 0) {
+            if (gTrackMarkerSlot0Markers[gMenuGroupIndex].count != 0) {
                 do {
                     if (entry_index < 0x23) {
-                        if ((*(slot_ptr = &D_800E0E40[entry_index]) = spawnTrackMarker(sMenuListKind)) != 0) {
+                        if ((*(slot_ptr = &gMenuEntrySlots[entry_index]) = spawnTrackMarker(sCursorMarkerType)) != 0) {
                             label_buf = lookupDataEntry((entry_index + 0x4000) & 0xFFFF);
-                            sprintf(label_buf, &D_800D2A90, lookupDataEntry(D_80100310[D_800B60E8].entries[group_entry].id));
+                            sprintf(label_buf, &sEntryLabelFormat, lookupDataEntry(gTrackMarkerSlot0Markers[gMenuGroupIndex].entries[group_entry].id));
                             initTextWidget(*slot_ptr, label_buf, 0x40);
                             appendWeightedListEntry(gMenuList, *slot_ptr, entry_index & 0xFF, getTextLength(*slot_ptr) & 0xFF);
                         }
                         entry_index++;
                     }
                     group_entry++;
-                } while (group_entry < D_80100310[D_800B60E8].count);
+                } while (group_entry < gTrackMarkerSlot0Markers[gMenuGroupIndex].count);
             }
-            if ((*(last_ptr = &D_800E0E40[entry_index]) = spawnTrackMarker(sMenuListKind)) != 0) {
+            if ((*(last_ptr = &gMenuEntrySlots[entry_index]) = spawnTrackMarker(sCursorMarkerType)) != 0) {
                 initTextWidget(*last_ptr, lookupDataEntry(3), 0x40);
                 appendWeightedListEntry(gMenuList, *last_ptr, entry_index & 0xFF, 1);
             }
-            D_800B60E8++;
-        } while (D_800B60E8 < gTrackMarkerActiveCount);
+            gMenuGroupIndex++;
+        } while (gMenuGroupIndex < gTrackMarkerActiveCount);
     }
-    updateTrackMarker(sMenuListKind);
+    updateTrackMarker(sCursorMarkerType);
     selectItemAndUpdateAmount(gMenuList, 0);
     setMenuActiveState(gMenuList, 1);
 }

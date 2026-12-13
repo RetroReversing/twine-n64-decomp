@@ -20,7 +20,7 @@ extern s32 D_800C4478;
 extern s32 D_800C447A;
 typedef struct { u16 f0; u8 pad[230]; } Slot_800C469E;
 extern Slot_800C469E D_800C469E[];
-extern s32 D_800C46D8;
+extern s32 gMenuItemPosTable;
 extern s32 D_800C46DA;
 extern s32 sBonusSlotValueA;
 extern s32 sBonusSlotValueB;
@@ -66,7 +66,7 @@ int __repair_literal;
                         (*(s16 *)((char *)(temp_s0_2) + 0x1C)) = strlen((*(s32 *)((char *)(temp_s0_2) + 0x18)));
                     }
                     temp_v0 = (*(u8 *)((char *)(selected) + 8)) * 29 * 8;
-                    func_8002135C(*(s16 *)((char *)&D_800C46D8 + temp_v0), *(s16 *)((char *)&D_800C46DA + temp_v0));
+                    func_8002135C(*(s16 *)((char *)&gMenuItemPosTable + temp_v0), *(s16 *)((char *)&D_800C46DA + temp_v0));
                     if (iconEntry != NULL) {
                         temp_a0 = (*(void **)((char *)(iconEntry) + 8));
                         if (temp_a0 != NULL) {

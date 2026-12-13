@@ -21,20 +21,20 @@ s32 osPfsReadWriteFile(s32, s32, u8, s32, s32, s32);
 s32 osPfsRepairId(s32);
 s32 osRecvMesg(s32 *, s32, s32);
 extern u8 gDemoRecordingActive;
-extern s32 D_800E0768;
+extern s32 gContStatusTable;
 extern u16 D_800E0778;
 extern u8 D_800E077A[];
-extern s8 D_800E077B;
-extern u8 D_800E077C[];
+extern s8 gRawPad0StickY;
+extern u8 gControllerPortStatus[];
 extern u8 gRumblePaks[];
 extern u16 gMenuSlotValues;
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern u16 gSlotValues;
-extern u8 D_800E098E[];
-extern s32 D_800E0996;
-extern s32 gSlotValues2;
-extern s32 D_800E09A6;
-extern u16 D_800E09AE;
+extern u8 gRumblePulseAccum[];
+extern s32 gSlotDecrementStep;
+extern s32 gSlotPendingFrames;
+extern s32 gSaveSlotBusy;
+extern u16 gControllerPollEnabled;
 extern s32 gSaveCmdArg1;
 extern u8 D_800E09BB;
 extern s32 gSaveCmdArg2;
@@ -85,7 +85,7 @@ inline static int inline_fn2(u16 arg0, int arg1)
   u16 temp_v0_2;
   u16 temp_v0_3;
   s32 temp_v1_2;
-  if (D_800E09AE)
+  if (gControllerPollEnabled)
   {
     osRecvMesg(&gSiMesgQueue, 0, 1);
     osContGetReadData(&D_800E0778);
@@ -98,7 +98,7 @@ inline static int inline_fn2(u16 arg0, int arg1)
     portOffset2 = 0;
     do
     {
-      if (((*(D_800E077C + padOffset)) != 4) || (gDemoRecordingActive == 2))
+      if (((*(gControllerPortStatus + padOffset)) != 4) || (gDemoRecordingActive == 2))
       {
         ((OutT *) (((s8 *) (&gDemoButtons)) + outOffset))->x = (s16) ((s8) (((PadT *) (((u8 *) (&D_800E0778)) + padOffset))->x));
         ((OutT *) (((s8 *) (&gDemoButtons)) + outOffset))->y = (s16) ((s8) (((PadT *) (((u8 *) (&D_800E0778)) + padOffset))->y));
@@ -135,7 +135,7 @@ inline static int inline_fn2(u16 arg0, int arg1)
         *prevButtons = *((u16 *) (((u8 *) (&D_800E0778)) + padOffset));
         if ((*((u16 *) (((s8 *) (&gSaveSlotValid)) + portOffset2))) != 0)
         {
-          temp_s0 = (void *) portOffset2; temp_s0 = (void *) (((char *) temp_s0) + ((s32) (&D_800E09A6)));
+          temp_s0 = (void *) portOffset2; temp_s0 = (void *) (((char *) temp_s0) + ((s32) (&gSaveSlotBusy)));
           temp_v0_2 = *temp_s0;
           if (temp_v0_2 != 0)
           {
@@ -151,7 +151,7 @@ inline static int inline_fn2(u16 arg0, int arg1)
           }
           else
           {
-            temp_v1 = (void *) portOffset2; temp_v1 = (void *) (((char *) temp_v1) + ((s32) (&gSlotValues2))); temp_v0_3 = (*temp_v1) + 1;
+            temp_v1 = (void *) portOffset2; temp_v1 = (void *) (((char *) temp_v1) + ((s32) (&gSlotPendingFrames))); temp_v0_3 = (*temp_v1) + 1;
             *temp_v1 = temp_v0_3;
             if (((u32) inline_fn2(temp_v0_3, 0xFFFF)) >= 0x258U)
             {
@@ -161,8 +161,8 @@ inline static int inline_fn2(u16 arg0, int arg1)
             else
             {
               *temp_a0_3 -= 1;
-              temp_a0_4 = portOffset2 + D_800E098E;
-              temp_v1_2 = (*temp_a0_4) - (*((u16 *) (((s8 *) (&D_800E0996)) + portOffset2)));
+              temp_a0_4 = portOffset2 + gRumblePulseAccum;
+              temp_v1_2 = (*temp_a0_4) - (*((u16 *) (((s8 *) (&gSlotDecrementStep)) + portOffset2)));
               *temp_a0_4 = temp_v1_2;
               if ((s16) temp_v1_2 < 0)
               {
@@ -244,11 +244,11 @@ inline static int inline_fn2(u16 arg0, int arg1)
       case 13:
         gSaveCmdResult = osContStartQuery(&gSiMesgQueue);
         osRecvMesg(&gSiMesgQueue, 0, 1);
-        osContGetQuery(&D_800E0768);
+        osContGetQuery(&gContStatusTable);
         break;
 
       case 14:
-        gSaveCmdResult = osGbpakInit(&gSiMesgQueue, (gSaveSlot * 0x68) + gRumblePaks, gSaveSlot);
+        gSaveCmdResult = osGbpakInit(&gSiMesgQueue, (gSaveScanSlot * 0x68) + gRumblePaks, gSaveScanSlot);
         break;
 
     }

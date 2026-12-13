@@ -20,8 +20,8 @@ s32 func_80093220();
 s32 func_80095260();
 s32 func_80098644();
 extern s8 gWorkerThreadActive;
-extern s8 D_801005B0;
-extern s8 D_801007C0;
+extern s8 gMaxSecondaryVoices;
+extern s8 gMaxActiveVoices;
 extern s8 D_80112DC0;
 extern u8 sVoiceCount;
 
@@ -35,8 +35,8 @@ s32 startAudioWorker(s32 arg0, u8 arg1, s8 arg2, s8 arg3, u16 arg4, s32 arg5) {
     } else {
         sVoiceCount = 0x20;
     }
-    D_801007C0 = arg3;
-    D_801005B0 = arg2;
+    gMaxActiveVoices = arg3;
+    gMaxSecondaryVoices = arg2;
     temp_v0 = setupAudioOutput(&arg0, sVoiceCount, arg4, arg5);
     if (temp_v0 == 0) {
         __repair_arg0 = arg0;

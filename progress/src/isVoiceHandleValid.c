@@ -1,4 +1,4 @@
-extern char gVoiceSlotTable[];
+extern char gVoiceChannelSlotTable[];
 extern u8 gVoiceIdTable[];
 inline static int inline_fn(s32 arg0, u8 arg1) { return (arg0 & 0xFF) == arg1; }
 /* Returns 1 if the voice's handle id still matches the id stored in the slot/id tables, else 0. */
@@ -8,7 +8,7 @@ s32 isVoiceHandleValid(u8 *voice) {
  if (bank == 0xFF) { stored = gVoiceIdTable[idByte & 0xFF]; 
 if (!inline_fn(idByte, stored)) goto __repair_compare_no;
 }
- else { char *base = gVoiceSlotTable; stored = *((base + (bank * 16)) + slot); 
+ else { char *base = gVoiceChannelSlotTable; stored = *((base + (bank * 16)) + slot); 
 if (!inline_fn(stored, idByte)) goto __repair_compare_no;
 }
 return 1; __repair_compare_no:; } } return 0;

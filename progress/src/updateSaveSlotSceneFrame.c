@@ -9,7 +9,7 @@ extern void updateSaveSlotLabels(void);
 extern void freeAllMenuItemRecords(void);
 extern u8 gSceneType;
 extern u8 gBonusGoalReached;
-extern u8 D_801002AE;
+extern u8 gTransitionBusy;
 extern s32 gSaveTotalSlots;
 extern s32 gVisibleSaveSlotCount;
 extern s32 gBorderSkipActive;
@@ -40,7 +40,7 @@ extern s32 gBonusEndDelayFrames;
   {
     gViewportWidth = 0x140;
   }
-  menuActive = &D_801002AE;
+  menuActive = &gTransitionBusy;
   if ((*menuActive) == 0)
   {
     updateRaceTimerHud(-1);

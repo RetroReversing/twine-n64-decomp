@@ -17,16 +17,16 @@ void *getSelectedMenuEntry(M2C_UNK *);                     /* extern */
 M2C_UNK drawMenuList(M2C_UNK *);                   /* extern */
 extern u8 gPickupSavedByte;
 extern void *gSaveMenuState;
-extern M2C_UNK gPickupSearchBox;
+extern M2C_UNK gPickupSearchMenuWindow;
 
 /* Draws the pickup search menu and, on confirmation, stores the selected entry's value and runs the menu's callbacks. */ void runPickupSearchMenuFrame(void) {
     u8 selectedValue;
     void *entry;
 
-    drawMenuList(&gPickupSearchBox);
-    if (updateSaveMenuRowHighlight(&gPickupSearchBox, 0, 0) & 0xFFFF) {
+    drawMenuList(&gPickupSearchMenuWindow);
+    if (updateSaveMenuRowHighlight(&gPickupSearchMenuWindow, 0, 0) & 0xFFFF) {
         selectedValue = 0;
-        entry = getSelectedMenuEntry(&gPickupSearchBox);
+        entry = getSelectedMenuEntry(&gPickupSearchMenuWindow);
         if (entry != NULL) {
             selectedValue = M2C_FIELD(entry, u8 *, 8);
         }

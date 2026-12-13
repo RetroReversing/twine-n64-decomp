@@ -5,14 +5,14 @@ inline static char *inline_fn234(char *arg0)
 
 s32 registerTrackMarkerParent(unsigned int, s32);
 unsigned int setSceneParamWord(volatile unsigned char);
-extern void *D_8010969C;
-extern u8 D_8010A4C3;
+extern void *gCaptionMessageHandle;
+extern u8 gViewportFlags;
 extern u8 gBorderFlipFlag;
 extern s32 gBorderSkipActive;
 extern void *gMenuRootObject;
 extern s32 gDefaultOrderObj;
 extern s32 gSaveTotalSlots;
-extern u8 gSceneFlagsB;
+extern u8 gSceneStatusFlags;
 extern s32 gVisibleSaveSlotCount;
 extern s32 osTvType;
 extern void *gTrackMarkerParents[];
@@ -37,17 +37,17 @@ extern void *D_80109688;
     registerTrackMarkerParent(4, gDefaultOrderObj);
   }
   setViewportRect(gTrackMarkerParents[4], cxI, cyF, 320.0f, 240.0f, (f32)x, (f32)y);
-  *((u8 *) inline_fn234((char *) (&D_8010A4C3))) &= ~0x10;
-  *((u8 *) (((char *) (&D_8010A4C3)) + (-2))) &= ~0x10;
+  *((u8 *) inline_fn234((char *) (&gViewportFlags))) &= ~0x10;
+  *((u8 *) (((char *) (&gViewportFlags)) + (-2))) &= ~0x10;
   *(s32 *)((u8 *)gMenuRootObject + 0x100) |= 0x100;
-  if (D_8010969C == NULL) {
+  if (gCaptionMessageHandle == NULL) {
     registerTrackMarkerParent(5, gDefaultOrderObj);
   }
   setViewportRect(gTrackMarkerParents[5], cxI, cyF, 320.0f, 240.0f, (f32)x, (f32)y);
-  *((u8 *) inline_fn234((char *) (&D_8010A4C3))) &= ~0x20;
-  *((u8 *) (((char *) (&D_8010A4C3)) + (-2))) &= ~0x20;
-  gSceneFlagsB |= 0x20;
-  *(s32 *)((u8 *)D_8010969C + 0x100) |= 0x100;
+  *((u8 *) inline_fn234((char *) (&gViewportFlags))) &= ~0x20;
+  *((u8 *) (((char *) (&gViewportFlags)) + (-2))) &= ~0x20;
+  gSceneStatusFlags |= 0x20;
+  *(s32 *)((u8 *)gCaptionMessageHandle + 0x100) |= 0x100;
   if (gBorderSkipActive == 0) {
     if (D_80109688 == NULL) {
       registerTrackMarkerParent(0, gDefaultOrderObj);
@@ -61,15 +61,15 @@ extern void *D_80109688;
           setViewportRect(gTrackMarkerParents[i], cxF, cyI, cxI + cxI, cyF + cyF, (f32)x, (f32)y);
           if (i >= gVisibleSaveSlotCount) {
             if ((gVisibleSaveSlotCount == 3) & (i == 3)) {
-              *((u8 *) inline_fn234((char *) (&D_8010A4C3))) |= 1 << i;
+              *((u8 *) inline_fn234((char *) (&gViewportFlags))) |= 1 << i;
             } else {
-              *((u8 *) inline_fn234((char *) (&D_8010A4C3))) &= ~(1 << i);
+              *((u8 *) inline_fn234((char *) (&gViewportFlags))) &= ~(1 << i);
             }
-            (((char *) (&D_8010A4C3)) - 1)[0] &= ~(1 << i);
-            (((char *) (&D_8010A4C3)) - 1)[-1] &= ~(1 << i);
+            (((char *) (&gViewportFlags)) - 1)[0] &= ~(1 << i);
+            (((char *) (&gViewportFlags)) - 1)[-1] &= ~(1 << i);
             *(s32 *)((u8 *)gTrackMarkerParents[i] + 0x100) |= 0x100;
           } else {
-            *((u8 *) inline_fn234((char *) (&D_8010A4C3))) |= 1 << i;
+            *((u8 *) inline_fn234((char *) (&gViewportFlags))) |= 1 << i;
           }
         }
     }

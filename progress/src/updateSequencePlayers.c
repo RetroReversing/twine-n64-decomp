@@ -12,9 +12,9 @@ extern char D_800E5AC4[];
 extern u8 gSndChannelStates;
 extern char D_800E6A85[];
 extern u8 D_800E6A88[];
-extern u32 D_800EDA84;
+extern u32 sSeqCurPlayerIdx;
 extern u8 gSeqVoiceBank;
-extern s8 D_800EDA88;
+extern s8 sSeqCurPlayerFlagBit;
 extern void *D_800EDA8C;
 extern s32 gAudioUpdateRate;
 extern s32 D_8010A514;
@@ -66,7 +66,7 @@ typedef struct
     {
       if (((u8 *) &gSndChannelStates)[playerIdx * 0xFF8] != 0)
       {
-        D_800EDA8C = playerIdx * 0xFF8 + D_800E5AC4; D_800EDA84 = playerIdx; rv = getSequencePlayerFlagBit(D_800E6A88[playerIdx * 0xFF8]); player = D_800EDA8C; t0 = *((s32 *) (((char *) player) + 0xF68)); D_800EDA88 = rv;
+        D_800EDA8C = playerIdx * 0xFF8 + D_800E5AC4; sSeqCurPlayerIdx = playerIdx; rv = getSequencePlayerFlagBit(D_800E6A88[playerIdx * 0xFF8]); player = D_800EDA8C; t0 = *((s32 *) (((char *) player) + 0xF68)); sSeqCurPlayerFlagBit = rv;
         if (t0 != 0)
         {
           while ((*((u32 *) (((char *) (*((void **) (((char *) player) + 0xF6C)))) + 0))) != (-1U))

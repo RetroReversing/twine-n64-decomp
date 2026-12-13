@@ -11,23 +11,23 @@ s32 menuSetItemLabelIndices(void *, void *, void *, void *, s32, s32);
 s32 timerGetTotalSeconds(s32 *);
 extern s32 D_8011AC34;
 extern s32 D_8011AC94;
-extern s32 D_800BD9A0;
-extern u8 D_801002A4;
+extern s32 gOptionsMenuEntryTable;
+extern u8 gSavedSceneId;
 extern s32 gBonusGoalTarget;
 extern s32 gMenuTimerSetting;
-extern u8 D_801002D5;
+extern u8 gOptionToggleFlag;
 extern s32 gMenuTimerOption;
 extern s32 * volatile gMenuOptionTable;
-extern u32 gMenuOptionIndex;
+extern u32 gOptionsMenuCursor;
 extern u8 gBorderFlipFlag;
 extern s8 gMenuAnyController;
-extern u8 gPauseFlag;
-extern u8 gSaveKeyRelaxed;
+extern u8 gPauseState;
+extern u8 gSaveMenuColorMode;
 extern s32 gSaveSlotCount;
 extern u8 gSceneType;
 extern u8 sDifficultyLevel;
 extern s32 sFmtEntryName;
-extern s32 D_800D2858;
+extern s32 sFmtDecimal;
 extern s32 updateActorPartnerLink;
 /* Builds the options/save menu: selects the option table by scene, formats label texts and links the menu items. */ void setupOptionsMenu(void)
 {
@@ -56,18 +56,18 @@ extern s32 updateActorPartnerLink;
   void *var_a2_2;
   void *saveSlotItem; s32 la; s32 *fmtp;
   gMenuAnyController = 1;
-  entryA = findEntryById(&D_800BD9A0, 0x5B);
-  entryB = findEntryById(&D_800BD9A0, 0x5C);
-  pauseItem = findEntryPayload(&D_800BD9A0, 0xE7);
-  borderItem = findEntryPayload(&D_800BD9A0, 0x66);
-  saveSlotItem = findEntryPayload(&D_800BD9A0, 0xB1);
+  entryA = findEntryById(&gOptionsMenuEntryTable, 0x5B);
+  entryB = findEntryById(&gOptionsMenuEntryTable, 0x5C);
+  pauseItem = findEntryPayload(&gOptionsMenuEntryTable, 0xE7);
+  borderItem = findEntryPayload(&gOptionsMenuEntryTable, 0x66);
+  saveSlotItem = findEntryPayload(&gOptionsMenuEntryTable, 0xB1);
   if (saveSlotItem == NULL)
   {
-    saveSlotItem = findEntryPayload(&D_800BD9A0, 0x1AD);
+    saveSlotItem = findEntryPayload(&gOptionsMenuEntryTable, 0x1AD);
   }
-  keyItem = findEntryPayload(&D_800BD9A0, 0x16C);
-  timeItem = findEntryPayload(&D_800BD9A0, 0x61);
-  entryC = findEntryById(&D_800BD9A0, 0xC);
+  keyItem = findEntryPayload(&gOptionsMenuEntryTable, 0x16C);
+  timeItem = findEntryPayload(&gOptionsMenuEntryTable, 0x61);
+  entryC = findEntryById(&gOptionsMenuEntryTable, 0xC);
   gMenuTimerOption = optionValueToSliderIndex(gMenuTimerSetting);
   if (((((entryA != NULL) & (entryB != NULL)) && ((keyItem != NULL) & (borderItem != NULL))) && ((saveSlotItem != NULL) & (timeItem != NULL))) && ((pauseItem != NULL) & (entryC != NULL)))
   {
@@ -79,7 +79,7 @@ extern s32 updateActorPartnerLink;
         optionTable = (s32 *) (((u8 *) (&updateActorPartnerLink)) + 0x1C4);
         if (gMenuOptionTable != optionTable)
       {
-        gMenuOptionIndex = 0;
+        gOptionsMenuCursor = 0;
       }
         optionCount = 0x19;
         goto selected;
@@ -92,7 +92,7 @@ extern s32 updateActorPartnerLink;
         optionTable = &D_8011AC34;
         if (gMenuOptionTable != optionTable)
       {
-        gMenuOptionIndex = 0;
+        gOptionsMenuCursor = 0;
       }
         optionCount = 0x14;
         goto selected;
@@ -101,7 +101,7 @@ extern s32 updateActorPartnerLink;
         optionTable = &D_8011AC94;
         if (gMenuOptionTable != optionTable)
       {
-        gMenuOptionIndex = 9;
+        gOptionsMenuCursor = 9;
       }
         optionCount = 0xF;
         goto selected;
@@ -110,7 +110,7 @@ extern s32 updateActorPartnerLink;
         optionTable = (s32 *) (((u8 *) (&updateActorPartnerLink)) + 0x180);
         if (gMenuOptionTable != optionTable)
       {
-        gMenuOptionIndex = 0;
+        gOptionsMenuCursor = 0;
       }
         optionCount = 0xB;
 
@@ -125,17 +125,17 @@ extern s32 updateActorPartnerLink;
     } else {
       *((s16 *)((char *)saveSlotItem - 0x28)) = 0xB1;
     }
-    optionCount = gMenuOptionIndex;
+    optionCount = gOptionsMenuCursor;
     maxIndex = *((volatile u32 *) (((char *) saveSlotItem) - 0x14));
     if (maxIndex < optionCount)
     {
-      gMenuOptionIndex = maxIndex;
+      gOptionsMenuCursor = maxIndex;
     }
     __base_D_801002A8 = &gBonusGoalTarget;
-    *__base_D_801002A8 = (s32) (*(((u16 *) gMenuOptionTable) + gMenuOptionIndex));
+    *__base_D_801002A8 = (s32) (*(((u16 *) gMenuOptionTable) + gOptionsMenuCursor));
     initSaveSlotMenus(entryA, entryB);
     temp_s0 = ((s8 *) __base_D_801002A8) + 0x1C;
-    loadMapEntries(D_801002A4, sDifficultyLevel);
+    loadMapEntries(gSavedSceneId, sDifficultyLevel);
     if ((timerGetTotalSeconds(temp_s0) << 0x10) != 0)
     {
       formatTextEntry(timeItem, &sFmtEntryName, formatTimeToScratchBuffer(temp_s0));
@@ -147,7 +147,7 @@ extern s32 updateActorPartnerLink;
     nameId = gBonusGoalTarget;
     if (nameId)
     {
-      var_a1 = &D_800D2858;
+      var_a1 = &sFmtDecimal;
       formatTextEntry(saveSlotItem, var_a1, nameId);
     }
     else
@@ -161,18 +161,18 @@ extern s32 updateActorPartnerLink;
     {
       var_a0 = 0x68;
     }
-    formatTextEntry(borderItem, ((s32 *) ((u8 *) &D_800D2858 + 0xC)), lookupDataEntry(var_a0));
+    formatTextEntry(borderItem, ((s32 *) ((u8 *) &sFmtDecimal + 0xC)), lookupDataEntry(var_a0));
     var_a0_2 = 0xA;
-    if (D_801002D5) { var_a0_2 = 9; }
-    formatTextEntry(keyItem, ((s32 *) ((u8 *) &D_800D2858 + 0xC)), lookupDataEntry(var_a0_2));
-    switch (gPauseFlag) {
-      case 1: formatTextEntry(pauseItem, ((s32 *) ((u8 *) &D_800D2858 + 0xC)), lookupDataEntry(0x2E2)); break;
-      case 2: formatTextEntry(pauseItem, ((s32 *) ((u8 *) &D_800D2858 + 0xC)), lookupDataEntry(0x2E3)); break;
+    if (gOptionToggleFlag) { var_a0_2 = 9; }
+    formatTextEntry(keyItem, ((s32 *) ((u8 *) &sFmtDecimal + 0xC)), lookupDataEntry(var_a0_2));
+    switch (gPauseState) {
+      case 1: formatTextEntry(pauseItem, ((s32 *) ((u8 *) &sFmtDecimal + 0xC)), lookupDataEntry(0x2E2)); break;
+      case 2: formatTextEntry(pauseItem, ((s32 *) ((u8 *) &sFmtDecimal + 0xC)), lookupDataEntry(0x2E3)); break;
       case 0: la = 0xA; goto L;
       default: la = 0x2E4;
       L: formatTextEntry(pauseItem, &sFmtEntryName, lookupDataEntry(la)); break;
     }
-    if (gSaveKeyRelaxed) {
+    if (gSaveMenuColorMode) {
       menuSetItemLabelIndices(keyItem - 0x28, keyItem, pauseItem - 0x28, timeItem - 0x28, 0x16C, 1);
     } else {
       setupMenuItemPair(keyItem - 0x28, keyItem, pauseItem - 0x28, timeItem - 0x28, 1, 0xD);

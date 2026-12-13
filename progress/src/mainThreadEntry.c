@@ -45,7 +45,7 @@ extern s32 osRecvMesg(void *, void *, s32);
 extern void osSetEventMesg(s32, void *, void *);
 extern void osViBlack(u8);
 extern void osViSetYScale(f32);
-extern volatile s8 D_800AE4B0;
+extern volatile s8 gFrameSubmitEnabled;
 extern s32 gStartupMesgBuf, gStartupMesgQueue;
 
 /* Main game thread: waits for the first retrace event, sets up video (black screen, y-scale 1.0), runs init routines, then loops forever calling the per-frame update. */ void mainThreadEntry(void)
@@ -53,7 +53,7 @@ extern s32 gStartupMesgBuf, gStartupMesgQueue;
     osCreateMesgQueue(&gStartupMesgQueue, &gStartupMesgBuf, 1);
     osSetEventMesg(14, &gStartupMesgQueue, 0);
     osRecvMesg(&gStartupMesgQueue, 0, 1);
-    D_800AE4B0 = 1;
+    gFrameSubmitEnabled = 1;
     func_800081C4(0);
     osViSetYScale(1.0f);
     osViBlack(1);

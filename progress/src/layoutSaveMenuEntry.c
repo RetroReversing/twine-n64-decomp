@@ -6,12 +6,12 @@ s32 setTextPopupLowByte();
 s32 setTextPopupStyle();
 s32 setTextPopupFields();
 extern s32 D_800BD64C;
-extern s32 D_800BD650;
-extern s32 D_800BD65C;
+extern s32 gColorMenuSelectedRGBA;
+extern s32 gColorRedAlert;
 extern s32 sMenuMarkerColor;
 extern s32 sSaveMenuColorHighlight;
 extern u8 sSaveSlotTable[];
-extern s32 gMenuSoundParams;
+extern s32 gMenuPageParams;
 extern void *gSaveMenuState;
 
 /* Positions and colors a save-menu entry's label and value widgets, highlighting them when selected. */ void layoutSaveMenuEntry(void *entry, s32 isEnabled, s32 isSelected) {
@@ -29,7 +29,7 @@ extern void *gSaveMenuState;
         (*(u16 *)((char *)(label) + 0x20)) = (u16) (*(u16 *)((char *)(entry) + 4));
         (*(u16 *)((char *)((*(void **)((char *)(widgets) + 0))) + 0x22)) = (u16) (*(u16 *)((char *)(entry) + 6));
         labelWidget = (*(void **)((char *)(widgets) + 0));
-        (*(s32 *)((char *)((*(void **)((char *)(widgets) + 0))) + 0x10)) = (isSelected & 0xFF) ? (s32) ((sMenuMarkerColor & ~0xFF) | (*(u8 *)((char *)(gSaveMenuState) + 0x30))) : (s32) (gMenuSoundParams);
+        (*(s32 *)((char *)((*(void **)((char *)(widgets) + 0))) + 0x10)) = (isSelected & 0xFF) ? (s32) ((sMenuMarkerColor & ~0xFF) | (*(u8 *)((char *)(gSaveMenuState) + 0x30))) : (s32) (gMenuPageParams);
         labelBase = *(void **)widgets;
         {
             s32 bits = *(s32 *)((char *)labelBase + 0x28) & ~0xFC;
@@ -56,9 +56,9 @@ extern void *gSaveMenuState;
             } else {
                 widget = (*(void **)((char *)(widgets) + 4));
                 if (*(sSaveSlotTable + ((*(u8 *)((char *)(entry) + 8)) * 0x18)) == 0)
-                    (*(s32 *)((char *)(widget) + 0x10)) = ((D_800BD65C & ~0xFF) | (*(u8 *)((char *)(gSaveMenuState) + 0x30)));
+                    (*(s32 *)((char *)(widget) + 0x10)) = ((gColorRedAlert & ~0xFF) | (*(u8 *)((char *)(gSaveMenuState) + 0x30)));
                 else
-                    (*(s32 *)((char *)(widget) + 0x10)) = ((D_800BD650 & ~0xFF) | (*(u8 *)((char *)(gSaveMenuState) + 0x30)));
+                    (*(s32 *)((char *)(widget) + 0x10)) = ((gColorMenuSelectedRGBA & ~0xFF) | (*(u8 *)((char *)(gSaveMenuState) + 0x30)));
             }
             widget = (*(void **)((char *)(widgets) + 4));
             (*(s32 *)((char *)(widget) + 0x28)) = (s32) (((*(s32 *)((char *)(widget) + 0x28)) & ~0xFC) | ((*(s32 *)((char *)((*(void **)((char *)(widgets) + 0))) + 0x28)) & 0xFC));

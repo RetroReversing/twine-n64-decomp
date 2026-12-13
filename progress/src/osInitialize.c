@@ -18,10 +18,10 @@ extern void func_800A71C0(void);
 extern ExceptionPreamble D_80000000;
 extern s32 osTvType, D_8000030C;
 extern u8 D_8000031C[];
-extern u64 D_800D1070;
-extern s32 D_800D1078, D_80112F8C;
-extern u8 D_80100C0C, D_80100C0D, D_80100C0E, D_80100C0F, D_80100C10;
-extern u8 D_80109B24, D_80109B25, D_80109B26, D_80109B27, D_80109B28;
+extern u64 osClockRate;
+extern s32 osViClock, gOsInitialized;
+extern u8 gPiBusTimingTag, gPiDom2Latency, gPiDom2PageSize, gPiDom2Release, gPiDom2PulseWidth;
+extern u8 sPiBusTimingCacheTag, gPiDom1Latency, gPiDom1PageSize, gPiDom1Release, gPiDom1PulseWidth;
 
 /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ void osInitialize(void)
 {
@@ -30,7 +30,7 @@ extern u8 D_80109B24, D_80109B25, D_80109B26, D_80109B27, D_80109B28;
     u32 dom2Latency, dom2Pulse, dom2Page, dom2Release;
     s32 clock;
 
-    D_80112F8C = 1;
+    gOsInitialized = 1;
     func_800A9230(func_800A9200() | 0x20000000);
     osSetFpcCsr(0x01000800);
     func_800A9240(0x04900000);
@@ -52,29 +52,29 @@ extern u8 D_80109B24, D_80109B25, D_80109B26, D_80109B27, D_80109B28;
     dom2Pulse = MMIO32(0xA4600028);
     dom2Page = MMIO32(0xA460002C);
     dom2Release = MMIO32(0xA4600030);
-    D_80109B24 = 7;
-    D_80100C0C = 7;
-    D_80109B25 = dom1Latency;
-    D_80109B28 = dom1Pulse;
-    D_80109B26 = dom1Page;
-    D_80109B27 = dom1Release;
-    D_80100C0D = dom2Latency;
-    D_80100C10 = dom2Pulse;
-    D_80100C0E = dom2Page;
-    D_80100C0F = dom2Release;
+    sPiBusTimingCacheTag = 7;
+    gPiBusTimingTag = 7;
+    gPiDom1Latency = dom1Latency;
+    gPiDom1PulseWidth = dom1Pulse;
+    gPiDom1PageSize = dom1Page;
+    gPiDom1Release = dom1Release;
+    gPiDom2Latency = dom2Latency;
+    gPiDom2PulseWidth = dom2Pulse;
+    gPiDom2PageSize = dom2Page;
+    gPiDom2Release = dom2Release;
     func_800A9620();
     func_800A95C0();
 
-    D_800D1070 = divideU64(D_800D1070 * 3, 4);
+    osClockRate = divideU64(osClockRate * 3, 4);
     if (D_8000030C == 0) {
         bzero(D_8000031C, 0x40);
     }
     if (osTvType == 0) {
-        D_800D1078 = 0x02F5B2D2;
+        osViClock = 0x02F5B2D2;
     } else if (osTvType == 2) {
-        D_800D1078 = 0x02E6025C;
+        osViClock = 0x02E6025C;
     } else {
-        D_800D1078 = 0x02E6D354;
+        osViClock = 0x02E6D354;
     }
     if (func_800A91E0() & 0x1000) {
         for (;;) {}

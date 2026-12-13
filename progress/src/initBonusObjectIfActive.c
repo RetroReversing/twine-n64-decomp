@@ -16,7 +16,7 @@ M2C_UNK initObjectMotionRecord(void *, M2C_UNK);             /* extern */
 void *heapAllocTagged(M2C_UNK, M2C_UNK);              /* extern */
 extern void *sBonusObject;
 extern s8 gMenuCursorActive;
-extern u8 gMenuSlot;
+extern u8 gSaveMenuSlot;
 extern void * volatile gMenuRootObject;
 extern s32 gBootState;
 extern M2C_UNK sBonusObjectTable;
@@ -29,7 +29,7 @@ void initBonusObjectIfActive(void) {
 
     gBootState = 1;
     gMenuCursorActive = 1;
-    if ((*(&sBonusObjectTable + gMenuSlot) != 0) && (sBonusObject == NULL)) {
+    if ((*(&sBonusObjectTable + gSaveMenuSlot) != 0) && (sBonusObject == NULL)) {
         bonusObj = heapAllocTagged(0x60, 0);
         sBonusObject = bonusObj;
         if ((bonusObj != NULL) && ((initObjectMotionRecord(bonusObj, 0), (M2C_FIELD(sBonusObject, void **, 0x20) != NULL)) || (bonusState = heapAllocTagged(0x68, 1), M2C_FIELD(sBonusObject, void **, 0x20) = bonusState, (bonusState != NULL)))) {

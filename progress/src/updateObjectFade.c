@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initTextFromTemplate(void *, M2C_UNK *, void *);   /* extern */
-extern u16 sMenuAnimFlags;
-extern M2C_UNK D_800BFD98;
+extern u16 sMenuAnimToggle;
+extern M2C_UNK gMenuTextTemplate;
 extern s8 gPendingMenuCommand;
 
 /* Fades the alpha bytes of an object and its sub-objects toward visible or transparent, based on a fade flag. */ s32 updateObjectFade(void *obj) {
@@ -55,7 +55,7 @@ extern s8 gPendingMenuCommand;
             M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), s32 *, 0x10) = (s32) ((M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), s32 *, 0x10) & ~0xFF) | (newAlpha & 0xFF));
             goto block_22;
         }
-        initTextFromTemplate(sub, &D_800BFD98, obj);
+        initTextFromTemplate(sub, &gMenuTextTemplate, obj);
         goto block_22;
     } else {
         subAlpha = M2C_FIELD(sub, s32 *, 0x10);
@@ -78,7 +78,7 @@ extern s8 gPendingMenuCommand;
             M2C_FIELD(M2C_FIELD(obj, void **, 0x30), s8 *, 0x7F) = fade;
             M2C_FIELD(M2C_FIELD(obj, void **, 0x30), s8 *, 0x80) = fade;
             M2C_FIELD(M2C_FIELD(obj, void **, 0x30), s8 *, 0x81) = fade;
-            if (sMenuAnimFlags & 1) {
+            if (sMenuAnimToggle & 1) {
                 subD = M2C_FIELD(obj, void **, 0x34);
                 M2C_FIELD(subD, s32 *, 0x10) = (s32) ((M2C_FIELD(subD, s32 *, 0x10) & ~0xFF) | (0xFF - alphaByte));
             } else {

@@ -20,9 +20,9 @@ typedef struct
   f32 y;
   f32 z;
 } PointCopy;
-extern PointCopy D_800D3E30;
+extern PointCopy kDefaultGroundPoint;
 typedef struct { f32 v[4]; } PlaneCopy;
-extern void **D_80103F00;
+extern void **gLastGroundHitObject;
 extern void **gSweepHitObject;
 extern void *gSweepHitActor;
 inline static f32 inline_fn(void *arg0, f32 arg1)
@@ -181,7 +181,7 @@ typedef struct { u8 v; } Field_u8;
   void *var_s2_4;
   gSweepHitActor = NULL;
   gSweepHitObject = NULL;
-  D_80103F00 = NULL;
+  gLastGroundHitObject = NULL;
   var_fs0 = arg4;
   found = NULL;
   if (arg0 == NULL)
@@ -242,7 +242,7 @@ typedef struct { u8 v; } Field_u8;
                   rotateVec3ByMat3(sp14C, sp15C);
                   if ((segmentOverlapsBox(temp_s0, sp154, sp15C) << 0x18) != 0)
                   {
-                    *((PointCopy *) scratch.rotationInput.overlap.point) = D_800D3E30;
+                    *((PointCopy *) scratch.rotationInput.overlap.point) = kDefaultGroundPoint;
                     temp_v0 = (u16) computeGridCellMask(temp_s0, sp154, sp15C); temp_v0 = (u16) temp_v0;
                     var_t3 = temp_v0 & 0xFF;
                     var_t2 = temp_v0 & 0xFF00;
@@ -377,7 +377,7 @@ typedef struct { u8 v; } Field_u8;
                 temp_s0_2 = temp_s1 + 0x18;
                 if ((segmentOverlapsBox(temp_s0_2, sp15C, (f32 *) sp17C) << 0x18) != 0)
                 {
-                  *((PointCopy *) scratch.secondPoint.overlap.point) = D_800D3E30;
+                  *((PointCopy *) scratch.secondPoint.overlap.point) = kDefaultGroundPoint;
                   temp_v0_2 = computeGridCellMask(temp_s0_2, sp15C, (f32 *) sp17C);
                   temp_s7 = temp_v0_2 & 0xFF00;
                   sp18E = temp_v0_2 & 0xFF;
@@ -406,7 +406,7 @@ typedef struct { u8 v; } Field_u8;
                                   (((Field_f32 *) (((char *) arg3) + 0))->v) = (f32) ((((Field_f32 *) (((char *) arg1) + 0))->v));
                                   (((Field_f32 *) (((char *) arg3) + 4))->v) = inline_fn(arg1, hitd);
                                   gSweepHitActor = NULL;
-                                  D_80103F00 = var_s6;
+                                  gLastGroundHitObject = var_s6;
                                   (((Field_f32 *) (((char *) arg3) + 8))->v) = (f32) ((((Field_f32 *) (((char *) arg1) + 8))->v));
                                 }
                               }
@@ -442,7 +442,7 @@ typedef struct { u8 v; } Field_u8;
                                 (((Field_f32 *) (((char *) arg3) + 0))->v) = (f32) ((((Field_f32 *) (((char *) arg1) + 0))->v));
                                 (((Field_f32 *) (((char *) arg3) + 4))->v) = (f32) (((((Field_f32 *) (((char *) arg1) + 4))->v)) - hitd);
                                 gSweepHitActor = NULL;
-                                D_80103F00 = var_s6;
+                                gLastGroundHitObject = var_s6;
                                 (((Field_f32 *) (((char *) arg3) + 8))->v) = (f32) ((((Field_f32 *) (((char *) arg1) + 8))->v));
                               }
                             }

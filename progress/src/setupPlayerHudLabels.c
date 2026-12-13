@@ -6,9 +6,9 @@ void func_8011CFB0(void);
 void *func_8011E304(s32, s32, void *, s32);
 s32 sprintf(void *, const void *, ...);
 extern s32 D_800BD644;
-extern s32 D_800BD654;
+extern s32 gMenuDefaultColorPair;
 extern s32 D_800BD66C;
-extern s32 D_800BD678;
+extern s32 gSaveSlotMarkerColors;
 typedef struct Label {
     u8 pad0[0x10];
     u32 color;
@@ -207,9 +207,9 @@ extern Label *D_8011F3E8[];
                         }
                         if (D_801002A1 != 0) {
                             if (other->info->flag10 == 0) {
-                                do { do { do { (*(u32 *)((char *)q + 0x10)) = D_800BD678; } while (0); } while (0); } while (0);
+                                do { do { do { (*(u32 *)((char *)q + 0x10)) = gSaveSlotMarkerColors; } while (0); } while (0); } while (0);
                             } else {
-                                do { do { do { (*(u32 *)((char *)q + 0x10)) = D_800BD654; } while (0); } while (0); } while (0);
+                                do { do { do { (*(u32 *)((char *)q + 0x10)) = gMenuDefaultColorPair; } while (0); } while (0); } while (0);
                             }
                         } else {
                             (*(u32 *)((char *)q + 0x10)) = D_800BD644;

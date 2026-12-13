@@ -17,10 +17,10 @@ M2C_UNK formatTextEntry(s32, M2C_UNK *, s32);       /* extern */
 s32 lookupDataEntry(M2C_UNK);                       /* extern */
 s32 menuItemIsActive(M2C_UNK);                      /* extern */
 M2C_UNK updateActiveMenuState();                    /* extern */
-extern u8 D_80112F7F;
+extern u8 gRewardUnlockFlags;
 extern u8 D_80112F80;
 extern u8 D_80112F81;
-extern s8 gSaveKeyRelaxed;
+extern s8 gSaveMenuColorMode;
 extern void *gSaveMenuState;
 extern u8 gSceneType;
 extern M2C_UNK sFmtEntryName;
@@ -37,7 +37,7 @@ extern M2C_UNK sFmtEntryName;
     if (M2C_FIELD(gSaveMenuState, u8 *, 0x2D) != 0) {
         titleEntry = findEntryPayload(M2C_FIELD(gSaveMenuState, s32 *, 0x10), 0x5D);
         if (titleEntry != 0) {
-            gSaveKeyRelaxed = 0;
+            gSaveMenuColorMode = 0;
             bodyEntry = titleEntry + 0x28;
             switch (gSceneType) {
             case 0:
@@ -47,19 +47,19 @@ block_20:
                 formatTextEntry(bodyEntry, &sFmtEntryName, lookupDataEntry(bodyTextId));
                 break;
             case 1:
-                gSaveKeyRelaxed = 1;
+                gSaveMenuColorMode = 1;
                 formatTextEntry(titleEntry, &sFmtEntryName, lookupDataEntry(0x82));
                 bodyTextId = 0x8B;
                 {
                 formatTextEntry(bodyEntry, &sFmtEntryName, lookupDataEntry(bodyTextId));break;}
             case 2:
-                gSaveKeyRelaxed = 1;
+                gSaveMenuColorMode = 1;
                 formatTextEntry(titleEntry, &sFmtEntryName, lookupDataEntry(0x84));
                 bodyTextId = 0x8D;
                 {
                 formatTextEntry(bodyEntry, &sFmtEntryName, lookupDataEntry(bodyTextId));break;}
             case 3:
-                gSaveKeyRelaxed = 1;
+                gSaveMenuColorMode = 1;
                 formatTextEntry(titleEntry, &sFmtEntryName, lookupDataEntry(0x85));
                 formatTextEntry(bodyEntry, &sFmtEntryName, lookupDataEntry(0x8E));
                 if (D_80112F80 == 0) {
@@ -75,17 +75,17 @@ block_25:
                 {
                 formatTextEntry(bodyEntry, &sFmtEntryName, lookupDataEntry(bodyTextId));break;}
             case 5:
-                gSaveKeyRelaxed = 1;
+                gSaveMenuColorMode = 1;
                 formatTextEntry(titleEntry, &sFmtEntryName, lookupDataEntry(0x182));
                 formatTextEntry(bodyEntry, &sFmtEntryName, lookupDataEntry(0x183));
-                if (D_80112F7F == 0) {
+                if (gRewardUnlockFlags == 0) {
                     M2C_FIELD(gSaveMenuState, u8 *, 0x2F) = 1U;
                     gSceneType = (menuItemIsActive(0x21) & 0xFF) ? gSceneType + 1 : gSceneType - 1;
                     updateHelpPageText();
                 }
                 break;
             case 6:
-                gSaveKeyRelaxed = 1;
+                gSaveMenuColorMode = 1;
                 formatTextEntry(titleEntry, &sFmtEntryName, lookupDataEntry(0x87));
                 bodyTextId = 0x90;
                 {

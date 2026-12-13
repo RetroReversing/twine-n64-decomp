@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern u16 gSaveStatus;
 extern s16 gSaveSlotIndex;
-extern u16 gSaveSlot;
+extern u16 gSaveScanSlot;
 
 /* Maps a controller-pak error code to a save status code, records the failing slot when relevant, and returns the status. */ s32 getSaveErrorStatus(u32 pfsError) {
     u16 status;
@@ -37,7 +37,7 @@ extern u16 gSaveSlot;
     case 11:
         status2 = 0x62;
         gSaveStatus = status2;
-        gSaveSlotIndex = gSaveSlot;
+        gSaveSlotIndex = gSaveScanSlot;
         break;
     case 1:
         status = 0x10;
@@ -51,7 +51,7 @@ extern u16 gSaveSlot;
     case 6:
     case 10:
         gSaveStatus = (0x20);
-        gSaveSlotIndex = gSaveSlot;
+        gSaveSlotIndex = gSaveScanSlot;
         break;
     default:
         status = 0x11;

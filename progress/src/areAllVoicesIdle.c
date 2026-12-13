@@ -53,16 +53,16 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) 0
 #endif
-void cordicSinCos(f64, f64 *, f64 *); extern f64 D_800D6FE0,D_800D6FE8,D_800D6FF0,D_800D6FF8;
-f64 func_800AB330(f64 arg0) { f64 sp10; f64 sp18; f64 ratio; f64 bias; f64 r; s32 n; ratio=arg0/D_800D6FE0; bias=D_800D6FE8; if(arg0>=0.0) bias=D_800D6FF0; n=(s32)(ratio+bias); do { cordicSinCos(arg0-((f64)n*D_800D6FF8),&sp10,&sp18); } while (0); r=sp18; if(n&1) r=-r; return r; }
+void cordicSinCos(f64, f64 *, f64 *); extern f64 kPiAlt,kNegHalf,kHalfForCos,kPiAlt2;
+f64 func_800AB330(f64 arg0) { f64 sp10; f64 sp18; f64 ratio; f64 bias; f64 r; s32 n; ratio=arg0/kPiAlt; bias=kNegHalf; if(arg0>=0.0) bias=kHalfForCos; n=(s32)(ratio+bias); do { cordicSinCos(arg0-((f64)n*kPiAlt2),&sp10,&sp18); } while (0); r=sp18; if(n&1) r=-r; return r; }
 
 void initMenuSlot(s32, s16);
 void resetSlotState(s32);
-extern s16 D_800E1A80[];
+extern s16 gPadHoldCounter[];
 extern s8 D_8010D434[], D_8010D436[], D_80115108[], D_8011510C[];
 void resetMenuSlots(void) {
     s32 i = 0;
-    s16 *slot = D_800E1A80;
+    s16 *slot = gPadHoldCounter;
     s32 src = 0;
     s32 dst = 0;
     do {

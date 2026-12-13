@@ -4,7 +4,7 @@ s32 replaceMenuMarker(void *, s32, s32);    /* extern */
 void *buildMenuItemRecord(void *, s32);       /* extern */
 extern s32 sMenuMarkerColor;
 extern s32 gNameEntryState;
-extern s32 gMenuSoundParams;
+extern s32 gMenuPageParams;
 extern void *gSaveMenuState;
 
 /* Sets up a voice group: stores its id and size, primes each sub-entry's
@@ -26,7 +26,7 @@ s32 voiceGroupInit(void *group, s32 id, u8 count, s8 flags) {
     if (M2C_FIELD(group, u8 *, 0xE) != 0) {
         do {
             temp_s0 = M2C_FIELD(group, s32 *, 0) + ((var_s2 & 0xFFFF) * 0x28);
-            temp_v0 = buildMenuItemRecord(temp_s0, gMenuSoundParams);
+            temp_v0 = buildMenuItemRecord(temp_s0, gMenuPageParams);
             M2C_FIELD(temp_s0, void **, 8) = temp_v0;
             if (temp_v0 != NULL) {
                 void *p = temp_v0;

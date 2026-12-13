@@ -5,8 +5,8 @@ s32 initObjectFromBankEntry(void *, u32, s32);            /* extern */
 s32 lookupDataEntry(u16);                             /* extern */
 s16 strlen(s32);                                    /* extern */
 extern s32 sMenuItemParamTable;
-extern u8 sMenuListKind;
-extern s32 gMenuSoundParams;
+extern u8 sCursorMarkerType;
+extern s32 gMenuPageParams;
 extern s32 sMenuDefaultSoundParams;
 extern u8 gMenuUseTextList;
 
@@ -22,7 +22,7 @@ extern u8 gMenuUseTextList;
     u32 styleBits;
     void *item;
 
-    if ((def == NULL) || (item = spawnTrackMarker(sMenuListKind), (item == NULL))) {
+    if ((def == NULL) || (item = spawnTrackMarker(sCursorMarkerType), (item == NULL))) {
         return NULL;
     }
     if (gMenuUseTextList == 0) {
@@ -66,7 +66,7 @@ extern u8 gMenuUseTextList;
         (*(u16 *)((char *)(item) + 0x1E)) = (u16) ((*(u16 *)((char *)(item) + 0x1E)) | 0x20);
     }
     if ((*(u16 *)((char *)def + 0xC)) & 0x80) {
-        *(s32 *)((char *)item + 0x10) = (gMenuSoundParams & ~0xFF) | (u8)value;
+        *(s32 *)((char *)item + 0x10) = (gMenuPageParams & ~0xFF) | (u8)value;
     } else {
         *(s32 *)((char *)item + 0x10) = (sMenuDefaultSoundParams & ~0xFF) | (u8)value;
     }

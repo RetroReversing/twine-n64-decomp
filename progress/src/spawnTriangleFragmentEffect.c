@@ -26,7 +26,7 @@ void *heapAllocTagged(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK objectListInsert(void *, s32);              /* extern */
 void *spawnEffectObject(M2C_UNK, M2C_UNK, M2C_UNK);
 f32 randomFloatMinusOffset(f32, f32); /* extern */
-extern M2C_UNK D_800C7E60;
+extern M2C_UNK gTriangleFragmentStream;
 extern f32 gProximityQueryCenter;
 extern f32 gProximityQueryCenterY;
 extern f32 gProximityQueryCenterZ;
@@ -182,7 +182,7 @@ block_71:
                 M2C_FIELD(effectData, void **, 0) = graphics;
                 temp_s0_2 = getAssetSlotField18(bank);
             }
-            emitModelDisplayListFromStream(&D_800C7E60, positions, colors, vertexBuf, 3, 1.0f, temp_s0_2, getAssetSlotField10(sSubdivideBank), 1, 0, 0);
+            emitModelDisplayListFromStream(&gTriangleFragmentStream, positions, colors, vertexBuf, 3, 1.0f, temp_s0_2, getAssetSlotField10(sSubdivideBank), 1, 0, 0);
             freeHeapBlock(vertexBuf, 0x2D);
             M2C_FIELD(effect, SubPosition *, 0x24) = position;
             M2C_FIELD(effect, SubPosition *, 0x30) = M2C_FIELD(effect, SubPosition *, 0x24);

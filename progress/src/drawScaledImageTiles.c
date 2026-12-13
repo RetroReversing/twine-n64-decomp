@@ -1,10 +1,10 @@
 extern f64 D_800D2EF8;
-extern f64 D_800D2F00;
+extern f64 kTwoPow32F64_D2F00;
 extern f64 D_800D2F08;
-extern f64 D_800D2F10;
-extern f64 D_800D2F18;
-extern f64 D_800D2F20;
-extern f64 D_800D2F28;
+extern f64 kTwoPow32F64_D2F10;
+extern f64 kTwoPow32F64_D2F18;
+extern f64 kTwoPow32F64_D2F20;
+extern f64 kHalfPixelOffset_D2F28;
 extern s32 gHiResScreen;
 typedef struct { u32 w0; u32 w1; } Gfx;
 #define SHIFTL(v, s, w) (((u32) (v) & ((1 << (w)) - 1)) << (s))

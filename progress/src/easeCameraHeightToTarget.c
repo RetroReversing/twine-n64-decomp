@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_800C9D4C;
+extern f32 gCameraTargetHeightOffset;
 
 /* Eases the camera's height (offset 0x14) toward the target's height (offset 0x28) plus an offset, moving by the blend fraction. */ void easeCameraHeightToTarget(void *target, void *camera, f32 blend, f32 heightOffset) {
     f32 currentHeight;
 
     currentHeight = M2C_FIELD(camera, f32 *, 0x14);
-    M2C_FIELD(camera, f32 *, 0x14) = (f32) (currentHeight + (((M2C_FIELD(target, f32 *, 0x28) + heightOffset + D_800C9D4C) - currentHeight) * blend));
+    M2C_FIELD(camera, f32 *, 0x14) = (f32) (currentHeight + (((M2C_FIELD(target, f32 *, 0x28) + heightOffset + gCameraTargetHeightOffset) - currentHeight) * blend));
 }

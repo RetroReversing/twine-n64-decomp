@@ -1,7 +1,7 @@
 void segmentClosestPoint(void *a, void *b, void *c, void *d);
 void normalizeVector3(f32 *a, f32 *b);
 f32 approxDistance(void *a, void *b);
-extern u8 D_801096A0;
+extern u8 gSceneLightThreshold;
 extern u8 gTrackMarkerDone[];
 
 /* Finds the two track segments nearest the actor and blends their light colours into outR/outG/outB, clamped to 0xFF. Returns the nearest segment or NULL. */
@@ -84,10 +84,10 @@ void *trackFindNearestLight(u8 *actor, u8 *outR, u8 *outG, u8 *outB) {
 next_color:
             ++idx;
         } while ((u32)idx < 2);
-        __repair_phase_storage.value = D_801096A0;
-        if ((red & 0xFFFF) < ((u16)__repair_phase_storage.value)) red = (int)D_801096A0;
-        if ((green & 0xFFFF) < ((u16)__repair_phase_storage.value)) green = D_801096A0;
-        if ((blue & 0xFFFF) < ((u16)__repair_phase_storage.value)) blue = D_801096A0;
+        __repair_phase_storage.value = gSceneLightThreshold;
+        if ((red & 0xFFFF) < ((u16)__repair_phase_storage.value)) red = (int)gSceneLightThreshold;
+        if ((green & 0xFFFF) < ((u16)__repair_phase_storage.value)) green = gSceneLightThreshold;
+        if ((blue & 0xFFFF) < ((u16)__repair_phase_storage.value)) blue = gSceneLightThreshold;
         if ((red & 0xFFFF) >= 0x100) red = 0xFF;
         if ((green & 0xFFFF) >= 0x100) green = 0xFF;
         if ((blue & 0xFFFF) >= 0x100) blue = 0xFF;

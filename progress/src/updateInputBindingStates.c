@@ -21,7 +21,7 @@ typedef struct
 u16 getSaveSlotField(s32, s32);
 extern u16 gUpdatePendingFlag;
 extern u8 gDemoRecordingActive;
-extern s32 D_80112E98[];
+extern s32 gInputActionFlags[];
 extern BonusEnt sBonusSlots[];
 inline static u8 inline_fn(SlotOut *arg0, s32 arg1)
 {
@@ -101,7 +101,7 @@ void updateInputBindingStates(SlotEnt *bindings, u8 playerIdx, s32 inputBits, Sl
             {
               if (E(i).type != 0)
               {
-                s1 = D_80112E98[E(i).type];
+                s1 = gInputActionFlags[E(i).type];
               }
               else
               {

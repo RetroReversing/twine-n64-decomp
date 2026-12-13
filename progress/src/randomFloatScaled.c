@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomU32Next();                                /* extern */
-extern f64 D_800D3E00;
+extern f64 kTwoPow32F64_D3E00;
 
 /* Returns a random float in [0, scale): a 16-bit random value normalized by 1/65535 and multiplied by scale. */ f32 randomFloatScaled(f32 scale) {
     f64 randomValue;
@@ -22,7 +22,7 @@ extern f64 D_800D3E00;
     randomBits = randomU32Next() & 0xFFFF;
     randomValue = (f64) randomBits;
     if (randomBits < 0) {
-        randomValue += D_800D3E00;
+        randomValue += kTwoPow32F64_D3E00;
     }
     return scale * ((f32) randomValue * 0.000015259022f);
 }

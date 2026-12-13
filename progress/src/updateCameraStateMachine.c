@@ -18,7 +18,7 @@ s32 setGridCellFlag(s8, s32);
 f32 func_8008292C(f32);
 f32 func_80082968(f32);
 extern s32 D_800C469C;
-extern s32 D_800C46FC;
+extern s32 gActorKindFlagTable;
 extern s32 gBorderSkipFlag;
 extern s32 gTrackMarkerParents;
 /* Runs the per-actor camera state machine, then blends the camera position and adds the given offset. */
@@ -275,7 +275,7 @@ curEntry = activeEntry;
       activeEntry = curEntry;
       if ((*((s32 *) (((char *) (*((void **) (((char *) (*((void **) (((char *) actorData) + 0xA8)))) + 0x68)))) + 0x14))) & 0x10)
     {
-      if ((*((s32 *) (((s8 *) (&D_800C46FC)) + ((*((s8 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0xE))) * 0xE8)))) & 4)
+      if ((*((s32 *) (((s8 *) (&gActorKindFlagTable)) + ((*((s8 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0xE))) * 0xE8)))) & 4)
       {
         func_8000A894(0x1DF);
       }

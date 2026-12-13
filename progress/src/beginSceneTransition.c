@@ -21,7 +21,7 @@ M2C_UNK resetActorMotionState(s32);                         /* extern */
 M2C_UNK freeHeapBlock(void *, M2C_UNK);             /* extern */
 extern void *gSceneState;
 extern void *gCutscene;
-extern u8 gSceneFlagsB;
+extern u8 gSceneStatusFlags;
 extern s8 gSceneObjectsLoaded;
 extern u8 gSceneSkipLoad;
 extern u8 gTrackMarkerActiveMask;
@@ -46,7 +46,7 @@ extern void *gTrackMarkerParents;
         applyStatusToSceneObjects(1);
     }
     { u8 *mask = &gTrackMarkerActiveMask; *mask |= 1; }
-    gSceneFlagsB |= 1;
+    gSceneStatusFlags |= 1;
     M2C_FIELD(gTrackMarkerParents, s32 *, 0x100) = (s32) (M2C_FIELD(gTrackMarkerParents, s32 *, 0x100) & ~0x100);
     setRotationInterpolationMode(0);
     gCutscene = NULL;

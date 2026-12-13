@@ -4,8 +4,8 @@ void voiceClearSlot(void *);                            /* extern */
 extern s32 *D_800FDB74;
 extern s32 *D_800FDB78;
 extern s32 D_8010D734;
-extern s32 D_8010D738;
-extern s32 D_8010D73C;
+extern s32 sVoicePrevLink;
+extern s32 gVoiceChannelHeadNode;
 
 /* Unlinks a voice from its channel list and from the global voice node list. */ void voiceListRemove(void *voice, s32 arg1) {
     s32 **prevLink;
@@ -25,14 +25,14 @@ extern s32 D_8010D73C;
             *((s32 *)((s8 *)&D_8010D734 + ((prevId & 0xFF) * 0x1A0))) = (*(s32 *)((char *)(voice) + 0x10));
             nextId = (*(s32 *)((char *)(voice) + 0x10));
             if (nextId != -1) {
-                *((s32 *)((s8 *)&D_8010D738 + ((nextId & 0xFF) * 0x1A0))) = (*(s32 *)((char *)(voice) + 0x14));
+                *((s32 *)((s8 *)&sVoicePrevLink + ((nextId & 0xFF) * 0x1A0))) = (*(s32 *)((char *)(voice) + 0x14));
             }
         } else {
             nextId2 = (*(s32 *)((char *)(voice) + 0x10));
             if (nextId2 != prevId) {
                 (*(s32 *)((char *)((*(s32 **)((char *)(voice) + 0x18))) + 0xC)) = nextId2;
-                *((s32 *)((s8 *)&D_8010D738 + ((*(u8 *)((char *)(voice) + 0x13)) * 0x1A0))) = prevId;
-                *((s32 *)((s8 *)&D_8010D73C + ((*(u8 *)((char *)(voice) + 0x13)) * 0x1A0))) = (*(s32 **)((char *)(voice) + 0x18));
+                *((s32 *)((s8 *)&sVoicePrevLink + ((*(u8 *)((char *)(voice) + 0x13)) * 0x1A0))) = prevId;
+                *((s32 *)((s8 *)&gVoiceChannelHeadNode + ((*(u8 *)((char *)(voice) + 0x13)) * 0x1A0))) = (*(s32 **)((char *)(voice) + 0x18));
                 return;
             }
             node = (*(s32 **)((char *)(voice) + 0x18));

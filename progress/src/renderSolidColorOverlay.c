@@ -5,10 +5,10 @@ void appendProjectionViewportCommands(void);
 void applyFogColorMode(s32, s32);
 s32 appendMatrixAndLightCommands(void *);
 extern s32 gGeometryModeSetupDL;
-extern void *D_801002FC;
+extern void *gDisplayListWritePtr;
 extern s32 gCurCombineSetup;
-extern void *D_8010A4B4;
-extern W D_8010A4D8;
+extern void *gTailGfxWritePtr;
+extern W gRequestedFogColorMode;
 extern s32 gCurGeometryModeSetup;
 extern s32 gRenderMode;
 extern void * volatile sDisplayListCursor;
@@ -52,11 +52,11 @@ extern void *sRenderState;
     *((s32 *) (((char *) temp_v1_2) + 4)) = 0xFF32FF7F;
   }
   applyFogColorMode((s32) viewport, 2);
-  end = D_801002FC;
+  end = gDisplayListWritePtr;
   *((s32 *) (((char *) end) + 0)) = 0xDF000000;
   *((s32 *) (((char *) end) + 4)) = 0;
   viewFlags = *((s32 *) (((char *) viewport) + 0x100));
-  D_801002FC = end + 8;
+  gDisplayListWritePtr = end + 8;
   if (viewFlags & 2)
   {
     greenChannel = 0;
@@ -101,16 +101,16 @@ extern void *sRenderState;
     }
     {
     void *tailState;
-    tail = D_8010A4B4;
+    tail = gTailGfxWritePtr;
     temp_a2 = sDisplayListCursor;
     tailState = sRenderState;
     *((s32 *) (((char *) tail) + 0)) = 0xDF000000;
     *((s32 *) (((char *) tail) + 4)) = 0;
     *((s32 *) (((char *) temp_a2) + 0)) = 0xDE000000;
     ((Gfx *)temp_a2)->w1 = *((s32 *) (((char *) tailState) + 0x1C70));
-    D_8010A4B4 = tail + 8;
+    gTailGfxWritePtr = tail + 8;
     sDisplayListCursor = temp_a2 + 8;
-    temp_a1 = D_8010A4D8.x;
+    temp_a1 = gRequestedFogColorMode.x;
     temp_a2 += 8;
     applyFogColorMode((s32) viewport, temp_a1);
     }

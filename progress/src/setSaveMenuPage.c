@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setMenuLabel(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern s16 D_800BD68A;
+extern s16 gSaveMenuPageMenuState;
 extern s32 gSaveMenuPageEntry;
 extern s32 gSaveMenuPageParam;
 extern s8 sSaveMenuFlag;
@@ -42,7 +42,7 @@ s32 __repair_operand;
     pageCheck = page & 0xFFFF;
     { s32 one = 1;
     gSaveMenuPageParam = param;
-    D_800BD68A = value;
+    gSaveMenuPageMenuState = value;
     if (pageCheck == one) {
         sSaveMenuFlag = 1;
     } else {

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 typedef struct { f32 v[3]; } RenderVec3;
-extern RenderVec3 D_800D1D60;
+extern RenderVec3 gDefaultActorOffsetVec3;
 s16 *findOrLoadStreamSlot();
 s32 updateActorHeadLook();
 s32 *getObjectRecordSubPtr();
@@ -29,12 +29,12 @@ s32 rotateVec3ByMat3();
 s32 guMtxF2L();
 extern u32 sMatrixPoolLimit;
 extern u8 D_800C2B40;
-extern char D_800C392A[];
+extern char gActorTypeEntryTable[];
 extern s32 (*gBuildRotationMatrixFn)(s16 *, s32 *);
-extern void *D_801002FC;
+extern void *gDisplayListWritePtr;
 extern s32 gBorderSkipActive;
 extern u32 sMatrixPoolUsed;
-extern void *D_8010A4B4;
+extern void *gTailGfxWritePtr;
 extern void *D_80115328;
 extern void *sRenderState;
 
@@ -106,7 +106,7 @@ s32 __repair_phase_var_s4;
     void *var_fp;
 
     spA67 = arg5;
-    sp40 = D_800D1D60;
+    sp40 = gDefaultActorOffsetVec3;
     temp_a0 = M2C_FIELD(arg0, void **, 0x68);
     temp_s3 = temp_a0 + 0x14;
     if (M2C_FIELD(temp_a0, s16 *, 0x92) >= 0) {
@@ -136,7 +136,7 @@ s32 __repair_phase_var_s4;
             break;
         }
         __repair_result_spA5C = M2C_FIELD(arg0, u16 *, 0x78);
-        spA84 = *(s16 *)(D_800C392A + (M2C_FIELD(temp_s3, u8 *, 0x9E) * 8)) == 0;
+        spA84 = *(s16 *)(gActorTypeEntryTable + (M2C_FIELD(temp_s3, u8 *, 0x9E) * 8)) == 0;
         var_fp = NULL;
         if (__repair_result_spA5C == 2) {
             var_fp = M2C_FIELD(arg0, void **, 0x6C);
@@ -350,16 +350,16 @@ s32 *temp_s0;
                                     }
                                     temp_s0_3 = M2C_FIELD(temp_s3, void **, 0x60);
                                     if (temp_s0_3 != NULL) {
-                                        ((__repair_field_0 *)D_8010A4B4)->value = 0xDA380003;
-                                        M2C_FIELD(D_8010A4B4, s32 *, 4) = (s32) (temp_s1_2 - 0x80000000);
-                                        D_8010A4B4 += 8;
+                                        ((__repair_field_0 *)gTailGfxWritePtr)->value = 0xDA380003;
+                                        M2C_FIELD(gTailGfxWritePtr, s32 *, 4) = (s32) (temp_s1_2 - 0x80000000);
+                                        gTailGfxWritePtr += 8;
                                         if ((((__repair_field_0 *)temp_s0_3)->value != 0) || (buildModelDisplayList(temp_s0_3), (((__repair_field_0 *)temp_s0_3)->value != 0))) {
                                             if (!(M2C_FIELD(temp_s0_3, u8 *, 0x46) & 0x80)) {
                                                 M2C_FIELD(temp_s0_3, u8 *, 0x46) = (u8) D_800C2B40;
                                             }
-                                            temp_v0_9 = D_8010A4B4;
+                                            temp_v0_9 = gTailGfxWritePtr;
                                             ((__repair_field_0 *)temp_v0_9)->value = 0xDE000000;
-                                            D_8010A4B4 = temp_v0_9 + 8;
+                                            gTailGfxWritePtr = temp_v0_9 + 8;
                                             M2C_FIELD(temp_v0_9, s32 *, 4) = (s32) ((__repair_field_0 *)temp_s0_3)->value;
                                         }
                                         M2C_FIELD(temp_s3, void **, 0x60) = NULL;
@@ -369,13 +369,13 @@ s32 *temp_s0;
                         }
                         if (__repair_phase_var_s4 == 0x25) {
                             temp_s0_4 = ((__repair_field_64 *)temp_s3)->value;
-                            if ((temp_s0_4 != NULL) && ((((__repair_field_64 *)temp_s3)->value = NULL, ((__repair_field_0 *)D_801002FC)->value = 0xDA380003, M2C_FIELD(D_801002FC, s32 *, 4) = (s32) (temp_s1_2 - 0x80000000), D_801002FC += 8, (((__repair_field_0 *)temp_s0_4)->value != 0)) || (buildModelDisplayList(temp_s0_4), (((__repair_field_0 *)temp_s0_4)->value != 0)))) {
+                            if ((temp_s0_4 != NULL) && ((((__repair_field_64 *)temp_s3)->value = NULL, ((__repair_field_0 *)gDisplayListWritePtr)->value = 0xDA380003, M2C_FIELD(gDisplayListWritePtr, s32 *, 4) = (s32) (temp_s1_2 - 0x80000000), gDisplayListWritePtr += 8, (((__repair_field_0 *)temp_s0_4)->value != 0)) || (buildModelDisplayList(temp_s0_4), (((__repair_field_0 *)temp_s0_4)->value != 0)))) {
                                 if (!(M2C_FIELD(temp_s0_4, u8 *, 0x46) & 0x80)) {
                                     M2C_FIELD(temp_s0_4, u8 *, 0x46) = (u8) D_800C2B40;
                                 }
-                                temp_v0_10 = D_801002FC;
+                                temp_v0_10 = gDisplayListWritePtr;
                                 ((__repair_field_0 *)temp_v0_10)->value = 0xDE000000;
-                                D_801002FC = temp_v0_10 + 8;
+                                gDisplayListWritePtr = temp_v0_10 + 8;
                                 M2C_FIELD(temp_v0_10, s32 *, 4) = (s32) ((__repair_field_0 *)temp_s0_4)->value;
                             }
                         }

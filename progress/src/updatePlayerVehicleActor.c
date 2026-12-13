@@ -56,30 +56,30 @@ s32 updateAirTimeGauge(void *);
 s32 updateHudSprites(void *);
 s32 updateSwayMotion(void *);
 extern s32 D_800C4710;
-extern u16 D_800C7C8E;
+extern u16 gProbeClearIdTable;
 extern f32 D_800C7DBC;
 extern f32 D_800C7DC4;
 extern f64 D_800D45E0;
-extern f64 D_800D45E8;
+extern f64 gRepairAdvanceStep;
 extern f32 D_800E19F0;
-extern f32 D_800E19F8;
-extern f32 D_800E1A04;
-extern f32 D_800E1A08;
-extern u8 D_800E1A0C;
-extern f32 D_800E1A10;
-extern s32 D_800E1A18;
-extern f32 D_800E1A1C;
+extern f32 gLedgeTargetHeading;
+extern f32 gSwingProjectionOffset;
+extern f32 gVehicleHeightBias;
+extern u8 gPlayerVehicleState;
+extern f32 gVehicleWobblePhase;
+extern s32 gVehicleFlagsSnapshot;
+extern f32 gVehicleSteerAccumulator;
 extern s8 D_800E1A20;
-extern s32 D_800E1A24;
-extern s32 D_800E1A28;
-extern s32 D_800E1A2C;
-extern u8 D_801002AE;
+extern s32 gGroundSweepFilter;
+extern s32 gWeaponFireFlags;
+extern s32 gFlagPropagateClearRing;
+extern u8 gTransitionBusy;
 extern s8 gBonusSequenceReady;
 extern s16 gAirTimeGauge;
 extern s32 gBorderSkipActive;
 extern s32 gGameMode;
 extern s32 gSaveSlotCount;
-extern u8 gSceneFlagsB;
+extern u8 gSceneStatusFlags;
 extern u8 gWheelsGrounded;
 extern u8 sBonusSlots[];
 extern void *gTrackMarkerParents[];
@@ -388,10 +388,10 @@ inline static f32 repair_shifted_float(f32 *repair_field, f32 repair_delta)
 
    return;
   }
-  if (D_801002AE == 0)
+  if (gTransitionBusy == 0)
   {
-   D_800E1A24 = 0x10;
-   D_800E1A28 = 0;
+   gGroundSweepFilter = 0x10;
+   gWeaponFireFlags = 0;
    if (temp_s1 != NULL)
    {
      if ((*((u8 *) (((char *) temp_s1) + 0x185))) == 1)
@@ -461,7 +461,7 @@ inline static f32 repair_shifted_float(f32 *repair_field, f32 repair_delta)
      }
    }
    temp_v1_15 = *((s16 *) (((char *) arg0) + 0x7A));
-   D_800E1A18 = (s32) (*((u16 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xC)));
+   gVehicleFlagsSnapshot = (s32) (*((u16 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xC)));
    switch (temp_v1_15) {
 case 0: {
        *((f32 *) (((char *) temp_s1) + 0x20)) = 0.0f;
@@ -526,7 +526,7 @@ case 2: case 3: goto out_of_line_actor;
    {
    var_s6 = roll = 0.0f;
    speed_delta = 0.0f;
-   D_800E1A1C = 0.0f;
+   gVehicleSteerAccumulator = 0.0f;
    updateVehicleControlInput(arg0);
    var_fp = 0.0f;
    var_s5 = 0.0f;
@@ -661,7 +661,7 @@ case 2: case 3: goto out_of_line_actor;
          }
          if ((repair_early_fold | (var_v0_4 ^ 1)) == 0)
          {
-           D_800E1A28 |= 0x80000;
+           gWeaponFireFlags |= 0x80000;
          }
          var_s5 += (var_fs3 * sinAngle(*((f32 *) (((char *) arg0) + 0x40))));
          var_s6 += (var_fs3 * cosAngle(*((f32 *) (((char *) arg0) + 0x40))));
@@ -752,7 +752,7 @@ case 2: case 3: goto out_of_line_actor;
              var_v0_9 = var_s0 * 2;
              *((f32 *) (((char *) temp_s1) + 0x8C)) = var_fs1;
              *((u8 *) (((char *) temp_s1) + 0x195)) = var_s0;
-             clearProbeState(arg0, *((u16 *) (((u8 *) (&D_800C7C8E)) + var_v0_9)));
+             clearProbeState(arg0, *((u16 *) (((u8 *) (&gProbeClearIdTable)) + var_v0_9)));
              *((s32 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0x30)) = 0;
            }
          }
@@ -811,7 +811,7 @@ case 2: case 3: goto out_of_line_actor;
          temp_v0_4 = *((void **) (((char *) arg0) + 0x68));
          { f32 repair_saved_axis = var_fs3;
          var_fs3 = *((f32 *) (((char *) temp_s1) + 0x48));
-         D_800E1A1C -= var_fs3;
+         gVehicleSteerAccumulator -= var_fs3;
          var_fs3 = repair_saved_axis; }
          if (((RepairSignRecord *) temp_v0_4)->repair_sign_sample <= 0.0f)
          {
@@ -953,7 +953,7 @@ case 2: case 3: goto out_of_line_actor;
              }
              { f32 repair_saved_axis = var_fs3;
              var_fs3 = *((f32 *) (((char *) temp_s1) + 0x48));
-             D_800E1A1C -= var_fs3;
+             gVehicleSteerAccumulator -= var_fs3;
              var_fs3 = repair_saved_axis; }
              var_fs3 = getExclusiveBindingAxisNormalized(temp_s4, 0, 1);
              absFloat(var_fs3);
@@ -1311,7 +1311,7 @@ case 2: case 3: goto out_of_line_actor;
          requestSound(0xFF);
          goto clear_cc;
        }
-       switch (D_800E1A0C) {
+       switch (gPlayerVehicleState) {
        case 0: {
          var_fs3 = -getExclusiveBindingAxisNormalized(temp_s4, 4, 5);
          var_v0_18 = 1;
@@ -1360,7 +1360,7 @@ case 2: case 3: goto out_of_line_actor;
            goto block_333;
          }
          block_327:
-         temp_fs0_2 = func_80063758(*((f32 *) (((char *) arg0) + 0x40)), D_800E19F8 + 2048.0f, 64.0f);
+         temp_fs0_2 = func_80063758(*((f32 *) (((char *) arg0) + 0x40)), gLedgeTargetHeading + 2048.0f, 64.0f);
 
          var_v1_20 = 1;
          if (!(temp_fs0_2 <= 0.0002f))
@@ -1375,7 +1375,7 @@ case 2: case 3: goto out_of_line_actor;
          }
          if ((repair_late_var_v1_20 | (var_v0_21 ^ 1)) != 0)
          {
-           D_800E1A0C = 1;
+           gPlayerVehicleState = 1;
            *((f32 *) (((char *) temp_s1) + 0xCC)) = 0.0f;
          }
          else
@@ -1396,8 +1396,8 @@ case 2: case 3: goto out_of_line_actor;
              *((f32 *) (((char *) temp_s1) + 0x48)) = 32.0f;
            }
            var_fs3 = *((f32 *) (((char *) temp_s1) + 0x48));
-           temp_fv1_7 = D_800E19F8 + var_fs3;
-           D_800E19F8 = temp_fv1_7;
+           temp_fv1_7 = gLedgeTargetHeading + var_fs3;
+           gLedgeTargetHeading = temp_fv1_7;
            var_v1_21 = 1;
            if (!(var_fs3 <= 0.0002f))
            {
@@ -1414,10 +1414,10 @@ case 2: case 3: goto out_of_line_actor;
              *((f32 *) (((char *) arg0) + 0x40)) = (f32) (temp_fv1_7 + 2048.0f);
            }
            { f32 repair_projection_value; f32 repair_projection_argument;
-           repair_projection_value = (f32) ((D_800E1A04 + (*((f32 *) (((char *) temp_s1) + 0xEC)))) + (sinAngle(D_800E19F8) * 0.22500001f));
-           repair_projection_argument = D_800E19F8;
+           repair_projection_value = (f32) ((gSwingProjectionOffset + (*((f32 *) (((char *) temp_s1) + 0xEC)))) + (sinAngle(gLedgeTargetHeading) * 0.22500001f));
+           repair_projection_argument = gLedgeTargetHeading;
            *((f32 *) (((char *) arg0) + 0x24)) = repair_projection_value;
-           *((f32 *) (((char *) arg0) + 0x2C)) = (f32) ((D_800E1A08 + (*((f32 *) (((char *) temp_s1) + 0xF4)))) + (cosAngle(repair_projection_argument) * 0.22500001f));
+           *((f32 *) (((char *) arg0) + 0x2C)) = (f32) ((gVehicleHeightBias + (*((f32 *) (((char *) temp_s1) + 0xF4)))) + (cosAngle(repair_projection_argument) * 0.22500001f));
            }
            updateAxisZoneState(arg0, temp_fs2_2, stickDirectionWithDeadzone(temp_fs2_2));
            temp_fs2_2 = temp_fs2_2 * 0.12f;
@@ -1483,7 +1483,7 @@ case 2: case 3: goto out_of_line_actor;
        }
          break;
        case 1: {
-         var_fs3 = func_80063758(*((f32 *) (((char *) arg0) + 0x40)), D_800E19F8 + 2048.0f, 64.0f);
+         var_fs3 = func_80063758(*((f32 *) (((char *) arg0) + 0x40)), gLedgeTargetHeading + 2048.0f, 64.0f);
          *((f32 *) (((char *) arg0) + 0x40)) = (f32) ((*((f32 *) (((char *) arg0) + 0x40))) + var_fs3);
          if (var_fs3 == 0.0f)
          {
@@ -1497,7 +1497,7 @@ case 2: case 3: goto out_of_line_actor;
      else
      {
        block_362:
-       D_800E1A0C = 0;
+       gPlayerVehicleState = 0;
 
        block_363:
        ((RepairZeroRecord *) temp_s1)->repair_zero_field.repair_zero_bits = 0;
@@ -1525,7 +1525,7 @@ case 2: case 3: goto out_of_line_actor;
        temp_v1_33 = *((void **) (((char *) arg0) + 0x68));
        *((u8 *) (((char *) temp_v1_33) + 0x10)) = (u8) (*((u8 *) (((char *) temp_v1_33) + 0xE)));
        *((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xF)) = (s8) (*((u16 *) (((char *) temp_s1) + 0x134)));
-       __base_gSceneFlagsB = &gSceneFlagsB;
+       __base_gSceneFlagsB = &gSceneStatusFlags;
        (*__base_gSceneFlagsB) |= 0x21;
        setObjectLayerFlag(*((s32 *) (((char *) temp_s1) + 0xA8)), inline_fn((char *) temp_s1, 0x182));
        temp_v0_10 = gTrackMarkerParents[inline_fn((char *) temp_s1, 0x182)];
@@ -1599,13 +1599,13 @@ case 2: case 3: goto out_of_line_actor;
        __base_D_800C7DBC = &D_800C7DBC;
        var_s5 -= *__base_D_800C7DBC;
        var_s6 -= D_800C7DC4;
-       temp_fs0_4 = sinTableLookup(D_800E1A10 * 3.0f);
-       var_fs3 = temp_fs0_4 * (cosTableLookup(D_800E1A10) * 0.1f);
-       temp_fs0_5 = sinTableLookup(D_800E1A10);
-       temp_fs2_2 = temp_fs0_5 * (cosTableLookup(D_800E1A10 * 3.0f) * 0.1f);
+       temp_fs0_4 = sinTableLookup(gVehicleWobblePhase * 3.0f);
+       var_fs3 = temp_fs0_4 * (cosTableLookup(gVehicleWobblePhase) * 0.1f);
+       temp_fs0_5 = sinTableLookup(gVehicleWobblePhase);
+       temp_fs2_2 = temp_fs0_5 * (cosTableLookup(gVehicleWobblePhase * 3.0f) * 0.1f);
        D_800C7DC4 = temp_fs2_2;
        *__base_D_800C7DBC = var_fs3;
-       D_800E1A10 += 0.01f;
+       gVehicleWobblePhase += 0.01f;
        joy_phase = getExclusiveBindingAxisNormalized(temp_s4, 4, 5);
        var_s5 += var_fs3;
        var_s6 += temp_fs2_2;
@@ -1628,7 +1628,7 @@ case 2: case 3: goto out_of_line_actor;
          var_fs3 *= 2.0f;
        }
        var_s0_3 = 0;
-       D_800E1A1C -= var_fs3;
+       gVehicleSteerAccumulator -= var_fs3;
        if ((func_800818AC(temp_s4, 0x16) != 0) || (func_800818AC(temp_s4, 0xC) != 0))
        {
          var_s0_3 = 1;
@@ -1739,7 +1739,7 @@ case 2: case 3: goto out_of_line_actor;
          temp_fv1_13 = ((PosRec *) (*((void **) (((char *) temp_s1) + 0xBC))))->z - (cosAngle(*((f32 *) (((char *) arg0) + 0x40))) * 1.5f);
 
          roll = 0.0f;
-         D_800E1A1C = 0.0f;
+         gVehicleSteerAccumulator = 0.0f;
          speed_delta = 0.0f;
          *((f32 *) (((char *) arg0) + 0x2C)) = temp_fv1_13;
          break;
@@ -1805,7 +1805,7 @@ case 2: case 3: goto out_of_line_actor;
      {
        if (((u8) (*((u8 *) (((char *) temp_s1) + 0x196)))) >= 8U)
        {
-         D_800E1A28 |= 0x20000;
+         gWeaponFireFlags |= 0x20000;
          requestSound(0x100);
        }
        *((u8 *) (((char *) temp_s1) + 0x196)) = 0U;
@@ -1823,7 +1823,7 @@ case 2: case 3: goto out_of_line_actor;
          *((s8 *) (((char *) temp_s1) + 0x180)) = 2;
          break;
 repair_advance_state:
-         *((f32 *) (((char *) temp_s1) + 0xCC)) = (f32) (((f64) (*((f32 *) (((char *) temp_s1) + 0xCC)))) + D_800D45E8);
+         *((f32 *) (((char *) temp_s1) + 0xCC)) = (f32) (((f64) (*((f32 *) (((char *) temp_s1) + 0xCC)))) + gRepairAdvanceStep);
          break;
        case 2:
          if ((((*((u16 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xC))) & 8) && (func_800818AC(temp_s4, 0xC) == 0)) && (!((*((u16 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xC))) & 1)))
@@ -1896,7 +1896,7 @@ repair_advance_state:
        motion_2C = *(f32 *) (((char *) arg0) + 0x2C);
        motion_2C = (f32) (motion_2C + var_s6);
        motion_40 = *(f32 *) (((char *) arg0) + 0x40);
-       motion_40 = (f32) (motion_40 + D_800E1A1C);
+       motion_40 = (f32) (motion_40 + gVehicleSteerAccumulator);
        motion_3C = *(f32 *) (((char *) arg0) + 0x3C);
        motion_3C = (f32) (motion_3C + speed_delta);
        motion_44 = *(f32 *) (((char *) arg0) + 0x44);
@@ -1975,7 +1975,7 @@ case 4:
 
        }
 
-       propagateFlagsToLinkedObjects(arg0 + 0x24, entry_road, D_800E1A28, D_800E1A2C);
+       propagateFlagsToLinkedObjects(arg0 + 0x24, entry_road, gWeaponFireFlags, gFlagPropagateClearRing);
              break;
 case 2:
 case 3:

@@ -3,8 +3,8 @@ s32 findLinkedObjectByFlagMask();
 s32 releaseProbeForOwner();
 s32 showPlayerCaptionMessage();
 extern u8 gSceneType;
-extern u8 gSaveKeyRelaxed;
-extern u8 D_801002D5;
+extern u8 gSaveMenuColorMode;
+extern u8 gOptionToggleFlag;
 extern s16 sActorPartnerSlots[];
 
 typedef struct Stats {
@@ -63,10 +63,10 @@ void updateActorPartnerLink(Arg *arg0) {
         if (b == a || b == 0) {
             a->stats->partnerCount += 1;
         } else if (b != 0) {
-            if (gSaveKeyRelaxed != 0) {
+            if (gSaveMenuColorMode != 0) {
                 Stats *s = b->stats;
                 if (s->f12 == a->stats->f12) {
-                    if (D_801002D5 != 0) {
+                    if (gOptionToggleFlag != 0) {
                         s->partnerCount += 1;
                     }
                 } else {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_800E2CC0[];
 extern u8 sDataBankSlots[];
-extern s32 sDataBankReady;
+extern s32 sDataBankNextSerial;
 
 /* Stamps the slot with the next serial number, skipping serials already used by other active slots, and returns it. */ s32 assignDataBankSerial(s32 slotIndex) {
     u8 *__base_D_800E2CC0;
@@ -34,7 +34,7 @@ s32 cache;
         __block_var_v1 = 0;
 loop_2:
         ;
-        cache = sDataBankReady;
+        cache = sDataBankNextSerial;
         __block___repair_phase_temp_a0 = 0;
         for (;;) {
             if ((*((__base_D_800E2CC0 = D_800E2CC0) + __block___repair_phase_temp_a0) == 0) || (__block_var_v1 == slotIndex) || (*(s32 *)(sDataBankSlots + __block___repair_phase_temp_a0) != cache)) {
@@ -47,11 +47,11 @@ loop_2:
             break;
         }
         if (__block_var_v1 != 2) {
-            __repair_phase___repair_phase_temp_a0 = sDataBankReady + 1;
-            sDataBankReady = __repair_phase___repair_phase_temp_a0;
+            __repair_phase___repair_phase_temp_a0 = sDataBankNextSerial + 1;
+            sDataBankNextSerial = __repair_phase___repair_phase_temp_a0;
             __block_var_v1 = 0;
             if (__repair_phase___repair_phase_temp_a0 == -1) {
-                sDataBankReady = 0;
+                sDataBankNextSerial = 0;
                 continue;
             }
             goto loop_2;
@@ -59,11 +59,11 @@ loop_2:
         break;
     }
     __repair_phase_temp_a0 = slotIndex * 0x1228;
-    *(s32 *)(sDataBankSlots + __repair_phase_temp_a0) = sDataBankReady;
-    nextSerial = sDataBankReady + 1;
-    sDataBankReady = nextSerial;
+    *(s32 *)(sDataBankSlots + __repair_phase_temp_a0) = sDataBankNextSerial;
+    nextSerial = sDataBankNextSerial + 1;
+    sDataBankNextSerial = nextSerial;
     if (nextSerial == -1) {
-        sDataBankReady = 0;
+        sDataBankNextSerial = 0;
     }
     return *(s32 *)(sDataBankSlots + __repair_phase_temp_a0);
 }

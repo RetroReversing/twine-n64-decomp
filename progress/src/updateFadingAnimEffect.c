@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 effectSetAnimFrame();
 f32 randomFloatScaled(f32);
 extern s16 gEffectAnimFrameParam;
-extern f64 D_800D4260;
+extern f64 kFadingEffectScaleBase;
 
 /* Effect update: if flags 0x7000 are set, advance the 29-frame animation, jitter-shrink the scale and fade alpha by 4, setting the done flag (1) once alpha < 8; otherwise just set the done flag. */ void updateFadingAnimEffect(void *effect) {
     f64 newScale;
@@ -35,7 +35,7 @@ extern f64 D_800D4260;
         if ((u32) (nextFrame & 0xFFFF) >= 0x1DU) {
             *frameIndex = 0;
         }
-        newScale = (f64) M2C_FIELD(effect, f32 *, 0x54) * ((f64) randomFloatScaled(0.05f) + D_800D4260);
+        newScale = (f64) M2C_FIELD(effect, f32 *, 0x54) * ((f64) randomFloatScaled(0.05f) + kFadingEffectScaleBase);
         alpha = M2C_FIELD(effect, u8 *, 0x82) - 4;
         M2C_FIELD(effect, u8 *, 0x82) = alpha;
         M2C_FIELD(effect, f32 *, 0x54) = (f32) newScale;
