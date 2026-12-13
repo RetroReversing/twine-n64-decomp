@@ -2,9 +2,9 @@
 #line 1 "func.c"
 extern char sSaveSlotTable[];
 extern u8 gSceneType;
-extern u8 gSaveKeyRelaxed;
+extern u8 gSaveMenuColorMode;
 extern s32 gBonusGoalTarget;
-extern s8 D_801002AE;
+extern s8 gTransitionBusy;
 
 s32 getSaveSlotIndex(s32 slot);
 s32 initSlotRecord(void *arg0, s32 arg1);
@@ -19,7 +19,7 @@ void func_8011B278(void *menu, u8 slot) {
     *(s16 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0xC) = 0;
     initSlotRecord(*(void **)((char *)menu + 0xB4), 0x1E);
     *(s16 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0xE) = 0;
-    D_801002AE = 0;
+    gTransitionBusy = 0;
     *(s8 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0x10) = 0;
     *(s32 *)((char *)(*(void **)((char *)menu + 0xB4)) + 8) = 0;
     *(s8 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0x11) = 0;
@@ -27,7 +27,7 @@ void func_8011B278(void *menu, u8 slot) {
         *(s8 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0x11) = (s8) gBonusGoalTarget;
         *(s16 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0xC) = (s16) gBonusGoalTarget;
     }
-    if (gSaveKeyRelaxed != 0) {
+    if (gSaveMenuColorMode != 0) {
         *(u8 *)((char *)(*(void **)((char *)menu + 0xB4)) + 0x12) = (u8) *(sSaveSlotTable + ((getSaveSlotIndex(slot & 0xFF) & 0xFFFF) * 0x18));
         return;
     }

@@ -20,14 +20,14 @@ s32 saveSubmitCommand();
 s32 loadSaveSlotHeaders();
 extern u16 gSaveStatus;
 extern char gRumblePaks[];
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern s32 gSaveRequestSlot;
 extern s32 gSaveCmdResult;
 extern char gSaveSlotHeaders[];
 extern char gSaveRawSlots[];
 extern char D_8010840C[];
-extern char D_80108410[];
-extern char D_80108416[];
+extern char gSaveSlotMagicB[];
+extern char sSaveSlotNoteBuf[];
 
 /* Loads the save in the given slot: scans saves, checks slot is in use, submits command 6, then clears the slot's entry. */ s32 func_800128C0(s32 slot) {
     s32 slotIndex;
@@ -42,7 +42,7 @@ extern char D_80108416[];
             return 0x80U;
         }
         slotOffset = gSaveRequestSlot << 5;
-        saveSubmitCommand(6, (gSaveSlot * 0x68) + gRumblePaks, *(u16 *)(D_80108410 + slotOffset), *(s32 *)(D_8010840C + slotOffset), slotOffset + D_80108416, slotOffset + (D_80108416 - 4), 0, 0);
+        saveSubmitCommand(6, (gSaveScanSlot * 0x68) + gRumblePaks, *(u16 *)(gSaveSlotMagicB + slotOffset), *(s32 *)(D_8010840C + slotOffset), slotOffset + sSaveSlotNoteBuf, slotOffset + (sSaveSlotNoteBuf - 4), 0, 0);
         if (saveWaitCommand() != 0) {
             return getSaveErrorStatus(gSaveCmdResult) & 0xFFFF;
         }

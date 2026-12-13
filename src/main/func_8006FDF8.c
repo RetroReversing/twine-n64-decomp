@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct Obj {
   char pad0[0x10];
@@ -20,13 +20,13 @@ typedef struct Holder {
 void *allocTextNodeObject();
 s32 linkNodeAfter(void *, s32);
 s32 initObjectFromBankEntry(void *, s32, s32);
-extern u16 D_800C7E08[];
+extern u16 gBorderCornerFlags[];
 typedef struct 
 {
   s16 half[4];
 } __attribute__((packed, aligned(2))) BorderPositions;
-extern BorderPositions D_800D46E4;
-extern BorderPositions D_800D46EC;
+extern BorderPositions gBorderCornerXTemplate;
+extern BorderPositions gBorderCornerYPositions;
 extern u8 gBorderFlipFlag;
 extern s32 gBorderSkipActive;
 extern s32 gVisibleSaveSlotCount;
@@ -70,8 +70,8 @@ void func_8006FDF8(void *menu, s32 mode)
   void *var_s1;
   u32 i;
   modeSaved = mode;
-  positions.x = D_800D46E4;
-  positions.y = D_800D46EC;
+  positions.x = gBorderCornerXTemplate;
+  positions.y = gBorderCornerYPositions;
   halfWidth = 0xA0;
   halfHeight = 0x78;
   kind = (s32) (*((s8 *) (((char *) menu) + 0x182)));
@@ -121,7 +121,7 @@ void func_8006FDF8(void *menu, s32 mode)
     s16 width;
     s16 height;
     marker = (s32 *)(offset + (char *)base);
-    var_s4 = D_800C7E08;
+    var_s4 = gBorderCornerFlags;
     var_s3 = (s8 *)&positions;
     var_s1 = menu;
     width = halfWidth;
@@ -144,7 +144,7 @@ void func_8006FDF8(void *menu, s32 mode)
       p->f26 = halfWidth;
       *((s8 *)p + 0x29) = halfHeight;
       linkNodeAfter(p, *marker);
-      p->f1E = D_800C7E08[i];
+      p->f1E = gBorderCornerFlags[i];
     }
   }
   if (gBorderSkipActive == 0)

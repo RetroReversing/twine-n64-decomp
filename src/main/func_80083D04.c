@@ -5,8 +5,8 @@
 extern s8 gHeapActive;
 extern s32 gHeapFreeBytes;
 extern s32 gHeapUsedBytes;
-extern s32 D_800E1AA4;
-extern s32 D_800E1AA8;
+extern s32 gHeapLimitBytes;
+extern s32 gHeapTotalBytes;
 extern s32 gHeapFreeList;
 extern s32 gHeapAllocList;
 extern s32 gTopBumpAllocPtr;
@@ -33,7 +33,7 @@ void func_80083D04(s8 arg0) {
         gHeapFreeBytes = temp_v0_2;
     }
     gHeapActive = arg0;
-    D_800E1AA4 = 0x9C3C00;
-    D_800E1AA8 = 0x9C3C00;
+    gHeapLimitBytes = 0x9C3C00;
+    gHeapTotalBytes = 0x9C3C00;
 }
 

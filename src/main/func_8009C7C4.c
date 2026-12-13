@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern void workerLockAcquire(void);
 extern void workerLockRelease(void);
@@ -6,7 +6,7 @@ extern s32 soundResolveHandle(s32);
 extern void voiceStoreParam(u8, u8, u8, u8);
 extern u8 gWorkerThreadActive;
 extern s32 gVoiceChannelTable, sSoundVoiceFlags, sSoundVoiceHandle;
-extern u8 D_8010D76F, D_8010D779;
+extern u8 D_8010D76F, sVoiceParamSlotFlagged;
 
 s32 func_8009C7C4(s32 arg0, s32 arg1) {
     register s32 index;
@@ -24,7 +24,7 @@ again:        {
             offset = index * 0x1A0;
             if (*(s32 *)((s8 *)&sSoundVoiceHandle + offset) != handle) goto unlock;
             if (*(s32 *)((s8 *)&sSoundVoiceFlags + offset) & 2) {
-                do { voiceStoreParam(0x5B, index, *(&D_8010D779 + offset), parameter); } while (0);
+                do { voiceStoreParam(0x5B, index, *(&sVoiceParamSlotFlagged + offset), parameter); } while (0);
             } else {
                 voiceStoreParam(0x5B, index, *(&D_8010D76F + index * 0x1A0), parameter);
             }

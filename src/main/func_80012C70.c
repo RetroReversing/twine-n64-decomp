@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 saveWaitCommand(void);
 s32 saveFindTaggedSlot(void);
@@ -7,12 +7,12 @@ u16 saveVerifySlot(void);
 s32 saveSubmitCommand(u16, s32, s32, s32, s32, s32, s32, s32);
 u16 loadSaveSlotHeaders(void);
 extern u16 gSaveStatus;
-extern u16 D_800E0768[4];
+extern u16 gContStatusTable[4];
 extern u8 D_800E076A[16];
 extern u8 D_800E076B[16];
 extern u8 gRumblePaks[];
 extern s16 gSaveSlotIndex;
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern s16 D_800E093C;
 extern s16 D_800E093E;
 extern s16 gSaveSlotFlags[4];
@@ -38,7 +38,7 @@ inline static int inline_fn(int arg0)
   firstScan = inline_fn(1);
   gSaveSlotCodeBuf = 0; D_8010A3C6 = 0; D_8010A3C7 = 0; D_8010A3C8 = 0;
   D_800E093E = 0;
-  gSaveSlot = 0;
+  gSaveScanSlot = 0;
   D_800E093C = -1;
   D_800E093E = 0;
   gSaveSlotIndex = -1;
@@ -46,14 +46,14 @@ inline static int inline_fn(int arg0)
   saveWaitCommand();
   slotFlagsBase = gSaveSlotFlags;
   slotLoadedBase = gSaveSlotLoaded;
-  gSaveSlot = 0;
+  gSaveScanSlot = 0;
   for (;;)
   {
     s32 slot;
     s32 entryOffset;
     s16 *slotFlags;
     s16 *slotLoaded;
-    slot = gSaveSlot;
+    slot = gSaveScanSlot;
     slotFlags = (s16 *)(slot * 2 + (s32)slotFlagsBase);
     slotLoaded = (s16 *)(slot * 2 + (s32)slotLoadedBase);
     entryOffset = slot * 4;
@@ -61,14 +61,14 @@ inline static int inline_fn(int arg0)
     do { *slotLoaded = 0; } while (0);
     gSaveSlotValid[slot] = 0;
     do { do { gSaveSlotAltFlags[slot] = 0; } while (0); } while (0);
-    do { if (((D_800E076B[entryOffset] == 0) && ((gSavePresentMask >> slot) != 0)) && (((*(u16 *)((u8 *)D_800E0768 + entryOffset) & 0x1F07) != 5) || ((*slotFlags = 1, (D_800E076A[entryOffset] & 1) != 0))))
+    do { if (((D_800E076B[entryOffset] == 0) && ((gSavePresentMask >> slot) != 0)) && (((*(u16 *)((u8 *)gContStatusTable + entryOffset) & 0x1F07) != 5) || ((*slotFlags = 1, (D_800E076A[entryOffset] & 1) != 0))))
     {
       u32 verifyResult;
       verifyResult = saveVerifySlot();
       switch (verifyResult)
       {
         case 0xA4:
-          if ((firstScan != 0) && (gSaveSlot == 0))
+          if ((firstScan != 0) && (gSaveScanSlot == 0))
         {
           firstScan = 0;
           *slotLoadedBase = 1;
@@ -80,7 +80,7 @@ inline static int inline_fn(int arg0)
           break;
 
         case 0xA5:
-          saveSubmitCommand(0xC, (s32) (gRumblePaks + (gSaveSlot * 0x68)), gSaveSlot, 0, 0, 0, 0, 0);
+          saveSubmitCommand(0xC, (s32) (gRumblePaks + (gSaveScanSlot * 0x68)), gSaveScanSlot, 0, 0, 0, 0, 0);
           saveWaitCommand();
           break;
 
@@ -89,14 +89,14 @@ inline static int inline_fn(int arg0)
         case 0x62:
 
         case 0x63:
-          if (gSaveSlot == 0)
+          if (gSaveScanSlot == 0)
         {
           return verifyResult;
         }
           break;
 
         case 0x20:
-          if (gSaveSlot == 0)
+          if (gSaveScanSlot == 0)
         {
           goto ret20;
         }
@@ -105,11 +105,11 @@ inline static int inline_fn(int arg0)
       }
 
     } } while (0);
-    if ((++gSaveSlot) >= 4)
+    if ((++gSaveScanSlot) >= 4)
     {
       if (firstScan == 0)
       {
-        gSaveSlot = 0;
+        gSaveScanSlot = 0;
       }
       else
       {

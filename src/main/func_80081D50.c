@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #define E(n) bindings[(u16)(n)]
 typedef struct 
@@ -23,7 +23,7 @@ typedef struct
 u16 getSaveSlotField(s32, s32);
 extern u16 gUpdatePendingFlag;
 extern u8 gDemoRecordingActive;
-extern s32 D_80112E98[];
+extern s32 gInputActionFlags[];
 extern BonusEnt sBonusSlots[];
 inline static u8 inline_fn(SlotOut *arg0, s32 arg1)
 {
@@ -103,7 +103,7 @@ void func_80081D50(SlotEnt *bindings, u8 playerIdx, s32 inputBits, SlotOut *stat
             {
               if (E(i).type != 0)
               {
-                s1 = D_80112E98[E(i).type];
+                s1 = gInputActionFlags[E(i).type];
               }
               else
               {

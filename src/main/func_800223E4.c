@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad[0x18];
@@ -9,7 +9,7 @@ typedef struct {
 
 extern SaveState223E4 *gSaveMenuState;
 extern u8 gBorderFlipFlag;
-extern char sStringFormat[];
+extern char sFormatPlainString[];
 extern void *lookupDataEntry(s32);
 extern void formatTextEntry(void *, s32, ...);
 extern void updateActiveMenuState(void);
@@ -23,6 +23,6 @@ extern void updateActiveMenuState(void);
         } else {
             labelEntry = lookupDataEntry(0x67);
         }
-        formatTextEntry(gSaveMenuState->text + 0x28, (s32)sStringFormat, labelEntry);
+        formatTextEntry(gSaveMenuState->text + 0x28, (s32)sFormatPlainString, labelEntry);
     }
 }

@@ -22,7 +22,7 @@ s32 allocVoiceSlot();
 extern char sVoiceTable[];
 extern char sVoiceKeepFlags[];
 extern char D_8010D784[];
-extern char D_8010D7E1[];
+extern char gVoiceActiveFlag[];
 
 s32 func_800994B4(s32 arg0) {
     s32 temp_s1;
@@ -34,7 +34,7 @@ s32 func_800994B4(s32 arg0) {
     temp_v0 = allocVoiceSlot(temp_s3, 0xFF, 0xFFFF, 1);
     if (temp_v0 != -1) {{ s32 __repair_value; __repair_value = temp_v0 * 0x1A0; temp_s1 = __repair_value; }
         temp_s2 = temp_s1 + sVoiceTable;
-        *(D_8010D7E1 + temp_s1) = 1;
+        *(gVoiceActiveFlag + temp_s1) = 1;
         *(sVoiceKeepFlags + temp_s1) = 1;
         voiceListRemove(temp_s2);
         *(s32 *)(D_8010D784 + temp_s1) = temp_v0 | ~0xFF;

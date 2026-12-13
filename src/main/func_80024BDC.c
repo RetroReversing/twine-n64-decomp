@@ -29,7 +29,7 @@ extern u8 sSaveMenuSlot;
 extern s8 sSaveMenuRefresh;
 extern s32 sActiveMenu;
 extern char gSaveMenuObjectPool[];
-extern u8 D_80107EC0;
+extern u8 gSaveMenuSelectedSlot;
 extern void *gSaveMenuState;
 
 typedef struct { unsigned char pad[16]; int value; } __repair_field_10;
@@ -55,13 +55,13 @@ typedef struct { unsigned char pad[16]; int value; } __repair_field_10;
             actionCmd = sSaveMenuAction & 0xFFF;
             switch (actionCmd) {                      /* irregular */
             case 1:
-                sSaveMenuAction = saveMenuStateCallback(actionFlags, D_80107EC0);
+                sSaveMenuAction = saveMenuStateCallback(actionFlags, gSaveMenuSelectedSlot);
                 return;
             case 2:
-                sSaveMenuAction = saveMenuHandleCommand(actionFlags, D_80107EC0);
+                sSaveMenuAction = saveMenuHandleCommand(actionFlags, gSaveMenuSelectedSlot);
                 return;
             case 3:
-                sSaveMenuAction = handleSaveMenuEvent(actionFlags, D_80107EC0);
+                sSaveMenuAction = handleSaveMenuEvent(actionFlags, gSaveMenuSelectedSlot);
                 return;
             }
         }

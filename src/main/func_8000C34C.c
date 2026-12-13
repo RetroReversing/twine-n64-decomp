@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #define MODEL (*(BeamModel **)(actor+0x68))
 typedef struct 
@@ -25,23 +25,23 @@ typedef struct
 } BeamLink;
 extern BeamLink gBeamLinks[];
 extern f32 D_80112F98_unused;
-extern s16 D_800C392A[][4];
+extern s16 gActorTypeEntryTable[][4];
 extern u32 *gDisplayListPtr;
 extern u32 D_80107EA0;
 extern u32 D_800B1D84;
 extern s32 gCurGeometryModeSetup;
 extern s32 gCurCombineSetup;
 extern s32 D_8010D538;
-extern char D_800B1D48[];
-extern char D_800B1B68[];
+extern char gRdpRenderStateSetupDL[];
+extern char gRdpRenderModeDisplayLists[];
 extern char *D_80117728;
-extern f32 D_800AE4D8;
+extern f32 gActorYBias;
 extern f32 D_80112F90;
-extern f32 D_80112FA0;
-extern f32 D_80112FB0;
-extern f32 D_80112F98;
-extern f32 D_80112FA8;
-extern f32 D_80112FB8;
+extern f32 sObjectMatrixF_r0c1;
+extern f32 sObjectMatrixF_r0c2;
+extern f32 sObjectMatrixF_e2;
+extern f32 sObjectCachedMatrixElem_0x1C;
+extern f32 sObjectCachedMatrixElem_0x20;
 extern u8 gDefaultModelFlags;
 extern f32 func_80082A70(f32, f32);
 extern f32 func_80046140(f32, f32);
@@ -97,7 +97,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
   u32 *displayCmd;
   char *view = camera;
   model = MODEL;
-  if (D_800C392A[model->type][0] == 0)
+  if (gActorTypeEntryTable[model->type][0] == 0)
   {
     count = model->count;
     mode = 15;
@@ -110,7 +110,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
         gCurGeometryModeSetup = mode;
         gDisplayListPtr = modeCmd + 2;
         modeCmd[0] = 0xDE000000;
-        modeCmd[1] = (u32) D_800B1D48;
+        modeCmd[1] = (u32) gRdpRenderStateSetupDL;
       }
       h = MODEL->height;
     }
@@ -122,7 +122,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
         gCurGeometryModeSetup = mode;
         gDisplayListPtr = modeCmd + 2;
         modeCmd[0] = 0xDE000000;
-        modeCmd[1] = (u32) D_800B1B68;
+        modeCmd[1] = (u32) gRdpRenderModeDisplayLists;
       }
       h = MODEL->height + 0.01f;
     }
@@ -148,7 +148,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
     i = 0;
     if (inline_fn(0, count))
     {
-      f32 bias = D_800AE4D8;
+      f32 bias = gActorYBias;
       out = points;
       pointOffset = 0;
       do
@@ -204,17 +204,17 @@ inline static int inline_fn(s32 arg0, s32 arg1)
         }
         buildRotationYTranslationMatrix(matrix, x, y, z, yaw);
         m0 = (*matrix) * scale;
-        m1 = D_80112FA0 * scale;
-        m2 = D_80112FB0 * scale;
-        m3 = D_80112F98 * scale;
-        m4 = D_80112FA8 * scale;
-        m5 = D_80112FB8 * scale;
+        m1 = sObjectMatrixF_r0c1 * scale;
+        m2 = sObjectMatrixF_r0c2 * scale;
+        m3 = sObjectMatrixF_e2 * scale;
+        m4 = sObjectCachedMatrixElem_0x1C * scale;
+        m5 = sObjectCachedMatrixElem_0x20 * scale;
         *matrix = m0;
-        D_80112FA0 = m1;
-        D_80112FB0 = m2;
-        D_80112F98 = m3;
-        D_80112FA8 = m4;
-        D_80112FB8 = m5;
+        sObjectMatrixF_r0c1 = m1;
+        sObjectMatrixF_r0c2 = m2;
+        sObjectMatrixF_e2 = m3;
+        sObjectCachedMatrixElem_0x1C = m4;
+        sObjectCachedMatrixElem_0x20 = m5;
         func_800A37C0(matrix, D_8010D538);
         { u32 slot;
         cmd = gDisplayListPtr;

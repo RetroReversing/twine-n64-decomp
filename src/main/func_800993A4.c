@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern s8 D_801002EA; extern char D_80102CE2[]; extern u8 D_8010957D[]; extern u16 D_80109B1C; extern s8 D_8010A930; extern s8 D_8010D720; extern s8 D_80110DB0; typedef struct { u8 prev; u8 next; u16 active; } Links;
+extern s8 sVoiceFreeListHead; extern char D_80102CE2[]; extern u8 D_8010957D[]; extern u16 D_80109B1C; extern s8 gActiveVoiceCount; extern s8 gSecondaryVoiceCount; extern s8 sVoiceFreeListTail; typedef struct { u8 prev; u8 next; u16 active; } Links;
 extern Links sVoiceFreeList[]; extern u8 sVoiceCount;
 /* Resets the voice allocator: links all voices into a doubly linked list and clears the owner/lookup tables. */
 void func_800993A4(void) {
@@ -17,10 +17,10 @@ void func_800993A4(void) {
    sVoiceFreeList[last].next=0xFF;
  }
  do{do{ count=sVoiceCount;
- D_801002EA=0;
- D_80110DB0=count-1;
+ sVoiceFreeListHead=0;
+ sVoiceFreeListTail=count-1;
  count &= 0xFF;}while(0);}while(0); if(count!=0){
       offset=0;do{*(u16 *)(D_80102CE2+offset)=0;offset+=4;}while((s32)offset<(u32)(count*4));}
  idx=0; do {*(D_8010957D+idx)=0xFF;idx+=1;}while(idx<0x100U);
- D_80109B1C=0xFFFF;D_8010A930=0;D_8010D720=0;
+ D_80109B1C=0xFFFF;gActiveVoiceCount=0;gSecondaryVoiceCount=0;
 }

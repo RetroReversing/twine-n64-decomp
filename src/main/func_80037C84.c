@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 s32 emitScissorFromWindow();
 s32 applyFogColorMode();
 s32 appendFrameCameraCommands();
-extern char D_800B1CD0[];
+extern char gRenderModeTwoPassDL[];
 extern s32 gCurCombineSetup;
-extern void *D_80109CB8;
-extern s32 D_8010A4D8;
+extern void *gOverlayGfxWritePtr;
+extern s32 gRequestedFogColorMode;
 extern s32 gCurGeometryModeSetup;
 extern s32 gRenderMode;
 extern void *sDisplayListCursor;
@@ -43,7 +43,7 @@ void func_80037C84(s32 arg0) {
         gCurGeometryModeSetup = 6;
         sDisplayListCursor = temp_v1 + 8;
         ((__repair_field_0 *)temp_v1)->value = 0xDE000000;
-        M2C_FIELD(temp_v1, s32 **, 4) = D_800B1CD0;
+        M2C_FIELD(temp_v1, s32 **, 4) = gRenderModeTwoPassDL;
     }
     if (gCurCombineSetup != 2) {
         temp_v1_2 = sDisplayListCursor;
@@ -53,12 +53,12 @@ void func_80037C84(s32 arg0) {
         M2C_FIELD(temp_v1_2, s32 *, 4) = 0xFF32FF7F;
     }
     applyFogColorMode(arg0, 2);
-    ((__repair_field_0 *)D_80109CB8)->value = 0xDF000000;
-    ((__repair_field_0 *)D_80109CB8 + 1)->value = 0;
+    ((__repair_field_0 *)gOverlayGfxWritePtr)->value = 0xDF000000;
+    ((__repair_field_0 *)gOverlayGfxWritePtr + 1)->value = 0;
     ((__repair_field_0 *)sDisplayListCursor)->value = 0xDE000000;
     M2C_FIELD(sDisplayListCursor, s32 *, 4) = (s32) M2C_FIELD(sRenderState, s32 *, 0x1A60);
-    temp_a1 = D_8010A4D8;
-    D_80109CB8 += 8;
+    temp_a1 = gRequestedFogColorMode;
+    gOverlayGfxWritePtr += 8;
     do {
         temp_a2 = sDisplayListCursor + 8;
         sDisplayListCursor = temp_a2;

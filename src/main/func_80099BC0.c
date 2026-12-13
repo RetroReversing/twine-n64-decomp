@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct VoiceSlotRef {
     u8 pad0[0x4A];
@@ -8,7 +8,7 @@ typedef struct VoiceSlotRef {
     s32 voiceId;
 } VoiceSlotRef;
 
-extern char gVoiceSlotTable[];
+extern char gVoiceChannelSlotTable[];
 extern u8 gVoiceIdTable[];
 
 /* Releases the voice's id from its slot table entry (or the id table when it has no row), if it still owns it. */
@@ -29,7 +29,7 @@ void func_80099BC0(VoiceSlotRef *voice) {
             }
             return;
         }
-        slotBase = gVoiceSlotTable;
+        slotBase = gVoiceChannelSlotTable;
         slotEntry = (u8 *)((row * 0x10) + slotBase + column);
         if (*slotEntry == idByte) {
             *slotEntry = 0xFF;

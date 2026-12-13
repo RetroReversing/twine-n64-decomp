@@ -20,7 +20,7 @@ M2C_UNK effectSetAnimFrame(void *, s32, s32);            /* extern */
 s32 randomIntBelow(M2C_UNK);                         /* extern */
 f32 randomFloatScaled(f32);                         /* extern */
 f32 randomFloatMinusOffset(f32, f32);                        /* extern */
-extern f64 D_800D4120;
+extern f64 kU32ConvertBias;
 
 void func_8005CA00(void *arg0, M2C_UNK arg1, f32 arg2, u32 arg3, s32 arg4, s32 arg5) {
     f32 temp_fs2;

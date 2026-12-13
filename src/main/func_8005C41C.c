@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearPendingMessageEntry(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK requestEnemyDefChange(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK registerTrackMarkers(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800CEC64;
+extern M2C_UNK sTrackMarkerDefs;
 extern s32 gGameMode;
 extern M2C_UNK selectActorTarget;
 
@@ -26,7 +26,7 @@ extern M2C_UNK selectActorTarget;
     if (gGameMode == 2) {
         if (M2C_FIELD(&selectActorTarget, s8 *, 0x55D) == 0) {
             if (M2C_FIELD(&selectActorTarget, s8 *, 0x55E) == 0) {
-                registerTrackMarkers(0, &D_800CEC64, 1);
+                registerTrackMarkers(0, &sTrackMarkerDefs, 1);
             }
             M2C_FIELD(&selectActorTarget, s8 *, 0x55E) = 1;
             M2C_FIELD(&selectActorTarget, s8 *, 0x55C) = 1;

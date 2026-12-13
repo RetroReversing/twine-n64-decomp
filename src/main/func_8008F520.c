@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* Partial candidate from function #296352744009 in project #69; rechecked locally. */
 s32 audio_slot_reset(s32, s32);
@@ -8,7 +8,7 @@ void setSoundEntityStatus(s32, s8);
 void voiceStoreParam(u8, unsigned char, u8, u8);
 extern u8 D_800E6A85;
 extern s32 gSoundEntityIdCounter;
-extern u8 D_80102FDC;
+extern u8 gSoundSlotVolume;
 extern s32 gSoundEntities;
 typedef struct 
 {
@@ -227,7 +227,7 @@ typedef struct
     var_a1_3 = (void *) ((*((s32 *) (((char *) seqData) + 0))) + ((s32) seqData));
     do
     {
-      *((&D_80102FDC) + i) = 0x7F;
+      *((&gSoundSlotVolume) + i) = 0x7F;
       *((s32 *) (((char *)entity + i * 0x10) + 0x130)) = 0;
       *((s32 *) (((char *)entity + i * 0x10) + 0x134)) = 0;
       *((s32 *) (((char *)entity + i * 0x28) + 0x574)) = 0;

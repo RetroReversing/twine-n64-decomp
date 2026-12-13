@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 setSaveMenuState();
 s32 replaceMenuMarker();
@@ -8,8 +8,8 @@ s32 setStateMachineState();
 s32 setObjectAlpha();
 extern s32 sSaveMenuFlagsB;
 extern s32 sSaveMenuColorIdle;
-extern char D_800BD8C4[];
-extern s32 gMenuSoundParams;
+extern char gSaveMenuDisplayObj[];
+extern s32 gMenuPageParams;
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
 /* Per-frame update of the save menu: fades items in as a counter advances, and on confirm switches the menu state; otherwise counts down and returns to the previous menu. */ void func_800287DC(void)
@@ -32,8 +32,8 @@ extern void *gSaveMenuState;
   if (((s8) confirmPressed) != 0)
   {
     setObjectAlpha(*((s32 *) (((char *) gSaveMenuState) + 0x20)), 0xFF);
-    *((s32 **) (((char *) gSaveMenuState) + 0xC)) = D_800BD8C4;
-    setSaveMenuPage(1, gMenuSoundParams, 0xA);
+    *((s32 **) (((char *) gSaveMenuState) + 0xC)) = gSaveMenuDisplayObj;
+    setSaveMenuPage(1, gMenuPageParams, 0xA);
     setStateMachineState(*((s32 *) (((char *) gSaveMenuState) + 0x20)), 4);
     replaceMenuMarker(gSaveMenuState + 0x1C, 3, 0x2A);
     temp_v0 = *((void **) (((char *) gSaveMenuState) + 0x1C));

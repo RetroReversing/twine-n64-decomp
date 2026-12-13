@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* Plays sound soundId at distance from the listener, attenuating volume between its near and far ranges; returns the voice or -1. */
 s32 func_8000A724(s32 voice);
@@ -8,7 +8,7 @@ extern u8 sDistanceNearRange[];
 extern u8 sDistanceFarRange[];
 extern u8 sDistanceSoundEnabled[];
 extern f64 gSoundMaxVolume;
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 s32 func_8000A8B4(s32 soundId, f32 distance, u8 channel) {
     f32 nearRange;
@@ -18,7 +18,7 @@ s32 func_8000A8B4(s32 soundId, f32 distance, u8 channel) {
     s32 voice;
     s32 result;
 
-    if (sDistanceSoundsActive == 0) goto failed;
+    if (gDistanceSoundsEnabled == 0) goto failed;
     {
         nearRange = (f32) sDistanceNearRange[soundId];
         attenuation = distance - nearRange;

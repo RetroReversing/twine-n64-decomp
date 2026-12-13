@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 effectSetAnimFrame();
 s32 randomU32Next();
-extern f64 D_800D4258;
+extern f64 kU32ConvertBiasTrackRandom;
 extern u8 gTrackMarkerDone[];
 
 /* Advances an object's track state: 0 waits for its done flag, 1 drifts scale/alpha randomly until a frame limit, 2 idles. */ void func_80061EC0(void *obj) {
@@ -45,7 +45,7 @@ extern u8 gTrackMarkerDone[];
         rnd = randomU32Next() & 0xFF;
         rndF = (f64) rnd;
         if (rnd < 0) {
-            rndF += D_800D4258;
+            rndF += kU32ConvertBiasTrackRandom;
         }
         M2C_FIELD(obj, f32 *, 0x54) = (f32) ((((f32) rndF - 128.0f) * 0.00015625f) + 1.0f);
         M2C_FIELD(obj, u8 *, 0x82) = (u8) ((u32) (M2C_FIELD(obj, u8 *, 0x82) + (randomU32Next() & 0xFF)) >> 1);

@@ -3,7 +3,7 @@
 s32 subdivideDisplayListTriangles();
 void buildRotationMatrixS16(const s16 *angles, void *mtx);
 extern u8 sSubdivideFlags;
-extern f64 D_800D4838;
+extern f64 kTwoPow32;
 extern s32 sSubdivideMode;
 extern f32 gSubdivideMinSize;
 extern u32 sSubdivideBank;
@@ -23,7 +23,7 @@ void func_80073210(void *object, s32 auxA, s32 auxB, f32 dirX, f32 dirY, f32 dir
     size = (f64) minSize;
     sSubdivideBank = (u32) *(u32 *)((u8 *)object + 0x30) >> 0x14;
     if (minSize < 0) {
-        size += D_800D4838;
+        size += kTwoPow32;
     }
     gSubdivideMinSize = (f32) size;
     sSubdivideMode = mode;

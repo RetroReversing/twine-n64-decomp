@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct Link798C Link798C;
 struct Link798C { Link798C *next; };
@@ -66,14 +66,14 @@ extern u8 *sRenderState;
     }
 }
 
-extern f32 *D_800D93C0, *D_800D93CC, *D_800D93D8, *D_800D9404, *D_800D9408;
+extern f32 *gFrameDistanceTableA, *gFrameDistanceTable_1D1, *gFrameDistanceTableKind16B, *gFrameDistanceTableAlt_94, *gFrameDistanceTableAlt_0C0;
 f32 getKindTableValue(void *a, s32 i, s32 kind) ;
                                                                     
                
                    
-                                                                
-                                                                
-                                      
+                                                                                         
+                                                                                             
+                                                      
                           
      
                                                     

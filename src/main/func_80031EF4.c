@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #define paramSlot_unused 0
 s32 actorLinkToSurface();
@@ -8,15 +8,15 @@ s32 directionToPitchYawRoll();
 s32 registerTrackMarkerParent();
 s32 freeHeapBlock();
 void *spawnEffectObject();
-extern f64 D_800D2DE8;
-extern f64 D_800D2DF0;
+extern f64 kWobbleU32Bias;
+extern f64 kU32WrapBias;
 extern void * volatile gWobbleParamsBlock;
-extern u8 D_8010A4C3;
+extern u8 gViewportFlags;
 extern s32 gBorderSkipActive;
 extern s32 gHiResScreen;
 extern s32 *gDefaultOrderObj;
 extern u8 gTrackMarkerActiveMask;
-extern u8 gSceneFlagsB;
+extern u8 gSceneStatusFlags;
 typedef struct 
 {
   u32 x;
@@ -76,12 +76,12 @@ void *func_80031EF4(void *position, void *direction, s16 effectType)
       *inline_fn2(((char *) gWobbleParamsBlock) + 0x100) |= 0x100;
       *((VecCopy *) (((char *) gWobbleParamsBlock) + 0x10)) = *((VecCopy *) (((char *) position) + 0));
       {
-        u8 a = D_8010A4C3;
-        u8 b = gSceneFlagsB;
+        u8 a = gViewportFlags;
+        u8 b = gSceneStatusFlags;
         u8 c = gTrackMarkerActiveMask;
         void *params = gWobbleParamsBlock;
-        D_8010A4C3 = a | 2;
-        gSceneFlagsB = b | 2;
+        gViewportFlags = a | 2;
+        gSceneStatusFlags = b | 2;
         gTrackMarkerActiveMask = c | 2;
         *inline_fn2(((char *) params) + 0x100) &= ~7;
       }

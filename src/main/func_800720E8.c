@@ -26,8 +26,8 @@ s32 clearActorGateState();
 s32 initOptionCursorActorSlot();
 s32 setPlayerResultLabel();
 extern u8 D_800BF688[];
-extern f64 D_800D4818;
-extern f64 D_800D4820;
+extern f64 gAxisSpeedRestThreshold;
+extern f64 kGatedSpeedScale;
 extern char gSaveSlotInfo[];
 extern char D_801001A0[];
 extern u8 gSceneType;
@@ -53,8 +53,8 @@ extern char gTrackMarkerParents[];
         if (M2C_FIELD(actor, u16 *, 0x78) == 0x4D) {
             axisEntry = *((s32 *)((s8 *)gTrackMarkerParents + (M2C_FIELD(aiBlock, s8 *, 0x182) * 4)));
             speed = (f64) M2C_FIELD(axisEntry, f32 *, 0x12C);
-            if (D_800D4818 < speed) {
-                M2C_FIELD(axisEntry, f32 *, 0x12C) = (f32) (speed * D_800D4820);
+            if (gAxisSpeedRestThreshold < speed) {
+                M2C_FIELD(axisEntry, f32 *, 0x12C) = (f32) (speed * kGatedSpeedScale);
             }
             setTransitionStateIfAllowed(0xA);
         }

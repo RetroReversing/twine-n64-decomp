@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_7cdc3dda4a426ec9fc17.h"
+#include "decompdecomp_sync_5d550abc706f92d4d47a.h"
 #line 1 "func.c"
 s32 startVoice(u32, s32, s32, u8, u8, u8, u8, u16, u16, u8, u8);
 void copyChannelControllers(s32, s32);
 extern u8 sVoiceTable[];
 extern s32 gVoiceChannelTable[];
-extern s32 D_8010D738[];
+extern s32 sVoicePrevLink[];
 
 #define FIELD(base, type, offset) (*(type *)((u8 *)(base) + (offset)))
 
@@ -58,11 +58,11 @@ s32 func_80099F80(void *channel, void *cmd)
         s32 slotScaled = slotIndex * 12;
         s32 channelData = FIELD(channel, s32, 0x60);
         voiceOffset = (slotScaled + slotIndex) * 32;
-        FIELD(D_8010D738, s32, voiceOffset) = channelData;
+        FIELD(sVoicePrevLink, s32, voiceOffset) = channelData;
         prevVoice = FIELD(channel, s32, 0x10);
         if (prevVoice != -1) {
             FIELD(gVoiceChannelTable, s32, voiceOffset) = prevVoice;
-            FIELD(D_8010D738, s32, FIELD(channel, u8, 0x13) * 0x1A0) = voiceIndex;
+            FIELD(sVoicePrevLink, s32, FIELD(channel, u8, 0x13) * 0x1A0) = voiceIndex;
         }
         {
             u8 linked = FIELD(channel, u8, 0x4C);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 actorFinishIfMatch(void *, s32);
 s32 actorUpdateGatedState(void *, s32);
@@ -31,8 +31,8 @@ s32 refreshSaveSlotSelection(void *);
 s32 updateSwayMotion(void *);
 extern u8 D_800BF688;
 extern u8 D_800BF68B;
-extern u8 D_800C7DAC[];
-extern u8 D_801002D5;
+extern u8 gHitStateDamageScale[];
+extern u8 gOptionToggleFlag;
 extern void *gSweepHitObject;
 extern s32 D_8011EF30;
 extern f64 D_8011EF78;
@@ -487,7 +487,7 @@ inline static int inline_fn234(int arg0)
       }
     }
     *((s32 *) (((char *) arg0) + 0x58)) = inline_fn2((*((s32 *) (((char *) arg0) + 0x58))) | 1);
-    if (((*((u8 *) 0x801002A1)) != 0) && (D_801002D5 == 0))
+    if (((*((u8 *) 0x801002A1)) != 0) && (gOptionToggleFlag == 0))
     {
       temp_v0_3 = findLinkedObjectByFlagMask(*((s32 *) (((char *) temp_s2) + 0x1B8)));
       if ((temp_v0_3 != NULL) && (((*((u8 *) (((char *) (*((void **) (((char *) temp_s2) + 0xB4)))) + 0x12))) == (*((u8 *) (((char *) (*((void **) (((char *) temp_v0_3) + 0xB4)))) + 0x12)))) & (((s32) temp_s2) != ((s32) temp_v0_3))))
@@ -507,7 +507,7 @@ inline static int inline_fn234(int arg0)
     {
       if ((*((s16 *) (((char *) arg0) + 0x7A))) != 6)
       {
-        var_fs0 = (*((f32 *) (((char *) temp_s2) + 0x1B0))) * ((f32) (*(D_800C7DAC + ((((u32) (*((u32 *) (((char *) temp_s2) + 0x18C)))) >> 0xC) & 0xF))));
+        var_fs0 = (*((f32 *) (((char *) temp_s2) + 0x1B0))) * ((f32) (*(gHitStateDamageScale + ((((u32) (*((u32 *) (((char *) temp_s2) + 0x18C)))) >> 0xC) & 0xF))));
         if ((*((f32 *) (((char *) temp_s2) + 0x60))) > 0.0f)
         {
           if (1)

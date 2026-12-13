@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,11 @@ s32 freeMenuItemRecord();
 s32 updateHudSprites();
 s32 freeTrackSpriteSlots();
 s32 setupBorderObjects();
-extern s16 D_800C7CE4;
+extern s16 gTrackMarkerLabelTrackId;
 extern u8 D_800C7CF6;
-extern s16 D_800C7D08;
-extern s16 D_800C7D2C;
-extern s16 D_800C7D50;
+extern s16 gTrackMarkerValueTrackId;
+extern s16 gTrackMarkerTrackIdCopyA;
+extern s16 gTrackMarkerActiveTrackId;
 extern char gTrackMarkerParents[];
 
 typedef struct { unsigned char pad[256]; int value; } __repair_field_100;
@@ -66,7 +66,7 @@ char *__branch___base_D_80109688;
         ((__repair_field_100 *)markerA)->value = (s32) (((__repair_field_100 *)markerA)->value & ~7);
         markerC = *markerSlot;
         ((__repair_field_100 *)markerC)->value = (s32) (((__repair_field_100 *)markerC)->value | 2);
-        __base_D_800C7CE4 = &D_800C7CE4;
+        __base_D_800C7CE4 = &gTrackMarkerLabelTrackId;
         (*__base_D_800C7CE4) = (s16) trackId;
         if (M2C_FIELD(obj, void **, 0x3FC) == NULL) {
             M2C_FIELD(obj, void **, 0x3FC) = spawnTextNode(__base_D_800C7CE4 - 0x10);
@@ -77,14 +77,14 @@ char *__branch___base_D_80109688;
         M2C_FIELD(M2C_FIELD(obj, void **, 0x3FC), s16 *, 0x22) = 0x25;
         M2C_FIELD(M2C_FIELD(obj, void **, 0x3FC), s8 *, 0x29) = 7;
         M2C_FIELD(M2C_FIELD(obj, void **, 0x3FC), s32 *, 0x10) = 0xFF0055;
-        __base_D_800C7D08 = &D_800C7D08;
+        __base_D_800C7D08 = &gTrackMarkerValueTrackId;
         (*__base_D_800C7D08) = (s16) trackId;
         D_800C7CF6 = 0xA6;
         if (M2C_FIELD(obj, void **, 0x400) == NULL) {
             M2C_FIELD(obj, void **, 0x400) = spawnTextNode(__base_D_800C7D08 - 0x10);
         }
-        D_800C7D2C = (s16) trackId;
-        D_800C7D50 = (s16) trackId;
+        gTrackMarkerTrackIdCopyA = (s16) trackId;
+        gTrackMarkerActiveTrackId = (s16) trackId;
         setupBorderObjects(obj, 5);
         updateHudSprites(obj);
     }

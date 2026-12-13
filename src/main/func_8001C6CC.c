@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 lookupMenuItemIndex(u32);
 s32 lookupItemSlotIndex(s32);
@@ -11,9 +11,9 @@ s32 setGroupUnlockFlag(s32, s32);
 s32 getTextRefType();
 s32 getEntryStatus();
 u16 getEntryLevelLimitTopNibble();
-extern s16 D_80102CBC;
-extern s16 D_80102CBE;
-extern s16 D_80102CC0;
+extern s16 gUnlockTextIdA;
+extern s16 gUnlockMsgSlotB;
+extern s16 gUnlockTextIdC;
 extern u8 gCurrentItemId;
 extern s32 gSelectedItemId;
 extern s32 D_80102EFC;
@@ -21,7 +21,7 @@ extern s8 sMenuRowEnabled;
 extern s8 gMenuFlagItem20;
 extern s8 gMenuFlagItem22;
 extern s8 gMenuFlagItem27;
-extern s8 D_80112F7F;
+extern s8 gRewardUnlockFlags;
 extern s8 D_80112F80;
 extern s8 D_80112F81;
 extern s8 sOptionReady7;
@@ -29,8 +29,8 @@ extern s8 sOptionReady8;
 extern s8 D_80112F84;
 extern u8 D_80117410;
 extern u8 D_80117428;
-extern u8 D_80117578;
-extern u8 D_801176C8;
+extern u8 sItemTargetTimeRecords;
+extern u8 gItemBestTierBySlot;
 inline static unsigned short inline_fn(u16 arg0)
 {
   return arg0 & 0xFFFF;
@@ -71,9 +71,9 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
   s32 temp_v0;
   void *temp_s0_2;
   {
-    D_80102CBC = 0;
-    D_80102CBE = 0;
-    D_80102CC0 = 0;
+    gUnlockTextIdA = 0;
+    gUnlockMsgSlotB = 0;
+    gUnlockTextIdC = 0;
     if (getEntryStatus() == 5)  {
       u8 *itemIdPtr = &gCurrentItemId;
       nextSlot = lookupItemSlotIndex(*itemIdPtr) + 1;
@@ -99,8 +99,8 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
       }
       while (((u32) (__repair_phase_temp_s0 & 0xFFFF)) < 0xEU);
       slotOffset = nextSlot & 0xFFFF;
-      if (((u32) inline_fn(getEntryLevelLimitTopNibble())) > ((u8) (*((&D_801176C8) + slotOffset))))  {
-        *((&D_801176C8) + slotOffset) = getEntryLevelLimitTopNibble();
+      if (((u32) inline_fn(getEntryLevelLimitTopNibble())) > ((u8) (*((&gItemBestTierBySlot) + slotOffset))))  {
+        *((&gItemBestTierBySlot) + slotOffset) = getEntryLevelLimitTopNibble();
       }
       {
         s32 *selectedItemPtr = &gSelectedItemId;
@@ -122,21 +122,21 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
       if (getTextRefType() == 0x21)  {
         if (!((u16) getEntryLevelLimitTopNibble()))  {
           setGroupUnlockFlag(0xA, 1);
-          D_80102CBC = 0x2C4;
+          gUnlockTextIdA = 0x2C4;
         }
         if (((u16) getEntryLevelLimitTopNibble()) == 1)  {
           setGroupUnlockFlag(4, 1);
-          D_80102CBE = 0x2B3;
+          gUnlockMsgSlotB = 0x2B3;
         }
         if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 2)  {
           D_80112F81 = 1;
-          D_80102CC0 = 0x2BC;
+          gUnlockTextIdC = 0x2BC;
         }
       }
       currentSeconds = timerGetTotalSeconds(&D_80102EFC);
       temp_s2 = getEntryLevelLimitTopNibble();
       off2 = (slotIndex & 0xFFFF) * 0x18;
-      if (currentSeconds <= timerGetTotalSeconds(inline_fn23(inline_fn23(temp_s2 * 8, &D_80117578), off2)))  {
+      if (currentSeconds <= timerGetTotalSeconds(inline_fn23(inline_fn23(temp_s2 * 8, &sItemTargetTimeRecords), off2)))  {
         var_a0 = getTextRefType();
         switch (var_a0)  {
           case 2: if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 1)  {
@@ -146,12 +146,12 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
           }
           break;
           case 20: if (!(getEntryLevelLimitTopNibble() & 0xFFFF))  {
-            D_80112F7F = 1;
-            D_80102CBC = 0x2BA;
+            gRewardUnlockFlags = 1;
+            gUnlockTextIdA = 0x2BA;
           }
           if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 1)  {
             setGroupUnlockFlag(8, 1);
-            D_80102CBE = 0x2B0;
+            gUnlockMsgSlotB = 0x2B0;
             return;
           }
           break;
@@ -169,7 +169,7 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
           break;
           case 25: if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 2)  {
             setGroupUnlockFlag(1, 1);
-            D_80102CBC = 0x2B4;
+            gUnlockTextIdA = 0x2B4;
           }
           if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 1)  {
             gMenuFlagItem20 = 1;
@@ -191,21 +191,21 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
           break;
           case 11: if (!(getEntryLevelLimitTopNibble() & 0xFFFF))  {
             gMenuFlagItem22 = 1;
-            D_80102CBC = 0x2BF;
+            gUnlockTextIdA = 0x2BF;
           }
           if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 2)  {
             setGroupUnlockFlag(2, 1);
-            D_80102CC0 = 0x2B2;
+            gUnlockTextIdC = 0x2B2;
             return;
           }
           break;
           case 41: if (!((u16) getEntryLevelLimitTopNibble()))  {
             setGroupUnlockFlag(6, 1);
-            D_80102CBC = 0x2B6;
+            gUnlockTextIdA = 0x2B6;
           }
           if ((getEntryLevelLimitTopNibble() & 0xFFFF) == 1)  {
             setGroupUnlockFlag(3, 1);
-            D_80102CBE = 0x2B1;
+            gUnlockMsgSlotB = 0x2B1;
             return;
           }
           break;
@@ -223,7 +223,7 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
           break;
           case 18: if (((u16) getEntryLevelLimitTopNibble()) == 1)  {
             D_80112F84 = 1;
-            D_80102CBE = 0x2B9;
+            gUnlockMsgSlotB = 0x2B9;
             return;
           }
           break;
@@ -238,7 +238,7 @@ inline static u8 *inline_fn2345(int arg0, u16 arg1, u8 *arg2)
       } while (0);
     }
     return;
-    block_59: D_80102CBC = var_v0;
+    block_59: gUnlockTextIdA = var_v0;
     }
 }
 

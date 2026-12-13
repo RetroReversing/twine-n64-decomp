@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 UpdateActorTargetEffect();
 f32 vec3DistanceBetween();
@@ -14,14 +14,14 @@ s32 listUnlinkFree();
 s32 rotateVec3ByMat3();
 f32 sinAngle(f32);
 void *spawnActorEffect(s16, void *, void *, s32, s32, void *, s32);
-extern char D_800C46FC[];
-extern f32 D_800C683C;
+extern char gActorKindFlagTable[];
+extern f32 gTrackedShotRangeTable;
 extern s16 D_800C6858;
 extern u16 D_800C68BA;
-extern char D_80109A98[];
-extern char D_80109A9C[];
+extern char gShotPointTable[];
+extern char sTrackedPointY[];
 extern char D_80109AA0[];
-extern s32 D_801176D8;
+extern s32 gTrackedShotCount;
 extern s32 gBorderSkipActive;
 extern void *gSweepHitActor;
 extern void *gTrackMarkerParents[];
@@ -113,17 +113,17 @@ typedef struct
     sp58[0] = temp_ft1 + sp48[0];
     sp58[1] = temp_ft0 + sp48[1];
     sp58[2] = temp_fv0 + sp48[2];
-    if ((*((s32 *) (D_800C46FC + ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) * 0xE8)))) & 8)
+    if ((*((s32 *) (gActorKindFlagTable + ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) * 0xE8)))) & 8)
     {
       temp_v0_4 = temp_s7 * 0xC;
-      *((VecTrack *) (D_80109A98 + temp_v0_4)) = *((VecTrack *) sp58);
+      *((VecTrack *) (gShotPointTable + temp_v0_4)) = *((VecTrack *) sp58);
     }
     if ((raycastThroughRooms(sp48, sp58, *((s32 *) (((char *) (*temp_s4)) + 0xF4)), sp68, 0, 0, *((s32 *) (((char *) temp_s2) + 0)), 0, 0) << 0x18) == 0)
     {
       if (((((*((s16 *) (((char *) (*((void **) (((char *) temp_s2) + 0xA8)))) + 0x7A))) == 0) && ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) == 0x21)) && (gSweepHitActor != NULL)) && ((*((s16 *) (((char *) gSweepHitActor) + 0x7A))) == 0x72))
       {
         f32 distance = vec3DistanceBetween(sp48, sp68);
-        volatile f32 *threshold = &D_800C683C;
+        volatile f32 *threshold = &gTrackedShotRangeTable;
         if (distance < (*threshold))
         {
           temp_a0_2 = *((s32 *) (((char *) temp_s2) + 8));
@@ -148,7 +148,7 @@ typedef struct
       setEffectPairAnimFrames(arg0);
       if (((*((s32 *) (((char *) arg1) + 0x64))) & 0x201) == 1)
       {
-        volatile s32 *counter = &D_801176D8;
+        volatile s32 *counter = &gTrackedShotCount;
         *counter += 1;
       }
       var_s0 = 0;
@@ -178,7 +178,7 @@ typedef struct
       setEffectPairAnimFrames(arg0);
       if (((*((s32 *) (((char *) arg1) - -0x64))) & 0x201) == 1)
       {
-        volatile s32 *counter = &D_801176D8;
+        volatile s32 *counter = &gTrackedShotCount;
         *counter += 1;
       }
       var_s0_2 = 0;

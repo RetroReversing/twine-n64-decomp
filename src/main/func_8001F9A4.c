@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 formatTextEntry(s32, s32 *, s32);
 s32 initTextWidget(s32, s32, s32);
@@ -19,22 +19,22 @@ s32 getEntryLevelLimitTopNibble();
 s32 func_80087100(s32);
 s32 sprintf(s32, s32 *, s32, s32);
 extern u8 D_800B7CF0;
-extern char D_800D2A80[];
-extern char D_800D2A88[];
+extern char gFmtStringS[];
+extern char sSaveSlotLabelFormat[];
 extern s32 D_80100198;
 extern u8 D_801002AD;
-extern s32 D_80100408;
-extern u8 D_801007C1;
-extern u8 D_80102EB0;
+extern s32 gPickupSearchMenuEntries;
+extern u8 gSaveSlotStagedByte1;
+extern u8 gSaveSlotStagedByte0;
 extern s8 D_80102EB8;
-extern s32 D_80102F48;
-extern u8 D_80104310;
-extern u8 D_80108960;
-extern u8 D_80109E20;
-extern u8 D_8010A394;
+extern s32 gSlotMarkerHandles;
+extern u8 gSaveSlotStagedByte2;
+extern u8 sStagedZoneModeByte;
+extern u8 gCurrentSlotStatus;
+extern u8 sStagedSaveSlotByte;
 extern s32 D_8010A488;
-extern u8 D_8010D2B1;
-extern u8 D_8010D454;
+extern u8 gSaveSlotOptionFlag;
+extern u8 sStagedSlotMarkerByte;
 extern u8 gSlotTable;
 extern u8 gSlotMarkerActive;
 extern u8 D_8011508A;
@@ -46,7 +46,7 @@ extern u8 D_80115090;
 extern s32 releaseMenuItemAndMarkers;
 extern s32 func_80022C04;
 extern s32 gBorderSkipActive;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 extern void *gSaveMenuState;
 extern s32 gSaveSlotCount;
 /* Looks up the save menu's text items, fills in labels from the selected slot's flags, and builds the slot list window when the border skip is active. */ void func_8001F9A4(void)
@@ -109,7 +109,7 @@ extern s32 gSaveSlotCount;
     }
     D_800B7CF0 = *(&D_801002AD);
     temp_v0 = *((&gSlotTable) + ((*(&D_801002AD)) * 0xA0));
-    D_80109E20 = temp_v0;
+    gCurrentSlotStatus = temp_v0;
     var_a0 = 0x10;
     if (temp_v0 != 0)
     {
@@ -117,21 +117,21 @@ extern s32 gSaveSlotCount;
     }
     if (((unsigned long) (&D_801002AD)) & 0x100)
     {
-      formatTextEntry(temp_s1, D_800D2A80, func_80087100(var_a0));
+      formatTextEntry(temp_s1, gFmtStringS, func_80087100(var_a0));
     }
     else
     {
-      formatTextEntry(temp_s1, D_800D2A80, func_80087100(var_a0));
+      formatTextEntry(temp_s1, gFmtStringS, func_80087100(var_a0));
     }
     temp_v0_2 = *((D_800B7CF0 * 0xA0) + (&gSlotMarkerActive));
-    D_8010D454 = temp_v0_2;
+    sStagedSlotMarkerByte = temp_v0_2;
     var_a0_2 = 0xA;
     if (temp_v0_2 != 0)
     {
       var_a0_2 = 9;
     }
     temp_s4 = temp_s2 - 0x28;
-    formatTextEntry(temp_s2, D_800D2A80, func_80087100(var_a0_2));
+    formatTextEntry(temp_s2, gFmtStringS, func_80087100(var_a0_2));
     temp_s3 = temp_s1 - 0x28;
     temp_s1_2 = var_s0 - 0x28;
     func_80025D84(temp_s4, temp_s2, temp_s3, temp_s1_2, 0x79, 1);
@@ -139,7 +139,7 @@ extern s32 gSaveSlotCount;
     {
       setupMenuItemPair(temp_s4, temp_s2, temp_s3, temp_s1_2, 1, 0xD);
     }
-    D_8010D2B1 = *((&D_8011508A) + (D_800B7CF0 * 0xA0));
+    gSaveSlotOptionFlag = *((&D_8011508A) + (D_800B7CF0 * 0xA0));
     temp_v1 = *(((u8 *) (&D_80100198)) + (D_800B7CF0 * 0x18));
     temp_a0 = var_s0 - 0x28;
     if (temp_v1 >= 2)
@@ -156,37 +156,37 @@ extern s32 gSaveSlotCount;
       func_80025D84((var_s0 - 0x28), var_s0, temp_s2 - 0x28, temp_s7 - 0x28, 0x7A, 1);
 
       var_a0_3 = 0x11;
-      if (D_8010D2B1 != 0)
+      if (gSaveSlotOptionFlag != 0)
       {
         var_a0_3 = 0x12;
       }
-      formatTextEntry(var_s0, D_800D2A80, func_80087100(var_a0_3));
+      formatTextEntry(var_s0, gFmtStringS, func_80087100(var_a0_3));
     }
     temp_v0_3 = *((&D_80115090) + (D_800B7CF0 * 0xA0));
-    D_80102EB0 = temp_v0_3;
+    gSaveSlotStagedByte0 = temp_v0_3;
     var_a0_4 = 0xA;
     if (temp_v0_3 != 0)
     {
       var_a0_4 = 9;
     }
-    formatTextEntry(temp_s7, D_800D2A80, func_80087100(var_a0_4));
+    formatTextEntry(temp_s7, gFmtStringS, func_80087100(var_a0_4));
     temp_v0_4 = *((&D_8011508D) + (D_800B7CF0 * 0xA0));
-    D_801007C1 = temp_v0_4;
+    gSaveSlotStagedByte1 = temp_v0_4;
     var_a0_5 = 0xA;
     if (temp_v0_4 != 0)
     {
       var_a0_5 = 9;
     }
-    formatTextEntry(sp34, D_800D2A80, func_80087100(var_a0_5));
+    formatTextEntry(sp34, gFmtStringS, func_80087100(var_a0_5));
     temp_v0_5 = *((&D_8011508C) + (D_800B7CF0 * 0xA0));
-    D_8010A394 = temp_v0_5;
+    sStagedSaveSlotByte = temp_v0_5;
     var_a0_6 = 0xA;
     if (temp_v0_5 != 0)
     {
       var_a0_6 = 9;
     }
-    formatTextEntry(temp_fp, D_800D2A80, func_80087100(var_a0_6));
-    D_80108960 = *((&gZoneModeEntries) + (D_800B7CF0 * 0xA0));
+    formatTextEntry(temp_fp, gFmtStringS, func_80087100(var_a0_6));
+    sStagedZoneModeByte = *((&gZoneModeEntries) + (D_800B7CF0 * 0xA0));
     temp_v1_2 = *(((u8 *) (&D_80100198)) + (D_800B7CF0 * 0x18));
     if (((s32) temp_v1_2) >= 0)
     {
@@ -216,33 +216,33 @@ extern s32 gSaveSlotCount;
       block_36:
       func_80025D84(temp_s6 - 0x28, temp_s6, temp_fp - 0x28, sp3C - 0x28, 0x162, 1);
       var_a0_8 = 0xA;
-      if (D_80108960 != 0)
+      if (sStagedZoneModeByte != 0)
       {
         var_a0_8 = 9;
       }
-      formatTextEntry(temp_s6, D_800D2A80, func_80087100(var_a0_8));
+      formatTextEntry(temp_s6, gFmtStringS, func_80087100(var_a0_8));
     }
     temp_v0_6 = *((&D_8011508E) + (D_800B7CF0 * 0xA0));
-    D_80104310 = temp_v0_6;
+    gSaveSlotStagedByte2 = temp_v0_6;
     var_a0_9 = 0xA;
     if (temp_v0_6 != 0)
     {
       var_a0_9 = 9;
     }
-    formatTextEntry(sp3C, D_800D2A80, func_80087100(var_a0_9));
+    formatTextEntry(sp3C, gFmtStringS, func_80087100(var_a0_9));
     if (gBorderSkipActive != 0)
     {
-      initMenuWindow(&D_8010A488, &D_80100408, 0x1A4, 8, 0x27, 0xB4, 0x4C, 0xE, 1, &func_80022C04, &releaseMenuItemAndMarkers);
+      initMenuWindow(&D_8010A488, &gPickupSearchMenuEntries, 0x1A4, 8, 0x27, 0xB4, 0x4C, 0xE, 1, &func_80022C04, &releaseMenuItemAndMarkers);
       D_80102EB8 = func_8002D13C(0xA3);
-      setCursorMarker(sMenuListKind, 0x25, 0x48, 0x32, 0x76);
+      setCursorMarker(sCursorMarkerType, 0x25, 0x48, 0x32, 0x76);
       var_s0_2 = 0;
       if (gSaveSlotCount > 0)
       {
         do
         {
           temp_s1_3 = var_s0_2 & 0xFFFF;
-          temp_v0_7 = func_800162BC(sMenuListKind);
-          *((s32 *) (((u8 *) (&D_80102F48)) + (temp_s1_3 * 4))) = temp_v0_7;
+          temp_v0_7 = func_800162BC(sCursorMarkerType);
+          *((s32 *) (((u8 *) (&gSlotMarkerHandles)) + (temp_s1_3 * 4))) = temp_v0_7;
           if (temp_v0_7 != 0)
           {
             if (1)
@@ -250,22 +250,22 @@ extern s32 gSaveSlotCount;
               temp_s2_2 = func_80087100((var_s0_2 + 0x400C) & 0xFFFF);
               if (temp_s1_3 < 4U)
               {
-                sprintf(temp_s2_2, D_800D2A88, func_80087100(0xAD), temp_s1_3 + 1);
+                sprintf(temp_s2_2, sSaveSlotLabelFormat, func_80087100(0xAD), temp_s1_3 + 1);
               }
               else
               {
-                sprintf(temp_s2_2, D_800D2A88, func_80087100(0x158), temp_s1_3 - 3);
+                sprintf(temp_s2_2, sSaveSlotLabelFormat, func_80087100(0x158), temp_s1_3 - 3);
               }
             }
-            initTextWidget(*((s32 *) (((u8 *) (&D_80102F48)) + ((var_s0_2 & 0xFFFF) * 4))), temp_s2_2, 0x40);
+            initTextWidget(*((s32 *) (((u8 *) (&gSlotMarkerHandles)) + ((var_s0_2 & 0xFFFF) * 4))), temp_s2_2, 0x40);
           }
-          appendWeightedListEntry(&D_8010A488, *((s32 *) (((u8 *) (&D_80102F48)) + ((var_s0_2 & 0xFFFF) * 4))), var_s0_2 & 0xFF, 1);
+          appendWeightedListEntry(&D_8010A488, *((s32 *) (((u8 *) (&gSlotMarkerHandles)) + ((var_s0_2 & 0xFFFF) * 4))), var_s0_2 & 0xFF, 1);
           var_s0_2 += 1;
         }
         while ((var_s0_2 & 0xFFFF) < gSaveSlotCount);
       }
-      showTextPopup(sMenuListKind);
-      updateTrackMarker(sMenuListKind);
+      showTextPopup(sCursorMarkerType);
+      updateTrackMarker(sCursorMarkerType);
       func_8002A9A8(&D_8010A488, *(&D_801002AD));
       setMenuActiveState(&D_8010A488, 1);
     }

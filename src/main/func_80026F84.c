@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 void copyStateTablesToRam();
 u16 countValidSaveSlots(u16);
@@ -7,31 +7,31 @@ s32 findNthUsedSaveSlot(s32);
 extern s32 sSaveMenuFlagsB;
 extern s32 sSaveMenuColorIdle;
 extern s32 sSaveMenuColorHighlight;
-extern u8 sMenuListKind;
-extern u8 gMenuSlot;
+extern u8 sCursorMarkerType;
+extern u8 gSaveMenuSlot;
 extern u8 gMenuAnyController;
 extern s8 gMenuActiveController;
-extern s32 D_800BD8C4;
+extern s32 gSaveMenuDisplayObj;
 extern u8 D_800E109F;
 extern u8 D_800E10A0;
 extern u8 D_800E10A1;
 extern u8 D_800E10A2;
 extern u8 D_800E10A3;
 extern u8 D_800E10A4;
-extern s8 D_800BF598;
+extern s8 gSaveMenuResetPending;
 extern s8 D_800E109C;
 extern s8 D_800E109D;
 extern s8 D_800E109E;
-extern s8 D_801002AE;
-extern s8 D_801002E6;
+extern s8 gTransitionBusy;
+extern s8 gMenuRowSnapshot;
 extern s8 D_801002E7;
 extern s8 D_801002E8;
 extern s8 D_801002E9;
 extern s8 gValidSaveSlotCount;
 extern s8 gPulseFadingDown;
 extern s8 gSaveMenuFlag;
-extern s32 gMenuSoundParams;
-extern s32 D_80102EC0;
+extern s32 gMenuPageParams;
+extern s32 gMenuHighlightWord;
 extern s32 sMenuDefaultSoundParams;
 extern volatile s32 gBorderSkipActive;
 extern u8 gMenuUseTextList;
@@ -43,12 +43,12 @@ extern s32 sBonusObjectTable[];
   long slotIndex;
   u8 *p;
   u8 *q;
-  if (D_800BF598 != 0)
+  if (gSaveMenuResetPending != 0)
   {
     D_800E109F = 0xFF; D_800E10A0 = 0xFF; D_800E10A1 = 0xFF; D_800E10A2 = 0xFF; D_800E10A3 = 0xFF; D_800E10A4 = 0xFF;
-    gSaveMenuFlag = 0; D_800BF598 = 0; gMenuSlot = 0;
+    gSaveMenuFlag = 0; gSaveMenuResetPending = 0; gSaveMenuSlot = 0;
     D_800E109E = 0; D_800E109D = 0; D_800E109C = 0;
-    D_801002E6 = -1; D_801002E7 = -1; D_801002E8 = -1; D_801002E9 = -1;
+    gMenuRowSnapshot = -1; D_801002E7 = -1; D_801002E8 = -1; D_801002E9 = -1;
     gSaveMenuState = NULL;
     initNewGameState();
     copyStateTablesToRam();
@@ -77,11 +77,11 @@ extern s32 sBonusObjectTable[];
     { u8 *f = gSaveMenuState;
     *((s32 *) (f + 0x1C)) = 0;
     *((s32 *) (f + 0x10)) = 0;
-    *((s32 **) (f + 0xC)) = &D_800BD8C4;
+    *((s32 **) (f + 0xC)) = &gSaveMenuDisplayObj;
     }}}}}}
   }
   slotIndex = requestedSlot;
-{ s32 *bonusEntry = &sBonusObjectTable[slotIndex]; s32 bonusValue; do { D_801002AE = 0; bonusValue = *bonusEntry; gMenuAnyController = 1; if (bonusValue != 0) { gMenuSlot = requestedSlot; } else { gMenuSlot = 0; } gMenuActiveController = findNthUsedSaveSlot(gMenuSlot); if (gMenuUseTextList != 0) { if (gBorderSkipActive) { sMenuListKind = 4; goto done; } sMenuListKind = 4; } else { sMenuListKind = gMenuSlot; } done: do { D_80102EC0 = sSaveMenuColorHighlight; gMenuSoundParams = sSaveMenuColorIdle; sMenuDefaultSoundParams = sSaveMenuFlagsB; } while (0); } while (0); }
+{ s32 *bonusEntry = &sBonusObjectTable[slotIndex]; s32 bonusValue; do { gTransitionBusy = 0; bonusValue = *bonusEntry; gMenuAnyController = 1; if (bonusValue != 0) { gSaveMenuSlot = requestedSlot; } else { gSaveMenuSlot = 0; } gMenuActiveController = findNthUsedSaveSlot(gSaveMenuSlot); if (gMenuUseTextList != 0) { if (gBorderSkipActive) { sCursorMarkerType = 4; goto done; } sCursorMarkerType = 4; } else { sCursorMarkerType = gSaveMenuSlot; } done: do { gMenuHighlightWord = sSaveMenuColorHighlight; gMenuPageParams = sSaveMenuColorIdle; sMenuDefaultSoundParams = sSaveMenuFlagsB; } while (0); } while (0); }
 }
 
 

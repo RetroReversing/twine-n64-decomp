@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ s32 requestSound();
 s32 spawnTrackMarkerCaption();
 s32 selectNextEnemyDef();
 extern s32 gBonusTriggerIdTable;
-extern s32 gBonusTriggerParamTable;
+extern s32 gBonusTriggerParam;
 extern void *gSweepHitActor;
 extern s32 sBonusObjectTable;
 
@@ -28,7 +28,7 @@ extern s32 sBonusObjectTable;
     if (gSweepHitActor != NULL && M2C_FIELD(gSweepHitActor, void **, 0x70) != NULL) {
         for (i = 0; i < 1U; i++) {
             packedId = M2C_FIELD(M2C_FIELD(gSweepHitActor, void **, 0x70), u32 *, 0x30);
-            if ((((packedId >> 4) & 0xFFFF) == ((s32 *)&gBonusTriggerIdTable)[i]) && ((packedId >> 0x14) == ((s32 *)&gBonusTriggerParamTable)[i]) && (M2C_FIELD(gSweepHitActor, u16 *, 0x78) == 0x12) && (M2C_FIELD(gSweepHitActor, s16 *, 0x7C) == 0)) {
+            if ((((packedId >> 4) & 0xFFFF) == ((s32 *)&gBonusTriggerIdTable)[i]) && ((packedId >> 0x14) == ((s32 *)&gBonusTriggerParam)[i]) && (M2C_FIELD(gSweepHitActor, u16 *, 0x78) == 0x12) && (M2C_FIELD(gSweepHitActor, s16 *, 0x7C) == 0)) {
                 M2C_FIELD(gSweepHitActor, s16 *, 0x7C) = 1;
                 M2C_FIELD(gSweepHitActor, s32 *, 0x60) |= 0x08000000;
                 requestSound(0x1D2, gSweepHitActor);

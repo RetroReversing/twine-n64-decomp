@@ -8,19 +8,19 @@ s32 lookupDataEntry();
 extern s32 gBonusGoalTarget;
 extern s32 gMenuOptionTable;
 extern void *gSaveMenuState;
-extern s32 gMenuOptionIndex;
+extern s32 gOptionsMenuCursor;
 
-extern char D_800D2858[];
+extern char sFmtDecimal[];
 extern char sFmtEntryName[];
 /* Updates the selected bonus goal from the menu option table and writes its label: the number if nonzero, else the default name string. */ void func_8001AA08(void) {
     u16 goalValue;
 
     updateActiveMenuState();
     if ((*(u8 *)((char *)(gSaveMenuState) + 0x2D)) != 0) {
-        goalValue = *(u16 *)((gMenuOptionIndex * 2) + gMenuOptionTable);
+        goalValue = *(u16 *)((gOptionsMenuCursor * 2) + gMenuOptionTable);
         gBonusGoalTarget = goalValue;
         if (goalValue != 0) {
-            formatTextEntry((*(s32 *)((char *)(gSaveMenuState) + 0x18)) + 0x28, D_800D2858, goalValue);
+            formatTextEntry((*(s32 *)((char *)(gSaveMenuState) + 0x18)) + 0x28, sFmtDecimal, goalValue);
         } else {
             formatTextEntry((*(s32 *)((char *)(gSaveMenuState) + 0x18)) + 0x28, sFmtEntryName, lookupDataEntry(0x5F));
         }

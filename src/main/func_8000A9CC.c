@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ s32 enqueueSoundRequest();
 s32 setSoundVolume();
 s32 startSound();
 extern u8 sDistanceSoundEnabled[];
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 s32 func_8000A9CC(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_s1;
 
     var_s1 = arg1;
-    if (sDistanceSoundsActive != 0) {
+    if (gDistanceSoundsEnabled != 0) {
         if (var_s1 >= 0x80) {
             var_s1 = 0x7F;
         }

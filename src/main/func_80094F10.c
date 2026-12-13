@@ -24,7 +24,7 @@ M2C_UNK soundGroupsUpdateVoices();                            /* extern */
 s32 validateSoundHandle(s32);                             /* extern */
 extern s8 sSoundGroupCount;
 extern s8 sSoundQueueCount;
-extern s8 D_800EE37C;
+extern s8 sSoundEntryPoolCount;
 extern void *gActiveEmitterList;
 
 /* Walks the slot list at gActiveEmitterList, updating each slot's state flags and fades; unlinks and releases slots that finished. */ void func_80094F10(void) {
@@ -50,7 +50,7 @@ extern void *gActiveEmitterList;
     slot = gActiveEmitterList;
     sSoundGroupCount = 0;
     sSoundQueueCount = 0;
-    D_800EE37C = 0;
+    sSoundEntryPoolCount = 0;
     if (slot != NULL) {
         do {
             temp_v1 = M2C_FIELD(slot, s32 *, 8);

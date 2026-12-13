@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern struct { s32 value; char pad[20]; } gSaveSlotInfo[];
 extern u8 sSaveSlotTable[];
-extern u8 gSaveKeyRelaxed;
+extern u8 gSaveMenuColorMode;
 extern s32 gSaveSlotCount, gSaveExtraSlotCount;
 u8 getKeyEntryFlag(s32);
 
@@ -20,7 +20,7 @@ u8 getKeyEntryFlag(s32);
     for (i = 4; i < gSaveExtraSlotCount + 4; i++) {
         if (i != (u16)slotIndex && gSaveSlotInfo[i].value == slotKey) return 0x15a;
     }
-    if (gSaveKeyRelaxed) {
+    if (gSaveMenuColorMode) {
         if (getKeyEntryFlag(slotKey) & 0xff) goto __shared_return_345;
         if (!sSaveSlotTable[(u16)slotIndex * 24]) return 0x15a;
         goto __shared_return_345;

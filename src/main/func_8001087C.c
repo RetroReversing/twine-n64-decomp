@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK gSlotValues;
-extern M2C_UNK gSlotValues2;
-extern M2C_UNK D_800E09A6;
+extern M2C_UNK gSlotPendingFrames;
+extern M2C_UNK gSaveSlotBusy;
 extern M2C_UNK gSaveSlotValid;
 extern M2C_UNK gRumbleFlags;
 
@@ -27,8 +27,8 @@ extern M2C_UNK gRumbleFlags;
     do {
         if (((u16 *) &gSaveSlotValid)[(slot & 0xFFFF)] != 0) {
             ((u16 *) &gSlotValues)[(slot & 0xFFFF)] = 0;
-            ((u16 *) &gSlotValues2)[(slot & 0xFFFF)] = 0;
-            ((u16 *) &D_800E09A6)[(slot & 0xFFFF)] = 0;
+            ((u16 *) &gSlotPendingFrames)[(slot & 0xFFFF)] = 0;
+            ((u16 *) &gSaveSlotBusy)[(slot & 0xFFFF)] = 0;
             ((u16 *) &gRumbleFlags)[(slot & 0xFFFF)] = 2;
         }
         slot += 1;

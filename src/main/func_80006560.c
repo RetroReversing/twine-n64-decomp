@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { s16 f0; u8 pad[6]; } PrioritySlot;
 extern PrioritySlot gShapeTable[];
-extern s16 D_800C3CF4;
+extern s16 gShapeEntryTable;
 /* Walks the 12-byte entry table (terminated by a negative shape index) and returns the position of the entry whose shape has the highest priority. */ s32 func_80006560(void) {
     s32 bestPosition = 0;
     s32 highestPriority = 0;
     s32 position = 0;
-    if (D_800C3CF4 >= 0) {
-        char *entryCursor = (char *)&D_800C3CF4;
+    if (gShapeEntryTable >= 0) {
+        char *entryCursor = (char *)&gShapeEntryTable;
         s32 index = *(s16 *)entryCursor;
         do {
             s32 priority = gShapeTable[index].f0;

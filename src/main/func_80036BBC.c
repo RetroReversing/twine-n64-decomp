@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 IsSphereVisible(void *, s32, void *, void *);
 s32 drawObjectPart(void *);
@@ -10,10 +10,10 @@ s32 applyWaveToVertices(void *);
 s32 buildModelDisplayList(void *);
 s32 guMtxF2L(s32 *, s32);
 s32 guTranslateF(s32 *, f32, f32, f32);
-extern s32 D_800B1A00;
-extern s32 D_800B1B18;
-extern s32 D_800B1D20;
-extern s32 D_800B1D48;
+extern s32 gStaticRenderStateDL;
+extern s32 gStaticRenderStateDLAlt;
+extern s32 gRdpPipeSyncDrawObjectPartsDL;
+extern s32 gRdpRenderStateSetupDL;
 extern u32 sMatrixPoolLimit;
 extern u8 gDefaultModelFlags;
 extern void *gDeferredPartList;
@@ -104,14 +104,14 @@ typedef struct
       temp_v1 = D_80115328;
       D_80115328 = ((s8 *) temp_v1) + 8;
       ((__repair_field_0 *) temp_v1)->value = 0xDE000000;
-      *((s32 **) (((char *) temp_v1) + 4)) = &D_800B1A00;
+      *((s32 **) (((char *) temp_v1) + 4)) = &gStaticRenderStateDL;
     }
     else
     {
       temp_v1_2 = D_80115328;
       D_80115328 = ((s8 *) temp_v1_2) + 8;
       ((__repair_field_0 *) temp_v1_2)->value = 0xDE000000;
-      *((s32 **) (((char *) temp_v1_2) + 4)) = &D_800B1B18;
+      *((s32 **) (((char *) temp_v1_2) + 4)) = &gStaticRenderStateDLAlt;
     }
   }
   if (gCurCombineSetup != 1)
@@ -227,21 +227,21 @@ typedef struct
                   s32 *c1 = D_80115328;
                   D_80115328 = c1 + 2;
                   c1[0] = 0xDE000000;
-                  c1[1] = (s32) &D_800B1D20;
+                  c1[1] = (s32) &gRdpPipeSyncDrawObjectPartsDL;
 }
 else if (sel_a == 2)
 {
                   s32 *c2 = D_80115328;
                   D_80115328 = c2 + 2;
                   c2[0] = 0xDE000000;
-                  c2[1] = (s32) &D_800B1D48;
+                  c2[1] = (s32) &gRdpRenderStateSetupDL;
 }
 else if (sel_a == 4)
 {
                   s32 *c3 = D_80115328;
                   D_80115328 = c3 + 2;
                   c3[0] = 0xDE000000;
-                  c3[1] = (s32) &D_800B1D20;
+                  c3[1] = (s32) &gRdpPipeSyncDrawObjectPartsDL;
 }
 }
               if (gCurCombineSetup != 4)
@@ -277,14 +277,14 @@ else if (sel_a == 4)
                   s32 *e3 = D_80115328;
                   D_80115328 = e3 + 2;
                   e3[0] = 0xDE000000;
-                  e3[1] = (s32) &D_800B1A00;
+                  e3[1] = (s32) &gStaticRenderStateDL;
                 }
                 else
                 {
                   s32 *e4 = D_80115328;
                   D_80115328 = e4 + 2;
                   e4[0] = 0xDE000000;
-                  e4[1] = (s32) &D_800B1B18;
+                  e4[1] = (s32) &gStaticRenderStateDLAlt;
                 }
               }
               if (gCurCombineSetup != 1)

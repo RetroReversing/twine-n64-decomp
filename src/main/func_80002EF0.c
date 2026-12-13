@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } AV3;
 typedef struct { f32 x, y, z, w; } AQ4;
@@ -31,14 +31,14 @@ extern void (*gAnimPoseExtraLerpCallback)(f32, void *, void *, void *);
 extern void (*gBuildRotationMatrixFn)(s16 *, AM3 *);
 extern void (*gTransformVertexFn)(AV3 *, void *);
 extern s32 gGameMode;
-extern u16 D_800AE4C0[];
-extern u16 D_800AE4CC[];
-extern f32 D_800AE4D8;
+extern u16 gBlendPartIdsDefault[];
+extern u16 gActorPartAltTable[];
+extern f32 gActorYBias;
 extern s16 *sCommandSlotTable[];
-extern u32 **D_800B17D4[];
-extern u16 *D_800B1828[];
+extern u32 **gAnimHeaderPtrTable[];
+extern u16 *gActorEventTable[];
 extern s16 *sCommandSecondaryTable[];
-extern ATbl8 D_800C392A[];
+extern ATbl8 gActorTypeEntryTable[];
 extern ATblC gAssetSlotTable[];
 extern ATblE8 gActorTypeKindTable[];
 
@@ -397,7 +397,7 @@ static inline void vadd(AV3 *d, AV3 *a_, AV3 *b_) { d->x = a_->x + b_->x; d->y =
                 playSoundAtPos((u16)*a->cmd++, &obj->pos);
                 break;
             case 26:
-                a->events = D_800B1828[*a->cmd++];
+                a->events = gActorEventTable[*a->cmd++];
                 break;
             case 14:
                 a->h88 = *a->cmd++;
@@ -424,7 +424,7 @@ static inline void vadd(AV3 *d, AV3 *a_, AV3 *b_) { d->x = a_->x + b_->x; d->y =
                 a->rate = *a->cmd++ * 0.00390625f;
                 break;
             case 29:
-                hdr = (u16 *)*D_800B17D4[*a->cmd++];
+                hdr = (u16 *)*gAnimHeaderPtrTable[*a->cmd++];
                 a->flags = (a->flags & ~0x280) | 0x100;
                 a->f4C = (s32)hdr;
                 storeIndexedValueResult(obj);
@@ -487,7 +487,7 @@ static inline void vadd(AV3 *d, AV3 *a_, AV3 *b_) { d->x = a_->x + b_->x; d->y =
             part2 = NULL;
         }
     }
-    noYaw = D_800C392A[a->b9E].h == 0;
+    noYaw = gActorTypeEntryTable[a->b9E].h == 0;
     blendPart = 0;
     if (isPart && part2 == NULL) {
         if (absFloat(part->f34) >= 0.1f || (obj->node->hC & 1) || part->b190 != 0) blendPart = 1;
@@ -614,8 +614,8 @@ static inline void vadd(AV3 *d, AV3 *a_, AV3 *b_) { d->x = a_->x + b_->x; d->y =
             const ABone *bone;
 slow:
             if (blendPart) {
-                tbl = D_800AE4C0;
-                if (isPart && obj->h7C == 6) tbl = D_800AE4CC;
+                tbl = gBlendPartIdsDefault;
+                if (isPart && obj->h7C == 6) tbl = gActorPartAltTable;
                 switch (part->b190) {
                     default:
                     case 0:
@@ -820,7 +820,7 @@ slow:
                 a->pos.z = z;
             }
             nx = x; ny = y; nz = z;
-            a->f24 = y + D_800AE4D8;
+            a->f24 = y + gActorYBias;
             x -= a->pos.x; y -= a->pos.y; z -= a->pos.z;
             a->pos.x = nx; a->pos.y = ny; a->pos.z = nz;
             ((AFrame *)a->out)->pos[0].x = nx; ((AFrame *)a->out)->pos[0].y = ny; ((AFrame *)a->out)->pos[0].z = nz;

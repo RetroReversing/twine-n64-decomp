@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #define FIELD(p,t,o) (*(t *)((u8 *)(p)+(o)))
 extern s32 findActionSlot(s32, s32, s32);
 extern s32 getEntryKind(s16, u16);
 extern f32 vec3DistanceBetween(void *, void *);
 extern void registerTrackMarkers(s32, s32 *, s32);
-extern s32 D_800C7EE4;
+extern s32 gTrackMarkerState;
 extern u8 gTriggerTable[];
-extern u8 D_800C7EE9[];
+extern u8 gTriggerFiredFlag[];
 extern u8 D_80115091[];
 extern u8 gDemoRecordingActive;
-extern s32 *gTriggerScripts[];
+extern s32 *gTriggerScriptTable[];
 extern void * volatile sBonusObjectTable;
 extern s8 selectActorTarget[];
 /* Fires a trigger's track-marker script once when its activation condition holds (by mode) or the bonus object is within range. */ void func_8007514C(void *trigger)
@@ -114,16 +114,16 @@ extern s8 selectActorTarget[];
   }
 
   entryIndex12 = (*((s16 *) (((u8 *) trigger) + 0x7C))) * 12;
-  if (!((volatile u8 *) D_800C7EE9)[entryIndex12])
+  if (!((volatile u8 *) gTriggerFiredFlag)[entryIndex12])
   {
-    ((volatile u8 *) D_800C7EE9)[entryIndex12] = 1;
-    scripts = gTriggerScripts;
+    ((volatile u8 *) gTriggerFiredFlag)[entryIndex12] = 1;
+    scripts = gTriggerScriptTable;
     if ((*(*((s32 **) ((slot * 4) + (((u8 *) scripts) + ((*((s16 *) (((u8 *) trigger) + 0x7C))) * 12)))))) >= 0)
     {
-      D_800C7EE4 = 1;
+      gTrackMarkerState = 1;
     }
     registerTrackMarkers(0, *((s32 **) ((slot * 4) + (((u8 *) scripts) + ((*((s16 *) (((u8 *) trigger) + 0x7C))) * 12)))), 1);
-    D_800C7EE4 = 2;
+    gTrackMarkerState = 2;
   }
   *((s32 *) (((u8 *) trigger) + 0x60)) |= 1;
 }

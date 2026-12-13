@@ -19,7 +19,7 @@ s32 playDistanceSound(u16, f32, M2C_UNK);               /* extern */
 M2C_UNK updateSfxPanFromMarker(s32, s32, s32, M2C_UNK);      /* extern */
 s32 randomIntBelow(M2C_UNK);                         /* extern */
 f32 findNearestTrackMarker(s32, u16 *);                           /* extern */
-extern M2C_UNK gMarkerSoundIdTriple;
+extern M2C_UNK sMarkerSoundIdTriple;
 extern M2C_UNK gTrackMarkerParents;
 
 /* Plays one of three random sounds at the distance to the nearest track marker, then pans it from that marker. */ void func_800851E0(s32 source) {
@@ -27,6 +27,6 @@ extern M2C_UNK gTrackMarkerParents;
     f32 distance;
 
     distance = findNearestTrackMarker(source, &markerIndex);
-    updateSfxPanFromMarker(playDistanceSound(*((u16 *)((s8 *)&gMarkerSoundIdTriple + (randomIntBelow(3) * 2))), distance, 0xFF), *((M2C_UNK *)((s8 *)&gTrackMarkerParents + (markerIndex * 4))), source, 0);
+    updateSfxPanFromMarker(playDistanceSound(*((u16 *)((s8 *)&sMarkerSoundIdTriple + (randomIntBelow(3) * 2))), distance, 0xFF), *((M2C_UNK *)((s8 *)&gTrackMarkerParents + (markerIndex * 4))), source, 0);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -46,25 +46,25 @@ extern void postSpTaskMessage(FrameSlot *);
 extern s32 __osDisableInt(void);
 extern void __osRestoreInt(s32);
 extern void vi_apply_context(void);
-extern u8 D_800AE4B0;
+extern u8 gFrameSubmitEnabled;
 extern u8 gTrackMarkerActiveMask;
-extern u8 gSceneFlagsB;
-extern u8 D_80113022;
-extern u32 D_800B1BE0[];
+extern u8 gSceneStatusFlags;
+extern u8 gBeamChainDrawCount;
+extern u32 gFrameStateDL[];
 extern s16 gFramesQueuedCount;
 extern s16 gFramesCompletedCount;
-extern s16 D_8010A4B0;
-extern u16 D_80109B9C;
+extern s16 gCurrentFrameSlot;
+extern u16 gDisplayModeSetting;
 extern u16 gFramebufferCount;
 extern f32 gAnimTime;
-extern u64 D_800DD750[];
-extern u64 D_800DD768[];
+extern u64 gFrameSubmitTimestamp[];
+extern u64 gFrameRenderTicks[];
 extern volatile u64 gUpdateLoopStartTime;
 extern u8 *sRenderState;
 extern u8 *gDisplayListPtr;
-extern u8 *D_80109CB8;
-extern u8 *D_801002FC;
-extern u8 *D_8010A4B4;
+extern u8 *gOverlayGfxWritePtr;
+extern u8 *gDisplayListWritePtr;
+extern u8 *gTailGfxWritePtr;
 extern void *gFramebuffers[];
 extern u32 gGfxSyncQueue[];
 extern u32 gFrameDoneMsgQueue[];
@@ -72,7 +72,7 @@ extern s32 gCurCombineSetup;
 extern s32 gCurGeometryModeSetup;
 extern s32 gCurrentFogColorMode;
 extern s32 D_8010A4E4;
-extern s32 D_80100C04;
+extern s32 gLastSubmitRetraceFrame;
 extern s32 gRetraceFrameCount;
 extern s32 gRenderMode;
 extern FrameView *gTrackMarkerParents[];
@@ -121,7 +121,7 @@ inline static int inline_fn234567(u32 arg0, int arg1)
 /* Draws per-view overlays and fades, closes the display list, waits for the previous frame, swaps framebuffers and submits the RSP task. */ void func_80007958(void)
 {
   short __repair_constant = -1;
-  FrameSlot *slot = sMatrixPoolSlots[D_8010A4B0];
+  FrameSlot *slot = sMatrixPoolSlots[gCurrentFrameSlot];
   register FrameCommand *start = slot->start;
   s32 *renderMode;
   u8 *buffer;
@@ -154,9 +154,9 @@ inline static int inline_fn234567(u32 arg0, int arg1)
   u8 *modeFlags;
   sRenderState = slot->buffer;
   gDisplayListPtr = 0x798 + ((u8 *) slot);
-  D_80109CB8 = ((u8 *) slot) + 0x16A0;
-  D_801002FC = ((u8 *) slot) + 0x1AA8;
-  D_8010A4B4 = ((u8 *) slot) + 0x1BB0;
+  gOverlayGfxWritePtr = ((u8 *) slot) + 0x16A0;
+  gDisplayListWritePtr = ((u8 *) slot) + 0x1AA8;
+  gTailGfxWritePtr = ((u8 *) slot) + 0x1BB0;
   gAnimTime += 1.0f;
   sDisplayListCursor = start;
   if (!start)
@@ -174,14 +174,14 @@ inline static int inline_fn234567(u32 arg0, int arg1)
   {
     transitioning = 0;
     i = 0;
-    D_80113022 = 0;
+    gBeamChainDrawCount = 0;
     do
     {
       buffer = sRenderState;
       segment1 = gDisplayListPtr;
-      segment2 = D_80109CB8;
-      segment3 = D_801002FC;
-      segment4 = D_8010A4B4;
+      segment2 = gOverlayGfxWritePtr;
+      segment3 = gDisplayListWritePtr;
+      segment4 = gTailGfxWritePtr;
       *((u8 **) (buffer + 0x1658)) = segment1;
       *((u8 **) (buffer + 0x1A60)) = segment2;
       *((u8 **) (buffer + 0x1B68)) = segment3;
@@ -224,7 +224,7 @@ inline static int inline_fn234567(u32 arg0, int arg1)
         {
           cmd = sDisplayListCursor;
           cmd->w0 = 0xDE000000;
-          cmd->w1 = D_800B1BE0;
+          cmd->w1 = gFrameStateDL;
           view = gTrackMarkerParents[i];
           sDisplayListCursor = cmd + 1;
           drawUiElementsForLayer(view, i, 5);
@@ -233,7 +233,7 @@ inline static int inline_fn234567(u32 arg0, int arg1)
         {
           __repair_phase_cmd = sDisplayListCursor;
           __repair_phase_cmd->w0 = 0xDE000000;
-          __repair_phase_cmd->w1 = (u32) D_800B1BE0;
+          __repair_phase_cmd->w1 = (u32) gFrameStateDL;
           view = gTrackMarkerParents[i];
           sDisplayListCursor = __repair_phase_cmd + 1;
           renderCameraView(view, i);
@@ -251,7 +251,7 @@ inline static int inline_fn234567(u32 arg0, int arg1)
         }
       }
       { u32 markerMask = 1U << i;
-      if ((!(gTrackMarkerActiveMask & markerMask)) && (!(gSceneFlagsB & markerMask)))
+      if ((!(gTrackMarkerActiveMask & markerMask)) && (!(gSceneStatusFlags & markerMask)))
       {
         goto next_view;
       }
@@ -304,9 +304,9 @@ inline static int inline_fn234567(u32 arg0, int arg1)
   cmd->w1 = 0;
   osWritebackDCache(slot->buffer, displayListBytes);
   osWritebackDCache(slot->buffer, inline_fn234567(inline_fn(), (u32) slot));
-  osWritebackDCache(slot->buffer, inline_fn234567(inline_fn23(D_80109CB8), (u32) slot));
-  osWritebackDCache(slot->buffer, inline_fn234567((u32) D_801002FC, 0x1AA8) - ((u32) slot));
-  osWritebackDCache(slot->buffer, inline_fn234567((u32) D_8010A4B4, 0x1BB0) - ((u32) slot));
+  osWritebackDCache(slot->buffer, inline_fn234567(inline_fn23(gOverlayGfxWritePtr), (u32) slot));
+  osWritebackDCache(slot->buffer, inline_fn234567((u32) gDisplayListWritePtr, 0x1AA8) - ((u32) slot));
+  osWritebackDCache(slot->buffer, inline_fn234567((u32) gTailGfxWritePtr, 0x1BB0) - ((u32) slot));
   slotToSubmit = slot;
   slot->commands = *((FrameCommand **) (sRenderState + 0x750));
   slot->commandBytes = (((s32) (((u32) sDisplayListCursor) - (*((u32 *) (sRenderState + 0x750))))) >> 3) << 3;
@@ -314,19 +314,19 @@ inline static int inline_fn234567(u32 arg0, int arg1)
   {
     waitForGfxMessage();
     osRecvMesg(gFrameDoneMsgQueue, NULL, 1);
-    __repair_phase_layer = inline_fn234567((u32) D_8010A4B0, 1);
+    __repair_phase_layer = inline_fn234567((u32) gCurrentFrameSlot, 1);
     if (__repair_phase_layer < 0)
     {
       __repair_phase_layer += gFramebufferCount;
     }
     osViSwapBuffer(gFramebuffers[__repair_phase_layer]);
-    D_800DD768[__repair_phase_layer] = osGetTime() - D_800DD750[__repair_phase_layer];
-    switch (D_80109B9C)
+    gFrameRenderTicks[__repair_phase_layer] = osGetTime() - gFrameSubmitTimestamp[__repair_phase_layer];
+    switch (gDisplayModeSetting)
     {
       default:
 
       case 1:
-        while (gRetraceFrameCount < (D_80100C04 + 2))
+        while (gRetraceFrameCount < (gLastSubmitRetraceFrame + 2))
       {
         osRecvMesg(gGfxSyncQueue, NULL, 1);
       }
@@ -341,7 +341,7 @@ inline static int inline_fn234567(u32 arg0, int arg1)
       {
       }
 
-        while (gRetraceFrameCount < (D_80100C04 + 1))
+        while (gRetraceFrameCount < (gLastSubmitRetraceFrame + 1))
       {
         osRecvMesg(gGfxSyncQueue, NULL, 1);
       }
@@ -350,7 +350,7 @@ inline static int inline_fn234567(u32 arg0, int arg1)
         break;
 
       case 2:
-        while (gRetraceFrameCount < (D_80100C04 + 2))
+        while (gRetraceFrameCount < (gLastSubmitRetraceFrame + 2))
       {
         osRecvMesg(gGfxSyncQueue, NULL, 1);
       }
@@ -360,15 +360,15 @@ inline static int inline_fn234567(u32 arg0, int arg1)
     }
 
     __repair_phase___repair_phase_layer = ((u16) gFramesCompletedCount) + 1;
-    D_80100C04 = (s32) gRetraceFrameCount;
+    gLastSubmitRetraceFrame = (s32) gRetraceFrameCount;
     gFramesCompletedCount = __repair_phase___repair_phase_layer;
   }
-  if (!D_800AE4B0)
+  if (!gFrameSubmitEnabled)
   {
     stamp = osGetTime();
-    D_800DD750[D_8010A4B0] = stamp;
+    gFrameSubmitTimestamp[gCurrentFrameSlot] = stamp;
     postSpTaskMessage(slotToSubmit);
- do { gFramesQueuedCount++; D_8010A4B0++; if (gFramebufferCount <= D_8010A4B0) { D_8010A4B0 = 0; } } while (0);
+ do { gFramesQueuedCount++; gCurrentFrameSlot++; if (gFramebufferCount <= gCurrentFrameSlot) { gCurrentFrameSlot = 0; } } while (0);
   }
 }
 

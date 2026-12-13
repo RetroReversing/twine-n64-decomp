@@ -4,13 +4,13 @@
 
 s32 lookupDataEntry(s32);                         /* extern */
 s32 sprintf(s32 *, s32 *, s32, s32);    /* extern */
-extern s32 gPlayerNames;
+extern s32 gPlayerNameTable;
 
 /* Fills the 11 default name slots (24 bytes each): "<label> 1..4" for the first four, then "<label2> 1.." for the rest. */ void func_8002D7C0(void) {
     u32 slot;
     s32 *name;
     slot = 0;
-    name = &gPlayerNames;
+    name = &gPlayerNameTable;
     for (; slot < 11; slot++) {
         if (slot < 4) {
             sprintf(name, "%s %d", lookupDataEntry(0xAD), slot + 1);

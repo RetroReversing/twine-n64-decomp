@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern u8 sDataBankInitialised, sDataBankFlags[];
+extern u8 sDataBankInitialised, sDataBankSlotState[];
 extern char sDataBankSlots[];
 s32 isSlotActiveById(s32 i) ;
                 
@@ -9,13 +9,13 @@ s32 isSlotActiveById(s32 i) ;
               
                    
             
-                                                                                               
+                                                                                                   
                              
                                
                
       
                 
-                                                                
+                                                                    
      
              
  

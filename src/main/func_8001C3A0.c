@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initSaveSlotMenus(s32, s32);                    /* extern */
 s32 findEntryById(M2C_UNK *, M2C_UNK);              /* extern */
-extern M2C_UNK D_800BD9A0;
+extern M2C_UNK gOptionsMenuEntryTable;
 
 /* Looks up entries 0x5B and 0x5C and initializes the save slot menus if both exist. */ void func_8001C3A0(void) {
     s32 entryA;
     s32 entryB;
 
-    entryA = findEntryById(&D_800BD9A0, 0x5B);
-    entryB = findEntryById(&D_800BD9A0, 0x5C);
+    entryA = findEntryById(&gOptionsMenuEntryTable, 0x5B);
+    entryB = findEntryById(&gOptionsMenuEntryTable, 0x5C);
     if ((entryA != 0) & (entryB != 0)) {
         initSaveSlotMenus(entryA, entryB);
     }

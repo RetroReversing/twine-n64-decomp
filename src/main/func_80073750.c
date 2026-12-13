@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 s32 updateAllCameraProjections(f32);
 s8 clampLevelStep(s32, s32, s8 *);
-extern f32 kRayNoHitDistance;
-extern u8 D_801007CC;
-extern u8 D_801007CD;
-extern u8 D_801007CE;
-extern u8 D_801007CF;
-extern u8 D_801007D0;
-extern u8 D_801007D1;
-extern u8 D_801007D2;
-extern u8 D_801007D3;
-extern u8 D_801007D4;
-extern s8 D_801007D5;
-extern u8 D_801096A0;
+extern f32 gFarClipDistance;
+extern u8 gFogScaleLevel;
+extern u8 gFogFadeStart;
+extern u8 gFogEndLevel;
+extern u8 gLightColorR;
+extern u8 gLightColorG;
+extern u8 gLightColorB;
+extern u8 gFogColorR;
+extern u8 gFogColorG;
+extern u8 gFogColorB;
+extern s8 gChannelFadeLock;
+extern u8 gSceneLightThreshold;
 extern u8 gTrackMarkerDone[];
 
 /* Advances one channel's state machine: waits for the stored byte pair to match, then applies per-channel level deltas. */ void func_80073750(void *ctrl) {
@@ -49,7 +49,7 @@ extern u8 gTrackMarkerDone[];
         return;
     case 1:
         if (*(gTrackMarkerDone + M2C_FIELD(rec, u8 *, 0x10)) == M2C_FIELD(rec, u8 *, 0x11)) {
-            s8 *flag = &D_801007D5;
+            s8 *flag = &gChannelFadeLock;
             if (*flag != 0) break;
             *flag = 1;
             M2C_FIELD(ctrl, s16 *, 0x7A) = 2;
@@ -58,30 +58,30 @@ extern u8 gTrackMarkerDone[];
         break;
     case 2:
         any_changed = 0;
-        level_ptr = &D_801007CC;
+        level_ptr = &gFogScaleLevel;
         (*level_ptr) += clampLevelStep((*level_ptr), M2C_FIELD(rec, u8 *, 4), &any_changed);
-        D_801007CD += clampLevelStep(D_801007CD, M2C_FIELD(rec, u8 *, 5), &any_changed);
-        D_801007CE += clampLevelStep(D_801007CE, M2C_FIELD(rec, u8 *, 6), &any_changed);
-        D_801007CF += clampLevelStep(D_801007CF, M2C_FIELD(rec, u8 *, 7), &any_changed);
-        D_801007D0 += clampLevelStep(D_801007D0, M2C_FIELD(rec, u8 *, 8), &any_changed);
-        D_801007D1 += clampLevelStep(D_801007D1, M2C_FIELD(rec, u8 *, 9), &any_changed);
+        gFogFadeStart += clampLevelStep(gFogFadeStart, M2C_FIELD(rec, u8 *, 5), &any_changed);
+        gFogEndLevel += clampLevelStep(gFogEndLevel, M2C_FIELD(rec, u8 *, 6), &any_changed);
+        gLightColorR += clampLevelStep(gLightColorR, M2C_FIELD(rec, u8 *, 7), &any_changed);
+        gLightColorG += clampLevelStep(gLightColorG, M2C_FIELD(rec, u8 *, 8), &any_changed);
+        gLightColorB += clampLevelStep(gLightColorB, M2C_FIELD(rec, u8 *, 9), &any_changed);
         if (M2C_FIELD(ctrl, u16 *, 0x78) == 0x4E) {
-            D_801007D2 += clampLevelStep(D_801007D2, M2C_FIELD(rec, u8 *, 0xA), &any_changed);
-            D_801007D3 += clampLevelStep(D_801007D3, M2C_FIELD(rec, u8 *, 0xB), &any_changed);
-            D_801007D4 += clampLevelStep(D_801007D4, M2C_FIELD(rec, u8 *, 0xC), &any_changed);
+            gFogColorR += clampLevelStep(gFogColorR, M2C_FIELD(rec, u8 *, 0xA), &any_changed);
+            gFogColorG += clampLevelStep(gFogColorG, M2C_FIELD(rec, u8 *, 0xB), &any_changed);
+            gFogColorB += clampLevelStep(gFogColorB, M2C_FIELD(rec, u8 *, 0xC), &any_changed);
         } else {
             level = M2C_FIELD(rec, u8 *, 0xC);
             if (level != 0) {
-                D_801096A0 = level;
+                gSceneLightThreshold = level;
             }
             cue = M2C_FIELD(rec, u8 *, 0xB);
             if (cue != 0) {
-                kRayNoHitDistance = (f32) cue;
+                gFarClipDistance = (f32) cue;
                 updateAllCameraProjections(60.0f);
             }
         }
         if (any_changed == 0) {
-            (*(u8 *)&D_801007D5) = 0;
+            (*(u8 *)&gChannelFadeLock) = 0;
             M2C_FIELD(ctrl, s16 *, 0x7A) = 0;
         }
         break;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { u8 active; u8 pad[7]; void *arg; s32 id; u8 tail[8]; } Record93410;
 extern Record93410 gVoiceTable[];
@@ -14,11 +14,11 @@ void copyVoiceParamsAndWriteback(void *, s32);
 
 void initMenuSlot(s32, s16);
 void resetSlotState(s32);
-extern s16 D_800E1A80[];
+extern s16 gPadHoldCounter[];
 extern s8 gDemoSticks[], D_8010D436[], D_80115108[], D_8011510C[];
 void resetMenuSlots(void) ;
               
-                           
+                                
                 
                 
         

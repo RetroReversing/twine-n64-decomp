@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -38,11 +38,11 @@ extern u8 D_800E2CC0[];
 extern u32 D_800E3F18;
 extern AudioFile *D_800E3F1C;
 extern u32 D_800E3F20;
-extern void *D_800E3F24[];
+extern void *sDataBankBuffers[];
 extern u32 D_800E3F2C;
 extern u32 D_800E3F30[6];
 extern void *(*D_8010017C)(s32, s32);
-extern u8 D_8010086C;
+extern u8 gAudioLargeBufferMode;
 /* Starts streaming an audio file into a free audio slot (max 2), setting up its message queue, sample rate and buffer; returns the handle or -1 on failure. */ s32 func_80088040(u32 fileIndex, u32 rate, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6)
 {
   s32 slotIndex;
@@ -81,7 +81,7 @@ extern u8 D_8010086C;
       length = (((rate * 8) / 30) + 159) / 160; length = (length * 5) << 5; slot->length = length;
       if ((*((s32 *) (&D_800E3F2C))) & 1)
       {
-        slot->buffer = D_800E3F24[slotIndex];
+        slot->buffer = sDataBankBuffers[slotIndex];
       }
       else
       {
@@ -94,7 +94,7 @@ extern u8 D_8010086C;
       {
         osRecvMesg(D_800E3F30, NULL, 1);
         initAudioStreamState(slot, (D_800E3F1C[fileIndex].offsetAndFlags & 0xFFFFFF) + (*((s32 *) (&D_800E3F18))), slot->buffer, slot->length, requestDmaAndNotify);
-        if (D_8010086C)
+        if (gAudioLargeBufferMode)
         {
           if (arg4)
           {
@@ -107,7 +107,7 @@ extern u8 D_8010086C;
         }
         slot->handle = -1;
         *((volatile u8 *) (&slot->active)) = 1;
-        osSendMesg(&D_800E3F24[3], NULL, 0);
+        osSendMesg(&sDataBankBuffers[3], NULL, 0);
         return assignDataBankSerial(slotIndex);
       }
     }

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { u16 id; u16 flags; s32 data; } Ent8;
 typedef struct { u16 id; u16 count; } Hdr;
 typedef struct { u8 pad[8]; Hdr *a; Hdr *b; Hdr *c; } Tbl;
-extern Ent8 *gEntryTable;
+extern Ent8 *gCurrentMapEntries;
 extern Tbl *gTextRefTable;
 extern u16 gEntryCount;
 extern u16 gEntryLevelLimit;
@@ -15,14 +15,14 @@ extern u16 gEntryLevelLimit;
 
     switch (kind) {
     case 0:
-        if (gEntryTable == NULL) {
+        if (gCurrentMapEntries == NULL) {
             return 0;
         }
         if (countMode == 1) {
             idx = 0;
             visibleCount = 0;
             for (; idx < gEntryCount; idx++) {
-                if (!(gEntryTable[idx].flags & 0x200) && (gEntryTable[idx].flags & 0xF000) <= gEntryLevelLimit) {
+                if (!(gCurrentMapEntries[idx].flags & 0x200) && (gCurrentMapEntries[idx].flags & 0xF000) <= gEntryLevelLimit) {
                     visibleCount++;
                 }
             }

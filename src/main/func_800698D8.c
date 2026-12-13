@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { u8 pad[0x38]; s32 value; u8 pad3c[0x142]; s8 pending, mode; u8 pad180[2]; s8 index; } State698;
 typedef struct { u8 pad[0x6c]; State698 *state; } Object698;

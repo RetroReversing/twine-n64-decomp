@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern float D_800D461C;
+extern float kCameraFollowOffsetVec3;
 extern float D_800D4620;
 extern float D_800D4624;
 s32 copyVec3f();
@@ -13,9 +13,9 @@ s32 setObjectChannelMask();
 s32 func_800643C8();
 s32 buildRotationMatrixS16();
 s32 rotateVec3ByMat3();
-extern f32 D_800C9D4C;
-extern f64 D_800D4628;
-extern f64 D_800D4630;
+extern f32 gCameraTargetHeightOffset;
+extern f64 kChaseCameraHeightBias;
+extern f64 kFixedCameraHeightOffset;
 extern u8 gWheelsGrounded;
 extern char D_80109688[];
 typedef struct 
@@ -79,7 +79,7 @@ void func_8006CD34(void *actor)
       temp_v0 = *((void **) (((char *) playerData) + 0xBC));
       *inline_fn2(temp_v1) = *((__repair_vec3 *) (((s8 *) temp_v0) + 0x24));
       var_v0 = *temp_s0;
-      *((f32 *) (((char *) var_v0) + 0x14)) = (f32) (((f64) (*((f32 *) (((char *) var_v0) + 0x14)))) + D_800D4628);
+      *((f32 *) (((char *) var_v0) + 0x14)) = (f32) (((f64) (*((f32 *) (((char *) var_v0) + 0x14)))) + kChaseCameraHeightBias);
     }
     else
     {
@@ -142,7 +142,7 @@ void func_8006CD34(void *actor)
     temp_v1_3 = inline_fn(playerIdx, 4, D_80109688);
     *((f32 *) (((char *) (*temp_v1_3)) + 0x10)) = (f32) (*((f32 *) (((char *) actor) + 0x24)));
     *((f32 *) (((char *) (*temp_v1_3)) + 0x18)) = (f32) (*((f32 *) (((char *) actor) + 0x2C)));
-    *((f32 *) (((char *) (*temp_v1_3)) + 0x14)) = (f32) ((((f64) (*((f32 *) (((char *) actor) + 0x28)))) + D_800D4630) + ((f64) D_800C9D4C));
+    *((f32 *) (((char *) (*temp_v1_3)) + 0x14)) = (f32) ((((f64) (*((f32 *) (((char *) actor) + 0x28)))) + kFixedCameraHeightOffset) + ((f64) gCameraTargetHeightOffset));
     *((s32 *) (((char *) (*temp_v1_3)) + 0x38)) = 0;
     *((f32 *) (((char *) (*temp_v1_3)) + 0x34)) = -1.5707964f;
     *((s32 *) (((char *) (*temp_v1_3)) + 0x3C)) = 0;
@@ -154,7 +154,7 @@ void func_8006CD34(void *actor)
     playerData = *((void **) (((char *) playerData) + 0xBC));
     if (playerData != NULL)
     {
-      __base_D_800D461C = &D_800D461C;
+      __base_D_800D461C = &kCameraFollowOffsetVec3;
       *((__repair_vec3 *) sp18) = *((__repair_vec3 *) __base_D_800D461C);
       do
       {

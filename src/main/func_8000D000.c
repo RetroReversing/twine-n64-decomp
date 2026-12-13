@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
@@ -23,22 +23,22 @@ void *heapAllocTagged();
 s32 memset();
 s32 updateTransitionState();
 extern char D_54D910[];
-extern char D_800B2640[];
-extern void *D_800B2718;
+extern char gSceneDataRomOffsets[];
+extern void *gPendingSceneObject;
 extern s8 gSkipActorSpawns;
-extern s16 D_800E0740;
-extern s8 D_800E0744;
-extern s8 D_800E0745;
-extern s32 D_800E0748;
-extern s32 D_800E074C;
-extern s8 D_800E0758;
+extern s16 gSceneMainObjectId;
+extern s8 gCutsceneCameraCutPending;
+extern s8 gSaveItemPending;
+extern s32 gCutsceneSpecialObj;
+extern s32 gCutscenePairParentObj;
+extern s8 gCutsceneSfxFadeActive;
 extern u8 gCurrentItemId;
 extern void *gSceneState;
 extern u8 gPendingSceneParam;
 extern void *gCutscene;
 extern u8 gPendingMenuCommand;
 extern s32 gDefaultOrderObj;
-extern u8 gSceneFlagsB;
+extern u8 gSceneStatusFlags;
 extern s8 gSceneObjectsLoaded;
 extern s8 gSceneSkipLoad;
 extern u8 gTrackMarkerActiveMask;
@@ -77,7 +77,7 @@ extern void *volatile gTrackMarkerParents;
     waitForPendingFrames(skipLoad);
     if (!alreadyLoaded) {
         stopAllAudio();
-        setGameModeAndResetLevel(D_800E0740);
+        setGameModeAndResetLevel(gSceneMainObjectId);
     } else {
         releaseMusicStream();
         releaseSoundRequestQueue();
@@ -91,7 +91,7 @@ extern void *volatile gTrackMarkerParents;
         void *volatile *records = gCutscene;
         records[1] = temp_v0_2;
         records[0] = temp_v0_2;
-        dmaRomToRamUnaligned(records[1], *(s32 *)(D_800B2640 + (sceneIndex * 4)) + D_54D910, 0x8000);
+        dmaRomToRamUnaligned(records[1], *(s32 *)(gSceneDataRomOffsets + (sceneIndex * 4)) + D_54D910, 0x8000);
     }
     recordIndex = 0;
     do {
@@ -122,15 +122,15 @@ extern void *volatile gTrackMarkerParents;
         (*(s16 *)((char *)(temp_v1_2) + 0x96)) = 0;
         (*(s16 *)((char *)(temp_v1_2) + 0xE0)) = 0;
     } while (recordIndex < 0x38);
-    D_800E0748 = 0;
-    D_800E074C = 0;
+    gCutsceneSpecialObj = 0;
+    gCutscenePairParentObj = 0;
     collectObjectRecordIds();
     gSkipActorSpawns = 1;
     if (alreadyLoaded == 0) {
-        initSceneForTrack(D_800E0740);
+        initSceneForTrack(gSceneMainObjectId);
         loadTrackIdList(&sObjectIdList);
         resetSceneObjectPools();
-        spawnSceneObjectsFromSlot((*(s32 *)((char *)(gTrackMarkerParents) + 8)), D_800E0740);
+        spawnSceneObjectsFromSlot((*(s32 *)((char *)(gTrackMarkerParents) + 8)), gSceneMainObjectId);
         copyDefaultObjToOrderContext();
     } else {
         loadTrackIdList(&sObjectIdList);
@@ -144,25 +144,25 @@ extern void *volatile gTrackMarkerParents;
     (*(s32 *)((char *)(gSceneState) + 0x100)) |= 0x10;
     markerMask = &gTrackMarkerActiveMask;
     temp_v0_5 = *markerMask | 4;
-    temp_v1_3 = gSceneFlagsB | 4;
+    temp_v1_3 = gSceneStatusFlags | 4;
     *markerMask = temp_v0_5;
-    gSceneFlagsB = temp_v1_3;
+    gSceneStatusFlags = temp_v1_3;
     *markerMask = temp_v0_5 & 0xFE;
-    gSceneFlagsB = temp_v1_3 & 0xFE;
+    gSceneStatusFlags = temp_v1_3 & 0xFE;
     (*(s32 *)((char *)(recordsBase) + 0x2B30)) = 0;
     (*(s32 *)((char *)(recordsBase) + 0x2B3C)) = 0;
     updateObjectBlendFactor(0x34, markerMask, recordsBase);
     gTransitionEnabled = 1;
     gTransitionPhase = 0;
-    D_800E0744 = 0;
-    D_800E0745 = 0;
-    D_800E0758 = 0;
+    gCutsceneCameraCutPending = 0;
+    gSaveItemPending = 0;
+    gCutsceneSfxFadeActive = 0;
     (*(s16 *)((char *)(gCutscene) + 0x12)) = 1;
     setRotationInterpolationMode(1);
-    temp_v1_4 = D_800B2718;
+    temp_v1_4 = gPendingSceneObject;
     if (temp_v1_4 != NULL) {
         temp_v0_6 = (*(s32 *)((char *)(temp_v1_4) + 0x60));
-        D_800B2718 = NULL;
+        gPendingSceneObject = NULL;
         (*(s32 *)((char *)(temp_v1_4) + 0x60)) = (s32) (temp_v0_6 | 1);
     }
     updateTransitionState();

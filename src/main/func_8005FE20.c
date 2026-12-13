@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,8 +24,8 @@ s32 *lookupDataEntry();
 s32 startBonusSceneActor();
 s32 relinkTrackMarkerSlot();
 s32 sprintf();
-extern char D_800C447C[];
-extern char D_800C4484[];
+extern char gActionHandlerTable[];
+extern char gActionSoundIdTable[];
 extern char sEnemyDefTable[];
 extern char D_800C46A1[];
 extern char sEnemyDefLinkSlot[];
@@ -35,7 +35,7 @@ extern s32 gTrackMarkerSerial;
 extern char gTrackMarkerParents[];
 extern void *sBonusObjectTable;
 
-extern char D_800D41E0[];
+extern char gBonusEffectFmtString[];
 /* Applies a collected bonus object to an actor: kind 0 teaches/upgrades an enemy ability, 1 grants an action, 2 raises a stat. Returns 1 if applied. */ s8 func_8005FE20(void * actor, void * bonusObject) {
 int __repair_literal;
 
@@ -134,7 +134,7 @@ __repair_literal = 2;
 
                 if (M2C_FIELD((actorData + (temp_v1 * __repair_literal)), s16 *, 0x1BC) < *(s16 *)(gStatMaxTable + (temp_v1 * 4))) {
                     formatName = lookupDataEntry(temp_a0 | 0x9000);
-                    sprintf(&sp30, D_800D41E0, formatName, lookupDataEntry(0x16A));
+                    sprintf(&sp30, gBonusEffectFmtString, formatName, lookupDataEntry(0x16A));
                     gTrackMarkerSerial += 1;
                     spawnCaptionMessage(0, *(s32 *)(gTrackMarkerParents + (M2C_FIELD(actorData, s8 *, 0x182) * 4)), &sp30, -1, -1, 1, 0, 0, 0, 0, 0);
                     temp_v0_3 = M2C_FIELD(objectData, u16 *, 0x3E);
@@ -206,7 +206,7 @@ __repair_literal = 2;
         result = 0;
         if (*(s16 *)((u32)actorData + (statIndex << 1) + 0x1BC) < *(s16 *)(gStatMaxTable + (statIndex * 4))) {
             temp_s0_3 = lookupDataEntry(statIndex | 0x9000);
-            sprintf(&sp30, D_800D41E0, temp_s0_3, lookupDataEntry(0x16A));
+            sprintf(&sp30, gBonusEffectFmtString, temp_s0_3, lookupDataEntry(0x16A));
             gTrackMarkerSerial += 1;
             spawnCaptionMessage(0, *(s32 *)(gTrackMarkerParents + (M2C_FIELD(actorData, s8 *, 0x182) * 4)), &sp30, -1, -1, 1, 0, 0, 0, 0, 0);
             soundIdEnemy = 0xD8;
@@ -261,7 +261,7 @@ block_45:
         /* Duplicate return node #67. Try simplifying control flow for better match */
         return result;
     case 1:
-    temp_v0_10 = *(s32 (**)(void *))(D_800C447C + (M2C_FIELD(objectData, u16 *, 0x3E) * 0x10));
+    temp_v0_10 = *(s32 (**)(void *))(gActionHandlerTable + (M2C_FIELD(objectData, u16 *, 0x3E) * 0x10));
     if (temp_v0_10 != NULL) {
         temp_v0_10(actor);
     }
@@ -269,12 +269,12 @@ block_45:
     gTrackMarkerSerial += 1;
     spawnCaptionMessage(0, *(s32 *)(gTrackMarkerParents + (M2C_FIELD(actorData, s8 *, 0x182) * 4)), lookupDataEntry(M2C_FIELD(objectData, u16 *, 0x3E) | 0x7000), -1, -1, (s32) effectKind, 0, 0, 0, 0, 0);
     if (M2C_FIELD(actor, u16 *, 0x78) == 3) {
-        soundId = *(u16 *)(D_800C4484 + (M2C_FIELD(objectData, u16 *, 0x3E) * 0x10));
+        soundId = *(u16 *)(gActionSoundIdTable + (M2C_FIELD(objectData, u16 *, 0x3E) * 0x10));
 block_63:
         playSoundAtPos(soundId, actor + 0x24);
         return 1;
     }
-    soundId = *(u16 *)(D_800C4484 + (M2C_FIELD(objectData, u16 *, 0x3E) * 0x10));
+    soundId = *(u16 *)(gActionSoundIdTable + (M2C_FIELD(objectData, u16 *, 0x3E) * 0x10));
 block_65:
     requestSound(soundId);
         break;

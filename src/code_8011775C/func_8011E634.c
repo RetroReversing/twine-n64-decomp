@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern s32 requestSaveMenu(s32);
 extern s32 updateBonusGoalState(void);
@@ -11,7 +11,7 @@ extern void updateSaveSlotLabels(void);
 extern void freeAllMenuItemRecords(void);
 extern u8 gSceneType;
 extern u8 gBonusGoalReached;
-extern u8 D_801002AE;
+extern u8 gTransitionBusy;
 extern s32 gSaveTotalSlots;
 extern s32 gVisibleSaveSlotCount;
 extern s32 gBorderSkipActive;
@@ -42,7 +42,7 @@ extern s32 gBonusEndDelayFrames;
   {
     gViewportWidth = 0x140;
   }
-  menuActive = &D_801002AE;
+  menuActive = &gTransitionBusy;
   if ((*menuActive) == 0)
   {
     updateRaceTimerHud(-1);

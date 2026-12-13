@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern double D_800D3E40;
+extern double kOneF64_D3E40;
 
 typedef struct { f32 x, y, z; } Vec3;
 
@@ -42,7 +42,7 @@ typedef struct { f32 x, y, z; } Vec3;
     q.z = t.x * e1y - t.y * e1x;
     v = dx * q.x + dy * q.y + dz * q.z;
     if (v < 0.0 || det < u + v) return 0;
-    *outDist = (ex * q.x + ey * q.y + ez * q.z) * (f32)(D_800D3E40 / det);
+    *outDist = (ex * q.x + ey * q.y + ez * q.z) * (f32)(kOneF64_D3E40 / det);
     return 1;
 }
 

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 findEntryIndexById();
 s32 lookupDataEntry();
-extern s32 gEntryTable;
+extern s32 gCurrentMapEntries;
 
 /* Resolves an entry (by id if mode is 1, else 1-based index) to its data id and looks up that data; falls back to entry 3. */ s32 func_800314E0(s16 id, s32 isEntryId) {
     s32 mode;
@@ -32,7 +32,7 @@ extern s32 gEntryTable;
     }
     index = entryIndex;
     if (index >= 0) {
-        dataId = M2C_FIELD(((index * 8) + gEntryTable), u16 *, 6);
+        dataId = M2C_FIELD(((index * 8) + gCurrentMapEntries), u16 *, 6);
     } else {
         dataId = 3;
     }

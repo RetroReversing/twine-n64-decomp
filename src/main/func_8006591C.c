@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern f32 kRayNoHitDistance, kRayRangeMultiplier, gRayRangeScaleTable;
+extern f32 gFarClipDistance, kRayRangeMultiplier, gRayRangeScaleTable;
 extern u8 gSlotMarkerActive;
 extern s32 gGameMode;
 extern void *gTrackMarkerParents[];
@@ -28,7 +28,7 @@ f32 __repair_phase_fy;
 f32 __repair_phase_fdy;
     void *trackMarker;
     if (gGameMode == 0x19)
-        targetLimit = kRayNoHitDistance;
+        targetLimit = gFarClipDistance;
     if (*(&gSlotMarkerActive + playerSlot*0xa0)) {
         trackMarker = gTrackMarkerParents[playerSlot];
         if (F(trackMarker,0x11c) != targetLimit) {

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_7cdc3dda4a426ec9fc17.h"
+#include "decompdecomp_sync_5d550abc706f92d4d47a.h"
 #line 1 "func.c"
 typedef struct { u8 pad0[0x7F]; u8 unk7F; u8 unk80; u8 kind; u8 unk82; u8 pad83[5]; u32 flags; } ActorData7C93C;
 typedef struct { u8 pad0[0x6C]; ActorData7C93C *data; u8 pad70[0xC]; s16 unk7C; } Actor7C93C;
@@ -7,7 +7,7 @@ s32 setActorCommandState(void *, s32);
 void setSubStructModeFlag(void *, s32);
 u32 randomIntBelow(s32);
 void setActorAnimation(void *, s32);
-extern u16 D_800C9D34[2];
+extern u16 sActorAnimChoicesKind1[2];
 
 /* Resets an actor and starts the action and animation matching its kind; sets flag 0x40000000 for kinds that need it. */ void func_8007C93C(Actor7C93C *actor) {
     s32 actionState;
@@ -20,7 +20,7 @@ extern u16 D_800C9D34[2];
     setFlagOn = 0;
     switch (data->kind) {
     case 1:
-        animId = D_800C9D34[randomIntBelow(2)];
+        animId = sActorAnimChoicesKind1[randomIntBelow(2)];
         actionState = 0xAD;
         setFlagOn = 1;
         break;

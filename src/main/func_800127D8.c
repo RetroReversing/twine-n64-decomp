@@ -20,11 +20,11 @@ s32 loadSaveSlotHeaders();
 extern u16 gSaveStatus;
 extern char gRumblePaks[];
 extern s16 gSaveSlotIndex;
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern s32 gSaveCmdResult;
 
 /* Loads the save slot headers and returns a save status: 0x25 on error 0x62; on 0x20 it submits command 8 for the current slot, then reports 0x21 or 0x22 on failure. */ s32 func_800127D8(void) {
-    gSaveSlot = 0;
+    gSaveScanSlot = 0;
     switch (loadSaveSlotHeaders() & 0xFFFF) {
     case 0x62:
         gSaveStatus = 0x25;

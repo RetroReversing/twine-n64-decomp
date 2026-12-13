@@ -25,7 +25,7 @@ M2C_UNK stepMenuOptionValue(M2C_UNK);                     /* extern */
 M2C_UNK adjustMenuSpinnerValue(M2C_UNK);                     /* extern */
 M2C_UNK adjustMenuSliderValue(M2C_UNK);                     /* extern */
 M2C_UNK menuResolveCursorItem(void *, void *, void *);      /* extern */
-extern s32 gMenuSoundParams;
+extern s32 gMenuPageParams;
 extern u8 gMenuValueByte;
 extern s32 gMenuValueWord;
 extern f32 gMenuValueFloat;
@@ -47,7 +47,7 @@ extern void *gSaveMenuState;
             if (M2C_FIELD(M2C_FIELD(gSaveMenuState, void **, 0x10), u16 *, 6) != 0) {
                 M2C_FIELD(gSaveMenuState, u8 *, 0x2C) = 0U;
                 requestSound(0xED);
-                setSaveMenuPage(M2C_FIELD(M2C_FIELD(gSaveMenuState, void **, 0x10), u16 *, 6), gMenuSoundParams, (u16) M2C_FIELD(sActiveMenu, s16 *, 0x7A));
+                setSaveMenuPage(M2C_FIELD(M2C_FIELD(gSaveMenuState, void **, 0x10), u16 *, 6), gMenuPageParams, (u16) M2C_FIELD(sActiveMenu, s16 *, 0x7A));
             }
         } else if (M2C_FIELD(gSaveMenuState, u8 *, 0x2E) == 0) {
             if (isMenuButtonPressed(0x2A) & 0xFF) {

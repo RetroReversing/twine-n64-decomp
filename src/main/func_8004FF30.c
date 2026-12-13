@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s8 sphereContainsPoint(void *, void *, f32);
 s32 buildPlaneFromPoints(f32 *, void *, void *, void *);
@@ -14,10 +14,10 @@ s32 rotateVec3InPlaceByMat3(f32 *, f32 *);
 s32 rotateVec3ByMat3(f32 *, f32 *);
 f32 segmentClosestPoint(f32 *, void *, void *, f32 *);
 s8 triangleContainsPoint(void *, void *, void *, void *, f32 *);
-extern f64 D_800D3E70;
-extern f64 D_800D3E78;
-extern f64 D_800D3E80;
-extern f64 D_800D3E88;
+extern f64 kOneF64_D3E70;
+extern f64 kOneF64_D3E78;
+extern f64 kOneF64_D3E80;
+extern f64 kOneF64_D3E88;
 extern u16 gSurfaceQueryStamp;
 
 typedef struct { f32 x; f32 y; f32 z; } SurfaceVec3;
@@ -315,7 +315,7 @@ s8 func_8004FF30(SurfaceObj *startObj, SurfaceVec3 *pos, SurfaceVec3 *out, f32 r
                   best = d2;
                 }
                 if (!(best < radiusSq)) continue;
-                f = D_800D3E70 - sqrtf32(best) / radius;
+                f = kOneF64_D3E70 - sqrtf32(best) / radius;
                 cx = f * (POS[0] - CLOSE[0]);
                 cz = f * (POS[2] - CLOSE[2]);
                 cy = f * (POS[1] - CLOSE[1]);
@@ -406,7 +406,7 @@ s8 func_8004FF30(SurfaceObj *startObj, SurfaceVec3 *pos, SurfaceVec3 *out, f32 r
                   best = d2;
                 }
                 if (!(best < radiusSq)) continue;
-                f = D_800D3E78 - sqrtf32(best) / radius;
+                f = kOneF64_D3E78 - sqrtf32(best) / radius;
                 cx = f * (POS[0] - CLOSE[0]);
                 cz = f * (POS[2] - CLOSE[2]);
                 cy = f * (POS[1] - CLOSE[1]);
@@ -539,7 +539,7 @@ s8 func_8004FF30(SurfaceObj *startObj, SurfaceVec3 *pos, SurfaceVec3 *out, f32 r
                       best = d2;
                     }
                     if (!(best < radiusSq)) continue;
-                    f = D_800D3E80 - sqrtf32(best) / radius;
+                    f = kOneF64_D3E80 - sqrtf32(best) / radius;
                     cx = f * (POS2[0] - CLOSE2[0]);
                     cz = f * (POS2[2] - CLOSE2[2]);
                     cy = f * (POS2[1] - CLOSE2[1]);
@@ -656,7 +656,7 @@ s8 func_8004FF30(SurfaceObj *startObj, SurfaceVec3 *pos, SurfaceVec3 *out, f32 r
                       best = d2;
                     }
                     if (!(best < radiusSq)) continue;
-                    f = D_800D3E88 - sqrtf32(best) / radius;
+                    f = kOneF64_D3E88 - sqrtf32(best) / radius;
                     cx = f * (POS2[0] - CLOSE2[0]);
                     cz = f * (POS2[2] - CLOSE2[2]);
                     cy = f * (POS2[1] - CLOSE2[1]);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -20,16 +20,16 @@ typedef struct
   s32 yield_data_size;
 } Task6E78;
 s32 heapAlloc(s32, s32);
-extern u8 D_800AC1E0[];
+extern u8 gRspUcodeImage[];
 extern u8 func_800AC1E0[];
-extern u8 D_800D1710[];
-extern u8 D_800DC740[];
+extern u8 gRspUcodeDataSegment[];
+extern u8 gRspYieldBuffer[];
 extern s32 gRdpFifoBuffer;
-extern u8 D_800DD350[];
-extern u8 D_800DD780;
+extern u8 gRspDramStackBuffer[];
+extern u8 gVideoModeFlags;
 extern s16 gExpansionPakPresent;
 extern Task6E78 *sMatrixPoolSlots[];
-extern s16 D_8010A4B0;
+extern s16 gCurrentFrameSlot;
 extern void func_800AC110(void);
 /* Allocates the RDP output FIFO (larger with the Expansion Pak) and fills each gfx task slot with ucode, data, DRAM stack and FIFO pointers. */ void func_80006E78(void)
 {
@@ -50,22 +50,22 @@ extern void func_800AC110(void);
       sMatrixPoolSlots[slot]->flags = 0;
       sMatrixPoolSlots[slot]->ucode_boot = (void *) func_800AC110;
       sMatrixPoolSlots[slot]->ucode_boot_size = ((u8 *) func_800AC1E0) - ((u8 *) func_800AC110);
-      sMatrixPoolSlots[slot]->ucode = (void *) D_800AC1E0;
-      sMatrixPoolSlots[slot]->ucode_data = (void *) D_800D1710;
+      sMatrixPoolSlots[slot]->ucode = (void *) gRspUcodeImage;
+      sMatrixPoolSlots[slot]->ucode_data = (void *) gRspUcodeDataSegment;
       sMatrixPoolSlots[slot]->ucode_size = 0x1000;
       sMatrixPoolSlots[slot]->ucode_data_size = 0x800;
-      sMatrixPoolSlots[slot]->dram_stack = (void *) D_800DD350;
+      sMatrixPoolSlots[slot]->dram_stack = (void *) gRspDramStackBuffer;
       sMatrixPoolSlots[slot]->dram_stack_size = 0x400;
       fifo = gRdpFifoBuffer;
       sMatrixPoolSlots[slot]->output_buff = fifo;
       sMatrixPoolSlots[slot]->output_buff_size = fifo + fifoEntries * 8;
-      sMatrixPoolSlots[slot]->yield_data_ptr = (void *) D_800DC740;
+      sMatrixPoolSlots[slot]->yield_data_ptr = (void *) gRspYieldBuffer;
       sMatrixPoolSlots[slot]->yield_data_size = 0xC00;
     }
   }
 
-  D_8010A4B0 = 0;
-  D_800DD780 = 0xFF;
+  gCurrentFrameSlot = 0;
+  gVideoModeFlags = 0xFF;
 }
 
 

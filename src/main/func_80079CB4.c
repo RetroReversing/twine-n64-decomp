@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 actorLinkToSurface();
 s32 actorStartKindState();
@@ -17,8 +17,8 @@ s32 snapObjectToFloor();
 s32 randomIntBelow();
 extern u8 gSkipActorSpawns;
 extern u16 gTargetSearchEnabled;
-extern u16 D_80113020;
-extern u8 D_80117734;
+extern u16 gActiveEnemyCount;
+extern u8 gEnemySpawnStateFlag;
 extern s32 actorTickStateMachine;
 extern s32 gGameMode;
 extern s32 *gDefaultOrderObj;
@@ -168,11 +168,11 @@ typedef struct
           ((Field_s16 *) (((char *) temp_s0) + 0x74))->v = 0;
           if (mode == 0x19)
           {
-            D_80117734 = 1;
+            gEnemySpawnStateFlag = 1;
           }
         }
         var_s5 = 0x14D;
-        if (D_80117734 == 0)
+        if (gEnemySpawnStateFlag == 0)
         {
           var_s5 = 0x129;
         }
@@ -323,7 +323,7 @@ typedef struct
             { s32 v = ((__repair_field_88 *) temp_s0)->value;
               v &= 0xFE1FFFFF;
               v |= 0x400000;
-              D_80117734 = 1;
+              gEnemySpawnStateFlag = 1;
               ((Field_u8 *) (((char *) temp_s0) + 0x82))->v = 0x13;
               ((__repair_field_88 *) temp_s0)->value = v; }
             gTargetSearchEnabled += 1;
@@ -333,7 +333,7 @@ typedef struct
             { s32 v = ((__repair_field_88 *) temp_s0)->value;
               v &= 0xFE1FFFFF;
               v |= 0x400000;
-              D_80117734 = 1;
+              gEnemySpawnStateFlag = 1;
               ((Field_u8 *) (((char *) temp_s0) + 0x82))->v = 0x14;
               ((__repair_field_88 *) temp_s0)->value = v; }
             gTargetSearchEnabled += 1;
@@ -443,7 +443,7 @@ typedef struct
             { s32 v = ((__repair_field_88 *) temp_s0)->value;
               v &= 0xFE1FFFFF;
               v |= 0x600000;
-              D_80113020 += 1;
+              gActiveEnemyCount += 1;
               ((Field_u8 *) (((char *) temp_s0) + 0x82))->v = 0x1F;
               ((__repair_field_88 *) temp_s0)->value = v; }
             break;

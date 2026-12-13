@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 replaceMenuMarker(void *, s32, s32);
 s32 hideSaveMenu();
@@ -6,8 +6,8 @@ s32 setSaveMenuPage(s32, s32, s32);
 s32 isMenuButtonPressed(s32);
 s32 setStateMachineState(s32, s32);
 s32 setObjectAlpha(s32, s32);
-extern s32 D_800BD8C4;
-extern s32 gMenuSoundParams;
+extern s32 gSaveMenuDisplayObj;
+extern s32 gMenuPageParams;
 extern void *gSaveMenuState;
 extern void *sActiveMenu;
 extern s32 sSaveMenuColorIdle;
@@ -42,8 +42,8 @@ void func_80028A7C(void)
   if (isMenuButtonPressed(0x24) & 0xFF)
   {
     setObjectAlpha(*((s32 *) (((char *) gSaveMenuState) + 0x20)), 0xFF);
-    *((s32 **) (((char *) gSaveMenuState) + 0xC)) = &D_800BD8C4;
-    setSaveMenuPage(1, gMenuSoundParams, 0xA);
+    *((s32 **) (((char *) gSaveMenuState) + 0xC)) = &gSaveMenuDisplayObj;
+    setSaveMenuPage(1, gMenuPageParams, 0xA);
     setStateMachineState(*((s32 *) (((char *) gSaveMenuState) + 0x20)), 4);
     replaceMenuMarker(gSaveMenuState + 0x1C, 3, 0x2A);
     temp_v0 = *((void **) (((char *) gSaveMenuState) + 0x1C));
@@ -197,14 +197,14 @@ void func_80028A7C(void)
             case 15:
               soundId = 16;
               play_sound:
-            setSaveMenuPage(soundId, gMenuSoundParams & (~0xFF), 0x16);
+            setSaveMenuPage(soundId, gMenuPageParams & (~0xFF), 0x16);
 
               break;
 
             case 16:
               setObjectAlpha(*((s32 *) (((char *) gSaveMenuState) + 0x20)), 0xFF);
-              *((s32 **) (((char *) gSaveMenuState) + 0xC)) = &D_800BD8C4;
-              setSaveMenuPage(1, gMenuSoundParams, 0xA);
+              *((s32 **) (((char *) gSaveMenuState) + 0xC)) = &gSaveMenuDisplayObj;
+              setSaveMenuPage(1, gMenuPageParams, 0xA);
               setStateMachineState(*((s32 *) (((char *) gSaveMenuState) + 0x20)), 4);
               replaceMenuMarker(gSaveMenuState + 0x1C, 3, 0x2A);
               temp_v0_7 = *((void **) (((char *) gSaveMenuState) + 0x1C));

@@ -6,7 +6,7 @@ s32 actorDrawLit(void *, s32, s32, s32);   /* extern */
 s32 IsSphereVisible(void *, f32, void *, s32);        /* extern */
 s32 emitPrimColor(void *, s32);                 /* extern */
 s32 emitScissorFromWindow();                            /* extern */
-extern s32 gObjectDrawMask;
+extern s32 gCurrentViewBlockSizeClass;
 extern s32 gVisibleObjects;
 extern u8 gVisibleObjectTotal;
 extern void *gObjectListHead;
@@ -57,7 +57,7 @@ typedef struct { unsigned char pad[88]; int value; } __repair_field_58;
                             }
                             if ((((__repair_field_58 *)obj)->value & 0x8000) || ((IsSphereVisible(obj + 0x24, cullRadius, objList, drawPass) << 0x18) != 0)) {
                                 ((__repair_field_58 *)obj)->value = (s32) (((__repair_field_58 *)obj)->value | 4);
-                                actorDrawLit(obj, drawPass, gObjectDrawMask, 0);
+                                actorDrawLit(obj, drawPass, gCurrentViewBlockSizeClass, 0);
                             }
                         }
                         break;

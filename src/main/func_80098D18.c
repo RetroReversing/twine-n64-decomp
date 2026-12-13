@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern u8 D_801002EA;
-extern u8 D_801005B0;
-extern u8 D_801007C0;
+extern u8 sVoiceFreeListHead;
+extern u8 gMaxSecondaryVoices;
+extern u8 gMaxActiveVoices;
 typedef struct { u8 previous; u8 next; u16 used; } SlotLinks;
 typedef struct { u16 index; u16 pad; } IndexLink;
 extern SlotLinks D_80102CE0[];
 extern u8 D_8010957D[];
 extern u16 D_80109B1C;
 extern IndexLink D_8010A51A[];
-extern u8 D_8010A930;
-extern u8 D_8010D720;
+extern u8 gActiveVoiceCount;
+extern u8 gSecondaryVoiceCount;
 extern char sSoundVoiceFlags[];
 extern char D_8010D74C[];
 extern char D_8010D752[];
 extern u8 sVoiceKeepFlags[];
-extern char D_8010D7DE[];
-extern u8 D_8010D7E1[];
-extern u8 D_80110DB0;
-extern u8 sDmaThreadStackTop;
+extern char sVoiceSoundId[];
+extern u8 gVoiceActiveFlag[];
+extern u8 sVoiceFreeListTail;
+extern u8 sVoiceScanBusyFlag;
 extern SlotLinks sVoiceFreeList[];
 extern u8 sVoiceCount;
 
@@ -47,18 +47,18 @@ s32 func_80098D18(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
   s32 t;
   s32 u;
 
-  if (sDmaThreadStackTop == 0)
+  if (sVoiceScanBusyFlag == 0)
   {
   if (keepFlag & 0xFF)
   {
-    used = D_8010A930;
-    limit = D_801007C0;
+    used = gActiveVoiceCount;
+    limit = gMaxActiveVoices;
     below = used < limit;
   }
   else
   {
-    used = D_8010D720;
-    limit = D_801005B0;
+    used = gSecondaryVoiceCount;
+    limit = gMaxSecondaryVoices;
     below = used < limit;
   }
   do
@@ -86,9 +86,9 @@ s32 func_80098D18(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
-              if (*(D_8010D7E1 + off) == 0)
+              if (*(gVoiceActiveFlag + off) == 0)
               {
-                if (*((u16 *) (D_8010D7DE + off)) == (soundId & 0xFFFF))
+                if (*((u16 *) (sVoiceSoundId + off)) == (soundId & 0xFFFF))
                 {
                   count += 1;
                   if ((strict == 0) || (*(sVoiceKeepFlags + off) == (keepFlag & 0xFF)))
@@ -128,9 +128,9 @@ s32 func_80098D18(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
-              if (*(D_8010D7E1 + off) == 0)
+              if (*(gVoiceActiveFlag + off) == 0)
               {
-                count += *((u16 *) (D_8010D7DE + off)) == (soundId & 0xFFFF);
+                count += *((u16 *) (sVoiceSoundId + off)) == (soundId & 0xFFFF);
               }
               idx = D_80102CE0[idx].next;
           }
@@ -153,9 +153,9 @@ s32 func_80098D18(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
     }
   }
   best = -1;
-  if ((D_801002EA != 0xFF) & (!strict))
+  if ((sVoiceFreeListHead != 0xFF) & (!strict))
   {
-    best = D_801002EA;
+    best = sVoiceFreeListHead;
     goto check;
   }
   head = D_80109B1C;
@@ -177,7 +177,7 @@ s32 func_80098D18(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
         while (idx != 0xFF)
         {
             t1 = idx * 0x1A0;
-            do { if (*(D_8010D7E1 + t1) == 0)
+            do { if (*(gVoiceActiveFlag + t1) == 0)
             {
               if ((strict == 0) || (*(sVoiceKeepFlags + t1) == (keepFlag & 0xFF)))
               {
@@ -223,16 +223,16 @@ commit:
     }
     else
     {
-      D_801002EA = link->next;
+      sVoiceFreeListHead = link->next;
     }
     idx = link->next;
     if (idx != 0xFF)
     {
       sVoiceFreeList[idx].previous = link->previous;
     }
-    if (best == D_80110DB0)
+    if (best == sVoiceFreeListTail)
     {
-      D_80110DB0 = link->previous;
+      sVoiceFreeListTail = link->previous;
     }
     link->used = 0;
   }
@@ -240,20 +240,20 @@ commit:
   {
     if (*(sVoiceKeepFlags + inline_fn(best)) != 0)
     {
-      D_8010A930 -= 1;
+      gActiveVoiceCount -= 1;
     }
     else
     {
-      D_8010D720 -= 1;
+      gSecondaryVoiceCount -= 1;
     }
   }
   if (keepFlag & 0xFF)
   {
-    D_8010A930 += 1;
+    gActiveVoiceCount += 1;
   }
   else
   {
-    D_8010D720 += 1;
+    gSecondaryVoiceCount += 1;
   }
   return best;
   }

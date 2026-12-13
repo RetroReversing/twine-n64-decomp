@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -28,7 +28,7 @@ void initTimer(void *, s32, s8);
 void setStateMachineState(void *, s16);
 s32 func_80087100(s32);
 extern u32 D_800BD640[];
-extern u8 D_800BD8C4[];
+extern u8 gSaveMenuDisplayObj[];
 extern u16 D_800BFC92;
 extern u16 sMenuPulseTick;
 extern u16 sMenuPulsePhase;
@@ -102,7 +102,7 @@ inline static int inline_fn()
   else
   {
     sMenuPulseTick = 0;
-    D_80109BB0->display = D_800BD8C4;
+    D_80109BB0->display = gSaveMenuDisplayObj;
     setSaveMenuPage(1, D_80102EBC & (~255), D_80102F2C->value);
     setMenuLabel(func_80087100(3), 0x40, 0xA0, 0xCC);
     initTimer(D_800E1584, 0, 0);

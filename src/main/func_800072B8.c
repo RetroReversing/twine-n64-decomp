@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern s32 gColorUpdateStamp;
 extern u8 gSkipActorSpawns;
 extern s64 gTimeAccumulator, sFrameTime, gLastDeltaTime, gUpdateLoopStartTime, gPrevTickTime;
-extern s32 D_8010A4E0;
+extern s32 sFrameCatchupCapEnabled;
 u64 osGetTime(void);
 void clearFlagAndRunUpdate();
 void updateTransitionState();
@@ -18,7 +18,7 @@ void func_800072B8(void) {
     gLastDeltaTime = osGetTime() - gPrevTickTime;
     gPrevTickTime = osGetTime();
     gTimeAccumulator += gLastDeltaTime;
-    if (D_8010A4E0) {
+    if (sFrameCatchupCapEnabled) {
         maxAccum.value = sFrameTime * 8;
         accumHigh = *(volatile s32 *)&gTimeAccumulator;
     } else {

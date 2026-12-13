@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ s32 spawnCaptionMessage();
 s32 func_80087100();
 s32 sprintf();
 extern u8 D_801002A0;
-extern s32 D_8010969C;
+extern s32 gCaptionMessageHandle;
 extern char D_8011F000[];
 extern char D_8011F140[];
 extern u8 D_8011F168[];
@@ -74,7 +74,7 @@ typedef struct { s32 w[3]; } __repair_words3;
                 }
                 sprintf(captionText, D_8011F000, captionColor, temp_s1_2, temp_v0);
                 {
-                    s32 *state = &D_8010969C;
+                    s32 *state = &gCaptionMessageHandle;
                     spawnCaptionMessage(0, *state, captionText, -1, -1, 1, 0, 0, 6, 0, 0x3C);
                 }
                 func_8000A894(0x21A);

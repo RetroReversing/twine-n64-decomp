@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK confirmMenuAndStartLevel();                            /* extern */
 s32 areAllSaveSlotsValid();                                /* extern */
 M2C_UNK updateSaveMenuSelection(void *);                      /* extern */
-extern u8 gSaveKeyRelaxed;
+extern u8 gSaveMenuColorMode;
 extern void *gSaveMenuState;
 
 /* Confirms the save menu selection: starts the level if all save slots are valid (or relaxed key set), otherwise updates the selection state. */ void func_800192E8(s8 *arg0) {
@@ -29,7 +29,7 @@ extern void *gSaveMenuState;
     M2C_FIELD(menuEntry, u8 *, 0x1C) = (u8) (M2C_FIELD(menuEntry, u8 *, 0x1C) | 0x10);
     M2C_FIELD(gSaveMenuState, s8 *, 0x2F) = 1;
     M2C_FIELD(gSaveMenuState, s8 *, 0x2C) = 1;
-    if (gSaveKeyRelaxed != 0) {
+    if (gSaveMenuColorMode != 0) {
         entry = M2C_FIELD(gSaveMenuState, void **, 0x18);
         newState = (M2C_FIELD(entry, s32 *, 0x14) & ~0xFF) | 0x17;
         goto block_5;

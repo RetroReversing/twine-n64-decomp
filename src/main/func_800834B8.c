@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern u8 gInputBindingTables[];
 s32 func_800819EC(s32 bank, s32 slot) ;
@@ -30,17 +30,17 @@ s32 func_800819EC(s32 bank, s32 slot) ;
  
 
 extern void cordicSinCos(f64, f64 *, f64 *);
-extern f64 D_800D6FE0, D_800D6FE8, D_800D6FF0, D_800D6FF8;
+extern f64 kPiAlt, kNegHalf, kHalfForCos, kPiAlt2;
 
 f64 func_800AB330(f64 x) ;
                      
-                               
-                          
+                           
+                        
           
                  
-                          
+                           
                             
-                                                          
+                                                       
               
                          
                   

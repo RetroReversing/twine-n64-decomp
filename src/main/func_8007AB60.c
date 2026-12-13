@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 func_80002BD0();
 s32 randomIntBelow();
 s32 func_80077960();
 s32 enemyPlayStateSound();
 extern char sEnemyDefTable[];
-extern u16 D_800C9BD0[];
-extern u16 D_800C9BE0[];
-extern u16 D_800C9BE4[];
-extern u16 D_800C9BF0[];
-extern u16 D_800C9BF4[];
+extern u16 sEnemyStateSoundCuesDefault[];
+extern u16 sEnemyStateSoundCueCase0[];
+extern u16 sEnemyStateSoundCuesAlt[];
+extern u16 sEnemyStateSoundCueCase1[];
+extern u16 sEnemyStateSoundCueCase2[];
 
 /* Enemy state handler: plays a random sound cue for the enemy's current state and returns 1 if it handled the state, 0 otherwise */
 s32 func_8007AB60(void *actor) {
@@ -27,15 +27,15 @@ s32 func_8007AB60(void *actor) {
         if (*(s32 *)(enemyData + 0x88) & 0x40000000) {
             switch (enemyDef[0x6E]) {
             case 0:
-                func_80002BD0(actor, D_800C9BE0[randomIntBelow(1)]);
+                func_80002BD0(actor, sEnemyStateSoundCueCase0[randomIntBelow(1)]);
                 func_80077960(actor, 0x81);
                 return 1;
             case 1:
-                func_80002BD0(actor, D_800C9BF0[randomIntBelow(1)]);
+                func_80002BD0(actor, sEnemyStateSoundCueCase1[randomIntBelow(1)]);
                 func_80077960(actor, 0x81);
                 return 1;
             case 2:
-                func_80002BD0(actor, D_800C9BF4[randomIntBelow(5)]);
+                func_80002BD0(actor, sEnemyStateSoundCueCase2[randomIntBelow(5)]);
                 func_80077960(actor, 0x81);
                 return 1;
             default:
@@ -50,7 +50,7 @@ s32 func_8007AB60(void *actor) {
         if (*(s32 *)((u8 *)actor + 0x58) & 4) {
             switch (enemyDef[0x6E]) {
             case 0:
-                func_80002BD0(actor, D_800C9BE0[randomIntBelow(1)]);
+                func_80002BD0(actor, sEnemyStateSoundCueCase0[randomIntBelow(1)]);
                 func_80077960(actor, 4);
                 return 1;
             case 1:
@@ -58,10 +58,10 @@ s32 func_8007AB60(void *actor) {
             case 2:
                 variant = enemyData[0x81];
                 if (variant == 0 || (u8)variant != 1) {
-                    cueTable = D_800C9BD0;
+                    cueTable = sEnemyStateSoundCuesDefault;
                     cueCount = 8;
                 } else {
-                    cueTable = D_800C9BE4;
+                    cueTable = sEnemyStateSoundCuesAlt;
                     cueCount = 5;
                 }
                 func_80002BD0(actor, cueTable[randomIntBelow(cueCount)]);

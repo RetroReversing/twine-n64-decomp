@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { Vec3 *pts; f32 pad4; f32 y; u16 flags; u8 padE[0x2A]; f32 off; u8 pad3C[0x77]; s8 count; } Inner;
@@ -63,5 +63,5 @@ void func_8006F634(s32 probeCtx, Obj *obj, s32 colArg2, s32 colArg3) {
     obj->pos.z += pushOffset[2];
 }
 
-const u32 D_800D46E4 = 0xA0;
+const u32 gBorderCornerXTemplate = 0xA0;
 

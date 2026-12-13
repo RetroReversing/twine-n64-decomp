@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct {
     f32 x, y, z;
     s32 rest[6];
 } ClipVertex;
 
-extern f32 kRayNoHitDistance;
+extern f32 gFarClipDistance;
 extern ClipVertex *clip_result_verts;
-extern ClipVertex clip_buffer_a[], clip_buffer_b[];
+extern ClipVertex gClipVertexBufferA[], clip_buffer_b[];
 extern ClipVertex *clip_src_verts, *clip_dst_verts, *clip_cursor, *clip_swap_tmp;
-extern s16 gClipBelowMinYCount, gClipAboveMaxXCount, gClipAboveMaxYCount, gClipBelowMinXCount, clip_near_out_count, clip_far_out_count;
+extern s16 gClipBelowMinYCount, gClipAboveMaxXCount, gClipAboveMaxYCount, gClipBelowMinXCount, clip_near_plane_out_count, gClipBeyondFarCount;
 
-/* Clips the vertex list in clip_buffer_a against the near plane (z = 0.2) and the far plane (kRayNoHitDistance), ping-ponging between the two buffers; returns the number of surviving vertices. */
+/* Clips the vertex list in gClipVertexBufferA against the near plane (z = 0.2) and the far plane (gFarClipDistance), ping-ponging between the two buffers; returns the number of surviving vertices. */
 s32 func_8003F328(s32 vert_count, s32 arg1)
 {
     s32 i;
@@ -20,33 +20,33 @@ s32 func_8003F328(s32 vert_count, s32 arg1)
     u8 *flag_ptr;
     f32 plane_z;
 
-    clip_far_out_count = 0;
-    clip_near_out_count = 0;
+    gClipBeyondFarCount = 0;
+    clip_near_plane_out_count = 0;
     gClipBelowMinXCount = 0;
     gClipAboveMaxYCount = 0;
     gClipAboveMaxXCount = 0;
     gClipBelowMinYCount = 0;
     for (i = 0; i < vert_count; i++) {
-        f32 z = clip_buffer_a[i].z;
+        f32 z = gClipVertexBufferA[i].z;
         if (z < 0.2f)
-            clip_near_out_count++;
-        else if (kRayNoHitDistance < z)
-            clip_far_out_count++;
+            clip_near_plane_out_count++;
+        else if (gFarClipDistance < z)
+            gClipBeyondFarCount++;
     }
-    if (clip_near_out_count + clip_far_out_count == 0) {
-        clip_result_verts = clip_buffer_a;
+    if (clip_near_plane_out_count + gClipBeyondFarCount == 0) {
+        clip_result_verts = gClipVertexBufferA;
         return vert_count;
     }
-    if (clip_near_out_count == vert_count || clip_far_out_count == vert_count)
+    if (clip_near_plane_out_count == vert_count || gClipBeyondFarCount == vert_count)
         return 0;
 
-    clip_result_verts = clip_src_verts = clip_buffer_a;
+    clip_result_verts = clip_src_verts = gClipVertexBufferA;
     clip_dst_verts = clip_buffer_b;
     for (pass = 0; pass < 2; pass++) {
         switch (pass) {
         default:
         case 0:
-            if (!clip_near_out_count) continue;
+            if (!clip_near_plane_out_count) continue;
             plane_z = 0.2f;
             clip_cursor = clip_src_verts;
             flag_ptr = outside;
@@ -59,8 +59,8 @@ s32 func_8003F328(s32 vert_count, s32 arg1)
             }
             break;
         case 1:
-            if (!clip_far_out_count) continue;
-            plane_z = kRayNoHitDistance;
+            if (!gClipBeyondFarCount) continue;
+            plane_z = gFarClipDistance;
             clip_cursor = clip_src_verts;
             flag_ptr = outside;
             for (remaining = vert_count; remaining > 0;) {

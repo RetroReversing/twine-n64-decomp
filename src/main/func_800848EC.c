@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 f32 findNearestTrackMarker(s32, s16 *);
 s32 playDistanceSound(s32, f32, u8);
 s32 randomIntBelow();
 s32 updateSfxPanFromMarker();
-extern u8 D_800CE644[];
-extern u8 D_800CE64C[];
-extern char D_800CE654[];
-extern char D_800CE65C[];
-extern char D_800CE660[];
-extern char D_800CE664[];
-extern char D_800CE66C[];
-extern char D_800CE670[];
-extern char D_800CE678[];
-extern char D_800CE688[];
-extern char D_800CE69C[];
-extern char D_800CE6A0[];
-extern char D_800CE6A4[];
-extern char D_800CE6AC[];
-extern char D_800CE6B4[];
-extern char D_800CE6C8[];
-extern char D_800CE6CC[];
-extern char D_800CE6D0[];
-extern char D_800CE6D8[];
+extern u8 sFootstepSoundIds[];
+extern u8 sFootstepSoundIdsAlt[];
+extern char sDistanceSoundIds[];
+extern char sFootstepSoundIdsPair[];
+extern char sDistanceSoundIdsAlt[];
+extern char sFootstepSoundIdsSet3[];
+extern char sFootstepSoundIdsPairAlt[];
+extern char sFootstepSoundIdsTrio[];
+extern char sFootstepSoundIdsSet4[];
+extern char sFootstepSoundIdsSeven[];
+extern char sFootstepSoundIdsPair167[];
+extern char sFootstepSoundIdsPairB[];
+extern char sFootstepSoundIdsSet5[];
+extern char sFootstepSoundIdsQuad16F[];
+extern char sFootstepSoundIdsSeven2[];
+extern char sFootstepSoundIdsPairC[];
+extern char sFootstepSoundIdsPairD[];
+extern char sFootstepSoundIdsTrio189[];
+extern char sFootstepSoundIdsOctet[];
 extern void *gTrackMarkerParents[];
 /* Plays a footstep sound for an actor, choosing a random sound from a table selected by the surface type, then pans it using the nearest track marker. */ void func_800848EC(void *actor, s32 unused, char variant)
 {
@@ -53,7 +53,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x18C;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE644 + (randomIntBelow(4) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIds + (randomIntBelow(4) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -69,7 +69,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x158;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE65C + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsPair + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -81,7 +81,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x188;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE660 + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sDistanceSoundIdsAlt + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -108,11 +108,11 @@ extern void *gTrackMarkerParents[];
     case 0x6E:
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE664 + (randomIntBelow(4) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsSet3 + (randomIntBelow(4) * 2)));
     }
     else
     {
-      soundId = *((u16 *) ((D_800CE69C + 4) + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) ((sFootstepSoundIdsPair167 + 4) + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -124,7 +124,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x158;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE678 + (randomIntBelow(3) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsSet4 + (randomIntBelow(3) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -151,7 +151,7 @@ extern void *gTrackMarkerParents[];
     case 0x61:
       if ((variant << 0x18) == 0)
     {
-      soundId = *((u16 *) (D_800CE6A0 + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsPairB + (randomIntBelow(2) * 2)));
     }
     else
     {
@@ -167,7 +167,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x146;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE670 + (randomIntBelow(3) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsTrio + (randomIntBelow(3) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -198,11 +198,11 @@ extern void *gTrackMarkerParents[];
     case 0x70:
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE688 + (randomIntBelow(7) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsSeven + (randomIntBelow(7) * 2)));
     }
     else
     {
-      soundId = *((u16 *) (D_800CE6D8 - (-(randomIntBelow(8) * 2))));
+      soundId = *((u16 *) (sFootstepSoundIdsOctet - (-(randomIntBelow(8) * 2))));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -212,7 +212,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x188;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE6CC + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsPairD + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -224,7 +224,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x158;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE66C + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsPairAlt + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -233,11 +233,11 @@ extern void *gTrackMarkerParents[];
     case 0x44:
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE69C + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsPair167 + (randomIntBelow(2) * 2)));
     }
     else
     {
-      soundId = *((u16 *) ((D_800CE6A4 - 4) + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) ((sFootstepSoundIdsSet5 - 4) + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -250,11 +250,11 @@ extern void *gTrackMarkerParents[];
     case 0x75:
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE6A4 + (randomIntBelow(4) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsSet5 + (randomIntBelow(4) * 2)));
     }
     else
     {
-      soundId = *((u16 *) (D_800CE6AC + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsQuad16F + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -266,7 +266,7 @@ extern void *gTrackMarkerParents[];
       soundId = 0x18C;
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE6D0 + (randomIntBelow(3) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsTrio189 + (randomIntBelow(3) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -287,11 +287,11 @@ extern void *gTrackMarkerParents[];
     case 0x4B:
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE6B4 + (randomIntBelow(7) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsSeven2 + (randomIntBelow(7) * 2)));
     }
     else
     {
-      soundId = *((u16 *) ((D_800CE6D0 + 8) + (randomIntBelow(8) * 2)));
+      soundId = *((u16 *) ((sFootstepSoundIdsTrio189 + 8) + (randomIntBelow(8) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
@@ -314,22 +314,22 @@ extern void *gTrackMarkerParents[];
     case 0x77:
       if ((variant << 0x18) != 0)
     {
-      soundId = *((u16 *) (D_800CE6C8 + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) (sFootstepSoundIdsPairC + (randomIntBelow(2) * 2)));
     }
     else
     {
-      soundId = *((u16 *) ((D_800CE6AC - 12) + (randomIntBelow(2) * 2)));
+      soundId = *((u16 *) ((sFootstepSoundIdsQuad16F - 12) + (randomIntBelow(2) * 2)));
     }
       result = playDistanceSound(soundId, distance, 0xFF); break;
 
     default:
       if ((*((s32 *) (((char *) (*((void **) (((char *) actor) + 0x68)))) + 0x14))) & 0x200000)
     {
-      soundId = *((u16 *) (D_800CE654 + (randomIntBelow(3) * 2)));
+      soundId = *((u16 *) (sDistanceSoundIds + (randomIntBelow(3) * 2)));
       result = playDistanceSound(soundId, distance, 0xFF); goto play;
     }
       block_40:
-    soundId = *((u16 *) (D_800CE64C + (randomIntBelow(3) * 2)));
+    soundId = *((u16 *) (sFootstepSoundIdsAlt + (randomIntBelow(3) * 2)));
 
       result = playDistanceSound(soundId, distance, 0xFF); break;
 

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* CORDIC vectoring-mode arctangent: drives y toward zero and accumulates the angle in z. */
-extern s64 gCordicAtanTable[]; extern f64 D_800D6EC0; extern f64 fixed60ToF64(s64);
+extern s64 gCordicAtanTable[]; extern f64 kFixed60ScaleF64; extern f64 fixed60ToF64(s64);
 void func_800AA5E0(s64 xin, s64 yin, f64 *out) {
     s64 x = xin, z = 0, next;
     s32 i = 0;
@@ -18,6 +18,6 @@ void func_800AA5E0(s64 xin, s64 yin, f64 *out) {
         x = next;
         i++;
     } while (i < 52);
-    *out = fixed60ToF64(z) / D_800D6EC0;
+    *out = fixed60ToF64(z) / kFixed60ScaleF64;
 }
 

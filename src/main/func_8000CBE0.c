@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gCutscene;
 extern s8 gTransitionTimer;
-extern s8 D_801002AE;
+extern s8 gTransitionBusy;
 
 /* Starts a transition: sets the timer, moves the 0x2B3C value to 0x2B30 and zeroes it, and resets related object-record fields. */ void func_8000CBE0(void * arg0, void * arg1) {
     f32 savedValue;
@@ -27,6 +27,6 @@ extern s8 D_801002AE;
     M2C_FIELD(gCutscene, f32 *, 0x2B3C) = 0;
     M2C_FIELD(gCutscene, s16 *, 0x2B90) = 0;
     M2C_FIELD(gCutscene, f32 *, 0x2B30) = savedValue;
-    D_801002AE = 1;
+    gTransitionBusy = 1;
 }
 

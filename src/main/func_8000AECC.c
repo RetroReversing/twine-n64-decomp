@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern unsigned char taskDonePending;
 extern unsigned char yieldState;
@@ -15,12 +15,12 @@ extern s32 queuedTask;
 extern s32 queuedYieldTask;
 extern s32 curRspTask;
 extern u8 gfxTaskPending;
-extern char D_8010090C[];
+extern char gSyncMesgBuf[];
 extern char spEventQueue[];
 extern char gGfxMesgQueue[];
-extern char D_8010A4AC[];
+extern char gGfxMesgBuf[];
 extern char gSyncMesgQueue[];
-extern char D_80112E60[];
+extern char sRspEventMsgBuf[];
 extern u8 rspBusy;
 
 /* RSP scheduler thread: starts queued RSP tasks, handles yield requests and reports completion to the game threads. */
@@ -34,10 +34,10 @@ void func_8000AECC(void) {
 
     spEventBase = spEventMsg;
     (*spEventMsg) = 0x81;
-    osCreateMesgQueue(spEventQueue, D_80112E60, 8);
+    osCreateMesgQueue(spEventQueue, sRspEventMsgBuf, 8);
     osSetEventMesg(4, spEventQueue, spEventBase);
-    osCreateMesgQueue(gGfxMesgQueue, D_8010A4AC, 1);
-    osCreateMesgQueue(gSyncMesgQueue, D_8010090C, 1);
+    osCreateMesgQueue(gGfxMesgQueue, gGfxMesgBuf, 1);
+    osCreateMesgQueue(gSyncMesgQueue, gSyncMesgBuf, 1);
     queuedTask = 0;
     taskDonePending = 0U;
     queuedYieldTask = 0;

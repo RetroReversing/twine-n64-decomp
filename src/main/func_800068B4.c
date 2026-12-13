@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 setTransitionStateIfAllowed(u8);
 s32 func_800067C8();
@@ -22,9 +22,9 @@ extern u8 gDemoRecordingActive;
 extern s32 gFadeCountdown;
 extern f32 gFadeStep;
 extern u8 gTransitionParam;
-extern u8 D_800DC739;
+extern u8 gBonusSequenceReadySaved;
 extern s8 gBonusGoalReached;
-extern u8 D_801002AE;
+extern u8 gTransitionBusy;
 extern s32 D_801002B8;
 extern s8 gMenuStateIndex;
 extern s32 D_80102ED8;
@@ -72,7 +72,7 @@ void func_800068B4(void)
       gFadeCountdown = gRetraceFrameCount;
 
     case 9:
-      if ((D_801002AE == 0) && ((gRetraceFrameCount - gFadeCountdown) >= 0x1C3))
+      if ((gTransitionBusy == 0) && ((gRetraceFrameCount - gFadeCountdown) >= 0x1C3))
     {
       var_v0 = 2;
       goto block_9;
@@ -120,7 +120,7 @@ void func_800068B4(void)
         volatile s32 *initial = &D_801002B8;
         volatile s32 *slots;
         slotIdx = 0;
-        if (((*initial) <= 0) || D_801002AE)
+        if (((*initial) <= 0) || gTransitionBusy)
         {
           goto block_38;
         }
@@ -143,7 +143,7 @@ void func_800068B4(void)
     case 2:
 
     case 10:
-      if (D_801002AE == 0)
+      if (gTransitionBusy == 0)
     {
       __repair_record_D_80109688 *marker = TRACK_MARKER;
       marker->field_12C = (f32) (marker->field_12C - 0.033333335f);
@@ -179,7 +179,7 @@ void func_800068B4(void)
     case 3:
 
     case 11:
-      if (!D_801002AE)
+      if (!gTransitionBusy)
     {
       __repair_record_D_80109688 *marker = TRACK_MARKER;
       marker->field_124 = (f32) (marker->field_124 + 0.13333334f);
@@ -274,7 +274,7 @@ void func_800068B4(void)
     gFadeCountdown = 4;
 
       gTransitionState = 0xE;
-      D_800DC739 = gBonusSequenceReady;
+      gBonusSequenceReadySaved = gBonusSequenceReady;
 
     case 14:
     {
@@ -296,7 +296,7 @@ void func_800068B4(void)
         }
         if ((gFadeCountdown--) <= 0)
         {
-          gBonusSequenceReady = D_800DC739;
+          gBonusSequenceReady = gBonusSequenceReadySaved;
           setTransitionStateIfAllowed(gTransitionParam);
         }
       }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* Partial candidate from function #296352744174 in project #69; rechecked locally. */
 s32 func_80089890();
@@ -7,13 +7,13 @@ s32 slotFindOrAlloc();
 s32 func_80089F7C();
 f64 func_8008CD54();
 s32 func_800CEEE0();
-extern f64 D_800D6760;
-extern f64 D_800D6768;
-extern f64 D_800D6770;
+extern f64 kU32ConvBias2Pow31;
+extern f64 kFixed16Scale65536;
+extern f64 kU32ConvBias2Pow31B;
 extern u8 *D_800E4218;
 extern u16 *D_800E421C;
-extern s32 D_8010D378;
-extern s32 D_8010D42C;
+extern s32 sAudioMixBufferAligned;
+extern s32 sAudioCmdWritePtr;
 typedef struct Voice {
   u8 m0; u8 m1; u16 m2; u16 m4; u16 pad6; f64 m8; u8 pad10[8];
   s16 m18; s16 m1A; s16 m1C; s16 m1E; u8 pad20[12];
@@ -91,23 +91,23 @@ static inline unsigned int repair_scaled_offset(unsigned int value)
   AudioCmd *temp_s1;
   u16 cnt;
   u16 *tab;
-  s32 old = D_8010D378;
+  s32 old = sAudioMixBufferAligned;
   tab = (u16 *) (D_800E4218 + ((*D_800E421C) * 0xA10));
   cnt = *tab;
-  temp_a1 = D_8010D42C + 0x50;
-  D_8010D42C = temp_a1;
+  temp_a1 = sAudioCmdWritePtr + 0x50;
+  sAudioCmdWritePtr = temp_a1;
   temp_s1 = (AudioCmd *) (((char *) tab) + (cnt * 0x50 + 0x10));
-  D_8010D378 = func_800CEEE0(old, temp_a1);
+  sAudioMixBufferAligned = func_800CEEE0(old, temp_a1);
   temp_s0_2 = ((u32) (((arg0->m4) * 0xC0) + 0xFFF)) >> 0xC;
   temp_fv0 = func_8008CD54(arg0->m8);
   temp_s0_2 = temp_s0_2 + 6;
-  if (!(D_800D6760 <= temp_fv0))
+  if (!(kU32ConvBias2Pow31 <= temp_fv0))
   {
     var_a1 = (s32) temp_fv0;
   }
   else
   {
-    var_a1 = (s32) (temp_fv0 - D_800D6760); var_a1 |= 0x80000000;
+    var_a1 = (s32) (temp_fv0 - kU32ConvBias2Pow31); var_a1 |= 0x80000000;
   }
   temp_a0 = ((*(volatile u32 *) &arg0->m34)) + ((*(volatile u32 *) &arg0->m38));
   temp_a3_2 = (*(volatile u32 *) &arg0->m38);
@@ -361,15 +361,15 @@ temp_s1->m2E = 0;
     temp_s1->m1C = (s32) (((temp_fv1_8 << 0x10) - (temp_s1->mC)) / 192);
   }
   temp_s1->m22 = (u16) (arg0->m4);
-  temp_fv1_9 = ((arg0->m8) - func_8008CD54(arg0->m8)) * D_800D6768;
-  if (!(D_800D6770 <= temp_fv1_9))
+  temp_fv1_9 = ((arg0->m8) - func_8008CD54(arg0->m8)) * kFixed16Scale65536;
+  if (!(kU32ConvBias2Pow31B <= temp_fv1_9))
   {
     var_a0_2 = (s32) temp_fv1_9;
     temp_s1->m20 = var_a0_2;
   }
   else
   {
-    var_a0_2 = (s32) (temp_fv1_9 - D_800D6770); var_a0_2 |= 0x80000000;
+    var_a0_2 = (s32) (temp_fv1_9 - kU32ConvBias2Pow31B); var_a0_2 |= 0x80000000;
     temp_s1->m20 = var_a0_2;
   }
 temp_s1->m4C = (s16) (var_a0_2 + (((arg0->m4) << 4) * sp10[4]));

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { u8 id; u8 next; u8 pad[2]; u8 spl[4]; f32 t; f32 dt; s16 len; s16 pos; } Cursor;
 typedef struct { u8 pad[0x58]; s32 f58; u8 p2[4]; s32 f60; u8 p3[8]; Cursor *cur; u8 p4[0xA]; s16 stage; } Obj;
@@ -17,7 +17,7 @@ extern s8 gBonusSequenceReady;
 extern u8 *gSceneState;
 extern void *sBonusObjectTable;
 extern s32 gDefaultOrderObj;
-extern u8 gSceneFlagsB;
+extern u8 gSceneStatusFlags;
 extern u8 gTrackMarkerActiveMask;
 extern u32 gTrackMarkerCount;
 extern f32 gTrackMarkerPosTable[][3];
@@ -73,11 +73,11 @@ extern f32 gTrackMarkerRotTable[][3];
         copyActorTransformToEffect(obj, *(u8 **)overlayRef);
         *(s32 *)(gSceneState + 0x100) |= 0x10;
         maskPtr1 = &gTrackMarkerActiveMask;
-        b1 = gSceneFlagsB;
+        b1 = gSceneStatusFlags;
         a1 = (*maskPtr1 | 4) & ~1;
         b1 &= ~1;
         *maskPtr1 = a1;
-        gSceneFlagsB = b1;
+        gSceneStatusFlags = b1;
         *(s16 *)((u8 *)cur + 0x12) = -1;
         *(f32 *)((u8 *)cur + 8) = 0.01f;
         copyActorTransformToEffect(obj, *(u8 **)overlayRef);
@@ -97,7 +97,7 @@ extern f32 gTrackMarkerRotTable[][3];
         gTrackMarkerDone[cur->next] = 1;
         maskPtr = &gTrackMarkerActiveMask;
         *maskPtr |= 1;
-        gSceneFlagsB |= 1;
+        gSceneStatusFlags |= 1;
         freeHeapBlock(*(u8 **)overlayRef2, 14, maskPtr);
         *(u8 **)overlayRef2 = 0;
         setRotationInterpolationMode(0);

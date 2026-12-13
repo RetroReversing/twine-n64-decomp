@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G8 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ s32 saveSubmitCommand();
 s32 readSaveBlockVerified();
 extern s16 gSaveStatus;
 extern char gRumblePaks[];
-extern s16 gSaveSlot;
+extern s16 gSaveScanSlot;
 extern s32 *gSaveBufferSize;
 extern s16 *gSaveBuffer;
 extern s32 gSaveRequestSlot;
@@ -31,8 +31,8 @@ extern s32 gSaveSlotCodeByte;
 extern s32 gSaveCmdResult;
 extern char gSaveSlotHeaders[];
 extern char D_8010840C[];
-extern char D_80108410[];
-extern char D_80108416[];
+extern char gSaveSlotMagicB[];
+extern char sSaveSlotNoteBuf[];
 extern char gSaveSlotCodeBuf[];
 extern s32 D_80115308;
 
@@ -42,13 +42,13 @@ extern s32 D_80115308;
     gSaveStatus = 0;
     saveDataEncodeName(&D_80115308, gSaveFileName, 0x10);
     saveDataEncodeName(&gSaveSlotCodeByte, gSaveSlotCodeBuf, 4);
-    if ((*(u16 *)(gSaveSlotHeaders + (gSaveRequestSlot * 0x18)) == 0) || (block_offset = gSaveRequestSlot << 5, saveSubmitCommand(6, (gSaveSlot * 0x68) + gRumblePaks, *(u16 *)(D_80108410 + block_offset), *(s32 *)(D_8010840C + block_offset), block_offset + D_80108416, block_offset + (D_80108416 - 4), NULL, NULL), (saveWaitCommand() == 0))) {
-        saveSubmitCommand(0xA, (gSaveSlot * 0x68) + gRumblePaks, 0x3639U, 0x4E4F3745, &D_80115308, &gSaveSlotCodeByte, gSaveBufferSize, &gSaveRequestSlot);
+    if ((*(u16 *)(gSaveSlotHeaders + (gSaveRequestSlot * 0x18)) == 0) || (block_offset = gSaveRequestSlot << 5, saveSubmitCommand(6, (gSaveScanSlot * 0x68) + gRumblePaks, *(u16 *)(gSaveSlotMagicB + block_offset), *(s32 *)(D_8010840C + block_offset), block_offset + sSaveSlotNoteBuf, block_offset + (sSaveSlotNoteBuf - 4), NULL, NULL), (saveWaitCommand() == 0))) {
+        saveSubmitCommand(0xA, (gSaveScanSlot * 0x68) + gRumblePaks, 0x3639U, 0x4E4F3745, &D_80115308, &gSaveSlotCodeByte, gSaveBufferSize, &gSaveRequestSlot);
         if (saveWaitCommand() == 0) {
             *gSaveBuffer = computeSaveChecksum((s8 *) gSaveBuffer + 2, (s8 *)gSaveBufferSize - 2);
-            saveSubmitCommand(9, (gSaveSlot * 0x68) + gRumblePaks, gSaveRequestSlot, 1, NULL, gSaveBufferSize, gSaveBuffer, NULL);
+            saveSubmitCommand(9, (gSaveScanSlot * 0x68) + gRumblePaks, gSaveRequestSlot, 1, NULL, gSaveBufferSize, gSaveBuffer, NULL);
             if (saveWaitCommand() == 0) {
-                saveSubmitCommand(0xB, (gSaveSlot * 0x68) + gRumblePaks, 0x3639U, 0x4E4F3745, &D_80115308, &gSaveSlotCodeByte, &gSaveRequestSlot, NULL);
+                saveSubmitCommand(0xB, (gSaveScanSlot * 0x68) + gRumblePaks, 0x3639U, 0x4E4F3745, &D_80115308, &gSaveSlotCodeByte, &gSaveRequestSlot, NULL);
                 if (saveWaitCommand() == 0) {
                     return readSaveBlockVerified() & 0xFFFF;
                 }

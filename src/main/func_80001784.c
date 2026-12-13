@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern s16 sCacheNextSlot, sCacheLastSlot, sCacheBlockIds[6];
-extern s16 sNextEvictSlot, sLastFoundSlot, sStreamSlotIds[8];
+extern s16 sNextEvictSlot, sStreamLastFoundSlot, sStreamSlotIds[8];
 extern s16 sLargeCacheNextSlot, sLargeCacheLastSlot;
 extern s32 sLargeCacheBlockIds[6];
 
@@ -24,7 +24,7 @@ void func_80001784(void) {
     count = 0;
     emptyId = 0x7fff;
     idOut = sStreamSlotIds;
-    sLastFoundSlot = 0;
+    sStreamLastFoundSlot = 0;
     sNextEvictSlot = 0;
     do {
         *idOut++ = emptyId;

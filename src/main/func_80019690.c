@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 stopDistanceSoundWrapper();
 s32 requestSound();
@@ -20,22 +20,22 @@ extern char gAssetSlotTable[];
 extern s8 gSkipActorSpawns;
 extern char gSaveSlotInfo[];
 extern s8 gBonusMarkerActive;
-extern u8 D_801002A4;
+extern u8 gSavedSceneId;
 extern s8 gBonusGoalReached;
 extern s8 D_801002AD;
 extern int gSaveTotalSlots;
 extern s32 gMenuTimerSetting;
-extern s32 D_801002C8;
+extern s32 sRaceTimerWarnDefault;
 extern s32 D_801002CC;
-extern s32 D_801002D0;
-extern s16 D_80102CBC;
-extern s16 D_80102CBE;
-extern s16 D_80102CC0;
+extern s32 gRaceTimerWarnSuppress;
+extern s16 gUnlockTextIdA;
+extern s16 gUnlockMsgSlotB;
+extern s16 gUnlockTextIdC;
 extern s32 gBorderSkipFlag;
 extern s8 D_80102EDD;
 extern u8 gCurrentItemId;
 extern u8 D_80102EE8;
-extern s32 D_80102EF0;
+extern s32 gFreshRunFlag;
 extern char D_80102EFC[];
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
@@ -111,15 +111,15 @@ inline static char *inline_fn2(void *arg0)
       if (sActiveMenu)
       {
         D_801002CC = gMenuTimerSetting;
-        D_801002D0 = D_801002C8;
+        gRaceTimerWarnSuppress = sRaceTimerWarnDefault;
       }
       else
       {
         D_801002CC = gMenuTimerSetting;
-        D_801002D0 = D_801002C8;
+        gRaceTimerWarnSuppress = sRaceTimerWarnDefault;
       }
       slotIdx = 0;
-D_80102EF0 = 0;
+gFreshRunFlag = 0;
 
       if (gSaveTotalSlots > 0)
       {
@@ -138,7 +138,7 @@ D_80102EF0 = 0;
     }
     else
     {
-      D_80102EF0 = 1;
+      gFreshRunFlag = 1;
       playerIdx = 0;
     }
     do
@@ -150,14 +150,14 @@ D_80102EF0 = 0;
     while ((playerIdx & 0xFFFF) < 4);
     clearEntryHeader(D_80102EFC);
     stopDistanceSoundWrapper();
-    D_80102CBC = 0;
-    D_80102CBE = 0;
-    D_80102CC0 = 0;
+    gUnlockTextIdA = 0;
+    gUnlockMsgSlotB = 0;
+    gUnlockTextIdC = 0;
     gSceneLoaded = 0;
     if (gBorderSkipFlag != 0)
     {
       gSkipActorSpawns = 0;
-      requestSceneChange(D_801002A4);
+      requestSceneChange(gSavedSceneId);
       return;
     }
     switch (gCurrentItemId)

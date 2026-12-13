@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { u8 active; u8 p0[0x5F]; u8 slot; u8 flag; u8 p1[6]; } Rec;
 extern Rec *D_800E41DC;
@@ -9,8 +9,8 @@ extern u16 *gAudioFrameIndexPtr;
 extern s32 D_800E422C;
 extern void *gAudioStreamInfo;
 extern s32 gAudioStreamOffset;
-extern s32 D_8010D378;
-extern s32 D_8010D42C;
+extern s32 sAudioMixBufferAligned;
+extern s32 sAudioCmdWritePtr;
 void updateAudioVoice(u8 *, s32, s32);
 
 /* Updates active voices, then finalizes the current audio frame's entry (voice slot mask, stream chunk) and advances to the next frame buffer. */ void func_8008AECC(s32 cmdListEnd, u16 sampleCount) {
@@ -71,8 +71,8 @@ void updateAudioVoice(u8 *, s32, s32);
     *gAudioFrameIndexPtr += 1;
     temp_v1_3 = *gAudioFrameIndexPtr;
     if (temp_v1_3 < (u16) D_800E4216) {
-        D_8010D378 = (gAudioFrameBuffers + (temp_v1_3 * 0xA10) + 0x10) & ~0xF;
-        D_8010D42C = gAudioFrameBuffers + (*gAudioFrameIndexPtr * 0xA10) + 0x10;
+        sAudioMixBufferAligned = (gAudioFrameBuffers + (temp_v1_3 * 0xA10) + 0x10) & ~0xF;
+        sAudioCmdWritePtr = gAudioFrameBuffers + (*gAudioFrameIndexPtr * 0xA10) + 0x10;
         *(u16 *)((*gAudioFrameIndexPtr * 0xA10) + gAudioFrameBuffers) = 0;
     }
 }

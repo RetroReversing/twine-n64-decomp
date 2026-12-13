@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 f32 __cosf(f32);
 s32 effectSetAnimFrame(void *, s16, s16);
@@ -18,22 +18,22 @@ void *spawnEffectObject(s32, s32, s32);
 void *spawnTrackMarker(s8);
 s32 sprintf(char *, const char *, ...);
 s16 strlen(void *);
-extern s32 D_800C46FC;
+extern s32 gActorKindFlagTable;
 typedef struct { s16 x; s16 y; s32 data; u16 flags; } MarkerPos;
-extern MarkerPos D_800C7E10[];
-extern u8 D_800C7E40;
+extern MarkerPos gTrackMarkerOffsets[];
+extern u8 gEnemyInfoIconBankEntry;
 typedef struct { s8 first, second; } EnemyPair;
-extern EnemyPair D_800D47A0;
-extern char D_800D47A4[];
-extern char D_800D47A8[];
-extern f64 D_800D47F8;
-extern f64 D_800D4800;
-extern f64 D_800D4808;
-extern f64 D_800D4810;
+extern EnemyPair gEnemyInfoDefaultPair;
+extern char gEnemyInfoFmtDecimal[];
+extern char gEnemyInfoFmtString[];
+extern f64 kWaveSecondPhaseOffset;
+extern f64 gEnemyWaveHarmonicScale;
+extern f64 gEnemyWaveCosDepth;
+extern f64 gEnemyWaveAmplitudeScale;
 extern u8 D_8011508D;
 extern u8 gBorderFlipFlag;
 extern s32 gBorderSkipActive;
-extern u8 gPauseFlag;
+extern u8 gPauseState;
 extern s32 gVisibleSaveSlotCount;
 extern s32 sEnemyDefTable;
 extern s32 gTrackMarkerParents;
@@ -212,7 +212,7 @@ case 0: break;
         ((void **) (((char *) temp_s2) + 0x418))[var_s3] = temp_v0_2 = spawnTrackMarker(*((s8 *) (((char *) temp_s2) + 0x182)));
         if (temp_v0_2 != NULL)
         {
-          func_80070ECC(((void **) (((char *) temp_s2) + 0x418))[var_s3], ((char *) temp_s2) + 0x438 + var_s3 * 16, ((u32) ((2.0f * width) + ((f32) D_800C7E10[var_s3].x))) & 0xFFFF, ((u32) ((2.0f * var_fs1) + ((f32) D_800C7E10[var_s3].y))) & 0xFFFF, (s32) D_800C7E10[var_s3].flags, D_800C7E10[var_s3].data);
+          func_80070ECC(((void **) (((char *) temp_s2) + 0x418))[var_s3], ((char *) temp_s2) + 0x438 + var_s3 * 16, ((u32) ((2.0f * width) + ((f32) gTrackMarkerOffsets[var_s3].x))) & 0xFFFF, ((u32) ((2.0f * var_fs1) + ((f32) gTrackMarkerOffsets[var_s3].y))) & 0xFFFF, (s32) gTrackMarkerOffsets[var_s3].flags, gTrackMarkerOffsets[var_s3].data);
         }
       }
     }
@@ -276,7 +276,7 @@ case 0: break;
           break;
       }
 
-initObjectFromBankEntry(*((void **) (((char *) temp_s2) + 0x428)), *((u8 *) (((char *) (&D_800C7E40)) + temp_s6)), 0x1B);
+initObjectFromBankEntry(*((void **) (((char *) temp_s2) + 0x428)), *((u8 *) (((char *) (&gEnemyInfoIconBankEntry)) + temp_s6)), 0x1B);
       temp_a0_3 = *((void **) (((char *) temp_s2) + 0x428));
   var_v1_4 = (u32)(2.0f * var_fs2);
   if (height > 0.0f) var_v1_4 = 0;
@@ -288,20 +288,20 @@ initObjectFromBankEntry(*((void **) (((char *) temp_s2) + 0x428)), *((u8 *) (((c
       {
         var_s1_2 += 4;
       }
-      if ((*((s32 *) (((char *) (&D_800C46FC)) + ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) * 0xE8)))) & 0x10000)
+      if ((*((s32 *) (((char *) (&gActorKindFlagTable)) + ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) * 0xE8)))) & 0x10000)
       {
         temp_v0_5 = *((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x418)))) + 0x18));
-        *(EnemyPair *)temp_v0_5 = D_800D47A0;
+        *(EnemyPair *)temp_v0_5 = gEnemyInfoDefaultPair;
         temp_v0_6 = *((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x41C)))) + 0x18));
-        *(EnemyPair *)temp_v0_6 = D_800D47A0;
+        *(EnemyPair *)temp_v0_6 = gEnemyInfoDefaultPair;
       }
       else
       {
-        temp_s0 = D_800D47A4;
+        temp_s0 = gEnemyInfoFmtDecimal;
         sprintf(*((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x418)))) + 0x18)), temp_s0, *((s16 *) (((char *) (temp_s2 + (temp_s6 << 1))) + 0x1BC)));
         sprintf(*((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x41C)))) + 0x18)), temp_s0, (s16) (*((s8 *) (((char *) (temp_s2 + (((s32) (resolveEnemyDefLink(*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) << 0x10)) >> 0xD))) + 0x1FF))));
       }
-      sprintf(*((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x420)))) + 0x18)), D_800D47A8, lookupDataEntry(*((u16 *) (((char *) (((*((u8 *) (((char *) (temp_s2 + ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) << 3))) + 0x1FD))) * 2) + sp1C)) + 0x2C))));
+      sprintf(*((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x420)))) + 0x18)), gEnemyInfoFmtString, lookupDataEntry(*((u16 *) (((char *) (((*((u8 *) (((char *) (temp_s2 + ((*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xE))) << 3))) + 0x1FD))) * 2) + sp1C)) + 0x2C))));
     }
     *((u8 *) (((char *) temp_s2) + 0x18C)) = 0x80;
     temp_fv1_6 = *((f32 *) (((char *) arg0) + 0x74));
@@ -417,7 +417,7 @@ initObjectFromBankEntry(*((void **) (((char *) temp_s2) + 0x428)), *((u8 *) (((c
   }
   if ((*((void **) (((char *) temp_s2) + 0x490))) == NULL)
   {
-    if ((gBorderSkipActive == 0) || gPauseFlag)
+    if ((gBorderSkipActive == 0) || gPauseState)
     {
       *((void **) (((char *) temp_s2) + 0x490)) = spawnTrackMarker(*((s8 *) (((char *) temp_s2) + 0x182)));
     }
@@ -450,7 +450,7 @@ initObjectFromBankEntry(*((void **) (((char *) temp_s2) + 0x428)), *((u8 *) (((c
         *((s16 *) (((char *) (*((void **) (((char *) temp_s2) + 0x490)))) + 0x20)) = temp_a0_14;
         *((s16 *) (((char *) (*((void **) (((char *) temp_s2) + 0x490)))) + 0x22)) = (s16) var_v1_3;
         temp_s0_3 = (void *) (0x494 + ((s32) temp_s2));
-        sprintf(temp_s0_3, D_800D47A8, lookupDataEntry((((s8) ((u8) (*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xF))))) | 0x6000) & 0xFFFF));
+        sprintf(temp_s0_3, gEnemyInfoFmtString, lookupDataEntry((((s8) ((u8) (*((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x68)))) + 0xF))))) | 0x6000) & 0xFFFF));
         *((void **) (((char *) (*((void **) (((char *) temp_s2) + 0x490)))) + 0x18)) = temp_s0_3;
         temp_s0_4 = *((void **) (((char *) temp_s2) + 0x490));
         *((s16 *) (((char *) temp_s0_4) + 0x1C)) = strlen(*((void **) (((char *) temp_s0_4) + 0x18)));

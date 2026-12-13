@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern u32 D_80107EDC, D_80107EE0;
 extern u8 D_80107EE8;
@@ -31,26 +31,26 @@ extern u8 *gDemoInputRecords;
     gMenuOutcome = 2;
 }
 
-extern f32 D_80102E6C, D_80102E70, D_80102E74[], D_80102E78;
-extern f32 D_80102E80, D_80102E84, D_80102E88, D_80102E8C, gSurfaceQueryPosX;
+extern f32 gTransformInputY, gTransformInputZ, D_80102E74[], gTransformOutputY;
+extern f32 gSurfaceQueryMat_00, gSurfaceQueryMat_01, gSurfaceQueryMat_02, gSurfaceQueryMat_03, gSurfaceQueryPosX;
 
 void transformGlobalVec3(void) ;
                           
-                                  
-                                     
-                                     
-                                  
-                                 
-                                 
+                                           
+                                                    
+                                                    
+                                           
+                                       
+                                       
                               
-                                  
-                                  
+                                        
+                                        
                                              
                                    
                                    
 
                
-                   
+                          
                
  
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -18,7 +18,7 @@ void setActorStatusBits(void *);
 extern int sprintf(char *, const char *, ...);
 s16 timerGetTotalSeconds(s32 *);
 s32 unlinkNode(void *, void *, void *);
-extern const s32 D_8010969C;
+extern const s32 gCaptionMessageHandle;
 typedef struct { s16 a; char pad[0x22]; } TrackRec;
 extern TrackRec D_8011ED10[];
 extern char D_8011EFE0[];
@@ -98,7 +98,7 @@ extern void *gTrackMarkerParents[];
         d1 = lookupDataEntry(gSceneType == 2 ? 0x28F : 0x290);
         sprintf(D_8011F170, D_8011EFE0, id == 0 ? 0xC : 5, a1, b1, d1);
         requestSound(0x219);
-        spawnCaptionMessage(0, D_8010969C, (s32 *) D_8011F170, -1, -1, 1, 0, 0, 6, 0, 0x3C);
+        spawnCaptionMessage(0, gCaptionMessageHandle, (s32 *) D_8011F170, -1, -1, 1, 0, 0, 6, 0, 0x3C);
         sProbeActive[id] = 1;
         *((ProbeTriple *) (((char *) arg0) + 0x30)) = sProbePositions[id];
         *((ProbeTriple *) (((char *) arg0) + 0x24)) = *((ProbeTriple *) (((char *) arg0) + 0x30));
@@ -118,7 +118,7 @@ extern void *gTrackMarkerParents[];
       c2 = lookupDataEntry((-(id != 0) & 0x6F) | 0x6E);
       d2 = lookupDataEntry(gSceneType == 2 ? 0x28F : 0x290);
       sprintf(D_8011F170, D_8011EFEC, id == 0 ? 5 : 0xC, a2, b2, id == 0 ? 0xC : 5, c2, d2);
-      spawnCaptionMessage(0, D_8010969C, (s32 *) D_8011F170, -1, -1, 1, 0, 0, 6, 0, 0x3C);
+      spawnCaptionMessage(0, gCaptionMessageHandle, (s32 *) D_8011F170, -1, -1, 1, 0, 0, 6, 0, 0x3C);
       sProbeHandles[id] = requestSound(0x21E);
       sProbeActive[id] = 0;
       sProbeOriginTable[id] = sBonusObjectTable[n];
@@ -136,7 +136,7 @@ extern void *gTrackMarkerParents[];
         b3 = lookupDataEntry(gSceneType == 2 ? 0x28F : 0x290);
         c3 = lookupDataEntry(0x291);
         sprintf(D_8011F170, D_8011EFE0, id == 0 ? 0xC : 5, a3, b3, c3);
-        { const s32 *state = &D_8010969C; spawnCaptionMessage(0, *state, (s32 *) D_8011F170, -1, -1, 1, 0, 0, 6, 0, 0x3C); }
+        { const s32 *state = &gCaptionMessageHandle; spawnCaptionMessage(0, *state, (s32 *) D_8011F170, -1, -1, 1, 0, 0, 6, 0, 0x3C); }
       }
       *((ProbeTriple *) (((char *) arg0) + 0x24)) = sProbePositions[id];
       *((ProbeTriple *) (((char *) arg0) + 0x30)) = sProbePositions[id];

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_7faad4fcf62da5b17854.h"
+#include "decompdecomp_sync_080ff6a0a514857e2ef7.h"
 #line 1 "func.c"
 extern f32 gSinCosTable[];
 #define SINS(x) gSinCosTable[(x) & 0xFFF]

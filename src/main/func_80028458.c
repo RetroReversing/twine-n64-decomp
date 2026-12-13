@@ -19,8 +19,8 @@ M2C_UNK initBonusObjectIfActive();                            /* extern */
 M2C_UNK func_800269B4(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80027D60(u16);                         /* extern */
 extern s8 D_800BD690;
-extern M2C_UNK D_800BDB1C;
-extern M2C_UNK D_800BDBF8;
+extern M2C_UNK gDefaultMenuEntryTables;
+extern M2C_UNK gScoreResultsMenuEntryTable;
 extern s32 D_80102ED8;
 extern void *D_80102F2C;
 extern void *volatile D_80109688;
@@ -33,9 +33,9 @@ extern void *D_80109BB0;
     D_800BD690 = 0;
     initBonusObjectIfActive();
     if (D_80102ED8 == 0) {
-        M2C_FIELD(D_80109BB0, M2C_UNK **, 0xC) = &D_800BDB1C;
+        M2C_FIELD(D_80109BB0, M2C_UNK **, 0xC) = &gDefaultMenuEntryTables;
     } else {
-        M2C_FIELD(D_80109BB0, M2C_UNK **, 0xC) = &D_800BDBF8;
+        M2C_FIELD(D_80109BB0, M2C_UNK **, 0xC) = &gScoreResultsMenuEntryTable;
     }
     func_800269B4(D_80109BB0 + 0x1C, 3, 0x2A);
     initMenuSlot(0, 1);

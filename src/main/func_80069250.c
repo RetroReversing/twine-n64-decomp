@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern f32 cosAngle(f32);
 extern f32 sinAngle(f32);
@@ -10,15 +10,15 @@ void directionToAngles(void *, f32, f32, f32);
 s32 setObjectLayerFlag();
 s32 clearObjectStateBits();
 s32 setActorStatusBits();
-extern f32 kRayNoHitDistance;
-extern char D_800C46FC[];
-extern f64 D_800D44F0;
-extern f64 D_800D44F8;
-extern char D_80109A98[];
-extern char D_80109A9C[];
+extern f32 gFarClipDistance;
+extern char gActorKindFlagTable[];
+extern f64 kAimBeamScaleBias;
+extern f64 kAimBeamMaxScale;
+extern char gShotPointTable[];
+extern char sTrackedPointY[];
 extern char D_80109AA0[];
 extern s32 gBorderSkipActive;
-extern u8 gPauseFlag;
+extern u8 gPauseState;
 extern s32 sEnemyDefTable;
 extern void *gTrackMarkerParents[];
 typedef struct 
@@ -211,10 +211,10 @@ void func_80069250(void *obj)
     {
       temp_v1 = *((void **) (((char *) obj) + 0x68));
     }
-    if ((((Field_u16 *) (((char *) temp_v1) + 0xC))->v & 1) && ((*((s32 *) (D_800C46FC + (((Field_s8 *) (((char *) temp_v1) + 0xE))->v * 0xE8)))) & 8))
+    if ((((Field_u16 *) (((char *) temp_v1) + 0xC))->v & 1) && ((*((s32 *) (gActorKindFlagTable + (((Field_s8 *) (((char *) temp_v1) + 0xE))->v * 0xE8)))) & 8))
     {
       temp_v0_6 = markerIndex * 0xC;
-      *((CameraVec *) (D_80109A98 + temp_v0_6)) = *((CameraVec *) hitPoint);
+      *((CameraVec *) (gShotPointTable + temp_v0_6)) = *((CameraVec *) hitPoint);
     }
     if (((Field_s16 *) (((char *) obj) + 0x7C))->v == 5)
     {
@@ -227,15 +227,15 @@ void func_80069250(void *obj)
     }
     if (((Field_s32 *) (((char *) enemyDef) + 0x60))->v & 4)
     {
-      temp_fv0_3 = (f32) (((f64) ((beamLength * beamLength) / kRayNoHitDistance)) + D_800D44F0);
+      temp_fv0_3 = (f32) (((f64) ((beamLength * beamLength) / gFarClipDistance)) + kAimBeamScaleBias);
       ((Field_f32 *) (((char *) beamEnd) + 0x54))->v = temp_fv0_3;
-      if (D_800D44F8 < ((f64) temp_fv0_3))
+      if (kAimBeamMaxScale < ((f64) temp_fv0_3))
       {
         ((Field_f32 *) (((char *) beamEnd) + 0x54))->v = 4.0f;
       }
       if (gBorderSkipActive != 0)
       {
-        if (gPauseFlag != 0)
+        if (gPauseState != 0)
         {
           setActorStatusBits(beamStart);
         }

@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 soundResolveHandle();                                /* extern */
 extern M2C_UNK sSoundVoiceFlags;
 extern M2C_UNK sSoundVoiceHandle;
-extern M2C_UNK D_8010D7E6;
+extern M2C_UNK sSoundVoiceParam;
 
 /* Resolves the current sound handle and returns its voice's halfword parameter, or 0 if the handle is invalid, stale or the voice is flagged inactive. */ u16 func_8008EB00(void) {
     s32 handle;
@@ -27,7 +27,7 @@ extern M2C_UNK D_8010D7E6;
     if (handle != -1) {
         voiceOffset = (handle & 0xFF) * 0x1A0;
         if ((*((M2C_UNK *)((s8 *)&sSoundVoiceHandle + voiceOffset)) == handle) && !(*((M2C_UNK *)((s8 *)&sSoundVoiceFlags + voiceOffset)) & 2)) {
-            return *((u16 *)((s8 *)&D_8010D7E6 + voiceOffset));
+            return *((u16 *)((s8 *)&sSoundVoiceParam + voiceOffset));
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0U;

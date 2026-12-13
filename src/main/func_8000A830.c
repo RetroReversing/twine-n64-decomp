@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 s32 enqueueSoundRequest();
 s32 startSound();
 extern u8 sDistanceSoundEnabled[];
-extern s32 sDistanceSoundsActive;
+extern s32 gDistanceSoundsEnabled;
 
 /* Starts a sound if distance sounds are active and the sound is enabled for distance playback; queues it and returns its handle, else -1. */ s32 func_8000A830(s32 soundId, s16 param1, s32 param2) {
     s32 handle;
 
-    if ((sDistanceSoundsActive == 0) || (handle = startSound(soundId & 0xFFFF, param1 & 0xFF, param2 & 0xFF), (*(sDistanceSoundEnabled + soundId) == 0))) {
+    if ((gDistanceSoundsEnabled == 0) || (handle = startSound(soundId & 0xFFFF, param1 & 0xFF, param2 & 0xFF), (*(sDistanceSoundEnabled + soundId) == 0))) {
         return -1;
     }
     enqueueSoundRequest(handle);

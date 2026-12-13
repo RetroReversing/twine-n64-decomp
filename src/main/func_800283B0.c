@@ -18,7 +18,7 @@ M2C_UNK initMenuSlotMasks();                            /* extern */
 M2C_UNK func_80027970();                            /* extern */
 M2C_UNK updateBonusObjects(u8);                          /* extern */
 M2C_UNK restoreSaveSlotValuesOnClose();                            /* extern */
-extern u8 gMenuSlot;
+extern u8 gSaveMenuSlot;
 extern void *sActiveMenu;
 extern void *gSaveMenuState;
 
@@ -46,7 +46,7 @@ void func_800283B0(void) {
     }
     sActiveMenu = NULL;
     gSaveMenuState = NULL;
-    updateBonusObjects(gMenuSlot);
+    updateBonusObjects(gSaveMenuSlot);
     restoreSaveSlotValuesOnClose();
 }
 

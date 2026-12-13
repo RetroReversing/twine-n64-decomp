@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -22,7 +22,7 @@ extern SlotLinks D_80102CE0[];
 extern u8 D_8010957D[];
 extern u16 D_80109B1C;
 extern IndexLink D_8010A51A[];
-extern IndexLink D_8010A51C[];
+extern IndexLink sVoiceGroupPrevLink[];
 extern void func_80098A18(void *);
 /* Moves a voice slot to the front of its group's list, adding the group to the sorted list of non-empty groups if needed. */
 void func_80098B14(Entry *entry, s32 group)
@@ -75,25 +75,25 @@ insertKey = newGroup;
           break;
         }
         D_8010A51A[prevGroup].index = insertKey;
-        D_8010A51C[(u8) group].index = prevGroup;
+        sVoiceGroupPrevLink[(u8) group].index = prevGroup;
         D_8010A51A[(u8) group].index = curGroup;
         if (curGroup != 0xFFFF)
         {
-          D_8010A51C[curGroup].index = insertKey;
+          sVoiceGroupPrevLink[curGroup].index = insertKey;
         }
       }
       else
       {
         D_8010A51A[(u8) group].index = headGroup;
-        D_8010A51C[(u8) group].index = 0xFFFF;
-        D_8010A51C[headGroup].index = newGroup;
+        sVoiceGroupPrevLink[(u8) group].index = 0xFFFF;
+        sVoiceGroupPrevLink[headGroup].index = newGroup;
         D_80109B1C = newGroup;
       }
     }
     else
     {
       D_8010A51A[(u8) group].index = 0xFFFF;
-      D_8010A51C[(u8) group].index = 0xFFFF;
+      sVoiceGroupPrevLink[(u8) group].index = 0xFFFF;
       D_80109B1C = (u8) group;
     }
   }

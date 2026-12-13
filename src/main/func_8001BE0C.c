@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK releaseTextPopupNode();                      /* extern */
 M2C_UNK resetObjectPool(M2C_UNK *);                   /* extern */
 extern void *gPickupActor;
-extern M2C_UNK gPickupSearchBox;
+extern M2C_UNK gPickupSearchMenuWindow;
 
 void func_8001BE0C(void) {
     void **__base_D_800B5B14;
-    resetObjectPool(&gPickupSearchBox);
+    resetObjectPool(&gPickupSearchMenuWindow);
     releaseTextPopupNode();
     __base_D_800B5B14 = &gPickupActor;
     if ((*__base_D_800B5B14) != NULL) {

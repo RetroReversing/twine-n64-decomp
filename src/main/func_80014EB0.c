@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -10,18 +10,18 @@ extern void setClipParams(f32, f32, f32, f32);
 extern void scaleVec2(void *, f32, f32);
 extern void transformGlobalVec3();
 extern u16 gSurfaceQueryStamp;
-extern s32 D_800E09F0;
-extern f32 D_800E0A00;
+extern s32 gPortalVisitCount;
+extern f32 gPortalFloorHeightA;
 extern f32 D_800E0A24;
 extern f32 D_800E0A48;
 extern f32 D_800E0A6C;
-extern f32 D_800E0B18;
+extern f32 gPortalClipVerts;
 extern f32 D_800E0B20;
-extern s32 D_800E0C38;
-extern f32 D_800E0C3C;
+extern s32 gPortalPassId;
+extern f32 gPortalPlaneDistance;
 extern f32 D_800E09F8;
 extern f32 gPendingEntries;
-extern f32 D_80102E68[];
+extern f32 gTransformInputX[];
 extern ClipBounds gPendingEntryBounds[];
 extern void *gObjectList;
 extern s32 gPendingEntryCount;
@@ -57,8 +57,8 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
   s32 j;
   f32 temp_ft0;
   visibleCount = 0;
-  D_800E0C38 += 1;
-  if (D_800E09F0 == 0)
+  gPortalPassId += 1;
+  if (gPortalVisitCount == 0)
   {
     var_a1 = *((void **) room);
     if (var_a1 != NULL)
@@ -94,8 +94,8 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
       while (var_a1 != NULL);
     }
   }
-  temp_v0 = D_800E09F0 + 1;
-  D_800E09F0 = temp_v0;
+  temp_v0 = gPortalVisitCount + 1;
+  gPortalVisitCount = temp_v0;
   if (temp_v0 >= 0x40)
   {
     return;
@@ -112,7 +112,7 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
           gPendingEntryBounds[gPendingEntryCount] = *clipRect; gPendingEntryCount += 1;
           if (portal != NULL)
           {
-            scratch = D_80102E68; var_t0 = &D_800E09F8;
+            scratch = gTransformInputX; var_t0 = &D_800E09F8;
             do
             {
               var_c1 = *((void **) (*((void **) (((u8 *) portal) + 8))));
@@ -138,7 +138,7 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                 while (var_c1 != NULL);
               }
               do {
-              temp_ft0 = ((((*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x10))) * (*((f32 *) (((u8 *) portal) + 0xC)))) + ((*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x14))) * (*((f32 *) (((u8 *) portal) + 0x10))))) + ((*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x18))) * (*((f32 *) (((u8 *) portal) + 0x14))))) + (*((f32 *) (((u8 *) portal) + 0x18))); D_800E0C3C = temp_ft0;
+              temp_ft0 = ((((*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x10))) * (*((f32 *) (((u8 *) portal) + 0xC)))) + ((*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x14))) * (*((f32 *) (((u8 *) portal) + 0x10))))) + ((*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x18))) * (*((f32 *) (((u8 *) portal) + 0x14))))) + (*((f32 *) (((u8 *) portal) + 0x18))); gPortalPlaneDistance = temp_ft0;
               if (!(temp_ft0 > (-0.2f)))
               {
                 goto nextRegion;
@@ -160,7 +160,7 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
               }
               {
                 box.values[0] = *((f32 *) (((u8 *) gSurfaceQueryContext) + 0x54)); box.values[1] = *((f32 *) (((u8 *) gSurfaceQueryContext) + ((unsigned short) 0x50))); box.values[2] = *((f32 *) (((u8 *) gSurfaceQueryContext) + 0x5C)); box.values[3] = *((f32 *) (((u8 *) gSurfaceQueryContext) + 0x58)); portalMesh = *((void **) ((*((void **) (((u8 *) portal) + 4))) + 0x3C));
-                if (D_800E0C3C < 0.4f)
+                if (gPortalPlaneDistance < 0.4f)
                 {
                   box.values[0] = clipRect->values[0]; box.values[1] = clipRect->values[1]; box.values[2] = clipRect->values[2]; box.values[3] = clipRect->values[3];
                   goto block_51;
@@ -212,7 +212,7 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                       transformGlobalVec3();
                       ((f32 *) var_t0)[18] = scratch[3];
                       ((f32 *) var_t0)[19] = scratch[4];
-                      ((f32 *) var_t0)[20] = scratch[5]; temp_s3 = clipPolygonZPlanes(&D_800E0B18, var_t0, 3);
+                      ((f32 *) var_t0)[20] = scratch[5]; temp_s3 = clipPolygonZPlanes(&gPortalClipVerts, var_t0, 3);
                       if (temp_s3 > 0)
                       {
                         for (i = 0; i < temp_s3; i++)
@@ -220,11 +220,11 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                           s32 off = i * 0x24; f32 tmp = *((f32 *) (((u8 *) (&D_800E0B20)) + off));
                           f32 a = (*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x68))) / tmp;
                           f32 b = (*((f32 *) (((u8 *) gSurfaceQueryContext) + 0x6C))) / tmp;
-                          scaleVec2((&D_800E0B18) + ((i * 3) * 3), a, b);
+                          scaleVec2((&gPortalClipVerts) + ((i * 3) * 3), a, b);
                         }
 
                         setClipParams(clipRect->values[0], clipRect->values[2], clipRect->values[1], clipRect->values[3]);
-                        temp_s3 = clipVerticesInvertDepth(&D_800E0B18, &D_800E0B18, temp_s3);
+                        temp_s3 = clipVerticesInvertDepth(&gPortalClipVerts, &gPortalClipVerts, temp_s3);
                         if (temp_s3 > 0)
                         {
                           f32 *y;
@@ -232,8 +232,8 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                           i = 0;
                           if (i < temp_s3)
                           {
-                          y = (f32 *)((u8 *)&D_800E0B18 + 4);
-                          x = &D_800E0B18;
+                          y = (f32 *)((u8 *)&gPortalClipVerts + 4);
+                          x = &gPortalClipVerts;
                           do
                           {
                             if (*x < box.values[0])
@@ -278,7 +278,7 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                   block_51:
                   if (((box.values[1] - box.values[0]) > 0.0f) && ((box.values[3] - box.values[2]) > 0.0f))
                   {
-                    f32 fv = D_800E0A00;
+                    f32 fv = gPortalFloorHeightA;
                     temp_a3 = *((void **) (((u8 *) portal) + 8));
                     if (fv < D_800E0A24)
                     {
@@ -301,7 +301,7 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                     {
                       *((u16 *) (((u8 *) temp_a0) + 0x60)) = gSurfaceQueryStamp;
                       *((ClipBounds *) (*((void **) (((u8 *) temp_a3) + 0x20)))) = box;
-                      *((u16 *) (((u8 *) (*((void **) (((u8 *) temp_a3) + 0x20)))) + 0x62)) = (u16) D_800E0C38; visibleRooms[visibleCount] = temp_a3;
+                      *((u16 *) (((u8 *) (*((void **) (((u8 *) temp_a3) + 0x20)))) + 0x62)) = (u16) gPortalPassId; visibleRooms[visibleCount] = temp_a3;
                       visibleCount += 1;
                     }
                     else
@@ -324,9 +324,9 @@ void func_80014EB0(void *room, ClipBounds *clipRect)
                         *((f32 *) (((u8 *) (*((void **) (((u8 *) temp_a3) + 0x20)))) + 0xC)) = box.values[3]; changed = 1;
                       }
                       temp_a0 = *((void **) (((u8 *) temp_a3) + 0x20));
-                      if ((*((u16 *) (((u8 *) temp_a0) + 0x62))) != D_800E0C38)
+                      if ((*((u16 *) (((u8 *) temp_a0) + 0x62))) != gPortalPassId)
                       {
-                        *((u16 *) (((u8 *) temp_a0) + 0x62)) = (u16) D_800E0C38;
+                        *((u16 *) (((u8 *) temp_a0) + 0x62)) = (u16) gPortalPassId;
                         if (changed != 0)
                         {
                           visibleRooms[visibleCount] = temp_a3;

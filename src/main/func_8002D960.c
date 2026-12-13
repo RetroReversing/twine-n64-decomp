@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,14 +28,14 @@ extern M2C_UNK D_8010019C;
 extern u8 D_801001A0;
 extern u8 D_801001A1;
 extern u8 D_801001A2;
-extern u8 gPlayerNames;
+extern u8 gPlayerNameTable;
 extern u8 D_801002A0;
 extern u8 D_801002A1;
 extern u8 D_801002A2;
-extern u8 D_801002A4;
+extern u8 gSavedSceneId;
 extern s32 gBonusGoalTarget;
 extern u8 D_801002D4;
-extern u8 D_801002D5;
+extern u8 gOptionToggleFlag;
 extern s32 D_801002EC;
 extern u8 D_801002F0;
 extern u8 D_801002F1;
@@ -49,10 +49,10 @@ extern u8 gExpansionModeEnabled;
 extern u8 D_8010A4FC;
 extern u8 D_8010A4FD;
 extern u8 D_8010A4FE;
-extern u8 D_8010A4FF;
+extern u8 gOptionFlagB;
 extern u8 gGroupUnlockFlags;
 extern u8 D_80112F7B;
-extern u8 D_80112F7F;
+extern u8 gRewardUnlockFlags;
 extern u8 D_80112F82;
 extern u8 gSlotTable;
 extern u8 gSlotMarkerActive;
@@ -68,8 +68,8 @@ extern M2C_UNK D_80117410;
 extern u8 D_80117416;
 extern M2C_UNK D_80117428;
 extern u8 D_8011742E;
-extern u8 D_801176C8;
-extern s32 gMenuOptionIndex;
+extern u8 gItemBestTierBySlot;
+extern s32 gOptionsMenuCursor;
 extern void func_8011AA9C(void);
 /* Unpacks the bit-packed save data buffer (if its header is 0xF) into player slots, settings, menu options and flags, then applies expansion mode, camera and volume. */ void func_8002D960(void)
 {
@@ -97,7 +97,7 @@ extern void func_8011AA9C(void);
     initBitReader(&gSaveBitWriter, input, 0, 0x1FB);
     var_s4 = 0;
     bs = &gSaveBitWriter;
-    tailBase = &gPlayerNames;
+    tailBase = &gPlayerNameTable;
     do
     {
       s32 first = advanceStreamAndReadBits(bs, 1, 1);
@@ -152,10 +152,10 @@ extern void func_8011AA9C(void);
       *mode = advanceStreamAndReadBits(&gSaveBitWriter, 1, 4);
       D_801002A1 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
       D_801002A2 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 4);
-      D_801002A4 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 8);
+      gSavedSceneId = advanceStreamAndReadBits(&gSaveBitWriter, 1, 8);
       D_801002D4 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 4);
-      D_801002D5 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
-      gMenuOptionIndex = advanceStreamAndReadBits(&gSaveBitWriter, 4, 0x20);
+      gOptionToggleFlag = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
+      gOptionsMenuCursor = advanceStreamAndReadBits(&gSaveBitWriter, 4, 0x20);
       initSlotRecord(mode + 0x24, 0x1E);
       *((s32 *) (mode + 0x24)) = advanceStreamAndReadBits(&gSaveBitWriter, 4, 0x20);
       switch (*mode)
@@ -185,7 +185,7 @@ extern void func_8011AA9C(void);
       }
 
     }
-    gBonusGoalTarget = (s32) (*(gMenuOptionIndex + gMenuOptionTable));
+    gBonusGoalTarget = (s32) (*(gOptionsMenuCursor + gMenuOptionTable));
     gCurrentItemId = advanceStreamAndReadBits(&gSaveBitWriter, 1, 8);
     gSelectedItemId = advanceStreamAndReadBits(&gSaveBitWriter, 4, 0x20);
     D_80102EE8 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 4);
@@ -193,7 +193,7 @@ extern void func_8011AA9C(void);
     D_8010A4FC = advanceStreamAndReadBits(&gSaveBitWriter, 1, 6);
     D_8010A4FD = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
     D_8010A4FE = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
-    D_8010A4FF = advanceStreamAndReadBits(&gSaveBitWriter, 1, 2);
+    gOptionFlagB = advanceStreamAndReadBits(&gSaveBitWriter, 1, 2);
     D_801002EC = advanceStreamAndReadBits(&gSaveBitWriter, 4, 1);
     D_801002F0 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 4);
     D_801002F1 = advanceStreamAndReadBits(&gSaveBitWriter, 1, 4);
@@ -232,7 +232,7 @@ extern void func_8011AA9C(void);
       {
         goto loop_17;
       }
-      *((&D_801176C8) + (var_s1 & 0xFFFF)) = advanceStreamAndReadBits(&gSaveBitWriter, 1, 2);
+      *((&gItemBestTierBySlot) + (var_s1 & 0xFFFF)) = advanceStreamAndReadBits(&gSaveBitWriter, 1, 2);
       var_s1 += 1;
     }
     while (((u32) (var_s1 & 0xFFFF)) < 0xEU);
@@ -259,7 +259,7 @@ extern void func_8011AA9C(void);
     var_s1 = 0;
     do
     {
-      *((&D_80112F7F) + (var_s1 & 0xFFFF)) = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
+      *((&gRewardUnlockFlags) + (var_s1 & 0xFFFF)) = advanceStreamAndReadBits(&gSaveBitWriter, 1, 1);
       var_s1 += 1;
     }
     while (((u32) (var_s1 & 0xFFFF)) < 3U);

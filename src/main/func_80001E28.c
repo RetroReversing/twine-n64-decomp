@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern s16 *D_800AE4DC[];
-extern s16 D_800AE53C[];
+extern s16 *gGlyphStrokeTable[];
+extern s16 gGlyphStrokeData[];
 
 /* Looks up a character code (0x2B..0x88) in the glyph tables and returns how many consecutive 0xE-tagged entries its glyph has, or 0 if not found. */ s32 func_80001E28(s32 charCode) {
     s16 **t;
@@ -10,9 +10,9 @@ extern s16 D_800AE53C[];
     s16 *p;
 
     if ((u32)(charCode - 0x2B) < 0x5E) {
-        t = D_800AE4DC;
+        t = gGlyphStrokeTable;
         p = *t;
-        r = D_800AE53C;
+        r = gGlyphStrokeData;
         if (p != NULL) do {
             if (**t++ == charCode) {
                 n = 1;

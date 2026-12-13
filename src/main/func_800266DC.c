@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* Menu text object: a pooled display object with a text pointer and position. */
 typedef struct MenuTextObj {
@@ -43,7 +43,7 @@ void freeMenuItemRecord(void *);
 s32 initObjectFromBankEntry(void *, u32, s32);
 s32 lookupDataEntry(u16, void *);
 s32 strlen(s8 *);
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 extern MenuState *gSaveMenuState;
 
 /* Replaces the menu text request: frees the pending object, rebuilds the active text, and queues a sprite object. */
@@ -64,7 +64,7 @@ void func_800266DC(MenuTextRequest *request) {
     }
     gSaveMenuState->pendingText = NULL;
     if (request != NULL) {
-        if ((gSaveMenuState->activeText != NULL) || (temp_v0 = spawnTrackMarker(sMenuListKind), (gSaveMenuState->activeText = temp_v0), (temp_v0 != NULL))) {
+        if ((gSaveMenuState->activeText != NULL) || (temp_v0 = spawnTrackMarker(sCursorMarkerType), (gSaveMenuState->activeText = temp_v0), (temp_v0 != NULL))) {
             gSaveMenuState->activeText->param1E = request->slot02;
             temp_a1 = gSaveMenuState->activeText;
             temp_a1->flags = (temp_a1->flags & ~0xFC) | 0xC;
@@ -81,7 +81,7 @@ void func_800266DC(MenuTextRequest *request) {
         }
         gSaveMenuState->pendingText = NULL;
         if (request->spriteArgs.hi >= 0) {
-            temp_v0_2 = spawnTrackMarker(sMenuListKind);
+            temp_v0_2 = spawnTrackMarker(sCursorMarkerType);
             temp_v0_2->param10 = request->value08;
             flags = temp_v0_2->flags;
             temp_a0_2 = request->value0C;

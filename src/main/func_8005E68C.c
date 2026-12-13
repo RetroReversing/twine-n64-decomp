@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 actorLinkToSurface(s32, void *, s32);
 s32 effectSetAnimFrame(void *, int, int);
@@ -7,8 +7,8 @@ s32 pickRandomTableEntry(s32, u8, void *, s32);
 void *spawnEffectObject(s32, void *, s32);
 extern s16 D_800C4478;
 extern short D_800C447A;
-extern s16 D_800C4706;
-extern s16 D_800C4708;
+extern s16 gAssetRecordGroup;
+extern s16 gAssetRecordId;
 extern s32 *gDefaultOrderObj;
 typedef struct 
 {
@@ -79,7 +79,7 @@ typedef struct
               temp_v0_2 = (arg5 & 0xFFFF) * 0xE8;
 
             var_a0 = effect;
-            var_a1 = *((s16 *) (((u8 *) (&D_800C4706)) + temp_v0_2)); var_a2 = *((s16 *) (((u8 *) (&D_800C4708)) + temp_v0_2));
+            var_a1 = *((s16 *) (((u8 *) (&gAssetRecordGroup)) + temp_v0_2)); var_a2 = *((s16 *) (((u8 *) (&gAssetRecordId)) + temp_v0_2));
             goto block_17;
           }
           while (0);

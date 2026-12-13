@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 freeHeapBlock(s32, s32);
 extern s32 D_800C0784;
 extern s32 D_800C0788;
 extern s32 D_800C078C;
-extern u32 D_80100914;
-extern u8 D_80109A35;
+extern u32 gAssetSlotCount;
+extern u8 sTrackAssetPendingFlag;
 typedef struct 
 {
   s32 handle;
@@ -26,11 +26,11 @@ void func_80044410(s8 arg0)
   u32 count;
   TimerObject *objects;
   s32 innerOffset;
-  if (D_80109A35 != 0)
+  if (sTrackAssetPendingFlag != 0)
   {
     u32 __block_var_s3;
     __block_var_s3 = 0;
-    if (D_80100914 != 0)
+    if (gAssetSlotCount != 0)
     {
       s32 mode = arg0;
       do
@@ -94,7 +94,7 @@ void func_80044410(s8 arg0)
           __block_var_s3 += 1;
         }
       }
-      while (__block_var_s3 < ((u32) D_80100914));
+      while (__block_var_s3 < ((u32) gAssetSlotCount));
     }
   }
 }

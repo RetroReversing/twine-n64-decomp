@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 UpdateSlotList();
 s32 __osDisableInt();
@@ -14,44 +14,44 @@ s32 osWritebackDCache(s16 *, s32, u16);
 s32 osRecvMesg(s32 *, s32, s32);
 s32 osYieldThread();
 s32 updateVoiceRingBuffers();
-extern s32 D_800AC1E0;
-extern s32 D_800AD570;
-extern s32 D_800D1B30;
-extern s32 D_800E3F50;
-extern s32 D_800E3F54;
-extern s32 *D_800E3F58;
-extern s32 D_800E3F5C;
-extern s32 *D_800E3F60;
-extern s32 D_800E3F64;
-extern s32 *D_800E3F68;
-extern s32 D_800E3F6C;
-extern s16 *D_800E3F80;
-extern s32 D_800E3F84;
-extern s32 D_800E41E8;
-extern s32 D_800E41EC;
-extern s32 D_800E41F8;
+extern s32 gRspUcodeImage;
+extern s32 gAudioRspDataBuf;
+extern s32 gAudioRspFilterTable;
+extern s32 sAudioRspTaskType;
+extern s32 sAudioRspTaskFlags;
+extern s32 *sAudioRspUcodeBoot;
+extern s32 sAudioRspUcodeBootSize;
+extern s32 *sAudioRspUcodeData;
+extern s32 sAudioRspDataSize;
+extern s32 *sAudioRspFilterTablePtr;
+extern s32 sAudioRspTaskTail;
+extern s16 *sAudioRspCmdBuf;
+extern s32 sAudioRspCmdCount;
+extern s32 gAudioTickCountdown;
+extern s32 gAudioTickPeriod;
+extern s32 sWorkerMesgQueue;
 extern s16 *gAudioFrameBuffers;
 extern u16 *gAudioFrameIndexPtr;
-extern s32 D_800E4228;
+extern s32 gAudioFrameCount0;
 extern u16 sAudioReadIndex;
 extern s32 (*gGraphicsConfig)(s32 *);
 extern s32 (*gWorkerFlushCallback)(s16 *, u8);
-extern s32 (*D_80100174)(s32, u16, s32 *);
+extern s32 (*gSoundWorkerDispatch)(s32, u16, s32 *);
 extern s32 D_80109BA0;
-extern s32 D_80109BF8;
-extern s32 D_8010D378;
-extern s32 (*D_8010D428)();
-extern s32 D_8010D42C;
+extern s32 gEventLogOffset;
+extern s32 sAudioMixBufferAligned;
+extern s32 (*gAudioUpdateCallback)();
+extern s32 sAudioCmdWritePtr;
 extern s32 (*dmaHandlerInit)(s32);
 extern s32 func_800AC110;
-extern u16 gAudioBufferCount;
+extern u16 gAudioRingBufferCount;
 extern volatile u8 gAudioBufferIndex;
 extern s32 gAudioBufferPtrs;
 extern u8 gSoundWorkerActive;
 extern s32 sMixBufferA;
 extern u16 sMixBufferUnits;
 extern void *sSlotActiveList;
-extern s32 sSlotLog;
+extern s32 sSlotLogBuffer;
 extern u16 sSlotLogCount;
 extern u8 sVoiceAllocCursor;
 extern u16 sWorkerAckCounter;
@@ -88,13 +88,13 @@ void func_8008B25C(void)
   u32 pendingCallback;
   u32 startIndex;
   void *slot;
-  if (D_8010D428 != NULL)
+  if (gAudioUpdateCallback != NULL)
   {
-    D_8010D428();
+    gAudioUpdateCallback();
   }
   waitWorkerLock();
   savedInt = __osDisableInt();
-  targetIndex = ((gAudioBufferIndex == 0) ? (gAudioBufferCount) : (gAudioBufferIndex)) - 1;
+  targetIndex = ((gAudioBufferIndex == 0) ? (gAudioRingBufferCount) : (gAudioBufferIndex)) - 1;
   __osRestoreInt(savedInt);
   if (gSoundWorkerActive != 0)
   {
@@ -104,12 +104,12 @@ void func_8008B25C(void)
   {
     if (sWorkerBusy != 0)
     {
-      osRecvMesg(&D_800E41F8, 0, 1);
+      osRecvMesg(&sWorkerMesgQueue, 0, 1);
       sWorkerBusy = 0;
       osYieldThread();
     }
     {
-      sSlotLogCount = 0; D_80109BA0 = sSlotLog & (~0xF); D_80109BF8 = sSlotLog;
+      sSlotLogCount = 0; D_80109BA0 = sSlotLogBuffer & (~0xF); gEventLogOffset = sSlotLogBuffer;
       if (dmaHandlerInit != NULL)
       {
         ((void (*)(void)) dmaHandlerInit)();
@@ -130,9 +130,9 @@ void func_8008B25C(void)
       }
       {
         u32 cursor = sVoiceAllocCursor;
-        countPtr = &((u16 *) (&D_800E4228))[cursor]; cmdBuf = ((s16 **) (&sMixBufferA))[cursor];
+        countPtr = &((u16 *) (&gAudioFrameCount0))[cursor]; cmdBuf = ((s16 **) (&sMixBufferA))[cursor];
       }
-      gAudioFrameIndexPtr = countPtr; gAudioFrameBuffers = cmdBuf; mixBuf = cmdBuf + 8; D_8010D378 = ((s32) mixBuf) & (~0xF); D_8010D42C = (s32) mixBuf;
+      gAudioFrameIndexPtr = countPtr; gAudioFrameBuffers = cmdBuf; mixBuf = cmdBuf + 8; sAudioMixBufferAligned = ((s32) mixBuf) & (~0xF); sAudioCmdWritePtr = (s32) mixBuf;
       *countPtr = 0; targetWide = targetIndex & 0xFFFF;
       ((MixHead *) gAudioFrameBuffers)->first = 0;
       if (sAudioReadIndex != targetWide)
@@ -165,9 +165,9 @@ void func_8008B25C(void)
                 break;
               }
               tmpi = bufferIndex++; index = tmpi;
-              if ((gSoundWorkerActive != 0) && ((--D_800E41E8) == 0))
+              if ((gSoundWorkerActive != 0) && ((--gAudioTickCountdown) == 0))
               {
-                D_800E41E8 = D_800E41EC;
+                gAudioTickCountdown = gAudioTickPeriod;
                 updateSequencePlayers();
                 updateAudioTickStep();
               }
@@ -182,7 +182,7 @@ void func_8008B25C(void)
         {
           bufferIndex = sAudioReadIndex;
           {
-            if (bufferIndex < gAudioBufferCount)
+            if (bufferIndex < gAudioRingBufferCount)
             {
               s32 *buffers = &gAudioBufferPtrs;
               do
@@ -193,9 +193,9 @@ void func_8008B25C(void)
                   break;
                 }
                 tmpi = bufferIndex++; index = tmpi;
-                if ((gSoundWorkerActive != 0) && (--D_800E41E8 == 0))
+                if ((gSoundWorkerActive != 0) && (--gAudioTickCountdown == 0))
                 {
-                  D_800E41E8 = D_800E41EC;
+                  gAudioTickCountdown = gAudioTickPeriod;
                   updateSequencePlayers();
                   updateAudioTickStep();
                 }
@@ -203,7 +203,7 @@ void func_8008B25C(void)
                 mixAudioBuffer(buffers[inline_fn23(index)], prevOffset);
                 ++unitsMixed;
               }
-              while (inline_fn23(bufferIndex) < gAudioBufferCount);
+              while (inline_fn23(bufferIndex) < gAudioRingBufferCount);
             }
             bufferIndex = 0;
             if (((u16) targetIndex) != 0)
@@ -218,9 +218,9 @@ void func_8008B25C(void)
                   break;
                 }
                 tmpi = bufferIndex++; index = tmpi;
-                if ((gSoundWorkerActive != 0) && (--D_800E41E8 == 0))
+                if ((gSoundWorkerActive != 0) && (--gAudioTickCountdown == 0))
                 {
-                  D_800E41E8 = D_800E41EC;
+                  gAudioTickCountdown = gAudioTickPeriod;
                   updateSequencePlayers();
                   updateAudioTickStep();
                 }
@@ -235,7 +235,7 @@ void func_8008B25C(void)
         if (sSlotLogCount != 0)
         {
           sWorkerBusy = 1;
-          D_80100174(sSlotLog, sSlotLogCount, &D_800E41F8);
+          gSoundWorkerDispatch(sSlotLogBuffer, sSlotLogCount, &sWorkerMesgQueue);
         }
         sAudioReadIndex = bufferIndex; sWorkerAckCounter -= unitsMixed;
       }
@@ -243,7 +243,7 @@ void func_8008B25C(void)
       do { nextCursor = sVoiceAllocCursor ^ 1; pendingCallback = sWorkerPendingCallback; } while (0);
     }
     {
-      u16 *count = &((u16 *) (&D_800E4228))[nextCursor];
+      u16 *count = &((u16 *) (&gAudioFrameCount0))[nextCursor];
       nextBuf = ((s16 **) (&sMixBufferA))[nextCursor];
       gAudioFrameIndexPtr = count;
     }
@@ -258,17 +258,17 @@ void func_8008B25C(void)
     nextBuf = gAudioFrameBuffers;
     if (taskCount != 0)
     {
-      s32 *task = &D_800E3F50;
+      s32 *task = &sAudioRspTaskType;
       *task = 2;
-      D_800E3F5C = ((s32) (&D_800AC1E0)) - inline_fn2();
-      D_800E3F60 = &D_800AD570;
-      D_800E3F64 = 0x1000;
-      D_800E3F68 = &D_800D1B30;
-      D_800E3F54 = 0;
-      D_800E3F58 = &func_800AC110;
-      D_800E3F6C = 0x800;
-      D_800E3F80 = nextBuf;
-      D_800E3F84 = (s32) taskCount;
+      sAudioRspUcodeBootSize = ((s32) (&gRspUcodeImage)) - inline_fn2();
+      sAudioRspUcodeData = &gAudioRspDataBuf;
+      sAudioRspDataSize = 0x1000;
+      sAudioRspFilterTablePtr = &gAudioRspFilterTable;
+      sAudioRspTaskFlags = 0;
+      sAudioRspUcodeBoot = &func_800AC110;
+      sAudioRspTaskTail = 0x800;
+      sAudioRspCmdBuf = nextBuf;
+      sAudioRspCmdCount = (s32) taskCount;
       osWritebackDCache(nextBuf, taskCount * 0xA10, taskCount);
       gGraphicsConfig(task);
       sWorkerPendingCallback = 1;

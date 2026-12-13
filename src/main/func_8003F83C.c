@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_8409c84b632dacb45d50.h"
+#include "decompdecomp_sync_b83104f49c3329eeed86.h"
 #line 1 "func.c"
 s32 clipVertices(s32);
 extern void *clip_result_verts;
-extern char clip_buffer_a[];
-extern char D_800E177C[];
-extern char D_800E1780[];
+extern char gClipVertexBufferA[];
+extern char gClipVertexY[];
+extern char gClipDepthBuffer[];
 #define FIELD(p, offset) (*(f32 *)((char *)(p) + (offset)))
 
 /* Copies input vertices into the clip buffer with reciprocal depth, clips them, and writes the clipped vertices out with reciprocal depth again; returns the clipped vertex count. */ s32 func_8003F83C(void *outVerts, void *inVerts, s32 vertCount) {
@@ -24,12 +24,12 @@ extern char D_800E1780[];
         one = 1.0f;
         offset = 0;
         do {
-            *(f32 *)(clip_buffer_a + offset) = FIELD(src, 0);
-            *(f32 *)(D_800E177C + offset) = FIELD(src, 4);
+            *(f32 *)(gClipVertexBufferA + offset) = FIELD(src, 0);
+            *(f32 *)(gClipVertexY + offset) = FIELD(src, 4);
             invZ = one / FIELD(src, 8);
             i++;
             src += 0x24;
-            *(f32 *)(D_800E1780 + offset) = invZ;
+            *(f32 *)(gClipDepthBuffer + offset) = invZ;
             offset += 0x24;
         } while (i < vertCount);
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 f32 sqrtf32(f32 x) ;
                       
@@ -6,7 +6,7 @@ f32 sqrtf32(f32 x) ;
                   
  
 
-extern u8 sDataBankInitialised, sDataBankFlags;
+extern u8 sDataBankInitialised, sDataBankSlotState;
 extern s32 sDataBankSlots;
 s32 isSlotActiveById(s32 id) ;
           
@@ -15,7 +15,7 @@ s32 isSlotActiveById(s32 id) ;
               
                    
             
-                                                                                                
+                                                                                                    
                           
                            
              
@@ -24,7 +24,7 @@ s32 isSlotActiveById(s32 id) ;
                         
                    
       
-                                                                         
+                                                                             
      
              
  

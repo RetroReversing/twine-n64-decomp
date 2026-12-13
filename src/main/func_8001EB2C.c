@@ -25,7 +25,7 @@ s32 func_8002D0BC(M2C_UNK, s32);                    /* extern */
 M2C_UNK func_8002D224();                            /* extern */
 M2C_UNK func_80081CC0(s32);                         /* extern */
 M2C_UNK func_80081D00(s32);                         /* extern */
-extern s8 D_801002AE;
+extern s8 gTransitionBusy;
 extern s32 gSaveSlotCount;
 extern s32 gBorderSkipActive;
 extern void *sActiveMenu;
@@ -78,7 +78,7 @@ extern void *gSaveMenuState;
         } while ((u32) (slotCursor & 0xFFFF) < 4U);
         func_800218EC();
         func_80021938();
-        D_801002AE = 0;
+        gTransitionBusy = 0;
     }
 }
 

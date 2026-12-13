@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 func_800645A4(u32);
 extern u16 sEnemyDefTable[];
 extern u8 D_800C46A1[];
 extern u8 D_800C471E[];
 extern u16 gStatThresholdTable[];
-extern u8 D_80112F6C;
+extern u8 sExtendedRosterEnabled;
 /* Fills the per-enemy status arrays in the owner's state block from the enemy definition tables, zeroed when disabled. */ void func_80064630(void *owner)
 {
   s32 defOffset;
@@ -20,7 +20,7 @@ extern u8 D_80112F6C;
   void *cursor8;
   index = 0;
   state = *((void **) (((char *) owner) + 0x6C));
-  enabledFlag = &D_80112F6C;
+  enabledFlag = &sExtendedRosterEnabled;
   tableOffset = 0;
   cursor16 = state;
   first_loop:
@@ -52,7 +52,7 @@ extern u8 D_80112F6C;
   cursor8 = state;
   second_loop:
   {
-    if (D_80112F6C != 0)
+    if (sExtendedRosterEnabled != 0)
     {
       do
       {
@@ -87,7 +87,7 @@ extern u8 D_80112F6C;
   *((s8 *) (((char *) state) + 0x1FC)) = 1;
   *((s8 *) (((char *) state) + 0x32C)) = 0;
   *((s8 *) (((char *) state) + 0x324)) = 0;
-  if (D_80112F6C != 0)
+  if (sExtendedRosterEnabled != 0)
   {
     *((s8 *) (((char *) state) + 0x1FC)) = 1;
   }

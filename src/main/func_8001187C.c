@@ -24,7 +24,7 @@ extern s32 gSaveBlockCount;
 extern s16 gSkipSaveNameCheck;
 extern M2C_UNK gSaveFileName;
 
-extern char D_800D24E0[];
+extern char gSaveFileNameFormat[];
 /* Sets up the save buffer (size rounded up to 256-byte blocks) and builds the save file name, cutting it at any '.'. */ void func_8001187C(s32 fileId, s32 buffer, s32 size) {
     char encodedName[0x20];
     s32 blockCount;
@@ -37,7 +37,7 @@ extern char D_800D24E0[];
     alignedSize = blockCount << 8;
     gSaveBufferSize = alignedSize;
     gSaveBlockCount = alignedSize / 0x100;
-    sprintf(&gSaveFileName, D_800D24E0, fileId);
+    sprintf(&gSaveFileName, gSaveFileNameFormat, fileId);
     gSkipSaveNameCheck = 0;
     dot = strchr(&gSaveFileName, 0x2E);
     if (dot != NULL) {

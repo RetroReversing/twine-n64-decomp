@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 postSubObjectRequest();
-extern char D_800C46D2[];
+extern char gEntryTableRecordBase[];
 
 /* Calls postSubObjectRequest with the entry index, then stores the entry's table byte minus 0x14 into the target object at 0x193. */ void func_8000168C(void *obj) {
     void *target;
 
     target = M2C_FIELD(obj, void **, 0x6C);
     postSubObjectRequest(obj, M2C_FIELD(M2C_FIELD(obj, void **, 0x68), s8 *, 0xE));
-    M2C_FIELD(target, s8 *, 0x193) = (s8) (*(D_800C46D2 + (M2C_FIELD(M2C_FIELD(obj, void **, 0x68), s8 *, 0xE) * 0xE8)) - 0x14);
+    M2C_FIELD(target, s8 *, 0x193) = (s8) (*(gEntryTableRecordBase + (M2C_FIELD(M2C_FIELD(obj, void **, 0x68), s8 *, 0xE) * 0xE8)) - 0x14);
 }
 

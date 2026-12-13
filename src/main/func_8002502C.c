@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern unsigned short D_800BD55C;
+extern unsigned short sSaveMenuMachineState;
 extern unsigned short D_800BD55E;
 s32 resetSlotsAndCloseMenu();
 s32 resetSlotsAndBlockSaveMenu();
@@ -36,28 +36,28 @@ extern char D_800BAD78[];
 extern char D_800BAFF8[];
 extern char D_800BB1D8[];
 extern char D_800BB458[];
-extern char D_800BB6D8[];
+extern char sSaveMenuItemTemplates99[];
 extern char D_800BB908[];
 extern char D_800BBB88[];
 extern char D_800BBEA8[];
-extern char D_800BC1C8[];
-extern char D_800BCD80[];
-extern char D_800BCF60[];
-extern char D_800BD140[];
-extern char D_800BD320[];
-extern s16 D_800BD560;
+extern char sSaveMenuRecordsCase266[];
+extern char sSaveMenuRecordsCase267[];
+extern char sSaveMenuItemTemplatesColor1[];
+extern char sSaveMenuRecordsCase268Default[];
+extern char sSaveMenuItemTemplates273[];
+extern s16 gSaveMenuRequestCode;
 extern u16 D_800BD68C;
 extern s8 D_800BD690;
 extern s16 gSaveStatus;
 extern s16 D_800BFC34;
-extern u8 gSaveKeyRelaxed;
-extern u16 D_80100910;
+extern u8 gSaveMenuColorMode;
+extern u16 gSaveMenuResult;
 extern s32 D_80102EBC;
 extern s8 D_80102EDC;
 extern s8 D_80102F04;
 extern void *D_80109BB0;
 extern s16 D_80109DD0;
-extern char D_8010A950[];
+extern char sSaveMenuEntryBuffer[];
 
 typedef struct { void * field_0; unsigned char pad_4[16]; unsigned short field_14; unsigned char pad_16[10]; int field_20; } __repair_record_D_80109BB0;
 s32 func_8002502C(s16 *arg0, s16 arg1) {
@@ -84,19 +84,19 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
     u16 var_v0_2;
     s32 temp_v1;
 
-    switch ((s32)D_800BD55C) {
+    switch ((s32)sSaveMenuMachineState) {
     case 0:
             D_800BD690 = 0;
             D_800BD55E = 0U;
-            D_800BD55C = 2U;
-            D_800BD560 = arg1;
+            sSaveMenuMachineState = 2U;
+            gSaveMenuRequestCode = arg1;
             if (arg0 != NULL) {
                 do {*arg0 = 0;}while(0);
             }
             hideSaveMenu();
             switch ((s16)arg1) {
             case 0:
-                        D_800BD55C = 0U;
+                        sSaveMenuMachineState = 0U;
                         stepSaveMenuFadeIn(-(((u16) D_800BD68C >= 0xAU) & (D_800BD68C != 0x13)) & 0xFF);
                         var_v0 = 0xFF;
                         if ((((__repair_record_D_80109BB0*)D_80109BB0)->field_14) == 0x19) {
@@ -111,75 +111,75 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
                         var_a2 = 0xC;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 3:
                         stepSaveMenuFadeIn(0xFF);
                         var_a1_2 = D_800BA5D0;
                         var_a2 = 0xC;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 4:
                         stepSaveMenuFadeIn(0xFF);
                         var_a1_2 = D_800BAB98;
                         var_a2 = 0xC;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 34:
                         var_a1_2 = D_800BAFF8;
                         var_a2 = 0xC;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 15:
                         var_a1_2 = D_800B93B0;
                         var_a2 = 0xE;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 99:
-                        var_a1_2 = D_800BB6D8;
+                        var_a1_2 = sSaveMenuItemTemplates99;
                         var_a2 = 0xE;
                         var_a3 = 0;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 98:
                         D_800BD55E = 3U;
                         var_a1_2 = D_800BB458;
                         var_a2 = 0x10;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 16:
                         var_a2_2 = 0xE;
                         if ((((u16) D_800BD68C < 0xAU) | (D_800BD68C == 0x13)) != 0) {
-                            D_800BD560 = 0xF;
+                            gSaveMenuRequestCode = 0xF;
                             var_a1_3 = D_800B93B0;
                         
-                        func_8002AD60(D_8010A950, var_a1_3, var_a2_2, 0);} else {
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_3, var_a2_2, 0);} else {
                             var_a1_3 = D_800B91D0;
                             var_a2_2 = 0xC;
                         
-                        func_8002AD60(D_8010A950, var_a1_3, var_a2_2, 0);}
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_3, var_a2_2, 0);}
                         D_800BD55E = 3U;
                         return 2;
             case 64:
                 var_a1_2 = D_800B9C20;
                 var_a2 = 0xA;
                 var_a3 = 1;
-                return (func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3), 2);
+                return (func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3), 2);
             case 65:
                         var_a1_2 = D_800B9DB0;
                         var_a2 = 0xA;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 48:
                         var_a1_2 = D_800B9FB8;
                         var_a2 = 0xE;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 148:
-                        D_800BD55C = 0U;
+                        sSaveMenuMachineState = 0U;
                         if ((D_800BD68C < 0xAU) | (D_800BD68C == 0x13)) {
                             setSaveMenuPage(0x19, D_80102EBC, 0x13);
                         } else {
@@ -190,31 +190,31 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
                         setObjectAlpha((((__repair_record_D_80109BB0*)D_80109BB0)->field_20), 0x80);
                         var_a1_2 = D_800B9F40;
                         var_a2 = 3;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 18:
                         var_a1_2 = D_800BA3F0;
                         var_a2 = 0xC;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 33:
                         var_a1_2 = D_800BB1D8;
                         var_a2 = 0x10;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 37:
                         var_a1_2 = D_800BB908;
                         var_a2 = 0x10;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 32:
                         D_800BD55E = 3U;
                         var_a1_2 = D_800BAD78;
                         var_a2 = 0x10;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 36:
-                func_8002AD60(D_8010A950, D_800BA990, 0xD, 1);
+                func_8002AD60(sSaveMenuEntryBuffer, D_800BA990, 0xD, 1);
                 return 2;
             case 264:
                         D_800BD690 = 1;
@@ -222,58 +222,58 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
                         var_a2 = 0x14;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 265:
                         D_800BD690 = 1;
                         var_a1_2 = D_800BBEA8;
                         var_a2 = 0x14;
                         var_a3 = 1;
                         {
-                func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3);return 2;}
+                func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3);return 2;}
             case 266:
                         D_800BD690 = 1;
                         stepSaveMenuFadeIn(0xFF);
-                        var_a1_2 = D_800BC1C8;
+                        var_a1_2 = sSaveMenuRecordsCase266;
                         var_a2 = 0x4B;
                         var_a3 = 1;
-                        return (func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3), 2);
+                        return (func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3), 2);
             case 267:
                         D_800BD690 = 1;
-                        var_a1_2 = D_800BCD80;
+                        var_a1_2 = sSaveMenuRecordsCase267;
                         var_a2 = 0xC;
                         var_a3 = 1;
-                        return (func_8002AD60(D_8010A950, var_a1_2, var_a2, var_a3), 2);
+                        return (func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, var_a3), 2);
             case 268:
                         D_800BD690 = 1;
                         var_a2 = 0xC;
-                        if (gSaveKeyRelaxed == 1) {
-                            func_8002AD60(D_8010A950, D_800BCF60, 0xC, 1);
+                        if (gSaveMenuColorMode == 1) {
+                            func_8002AD60(sSaveMenuEntryBuffer, sSaveMenuItemTemplatesColor1, 0xC, 1);
                         } else {
-                            func_8002AD60(D_8010A950, D_800BD140, 0xC, 1);
+                            func_8002AD60(sSaveMenuEntryBuffer, sSaveMenuRecordsCase268Default, 0xC, 1);
                         }
                         return 2;
             case 269:
                         stepSaveMenuFadeIn(0xFF);
                         var_a1_2 = D_800B99F0;
                         var_a2 = 0xE;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 270:
                         stepSaveMenuFadeIn(0xFF);
                         var_a1_2 = D_800B97C0;
                         var_a2 = 0xE;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
             case 273:
                         D_800BD690 = 1;
-                        var_a1_2 = D_800BD320;
+                        var_a1_2 = sSaveMenuItemTemplates273;
                         var_a2 = 0xE;
-                        func_8002AD60(D_8010A950, var_a1_2, var_a2, 0);
+                        func_8002AD60(sSaveMenuEntryBuffer, var_a1_2, var_a2, 0);
                         return 2;
 
             default:
                             stepSaveMenuFadeIn(0xFF);
-                            D_800BD55C = 0U;
+                            sSaveMenuMachineState = 0U;
                             if (arg0 != NULL) {
                                 *arg0 = 0;
                                 goto block_184;
@@ -282,12 +282,12 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
             }
             case 0x2:                               /* switch 1 */
                 D_80102EDC = 0;
-                if ((updateMenuRecord(D_8010A950) & 0xFF) != 1) {
+                if ((updateMenuRecord(sSaveMenuEntryBuffer) & 0xFF) != 1) {
                 if (arg0 != NULL) {
-                    *arg0 = getSaveEntryByteD(D_8010A950) & 0xFF;
+                    *arg0 = getSaveEntryByteD(sSaveMenuEntryBuffer) & 0xFF;
                 }
                 D_800BD690 = 1;
-                D_800BD55C = 1U;
+                sSaveMenuMachineState = 1U;
                     return 1;
                 } else {
                     return 2;
@@ -299,12 +299,12 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
         } else {
             var_v0_2 = 0xFF;
         }
-        D_800BD55C = var_v0_2;
+        sSaveMenuMachineState = var_v0_2;
         return 1;
             case 0xFF:                              /* switch 1 */
                 stepSaveMenuFadeIn(-(((u16) D_800BD68C >= 0xAU) & (D_800BD68C != (unsigned short)0x13)) & 0xFF);
-                temp_s0 = (u16) D_800BD560;
-                D_800BD55C = 0U;
+                temp_s0 = (u16) gSaveMenuRequestCode;
+                sSaveMenuMachineState = 0U;
                 switch (temp_s0) {
                 case 0x12:
                 case 0x22:
@@ -321,7 +321,7 @@ s32 func_8002502C(s16 *arg0, s16 arg1) {
                             {var_a1 = (s16) (var_a1_5 >> 0x10);
                         return func_8002502C(arg0, (s32) var_a1) & 0xFFFF;}
                         case 0x30:                  /* switch 5 */
-                            if (D_80100910 == 1) {
+                            if (gSaveMenuResult == 1) {
                                 hideSaveMenu();
                                 getSaveSlotHeadersLow16();
                                 if (((getSaveStatus() << 0x10) == 0) || (var_v0 = 0x80, (getSaveStatus() == temp_s0))) {
@@ -358,7 +358,7 @@ sound_ten_1:
                             getSaveSlotScanResult();
                             return 0xFF;
                                 case 15:            /* switch 4 */
-                                    if (D_80100910 != 2) {
+                                    if (gSaveMenuResult != 2) {
                                         temp_s0_2 = (((__repair_record_D_80109BB0*)D_80109BB0)->field_0);
                                         temp_a0 = (*(s32 *)((char *)(temp_s0_2) + 0x18));
                                         D_800BD68C = 2;
@@ -377,7 +377,7 @@ block_184:
                 case 0x62:
                 case 0x63:
                     {
-                    u16 mode = D_80100910;
+                    u16 mode = gSaveMenuResult;
                     if (mode == 1) {
                         var_a1 = getSaveSlotProbeResult16();
                         return func_8002502C(arg0, (s32) var_a1) & 0xFFFF;
@@ -435,7 +435,7 @@ sound_ten_3:
                                     return var_v0;
                 case 0x108:
                                 var_v0 = 0xFF;
-                                if (D_80100910 == 1) {
+                                if (gSaveMenuResult == 1) {
                                     hideSaveMenu();
                                     resetSlotsAndCloseMenu();
                                     return 0xFF;
@@ -444,7 +444,7 @@ sound_ten_3:
                                 return var_v0;
                 case 0x109:
                         var_v0 = 0xFF;
-                        if (D_80100910 == 1) {
+                        if (gSaveMenuResult == 1) {
                             hideSaveMenu();
                             resetSlotsAndBlockSaveMenu();
                             return 0xFF;
@@ -453,7 +453,7 @@ sound_ten_3:
                         return var_v0;
                 case 0x111:
                             var_v0 = 0xFF;
-                            if (D_80100910 == 1) {
+                            if (gSaveMenuResult == 1) {
                                 hideSaveMenu();
                                 var_a1_4 = D_80102EBC;
                                 var_a0 = 1;

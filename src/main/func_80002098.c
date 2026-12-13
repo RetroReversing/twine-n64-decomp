@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 lookupAnimationRemap();
 s32 matchObjectCode();
 void *lookupRecordByType();
-extern char D_800AE72C[];
-extern char D_800AE74A[];
-extern char D_800AE75A[];
-extern s8 D_800AE760;
-extern char D_800AE761[];
+extern char gAnimationRemapTable[];
+extern char gAnimParamTable[];
+extern char gTargetAnimIdTable[];
+extern s8 gAnimRemapFirstInputCode;
+extern char gAnimRemapByteTable[];
 extern s16 D_800C2852;
-extern u8 gPauseFlag;
+extern u8 gPauseState;
 extern s32 gBorderSkipActive;
 extern s32 gBootState;
 /* Remaps an animation id (0x1DF-0x1FA) and its parameter based on input code, boot/pause state and the actor's target. */
@@ -52,14 +52,14 @@ void func_80002098(s32 *ioAnimId, s32 *ioAnimParam, s32 inputCode, void *actor)
   m2c_initial_frame.view_sp10.value = -1;
   if (((u32) (temp_v0 - 0x1DF)) < 0x1CU)
   {
-    if (gBorderSkipActive && (gPauseFlag == 0))
+    if (gBorderSkipActive && (gPauseState == 0))
     {
       m2c_initial_frame.view_sp14.value = -1;
     }
     else
       if (matchObjectCode(m2c_initial_frame.view_unksp16.value, (s8) inputCode, &m2c_initial_frame.view_sp10.value) != 0)
     {
-      if ((gBootState != 0) || (((gBorderSkipActive != 0) & (m2c_initial_frame.view_sp14.value != 0x1EE)) && (((u8) gPauseFlag) < 2U)))
+      if ((gBootState != 0) || (((gBorderSkipActive != 0) & (m2c_initial_frame.view_sp14.value != 0x1EE)) && (((u8) gPauseState) < 2U)))
       {
         m2c_initial_frame.view_sp14.value = -1;
       }
@@ -80,13 +80,13 @@ void func_80002098(s32 *ioAnimId, s32 *ioAnimParam, s32 inputCode, void *actor)
       }
       goto check_actor;
       found:
-      m2c_initial_frame.view_sp14.value = (s32) (*((s16 *) (D_800AE75A + ((*((u16 *) (((char *) targetInfo) + 6))) & 6))));
+      m2c_initial_frame.view_sp14.value = (s32) (*((s16 *) (gTargetAnimIdTable + ((*((u16 *) (((char *) targetInfo) + 6))) & 6))));
 
-      m2c_initial_frame.view_sp18.value = (s32) (*(D_800AE761 + var_a0));
+      m2c_initial_frame.view_sp18.value = (s32) (*(gAnimRemapByteTable + var_a0));
       goto done;
     }
     else
-      if ((gBorderSkipActive != 0) && (((u8) gPauseFlag) < 3U))
+      if ((gBorderSkipActive != 0) && (((u8) gPauseState) < 3U))
     {
       lookupAnimationRemap(&m2c_initial_frame.view_sp14.value, &m2c_initial_frame.view_sp18.value);
     }
@@ -101,20 +101,20 @@ void func_80002098(s32 *ioAnimId, s32 *ioAnimParam, s32 inputCode, void *actor)
         temp_v1 = *((u16 *) (((char *) targetInfo) + 6));
         if (temp_v1 & 0x38)
         {
-          s32 mapped = *((s16 *) (D_800AE72C + ((((temp_v1 >> 2) & 0xE) + m2c_initial_frame.view_sp10.value) * 2)));
+          s32 mapped = *((s16 *) (gAnimationRemapTable + ((((temp_v1 >> 2) & 0xE) + m2c_initial_frame.view_sp10.value) * 2)));
           volatile u16 *flag_ptr = (u16 *) (((char *) targetInfo) + 6);
           u32 flags = (*flag_ptr) >> 2;
           m2c_initial_frame.view_sp14.value = mapped;
- do { __base_D_800AE74A = D_800AE74A; } while (0);
+ do { __base_D_800AE74A = gAnimParamTable; } while (0);
           m2c_initial_frame.view_sp18.value = *(((flags & 0xE) + __base_D_800AE74A) + m2c_initial_frame.view_sp10.value);
         }
       }
       if ((*((u16 *) (((char *) targetInfo) + 6))) & 6)
       {
         var_a0 = 0;
-        if (D_800AE760 >= 0)
+        if (gAnimRemapFirstInputCode >= 0)
         {
-          __base_D_800AE74A = &D_800AE760;
+          __base_D_800AE74A = &gAnimRemapFirstInputCode;
           var_v0 = *__base_D_800AE74A;
           loop_31:
           __base_D_800AE74A += 2;

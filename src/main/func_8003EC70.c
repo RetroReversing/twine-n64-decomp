@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -12,7 +12,7 @@ extern f32 D_800C0754;
 extern f32 D_800C0758;
 extern f32 D_800C075C;
 extern ClipVertex *clip_result_verts;
-extern ClipVertex clip_buffer_a[];
+extern ClipVertex gClipVertexBufferA[];
 extern ClipVertex clip_buffer_b[];
 extern ClipVertex *clip_src_verts;
 extern ClipVertex *clip_dst_verts;
@@ -22,7 +22,7 @@ extern s16 D_800E19C8;
 extern s16 D_800E19CA;
 extern s16 D_800E19CC;
 extern s16 D_800E19CE;
-extern f32 D_800E177C;
+extern f32 gClipVertexY;
 s32 func_8003EC70(s32 vert_count)
 {
   int __repair_literal;
@@ -42,24 +42,24 @@ s32 func_8003EC70(s32 vert_count)
   D_800E19C8 = 0;
   for (i = 0; i < vert_count; i++)
   {
-    f32 x = clip_buffer_a[i].x;
+    f32 x = gClipVertexBufferA[i].x;
     f32 y;
     if (x < D_800C0754) D_800E19CE++;
     else if (D_800C0750 < x) D_800E19CA++;
-    y = clip_buffer_a[i].y;
+    y = gClipVertexBufferA[i].y;
     if (y < D_800C075C) D_800E19C8++;
     else if (D_800C0758 < y) D_800E19CC++;
   }
   if ((((D_800E19C8 + D_800E19CA) + D_800E19CC) + D_800E19CE) == 0)
   {
-    clip_result_verts = clip_buffer_a;
+    clip_result_verts = gClipVertexBufferA;
     return vert_count;
   }
   if ((((D_800E19C8 == vert_count) || (D_800E19CA == vert_count)) || (D_800E19CC == vert_count)) || (D_800E19CE == vert_count))
   {
     return 0;
   }
-  clip_result_verts = (clip_src_verts = clip_buffer_a);
+  clip_result_verts = (clip_src_verts = gClipVertexBufferA);
   clip_dst_verts = clip_buffer_b;
   for (pass = 2; pass < 6; pass++)
   {

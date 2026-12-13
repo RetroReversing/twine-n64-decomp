@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -6,7 +6,7 @@ typedef struct
   s8 *name;
 } SaveHeader;
 extern char gSaveMenuObjectPool[];
-extern u8 D_80107EC0;
+extern u8 gSaveMenuSelectedSlot;
 extern SaveHeader ***getSelectedMenuEntry(void *);
 extern SaveHeader ***getMenuEntry(void *, s8);
 extern s8 *findSubstring(s8 *, s8 *);
@@ -52,14 +52,14 @@ s32 func_80023EC0(s32 mode, s32 arg1, s32 arg2, s32 arg3)
     {
       return mode | 0x1000;
     }
-      if (isSaveSlotValid(D_80107EC0) != 0)
+      if (isSaveSlotValid(gSaveMenuSelectedSlot) != 0)
     {
       return result;
     }
       return mode | 0x1000;
 
     case 2:
-      if ((findSubstring(slotName, "TWINE") == NULL) || (isSaveSlotValid(D_80107EC0) == 0))
+      if ((findSubstring(slotName, "TWINE") == NULL) || (isSaveSlotValid(gSaveMenuSelectedSlot) == 0))
     {
       expectedName = lookupDataEntry(0x3004);
       if (findSubstring((*slotHeader)->name, expectedName) == NULL)
@@ -71,7 +71,7 @@ s32 func_80023EC0(s32 mode, s32 arg1, s32 arg2, s32 arg3)
     {
       return result;
     }
-      for (slotIndex = D_80107EC0 - 1; slotIndex >= 0; slotIndex--)
+      for (slotIndex = gSaveMenuSelectedSlot - 1; slotIndex >= 0; slotIndex--)
     {
       slotEntry = getMenuEntry(gSaveMenuObjectPool, (s8) slotIndex);
       if (slotEntry == NULL)

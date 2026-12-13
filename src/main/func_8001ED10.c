@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 stopAllAudio();
 s32 initMenuSlot(s32, s32);
@@ -22,19 +22,19 @@ typedef struct
 } SlotEntry;
 extern ItemEntry gAssetSlotTable[];
 extern s8 gBonusMarkerActive;
-extern u8 D_801002A4;
+extern u8 gSavedSceneId;
 extern s8 gBonusGoalReached;
 extern s32 gMenuTimerSetting;
-extern s32 D_801002C8;
-extern s32 D_801002D0;
+extern s32 sRaceTimerWarnDefault;
+extern s32 gRaceTimerWarnSuppress;
 extern s8 gMenuStateIndex;
 extern u8 gCurrentItemId;
 extern s32 gSceneChangePending;
-extern volatile s32 D_80102EF0;
-extern s32 D_801176D8;
-extern s32 D_801176DC;
-extern s16 D_801176E0;
-extern s16 D_801176E2;
+extern volatile s32 gFreshRunFlag;
+extern s32 gTrackedShotCount;
+extern s32 gSweepQualifyingCount;
+extern s16 gEnemyEventCountA;
+extern s16 gEnemyEventCountB;
 extern s16 D_801176E4;
 extern s32 gBorderSkipActive;
 extern s8 gMenuUseTextList;
@@ -55,7 +55,7 @@ extern s32 sRaceTimer;
   s32 idx;
   u8 itemId;
   u8 *__base_D_801002A4;
-  __base_D_801002A4 = &D_801002A4;
+  __base_D_801002A4 = &gSavedSceneId;
   gMenuUseTextList = 1;
   if (gSceneChangePending == 0)
   {
@@ -69,10 +69,10 @@ extern s32 sRaceTimer;
     else
     {
       idx = 0;
-      D_801176D8 = 0;
-      D_801176DC = 0;
-      D_801176E0 = 0;
-      D_801176E2 = 0;
+      gTrackedShotCount = 0;
+      gSweepQualifyingCount = 0;
+      gEnemyEventCountA = 0;
+      gEnemyEventCountB = 0;
       D_801176E4 = 0;
       gMenuStateIndex = 0xB;
       do
@@ -91,8 +91,8 @@ extern s32 sRaceTimer;
         while (0);
         gBonusMarkerActive = 0;
         gPickupSavedByte = 0;
- do { s32 timer = gMenuTimerSetting; s32 other = D_801002C8; sRaceTimer = timer; D_801002D0 = other; } while (0);
- { s32 slotCount = gSaveTotalSlots; D_80102EF0 = 0; do { idx = 0; } while (0);
+ do { s32 timer = gMenuTimerSetting; s32 other = sRaceTimerWarnDefault; sRaceTimer = timer; gRaceTimerWarnSuppress = other; } while (0);
+ { s32 slotCount = gSaveTotalSlots; gFreshRunFlag = 0; do { idx = 0; } while (0);
         if (slotCount > 0)
         {
           s16 *sharedItems = gSharedItemId;
@@ -118,7 +118,7 @@ extern s32 sRaceTimer;
       else
       {
         itemId = gCurrentItemId;
-        D_80102EF0 = 1;
+        gFreshRunFlag = 1;
       }
       requestSceneChange(itemId);
       gPendingMenuCommand = 0;

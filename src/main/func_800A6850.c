@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80100C0C;
-extern s8 D_80100C0D;
-extern s8 D_80100C0E;
-extern s8 D_80100C0F;
-extern s8 D_80100C10;
-extern s8 D_80109B24;
-extern s8 D_80109B25;
-extern s8 D_80109B26;
-extern s8 D_80109B27;
-extern s8 D_80109B28;
+extern s8 gPiBusTimingTag;
+extern s8 gPiDom2Latency;
+extern s8 gPiDom2PageSize;
+extern s8 gPiDom2Release;
+extern s8 gPiDom2PulseWidth;
+extern s8 sPiBusTimingCacheTag;
+extern s8 gPiDom1Latency;
+extern s8 gPiDom1PageSize;
+extern s8 gPiDom1Release;
+extern s8 gPiDom1PulseWidth;
 
 /* Caches the PI bus timing registers (DOM1 and DOM2 latency, pulse width, page size, release) into globals, tagging both sets with type 7. */ void func_800A6850(void) {
-    D_80109B24 = 7;
-    D_80100C0C = 7;
-    D_80109B25 = (s8) *(volatile u32 *)0xA4600014;
-    D_80109B28 = (s8) *(volatile u32 *)0xA4600018;
-    D_80109B26 = (s8) *(volatile u32 *)0xA460001C;
-    D_80109B27 = (s8) *(volatile u32 *)0xA4600020;
-    D_80100C0D = (s8) *(volatile u32 *)0xA4600024;
-    D_80100C10 = (s8) *(volatile u32 *)0xA4600028;
-    D_80100C0E = (s8) *(volatile u32 *)0xA460002C;
-    D_80100C0F = (s8) *(volatile u32 *)0xA4600030;
+    sPiBusTimingCacheTag = 7;
+    gPiBusTimingTag = 7;
+    gPiDom1Latency = (s8) *(volatile u32 *)0xA4600014;
+    gPiDom1PulseWidth = (s8) *(volatile u32 *)0xA4600018;
+    gPiDom1PageSize = (s8) *(volatile u32 *)0xA460001C;
+    gPiDom1Release = (s8) *(volatile u32 *)0xA4600020;
+    gPiDom2Latency = (s8) *(volatile u32 *)0xA4600024;
+    gPiDom2PulseWidth = (s8) *(volatile u32 *)0xA4600028;
+    gPiDom2PageSize = (s8) *(volatile u32 *)0xA460002C;
+    gPiDom2Release = (s8) *(volatile u32 *)0xA4600030;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 loadTrackIdList(u16 *);
 s32 clearProbeState(void *, s32);
@@ -17,9 +17,9 @@ s32 getKeyEntryFlag(s32);
 s32 menuItemIsActive(s32);
 s32 updateActiveMenuState();
 extern u8 D_800BF688;
-extern char D_800D2858[];
+extern char sFmtDecimal[];
 extern s16 *gAssetSlotTable;
-extern u8 D_801001A3;
+extern u8 sSaveSlotPickupCount;
 extern void *gPickupActor;
 extern u8 gPickupSavedByte;
 extern void *gSaveMenuState;
@@ -96,7 +96,7 @@ inline static u8 *inline_fn2(u8 *arg0, int arg1)
       loadTrackIdList(idList);
       gSharedItemBusy = 0;
       id = getItemTableByte(itemIndex);
-      allocActorAnimData(*actor, id, 0, *((&D_801001A3) + ((*savedSlot) * 0x18)));
+      allocActorAnimData(*actor, id, 0, *((&sSaveSlotPickupCount) + ((*savedSlot) * 0x18)));
       setActorCommandState(*actor, 0x14D);
       *((f32 *) (((char *) (*((void **) (((char *) gPickupActor) + 0x68)))) + 0x34)) = 0.05f;
       if (!(getKeyEntryFlag(*((s32 *) (((char *) (&gSaveSlotInfo)) + ((*savedSlot) * 0x18)))) & 0xFF))
@@ -121,14 +121,14 @@ inline static u8 *inline_fn2(u8 *arg0, int arg1)
       if (labelEntry || gSaveMenuState)
       {
         id = (*decrementSlot) * 0x18;
-        temp_v1_2 = *((&D_801001A3) + id);
+        temp_v1_2 = *((&sSaveSlotPickupCount) + id);
       }
       else
       {
         id = (*decrementSlot) * 0x18;
         do
         {
-          temp_v1_2 = *((&D_801001A3) + id);
+          temp_v1_2 = *((&sSaveSlotPickupCount) + id);
         }
         while (0);
       }
@@ -145,12 +145,12 @@ inline static u8 *inline_fn2(u8 *arg0, int arg1)
     if (isMenuButtonPressed(0x29) & 0xFF)
     {
       savedSlot = &gPickupSavedByte;
-      temp_s0_2 = *((&D_801001A3) + ((*savedSlot) * 0x18));
+      temp_s0_2 = *((&sSaveSlotPickupCount) + ((*savedSlot) * 0x18));
       if (((s32) temp_s0_2) < countGlyphStrokes(*(*((s16 **) (((u8 *) (&gAssetSlotTable)) + (getItemTableByte(itemIndex) * 0xC))))))
       {
         temp_v0 = (*savedSlot) * 0x18;
         __repair_offset = savedSlot - 0x115;
-        *((s8 *) (((char *) (temp_v0 + __repair_offset)) + 0xB)) = (s8) ((*((&D_801001A3) + temp_v0)) + 1);
+        *((s8 *) (((char *) (temp_v0 + __repair_offset)) + 0xB)) = (s8) ((*((&sSaveSlotPickupCount) + temp_v0)) + 1);
         *((u8 *) (((char *) gSaveMenuState) + 0x2D)) = 1U;
       }
     }
@@ -168,7 +168,7 @@ inline static u8 *inline_fn2(u8 *arg0, int arg1)
         loadTrackIdList(idList);
         gSharedItemBusy = 0;
         id = getItemTableByte(itemIndex);
-        allocActorAnimData(*actor, id, 0, *((&D_801001A3) + (gPickupSavedByte * 0x18)));
+        allocActorAnimData(*actor, id, 0, *((&sSaveSlotPickupCount) + (gPickupSavedByte * 0x18)));
         setActorCommandState(*actor, 0x14D);
         *((f32 *) (((char *) (*((void **) (((char *) gPickupActor) + 0x68)))) + 0x34)) = 0.05f;
         goto block_21;
@@ -199,7 +199,7 @@ inline static u8 *inline_fn2(u8 *arg0, int arg1)
       {
         if (1)
         {
-          formatTextEntry(findEntryById(*((s32 *) (((char *) gSaveMenuState) + 0x10)), 0x4004), D_800D2858, (*((u8 *) (((char *) (&D_800BF688)) + ((*((s32 *) (((char *) (&gSaveSlotInfo)) + ((*tailSlot) * 0x18)))) * 0xC)))) * 5);
+          formatTextEntry(findEntryById(*((s32 *) (((char *) gSaveMenuState) + 0x10)), 0x4004), sFmtDecimal, (*((u8 *) (((char *) (&D_800BF688)) + ((*((s32 *) (((char *) (&gSaveSlotInfo)) + ((*tailSlot) * 0x18)))) * 0xC)))) * 5);
         }
       }
       }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 decodeTextFlagMode();
 u32 measureTextBoxWidth();
@@ -17,11 +17,11 @@ typedef struct { int v; } VI;
 typedef struct { u8 *pairs; u8 n; } KE;
 typedef struct { u8 pad[0x18]; u8 *text; u16 len; u16 flags; u16 x; u16 y; } Box;
 extern u32 sMenuItemParamTable[];
-extern u8 D_800C0738;
+extern u8 gTextShadowPassActive;
 extern Res *gFontTextureRes;
 extern s32 sTextLineWidth;
 extern u32 sTextWrapWidth;
-extern u16 D_800E1766;
+extern u16 sTextMeasureMaxWidth;
 extern s32 sTextWrapIndent;
 extern u8 *gSaveMenuState;
 extern s32 gHiResScreen;
@@ -110,14 +110,14 @@ extern Gfx *sDisplayListCursor;
         case 6: i++; break;
         case 5:
           i++;
-          if (!D_800C0738) {
+          if (!gTextShadowPassActive) {
             t2 = sMenuItemParamTable[(s8)textBox->text[i]];
             gDPSetPrimColor(PKT, 0, 0, t2 >> 24, t2 >> 16, t2 >> 8, t2);
           }
           break;
         case 7:
           i++;
-          if (!D_800C0738) {
+          if (!gTextShadowPassActive) {
             t2 = (sMenuItemParamTable[textBox->text[i] & 0xF] & ~0xFF) | gSaveMenuState[0x30];
             gDPSetPrimColor(PKT, 0, 0, t2 >> 24, t2 >> 16, t2 >> 8, t2);
           }
@@ -125,7 +125,7 @@ extern Gfx *sDisplayListCursor;
         case 10:
           x = textBox->x; fl = textBox->flags; y += 3 + font->gt->lh; sTextLineWidth = 0;
           if (fl & 1)
-          { dec = decodeTextFlagMode(fl); rem = textBox->len - 1; nx = i + 1; x -= measureTextWidth(textBox->text + nx, (rem - i) & 0xFFFF, textBox->flags, dec, D_800E1766) >> 1; }
+          { dec = decodeTextFlagMode(fl); rem = textBox->len - 1; nx = i + 1; x -= measureTextWidth(textBox->text + nx, (rem - i) & 0xFFFF, textBox->flags, dec, sTextMeasureMaxWidth) >> 1; }
           break;
         case 32: w = font->space; x += w; sTextLineWidth += w; break;
         default:
@@ -133,7 +133,7 @@ extern Gfx *sDisplayListCursor;
           {
             fl = textBox->flags; y += 3 + font->gt->lh; sTextLineWidth = 0;
             if (fl & 1)
-            { dec = decodeTextFlagMode(fl); x = textBox->x - (measureTextWidth(textBox->text + i, (textBox->len - i) & 0xFFFF, textBox->flags, dec, D_800E1766) >> 1); }
+            { dec = decodeTextFlagMode(fl); x = textBox->x - (measureTextWidth(textBox->text + i, (textBox->len - i) & 0xFFFF, textBox->flags, dec, sTextMeasureMaxWidth) >> 1); }
             else
               x = textBox->x + sTextWrapIndent;
           }

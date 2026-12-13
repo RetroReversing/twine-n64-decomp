@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 setActorCommandState(void *, u16);
 s32 clearProbeAndSetCommandValue(void *, u16, u16);
@@ -7,12 +7,12 @@ s32 clearProbeState(void *, s32);
 s32 setActorAnimation(void *, s32);
 s32 freeActorAnimListNode(void *);
 s32 randomIntBelow(s32);
-extern s32 D_800C9970;
+extern s32 sFollowupAnimPairs;
 extern s32 D_800C9972;
 extern s32 D_800C99AC;
 extern s32 D_800C99AE;
-extern s32 D_800C99E8;
-extern s32 D_800C9A08;
+extern s32 gFollowupAnimIds;
+extern s32 sRandomFollowupAnimPairs;
 extern s32 D_800C9A0A;
 extern s32 D_800C9A1C;
 extern s32 D_800C9A1E;
@@ -61,7 +61,7 @@ typedef struct
       *((s16 *) (((char *) actor) + 0x7C)) = 5;
       *((s8 *) (((char *) target) + 0x7F)) = 5;
       temp_v0 = (((u32) (*((u32 *) (((char *) target) + 0x88)))) >> 0xF) & 0x3C;
-      animA = *((u16 *) (((u8 *) (&D_800C9970)) + temp_v0));
+      animA = *((u16 *) (((u8 *) (&sFollowupAnimPairs)) + temp_v0));
       animB = *((u16 *) (((u8 *) (&D_800C9972)) + temp_v0));
       started = 1;
       trySetActorCommandValue(actor, animA, animB);
@@ -80,7 +80,7 @@ typedef struct
     case 1:
       *((s16 *) (((char *) actor) + 0x7C)) = 4;
       *((s8 *) (((char *) target) + 0x7F)) = 4;
-      animA = *((u16 *) (((u8 *) (&D_800C99E8)) + ((*((u16 *) (((char *) target) + 0x88))) & 0x1E)));
+      animA = *((u16 *) (((u8 *) (&gFollowupAnimIds)) + ((*((u16 *) (((char *) target) + 0x88))) & 0x1E)));
       started = 1;
       setActorCommandState(actor, animA);
       break;
@@ -104,7 +104,7 @@ typedef struct
 
       case 14:
         temp_v0_4 = (randomIntBelow(5) & 0xFFFF) * 4;
-        animA = *((u16 *) (((u8 *) (&D_800C9A08)) + temp_v0_4));
+        animA = *((u16 *) (((u8 *) (&sRandomFollowupAnimPairs)) + temp_v0_4));
         animB = *((u16 *) (((u8 *) (&D_800C9A0A)) + temp_v0_4));
         break;
 

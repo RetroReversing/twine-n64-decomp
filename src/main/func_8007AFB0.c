@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void setActorCommandState(void *, u16);
 s32 randomIntBelow(s32);
-extern u16 D_800C9D30[];
+extern u16 sActorCommandChoicesType3[];
 
 /* Sets the actor's command state from its type (+0x7C): a random one of two for types 0/1/3, fixed for types 10 and 2. */
 void func_8007AFB0(void *actor) {
@@ -12,7 +12,7 @@ void func_8007AFB0(void *actor) {
     case 0:
     case 1:
     case 3:
-        command = *(u16 *)((s8 *)D_800C9D30 + (randomIntBelow(2) * 2));
+        command = *(u16 *)((s8 *)sActorCommandChoicesType3 + (randomIntBelow(2) * 2));
         setActorCommandState(actor, command);
         break;
     case 10:

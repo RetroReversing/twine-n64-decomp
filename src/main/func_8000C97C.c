@@ -22,7 +22,7 @@ M2C_UNK func_80086424();                            /* extern */
 extern s8 gTransitionPhase;
 extern s8 D_800CA338;
 extern s8 gSceneObjectsLoaded;
-extern s8 D_800E0745;
+extern s8 gSaveItemPending;
 extern u8 gCurrentItemId;
 extern s32 D_80102EEC;
 extern s8 gBonusSequenceReady;
@@ -33,7 +33,7 @@ void func_8000C97C(void) {
     D_800CA338 = 0;
     func_80048734(60.0f);
     if (gSceneObjectsLoaded == 0) {
-        if (D_800E0745 == 0) {
+        if (gSaveItemPending == 0) {
             func_80045130(gCurrentItemId);
         }
     } else {

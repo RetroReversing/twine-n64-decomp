@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
-extern f64 D_800D2EF0;
+extern f64 kHalfPixelOffset;
 extern s32 gHiResScreen;
 typedef struct { u32 w0; u32 w1; } Gfx;
 #define SHIFTL(v, s, w) (((u32) (v) & ((1 << (w)) - 1)) << (s))

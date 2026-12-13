@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad0[0x78];
@@ -7,7 +7,7 @@ typedef struct {
 
 f32 approxDistance(void *, void *);
 s8 applyBonusObjectEffect(NearbyObject *, void *);
-extern f64 D_800D41D8;
+extern f64 kBonusTriggerRadius;
 extern s32 gSaveTotalSlots;
 extern s32 sBonusObjectTable;
 
@@ -18,7 +18,7 @@ s32 func_8005FD28(void * object) {
         NearbyObject **objects = (NearbyObject **)&sBonusObjectTable;
         s32 excludedA = 0x4D;
         s32 excludedB = 0x61;
-        f64 distance = D_800D41D8;
+        f64 distance = kBonusTriggerRadius;
         do {
             NearbyObject **slot = (NearbyObject **)(((u32)(u16)i << 2) + (u32)objects);
             NearbyObject *other = *slot;

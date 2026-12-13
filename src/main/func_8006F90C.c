@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 kRayNoHitDistance;
+extern f32 gFarClipDistance;
 extern M2C_UNK gRayRangeScaleTable;
 extern f32 kRayRangeMultiplier;
 extern s32 gGameMode;
@@ -27,7 +27,7 @@ typedef struct { unsigned char pad_0[284]; float field_11C; unsigned char pad_12
     if (target != NULL) {
         ((__repair_record_arg0*)entity)->field_11C = (f32) (*((f32 *)((s8 *)&gRayRangeScaleTable + (M2C_FIELD(M2C_FIELD(target, void **, 0x68), s8 *, 0xE) * 0xE8))) * kRayRangeMultiplier);
         if (gGameMode == 0x19) {
-            ((__repair_record_arg0*)entity)->field_11C = (f32) kRayNoHitDistance;
+            ((__repair_record_arg0*)entity)->field_11C = (f32) gFarClipDistance;
         }
     }
 }

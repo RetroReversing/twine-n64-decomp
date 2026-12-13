@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* VI manager thread: waits on the retrace message queue, applies the VI context every frame,
  * posts the vertical-retrace message every few frames, and tracks frame counts. */
-extern u16 D_800FEE40;
+extern u16 sViRetraceCountdown;
 extern u32 __osViIntrCount, __osBaseCounter;
 extern u64 __osCurrentTime;
 void *getViPendingContext(void);
@@ -22,9 +22,9 @@ void viMgrMain(void *arg0) {
     void *q;
 
     ctx = arg0;
-    D_800FEE40 = F(getViPendingContext(), u16, 2);
-    if (!D_800FEE40) {
-        D_800FEE40 = 1;
+    sViRetraceCountdown = F(getViPendingContext(), u16, 2);
+    if (!sViRetraceCountdown) {
+        sViRetraceCountdown = 1;
     }
     first = 0;
     q = ctx;
@@ -33,12 +33,12 @@ void viMgrMain(void *arg0) {
         switch (*msg) {
         case 13:
             vi_apply_context();
-            if (--D_800FEE40 == 0) {
+            if (--sViRetraceCountdown == 0) {
                 ctx = getViPendingContext();
                 if (F(ctx, s32, 16)) {
                     osSendMesg(F(ctx, s32, 16), F(ctx, s32, 20), 0);
                 }
-                D_800FEE40 = F(ctx, u16, 2);
+                sViRetraceCountdown = F(ctx, u16, 2);
             }
             __osViIntrCount++;
             if (first) {

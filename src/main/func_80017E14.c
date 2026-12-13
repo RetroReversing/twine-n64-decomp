@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { u8 pad[0x7f]; u8 red, green, blue; } ColorFields;
 void func_80017E14(ColorFields *object, s16 dr, s16 dg, s16 db) {
@@ -24,14 +24,14 @@ void func_80017E14(ColorFields *object, s16 dr, s16 dg, s16 db) {
 }
 
 
-extern f32 *D_800D93C0, *D_800D93CC, *D_800D93D8, *D_800D9404, *D_800D9408;
+extern f32 *gFrameDistanceTableA, *gFrameDistanceTable_1D1, *gFrameDistanceTableKind16B, *gFrameDistanceTableAlt_94, *gFrameDistanceTableAlt_0C0;
 f32 getKindTableValue(void *a, s32 i, s32 kind) ;
                                                                  
             
                 
-                                                                                    
-                                                             
-                                   
+                                                                                                             
+                                                                                          
+                                                   
   
                                                
                        
@@ -40,12 +40,12 @@ f32 getKindTableValue(void *a, s32 i, s32 kind) ;
  
 
 extern u8 D_800C471C[];
-extern s8 D_800C46A0[];
+extern s8 gEnemyDefHasLink[];
 extern u8 D_800C469E[];
 s16 resolveEnemyDefLink(s16 arg0) ;
                      
                                   
-                                     
+                                           
                                              
                        
                                   

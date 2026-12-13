@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct SaveMarkerSlot {
     u8 kind;
@@ -14,8 +14,8 @@ extern s32 gVisibleSaveSlotCount;
 extern SaveMarkerSlot sSaveSlotTable[];
 extern SaveMarkerSlot sSaveSlotInfo[];
 extern SaveMarker *sSaveSlotMarkerTable[4][4];
-extern u8 gSaveKeyRelaxed;
-extern s32 D_800BD678, D_800BD654;
+extern u8 gSaveMenuColorMode;
+extern s32 gSaveSlotMarkerColors, gMenuDefaultColorPair;
 extern s32 getSaveSlotIndex(s32);
 extern SaveMarker *spawnTrackMarker(s32);
 extern void initObjectFromBankEntry(SaveMarker *, s32, s32);
@@ -39,12 +39,12 @@ extern void initObjectFromBankEntry(SaveMarker *, s32, s32);
             }
             kind = flag;
             do {
-                if (kind == 2 && gSaveKeyRelaxed == 1) {
+                if (kind == 2 && gSaveMenuColorMode == 1) {
                     flag = sSaveSlotTable[getSaveSlotIndex(slotIdx & 0xffff) & 0xffff].kind;
                     if ((!(markerIdx & 1)) ? flag != 1 : flag != 0) { markerIdx++; goto advance_marker; }
                 }
 type_three:
-                if (kind == 3 && (relaxed = gSaveKeyRelaxed) == 1) {
+                if (kind == 3 && (relaxed = gSaveMenuColorMode) == 1) {
                     flag = sSaveSlotTable[getSaveSlotIndex(slotIdx & 0xffff) & 0xffff].kind;
                     if (markerIdx & 1) {
                         if (flag == 0) { markerIdx++; continue; }
@@ -56,9 +56,9 @@ type_three:
                     initObjectFromBankEntry(markerObj, (-(n < 2) & 0x13) | 0x12, 0xf4);
                     markerObj->flags = (markerObj->flags & ~0xfc) | 0x10;
                     if ((n & 1) == 0) {
-                        markerObj->style = D_800BD678;
+                        markerObj->style = gSaveSlotMarkerColors;
                     } else {
-                        markerObj->style = D_800BD654;
+                        markerObj->style = gMenuDefaultColorPair;
                     }
                     sSaveSlotMarkerTable[markerIdx & 0xffff][slotIdx & 0xffff] = markerObj;
                 }

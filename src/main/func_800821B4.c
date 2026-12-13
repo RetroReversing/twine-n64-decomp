@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct { s16 a; s16 b; s16 c; s16 d; } Src8;
 typedef struct { s32 x; s32 y; s32 dx; s32 dy; s32 e; s32 f; s32 g; s32 h; u8 pad[0x80]; } Dst160;
@@ -9,26 +9,26 @@ s32 absS32(s32);
 s32 signOf(s32);
 s32 updateDemoPlayback();
 s32 memset(s32 *, s32, s32);
-extern s32 D_800C9D70;
-extern s32 D_800C9DF8;
-extern s32 D_800C9E80;
-extern s32 D_800C9F08;
-extern s32 D_800C9F90;
-extern s32 D_800C9FC8;
-extern s32 D_800CA068;
-extern s32 D_800CA108;
-extern s32 D_800CA1A8;
-extern s32 D_800CA248;
-extern s32 D_800CA278;
+extern s32 sInputBindingsPad0;
+extern s32 sInputBindingTableA;
+extern s32 sInputBindingTable4;
+extern s32 sInputBindingTableB;
+extern s32 sInputPassiveSlotTable;
+extern s32 sInputBindingTableC;
+extern s32 sInputBindingTable3;
+extern s32 sInputBindingTable6;
+extern s32 sInputBindingTableDefault;
+extern s32 sInputBindingTableD;
+extern s32 sInputBindingTableBase;
 extern u8 gDemoRecordingActive;
-extern s32 D_800E1A80;
-extern u8 D_801002AE;
+extern s32 gPadHoldCounter;
+extern u8 gTransitionBusy;
 extern u16 D_801002BA;
 extern s32 gBorderSkipFlag;
 extern s32 D_8010A500;
 extern s32 gDemoButtons;
 extern Src8 gDemoSticks[];
-extern s32 D_80112E98[];
+extern s32 gInputActionFlags[];
 extern s32 D_80112E9C;
 extern s32 D_80112EA0;
 extern s32 D_80112EAC;
@@ -99,7 +99,7 @@ void func_800821B4(void)
     for (playerIdx = 0; playerIdx < (s16)playerCount; playerIdx++)
     {
       s32 p8 = playerIdx * 8;
-      memset(D_80112E98, 0, 0x24);
+      memset(gInputActionFlags, 0, 0x24);
       player = ((void **) &D_8010A500)[playerIdx];
       controlScheme = *(((u8 *) (&D_80115091)) + (playerIdx * 0xA0));
       var_a1 = 1;
@@ -107,7 +107,7 @@ void func_800821B4(void)
       {
         padIndex = *((s8 *) (((char *) (*((void **) (((char *) player) + 0x6C)))) + 0x183));
         var_s2_2 = *((u16 *) (((u8 *) (&gDemoButtons)) + (padIndex * 8)));
-        var_a0 = ((s16 *) (&D_800E1A80))[padIndex];
+        var_a0 = ((s16 *) (&gPadHoldCounter))[padIndex];
         temp_a2 = var_s2_2 & 0x2000;
         temp_a3 = var_s2_2 & 0x4000;
         temp_t2 = -(temp_a3 != 0);
@@ -126,28 +126,28 @@ void func_800821B4(void)
               break;
             case 1:
               if (temp_a2 != 0) {
-                D_80112E98[1] = 1;
+                gInputActionFlags[1] = 1;
                 var_a1 = 0;
-                if (temp_a3 != 0) { D_80112E98[2] = 1; }
+                if (temp_a3 != 0) { gInputActionFlags[2] = 1; }
               } else { var_a0 = 0; }
               break;
             case 2:
               if (temp_a3 != 0) {
-                if (temp_a2 != 0) { D_80112E98[5] = 1; var_a0 = 4; }
-                else if (temp_t0 != 0) { D_80112E98[6] = 1; var_a0 = 5; }
+                if (temp_a2 != 0) { gInputActionFlags[5] = 1; var_a0 = 4; }
+                else if (temp_t0 != 0) { gInputActionFlags[6] = 1; var_a0 = 5; }
                 else { var_a1 = 0; }
               } else {
-                if (!(var_a0 & 8)) { D_80112E98[2] = 1; }
+                if (!(var_a0 & 8)) { gInputActionFlags[2] = 1; }
                 var_a0 = 0;
               }
               break;
             case 3:
               if (temp_t0 != 0) {
-                if (temp_a2 != 0) { D_80112E98[3] = 1; var_a0 = 6; }
-                else if (temp_a3 != 0) { D_80112E98[7] = 1; var_a0 = 7; }
+                if (temp_a2 != 0) { gInputActionFlags[3] = 1; var_a0 = 6; }
+                else if (temp_a3 != 0) { gInputActionFlags[7] = 1; var_a0 = 7; }
                 else { var_a1 = 0; }
               } else {
-                if (!(var_a0 & 8)) { D_80112E98[4] = 1; }
+                if (!(var_a0 & 8)) { gInputActionFlags[4] = 1; }
                 var_a0 = 0;
               }
               break;
@@ -167,7 +167,7 @@ void func_800821B4(void)
           var_v0_3 = var_a0 & 7;
         }
         while (var_a1 != 0);
-        ((s16 *) (&D_800E1A80))[padIndex] = var_a0;
+        ((s16 *) (&gPadHoldCounter))[padIndex] = var_a0;
       }
       else
       {
@@ -175,42 +175,42 @@ void func_800821B4(void)
         var_s2_2 = *((u16 *) (((u8 *) (&gDemoButtons)) + p8));
       }
       bindings = (playerIdx * 0xA0) + (&gInputBindingTables);
-      updateInputBindingStates(&D_800CA278, (u8)padIndex, var_s2_2, bindings);
-      if ((player != NULL) && (D_801002AE == 0))
+      updateInputBindingStates(&sInputBindingTableBase, (u8)padIndex, var_s2_2, bindings);
+      if ((player != NULL) && (gTransitionBusy == 0))
       {
         switch (controlScheme)
         {
           case 0:
-            updateInputBindingStates(&D_800C9D70, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800C9F90, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingsPad0, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputPassiveSlotTable, (u8)padIndex, var_s2_2, bindings);
             break;
           case 1:
-            updateInputBindingStates(&D_800C9DF8, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800C9F90, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableA, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputPassiveSlotTable, (u8)padIndex, var_s2_2, bindings);
             break;
           case 2:
-            updateInputBindingStates(&D_800C9FC8, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800CA248, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableC, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableD, (u8)padIndex, var_s2_2, bindings);
             break;
           case 3:
-            updateInputBindingStates(&D_800CA068, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800CA248, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTable3, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableD, (u8)padIndex, var_s2_2, bindings);
             break;
           case 4:
-            updateInputBindingStates(&D_800C9E80, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800C9F90, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTable4, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputPassiveSlotTable, (u8)padIndex, var_s2_2, bindings);
             break;
           case 5:
-            updateInputBindingStates(&D_800C9F08, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800C9F90, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableB, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputPassiveSlotTable, (u8)padIndex, var_s2_2, bindings);
             break;
           case 6:
-            updateInputBindingStates(&D_800CA108, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800CA248, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTable6, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableD, (u8)padIndex, var_s2_2, bindings);
             break;
           default:
-            updateInputBindingStates(&D_800CA1A8, (u8)padIndex, var_s2_2, bindings);
-            updateInputBindingStates(&D_800CA248, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableDefault, (u8)padIndex, var_s2_2, bindings);
+            updateInputBindingStates(&sInputBindingTableD, (u8)padIndex, var_s2_2, bindings);
             break;
         }
       }

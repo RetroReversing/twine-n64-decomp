@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
@@ -30,14 +30,14 @@ s32 lookupDataEntry();
 extern void *volatile gPickupActor;
 extern u16 gSharedItemId;
 extern s16 gSharedItemArg;
-extern u8 sMenuListKind;
+extern u8 sCursorMarkerType;
 extern char gAssetSlotTable[];
 extern s32 *gDefaultOrderObj;
-extern char D_80100408[];
-extern char D_80102F48[];
+extern char gPickupSearchMenuEntries[];
+extern char gSlotMarkerHandles[];
 extern s8 gSharedItemBusy;
 extern void *gSaveMenuState;
-extern char gPickupSearchBox[];
+extern char gPickupSearchMenuWindow[];
 extern s32 releaseMenuItemAndMarkers;
 extern s32 bindMenuItemRecord;
 
@@ -54,7 +54,7 @@ extern char sFmtEntryName[];
     void *newActor;
     char *slotTable;
 
-    slotTable = D_80102F48;
+    slotTable = gSlotMarkerHandles;
 
     entryTextId = findEntryById((*(s32 *)((char *)(gSaveMenuState) + 0x10)), 0x4000);
     {
@@ -80,28 +80,28 @@ extern char sFmtEntryName[];
           *(f32 *)(actor + 0x2C) = depth;
           actorLinkToSurface(*(volatile s32 *)probe, *pickup, 1); }
         slot = 0;
-        initMenuWindow(gPickupSearchBox, D_80100408, 0x1A4, 1, 0x32, 0xB4, 0x34, 0xF, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
-        setCursorMarker(sMenuListKind, 0x30, 0x30, 0x6E, 0xF);
+        initMenuWindow(gPickupSearchMenuWindow, gPickupSearchMenuEntries, 0x1A4, 1, 0x32, 0xB4, 0x34, 0xF, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
+        setCursorMarker(sCursorMarkerType, 0x30, 0x30, 0x6E, 0xF);
         itemList = getTextRefTableFirstEntry();
         for (;;) {
             index = slot & 0xFFFF;
             if (!((index < (u32) (getTextRefTableCount() & 0xFFFF)) && (itemList != NULL))) {
                 break;
             }
-            markerId = spawnTrackMarker(sMenuListKind);
-            ((s32 (*)[0x1]) D_80102F48)[index][0x0] = markerId;
+            markerId = spawnTrackMarker(sCursorMarkerType);
+            ((s32 (*)[0x1]) gSlotMarkerHandles)[index][0x0] = markerId;
             if (markerId) {
-                initTextWidget(((s32 (*)[0x1]) D_80102F48)[index][0x0], loadSpawnEntryData(findSpawnRecordIndex(((u8 (*)[0x4]) itemList)[index][0x2])), 0x40);
+                initTextWidget(((s32 (*)[0x1]) gSlotMarkerHandles)[index][0x0], loadSpawnEntryData(findSpawnRecordIndex(((u8 (*)[0x4]) itemList)[index][0x2])), 0x40);
             }
-            markerId = getTextLength(((s32 *)D_80102F48)[index]);
-            appendWeightedListEntry(gPickupSearchBox, ((s32 *)D_80102F48)[index], slot & 0xFF, markerId & 0xFF);
+            markerId = getTextLength(((s32 *)gSlotMarkerHandles)[index]);
+            appendWeightedListEntry(gPickupSearchMenuWindow, ((s32 *)gSlotMarkerHandles)[index], slot & 0xFF, markerId & 0xFF);
             slot++;
         }
-        showTextPopup(sMenuListKind);
-        updateTrackMarker(sMenuListKind);
-        selectItemAndUpdateAmount(gPickupSearchBox, 0);
-        setMenuActiveState(gPickupSearchBox, 1);
-        drawMenuList(gPickupSearchBox);
+        showTextPopup(sCursorMarkerType);
+        updateTrackMarker(sCursorMarkerType);
+        selectItemAndUpdateAmount(gPickupSearchMenuWindow, 0);
+        setMenuActiveState(gPickupSearchMenuWindow, 1);
+        drawMenuList(gPickupSearchMenuWindow);
         if (entryTextId != 0) {
             formatTextEntry(entryTextId, sFmtEntryName, lookupDataEntry((*(u16 *)((char *)(itemList) + 0))));
         }

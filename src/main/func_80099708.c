@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 func_8008C5DC();
 s32 func_8009876C();
 s32 func_80098A18();
 extern u8 D_800CF540;
 extern void *D_800FDB74;
-extern u8 D_801002EA;
-extern u8 D_8010A930;
-extern u8 D_8010D720;
+extern u8 sVoiceFreeListHead;
+extern u8 gActiveVoiceCount;
+extern u8 gSecondaryVoiceCount;
 extern char D_8010D724[];
 extern char D_8010D734[];
 extern char sSoundVoiceHandle[];
-extern u8 D_80110DB0;
+extern u8 sVoiceFreeListTail;
 extern char sVoiceFreeList[];
 extern char D_80117389[];
 
@@ -78,20 +78,20 @@ no_head:
                     channelRec = (Rec *)(sVoiceFreeList + channel * 4);
                     if (channelRec->c == 0) {
                         channelRec->c = 1;
-                        if (D_801002EA != 0xFF) {
+                        if (sVoiceFreeListHead != 0xFF) {
                             channelRec->b = 0xFF;
-                            channelRec->a = D_80110DB0;
-                            D_80117389[D_80110DB0 << 2] = channel;
+                            channelRec->a = sVoiceFreeListTail;
+                            D_80117389[sVoiceFreeListTail << 2] = channel;
                         } else {
                             channelRec->b = 0xFF;
                             channelRec->a = 0xFF;
-                            D_801002EA = channel;
+                            sVoiceFreeListHead = channel;
                         }
-                        D_80110DB0 = channel;
+                        sVoiceFreeListTail = channel;
                         if (*(u8 *)(voice + 0x4C) != 0) {
-                            D_8010A930 -= 1;
+                            gActiveVoiceCount -= 1;
                         } else {
-                            D_8010D720 -= 1;
+                            gSecondaryVoiceCount -= 1;
                         }
                     }
                     *(s32 *)(voice + 0x60) = -1;

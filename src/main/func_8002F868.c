@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 initTextFromTemplate();
 s32 closeSaveMenu();
@@ -16,7 +16,7 @@ s32 setStateMachineState();
 s32 loadMapEntries();
 s32 getUpdatePendingFlag();
 s32 loadNextMenuBackdrop();
-extern u16 sMenuAnimFlags;
+extern u16 sMenuAnimToggle;
 extern char sMenuTextTemplates[];
 extern s32 sMenuTextRecord;
 extern s8 gMenuOutcome;
@@ -73,12 +73,12 @@ void func_8002F868(void *arg0, void *arg1) {
         return;
     case 7:
         if (decayObjectTimers(arg0) & 0xFF) {
-            nextFrame = sMenuAnimFlags + 1;
-            sMenuAnimFlags = nextFrame;
+            nextFrame = sMenuAnimToggle + 1;
+            sMenuAnimToggle = nextFrame;
             *(__W36 *)&sMenuTextRecord = *(__W36 *)(sMenuTextTemplates + (nextFrame & 1) * 0x24);
             {
             s32 t = *(s32 *)((char *)arg0 + 0x2C);
-            sMenuAnimFlags += 1;
+            sMenuAnimToggle += 1;
             initTextFromTemplate(t, &sMenuTextRecord);
             }
             setStateMachineState(arg1, 0);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,36 +23,36 @@ s32 playMarkerSoundAtNearestMarker();
 s32 playMarkerSoundAtNearestMarkerThird();
 s32 randomIntBelow(s32);
 extern u8 gActorTypeKindTable;
-extern u8 D_800C9A58;
-extern u8 D_800C9A5C;
-extern u8 D_800C9A68;
-extern u8 D_800C9A70;
-extern u8 D_800C9A7C;
-extern u8 D_800C9A88;
-extern u8 D_800C9A94;
-extern u8 D_800C9AA0;
-extern u8 D_800C9AAC;
-extern u8 D_800C9AB8;
-extern u8 D_800C9AC4;
-extern u8 D_800C9AD0;
-extern u8 D_800C9ADC;
-extern u8 D_800C9AE8;
-extern u8 D_800C9AF4;
-extern u8 D_800C9B00;
-extern u8 D_800C9B0C;
-extern u8 D_800C9B18;
-extern u8 D_800C9B24;
-extern u8 D_800C9B30;
-extern u8 D_800C9B38;
-extern u8 D_800C9B4C;
-extern u8 D_800C9B64;
-extern u8 D_800C9B6C;
-extern u8 D_800C9B70;
-extern u8 D_800C9B74;
-extern u8 D_800C9B78;
-extern u8 D_800C9B7C;
-extern u8 D_800C9B80;
-extern u8 D_800C9B88;
+extern u8 sReactionCommandStates;
+extern u8 sRandomReactionCommandIds;
+extern u8 sRandomReactionCommandIdsB;
+extern u8 sRandomReactionCommandIdsC;
+extern u8 sRandomReactionCommandIdsCase1;
+extern u8 sRandomReactionCommandIdsD;
+extern u8 sRandomReactionCommandIdsE;
+extern u8 sRandomReactionCommandIdsCase4;
+extern u8 sRandomReactionCommandIdsF;
+extern u8 sRandomReactionCommandIdsCase6;
+extern u8 sRandomReactionCommandIdsCase7;
+extern u8 sRandomReactionCommandIdsCase0;
+extern u8 sRandomReactionCommandIdsCase1B;
+extern u8 sRandomReactionCommandIdsCase2;
+extern u8 sRandomReactionCommandIdsCase3;
+extern u8 sRandomReactionCommandIdsCase4B;
+extern u8 sRandomReactionCommandIdsCase5;
+extern u8 sRandomReactionCommandIdsCase6B;
+extern u8 sRandomReactionCommandIdsCase7B;
+extern u8 sRandomReactionCommandIdsTargetClassE;
+extern u8 sRandomReactionCommandIdsDefaultOctant0;
+extern u8 sRandomReactionCommandIdsDefaultOctant0Kind2;
+extern u8 sRandomReactionCommandIdsDefaultOctant1;
+extern u8 sRandomReactionCommandIdsDefaultOctant2;
+extern u8 sReactionCommandIdDefaultOctant3;
+extern u8 sRandomReactionCommandIdsDefaultOctant4;
+extern u8 sReactionCommandIdDefaultOctant5;
+extern u8 sReactionCommandIdDefaultOctant6;
+extern u8 sRandomReactionCommandIdsDefaultOctant7;
+extern u8 sRandomReactionCommandIdsTargetId217;
 typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4]; float field_2C; unsigned char pad_30[16]; float field_40; unsigned char pad_44[28]; int field_60; unsigned char pad_64[4]; void * field_68; void * field_6C; unsigned char pad_70[8]; unsigned short field_78; unsigned char pad_7A[2]; short field_7C; } __repair_record_arg0;
 /* Starts an actor's reaction to a target: faces it, then picks a random command state/animation by facing octant and target kind. */ void func_800770E4(void *actor)
 {
@@ -152,13 +152,13 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
       goto block_71;
 
     case 22:
-      setActorCommandState(actor, *((u16 *) ((&D_800C9A58) + (randomIntBelow(1) * 2))));
+      setActorCommandState(actor, *((u16 *) ((&sReactionCommandStates) + (randomIntBelow(1) * 2))));
       setActorAnimation(actor, 0x4B);
       return;
 
     case 7:
       playMarkerSoundAtNearestMarkerThird(actor + 0x24);
-      commandId = *((u16 *) ((&D_800C9A5C) + (randomIntBelow(6) * 2)));
+      commandId = *((u16 *) ((&sRandomReactionCommandIds) + (randomIntBelow(6) * 2)));
       goto block_61;
 
     case 6:
@@ -167,7 +167,7 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
 
     case 18:
       playNearestMarkerSoundFromTable(actor + 0x24);
-      commandId = *((u16 *) ((&D_800C9A68) + (randomIntBelow(3) * 2)));
+      commandId = *((u16 *) ((&sRandomReactionCommandIdsB) + (randomIntBelow(3) * 2)));
       goto block_61;
 
     case 4:
@@ -242,35 +242,35 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
         switch (facingOctant)
       {
         case 0:
-          commandId = *((u16 *) ((&D_800C9A70) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsC) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 1:
-          commandId = *((u16 *) ((&D_800C9A7C) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase1) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 2:
-          commandId = *((u16 *) ((&D_800C9A88) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsD) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 3:
-          commandId = *((u16 *) ((&D_800C9A94) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsE) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 4:
-          commandId = *((u16 *) ((&D_800C9AA0) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase4) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 5:
-          commandId = *((u16 *) ((&D_800C9AAC) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsF) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 6:
-          commandId = *((u16 *) ((&D_800C9AB8) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase6) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 7:
-          commandId = *((u16 *) ((&D_800C9AC4) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase7) + (randomIntBelow(5) * 2)));
           goto block_61;
 
       }
@@ -283,35 +283,35 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
         switch (facingOctant)
       {
         case 0:
-          commandId = *((u16 *) ((&D_800C9AD0) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase0) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 1:
-          commandId = *((u16 *) ((&D_800C9ADC) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase1B) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 2:
-          commandId = *((u16 *) ((&D_800C9AE8) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase2) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 3:
-          commandId = *((u16 *) ((&D_800C9AF4) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase3) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 4:
-          commandId = *((u16 *) ((&D_800C9B00) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase4B) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 5:
-          commandId = *((u16 *) ((&D_800C9B0C) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase5) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 6:
-          commandId = *((u16 *) ((&D_800C9B18) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase6B) + (randomIntBelow(5) * 2)));
           goto block_61;
 
         case 7:
-          commandId = *((u16 *) ((&D_800C9B24) + (randomIntBelow(5) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsCase7B) + (randomIntBelow(5) * 2)));
           goto block_61;
 
       }
@@ -321,7 +321,7 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
       default:
         if (targetClass == 0xE)
       {
-        commandId = *((u16 *) ((&D_800C9B30) + (randomIntBelow(4) * 2)));
+        commandId = *((u16 *) ((&sRandomReactionCommandIdsTargetClassE) + (randomIntBelow(4) * 2)));
         goto block_61;
       }
         switch (facingOctant)
@@ -339,12 +339,12 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
           case 3:
 
           case 4:
-            var_s0_2 = &D_800C9B38;
+            var_s0_2 = &sRandomReactionCommandIdsDefaultOctant0;
             var_a0_2 = 9;
             break;
 
           case 2:
-            var_s0_2 = &D_800C9B4C;
+            var_s0_2 = &sRandomReactionCommandIdsDefaultOctant0Kind2;
             var_a0_2 = 0xB;
             break;
 
@@ -354,30 +354,30 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
           goto block_61;
 
         case 1:
-          commandId = *((u16 *) ((&D_800C9B64) + (randomIntBelow(3) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsDefaultOctant1) + (randomIntBelow(3) * 2)));
           goto block_61;
 
         case 2:
-          commandId = *((u16 *) ((&D_800C9B6C) + (randomIntBelow(1) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsDefaultOctant2) + (randomIntBelow(1) * 2)));
           goto block_61;
 
         case 3:
-          commandId = *((u16 *) ((&D_800C9B70) + (randomIntBelow(1) * 2)));
+          commandId = *((u16 *) ((&sReactionCommandIdDefaultOctant3) + (randomIntBelow(1) * 2)));
           goto block_61;
 
         case 4:
-          commandId = *((u16 *) ((&D_800C9B74) + (randomIntBelow(2) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsDefaultOctant4) + (randomIntBelow(2) * 2)));
           goto block_61;
 
         case 5:
-          setActorCommandState(actor, *((u16 *) ((&D_800C9B78) + (randomIntBelow(1) * 2))));
+          setActorCommandState(actor, *((u16 *) ((&sReactionCommandIdDefaultOctant5) + (randomIntBelow(1) * 2))));
 
         case 6:
-          commandId = *((u16 *) ((&D_800C9B7C) + (randomIntBelow(1) * 2)));
+          commandId = *((u16 *) ((&sReactionCommandIdDefaultOctant6) + (randomIntBelow(1) * 2)));
           goto block_61;
 
         case 7:
-          commandId = *((u16 *) ((&D_800C9B80) + (randomIntBelow(3) * 2)));
+          commandId = *((u16 *) ((&sRandomReactionCommandIdsDefaultOctant7) + (randomIntBelow(3) * 2)));
           block_61:
         setActorCommandState(actor, commandId);
 
@@ -402,7 +402,7 @@ typedef struct { unsigned char pad_0[36]; float field_24; unsigned char pad_28[4
           return;
 
         case 0x217:
-          setActorCommandState(actor, *((u16 *) ((&D_800C9B88) + (randomIntBelow(5) * 2))));
+          setActorCommandState(actor, *((u16 *) ((&sRandomReactionCommandIdsTargetId217) + (randomIntBelow(5) * 2))));
           setActorAnimation(actor, 0x16);
           return;
 

@@ -6,8 +6,8 @@ typedef struct { s32 code; u16 ext; u8 pad6[0x1A]; } Note10A2C;
 s32 stringCompare(char *, char *);
 extern s16 gSaveFoundSlot;
 extern s32 gSaveBufferSize;
-extern s32 D_800E096C;
-extern s32 D_800E0970;
+extern s32 sPakQueryWordA;
+extern s32 sPakQueryWordB;
 extern s32 D_800E0974;
 extern Slot10A2C gSaveSlotHeaders[];
 extern Note10A2C D_8010840C[];
@@ -25,7 +25,7 @@ s32 func_80010A2C(void) {
             break;
         }
     }
-    if (gSaveFoundSlot == -1 && (D_800E0970 >= D_800E096C || D_800E0974 < gSaveBufferSize)) {
+    if (gSaveFoundSlot == -1 && (sPakQueryWordB >= sPakQueryWordA || D_800E0974 < gSaveBufferSize)) {
         return 1;
     }
     return 0;

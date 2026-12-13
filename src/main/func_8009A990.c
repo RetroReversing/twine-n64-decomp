@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 randomU16Next();
 void setClipSlotValue();
 s32 audioUpdateClipSelection();
-extern u8 gVoiceSlotTable[];
+extern u8 gVoiceChannelSlotTable[];
 extern u8 gVoiceIdTable[];
 inline static u8 isClipActive(u8 *voice, s32 curClip)
 {
@@ -28,7 +28,7 @@ inline static u8 isClipActive(u8 *voice, s32 curClip)
   }
   else
   {
-    u8 *t = gVoiceSlotTable;
+    u8 *t = gVoiceChannelSlotTable;
     u32 off = b4b << 4;
     u8 *row = t + off;
     x = row[b4a];

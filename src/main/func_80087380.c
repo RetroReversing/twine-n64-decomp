@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 f32 distanceXZ(void *, void *);
 f32 randomFloatScaled(f32);
 s32 buildRotationMatrixS16(void *, s16 *);
 void multiplyMat3ByVec3(void *, void *, void *);
-extern f64 D_800D66C0;
+extern f64 gBurstRandomScale;
 typedef struct 
 {
   unsigned char pad_0[60];
@@ -47,11 +47,11 @@ typedef struct
   if (0.0f != temp_fv0)
   {
     f32 quotient = temp_fv0 / speedSpread;
-    randomScale = (f32) (((f64) temp_fv0) * D_800D66C0);
+    randomScale = (f32) (((f64) temp_fv0) * gBurstRandomScale);
     speedSpread = quotient * 4096.0f;
   }
   else
-    if (D_800D66C0)
+    if (gBurstRandomScale)
   {
     randomScale = (speedSpread = 0.0f);
   }

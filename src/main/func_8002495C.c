@@ -14,8 +14,8 @@ extern s16 gSaveStatus;
 extern s32 sActiveMenu;
 extern u8 gSaveMenuObjectPool;
 extern u8 *gSaveMenuState;
-extern u8 D_8010A950;
-extern char D_800D2AC8[];
+extern u8 sSaveMenuEntryBuffer;
+extern char gDefaultSaveFileName[];
 
 /* Runs one save-menu command (flags in command) and returns the next menu result code. */
 u16 func_8002495C(u16 command, u8 arg1) {
@@ -24,7 +24,7 @@ u16 func_8002495C(u16 command, u8 arg1) {
 
     switch (command) {
     case 0:
-        setupSaveFileForName(D_800D2AC8);
+        setupSaveFileForName(gDefaultSaveFileName);
         if (getSaveSlotHeadersLow16()) {
             setSaveMenuState(sActiveMenu, 0x18);
             return 2;
@@ -47,7 +47,7 @@ u16 func_8002495C(u16 command, u8 arg1) {
         setSaveMenuState(sActiveMenu, 0x18);
         return 0x4002;
     case 0x4000:
-        if ((u8)getSaveEntryByteD(&D_8010A950) == 1) {
+        if ((u8)getSaveEntryByteD(&sSaveMenuEntryBuffer) == 1) {
             return 0x2002;
         }
         return 0x8002;

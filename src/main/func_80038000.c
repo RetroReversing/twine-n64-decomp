@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 s32 buildEulerRotationMatrix(s32 *, f32, f32, s32);
 s32 resetSurfaceQueryState(void *);
@@ -36,15 +36,15 @@ s32 guTranslateF(s32 *, f32, f32, f32);
 s32 renderObjectList(void *);
 s32 updateObjectColor(void *);
 extern u16 D_800B35B0;
-extern f32 kRayNoHitDistance;
+extern f32 gFarClipDistance;
 extern s8 gSineTable[];
 extern s32 gFrameBufferIndex;
 extern s32 D_800E1714;
 extern s32 gTickCount;
 extern void *D_80107E9C;
-extern s32 D_80109E28;
-extern s32 D_8010A4D8;
-extern u8 D_8010D2B0;
+extern s32 sTranslationMatrixF;
+extern s32 gRequestedFogColorMode;
+extern u8 gReducedCullDistanceFlag;
 extern f32 gCullFarDistance;
 extern s32 gObjectList;
 extern s32 sCurrentMatrixSlot;
@@ -158,14 +158,14 @@ typedef struct Cam {
     if ((arg0->flags) & 4)
     {
       gCullFarDistance = 15.0f;
-      if (D_8010D2B0 != 0)
+      if (gReducedCullDistanceFlag != 0)
       {
         gCullFarDistance = 7.5f;
       }
     }
     else
     {
-      gCullFarDistance = kRayNoHitDistance;
+      gCullFarDistance = gFarClipDistance;
       arg0->f148 = 2.0f;
     }
     arg0->u1C.w = arg0->u10.w;
@@ -263,8 +263,8 @@ typedef struct Cam {
         sMatrixPoolUsed = sMatrixPoolUsed + 1;
         sCurrentMatrixSlot = sRenderState->s74c + (sMatrixPoolUsed << 6);
         buildEulerRotationMatrix(&sObjectMatrixF, (arg0->u40.f[2]) + 3.1415927f, -((arg0->u40.f[1]) + 3.1415927f), arg0->u40.i[0]);
-        guTranslateF(&D_80109E28, (-(arg0->u1C.f[0])) * 64.0f, (-(arg0->u1C.f[1])) * 64.0f, (-(arg0->u1C.f[2])) * 64.0f);
-        guMtxCatF(&D_80109E28, &sObjectMatrixF, &sParentMatrixF);
+        guTranslateF(&sTranslationMatrixF, (-(arg0->u1C.f[0])) * 64.0f, (-(arg0->u1C.f[1])) * 64.0f, (-(arg0->u1C.f[2])) * 64.0f);
+        guMtxCatF(&sTranslationMatrixF, &sObjectMatrixF, &sParentMatrixF);
         var_s0 = &sParentMatrixF; var_a1 = 0;
         do
         {
@@ -311,7 +311,7 @@ typedef struct Cam {
           while (var_s0_2 != NULL);
         }
         {
-          volatile s32 *renderSelector = &D_8010A4D8;
+          volatile s32 *renderSelector = &gRequestedFogColorMode;
           applyFogColorMode(arg0, *renderSelector);
           func_80036108(arg0);
           applyFogColorMode(arg0, *renderSelector);

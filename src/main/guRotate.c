@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 f32 __cosf(f32);
 typedef struct { f32 m[4][4]; } Mtx;
-extern f32 D_800D1040;
+extern f32 gDegToRadFactor;
 void guNormalize(f32 *,f32 *,f32 *);
 void guMtxIdentF(f32 [4][4]);
 void guMtxF2L(f32 [4][4],Mtx *);
@@ -27,7 +27,7 @@ void guRotate(Mtx *m, f32 angleDeg, f32 axisX, f32 axisY, f32 axisZ) {
     axisYn = axisY;
     axisZn = axisZ;
     guNormalize(&axisXn, &axisYn, &axisZn);
-    angleDeg = angleDeg * D_800D1040;
+    angleDeg = angleDeg * gDegToRadFactor;
     sine = sinApprox(angleDeg);
     cosine = __cosf(angleDeg);
     t = 1.0f - cosine;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 tanFloat(f32);                     /* extern */
-extern f32 kRayNoHitDistance;
+extern f32 gFarClipDistance;
 extern s32 gVisibleSaveSlotCount;
 extern s32 gBorderSkipActive;
 extern u8 gBorderFlipFlag;
@@ -60,7 +60,7 @@ block_18:
                 }
             }
             invHalfFovTan = 1.0f / tanFloat(fovDegrees * 0.008726647f);
-            projScale = -((kRayNoHitDistance + 0.2f) / (0.2f - kRayNoHitDistance));
+            projScale = -((gFarClipDistance + 0.2f) / (0.2f - gFarClipDistance));
             M2C_FIELD(cam, f32 *, 0x68) = (f32) (projScale * ((M2C_FIELD(cam, f32 *, 0x54) - M2C_FIELD(cam, f32 *, 0x50)) * 0.5f) * invHalfFovTan);
             M2C_FIELD(cam, f32 *, 0x6C) = (f32) (projScale * ((M2C_FIELD(cam, f32 *, 0x5C) - M2C_FIELD(cam, f32 *, 0x58)) * 0.5f) * invHalfFovTan);
             M2C_FIELD(cam, f32 *, 0x68) = (f32) (M2C_FIELD(cam, f32 *, 0x68) / M2C_FIELD(cam, f32 *, 0x80));

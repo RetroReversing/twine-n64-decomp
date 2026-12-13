@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 extern void shiftLeft8InPlace(u32 *);
-extern u8 D_80107EE8, D_80107EE9;
+extern u8 D_80107EE8, sRampSlotCompleteAction;
 extern s32 D_80107EE4;
-extern s32 D_80107ED4;
+extern s32 sChannelRampLevel;
 extern s32 D_80107ED8;
 extern s32 D_80107EDC;
 extern s32 D_80107EE0;
@@ -52,7 +52,7 @@ void func_8008EB80(u8 targetLevel, u16 duration, u8 channel, u8 flag, s32 userDa
                 *var_a1 = value;
                 *((s32 *)((u8 *)&D_80107EE0 + var_a0)) = tick;
                 current = *var_a1;
-                previous = *((s32 *)((u8 *)&D_80107ED4 + var_a0));
+                previous = *((s32 *)((u8 *)&sChannelRampLevel + var_a0));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&D_80107EE4 + var_a0)) = sentinel;
                 *((s32 *)((u8 *)&D_80107EDC + var_a0)) = quotient;
@@ -78,7 +78,7 @@ void func_8008EB80(u8 targetLevel, u16 duration, u8 channel, u8 flag, s32 userDa
                 *var_a1_2 = value;
                 *((s32 *)((u8 *)&D_80107EE0 + var_a0_2)) = tick;
                 current = *var_a1_2;
-                previous = *((s32 *)((u8 *)&D_80107ED4 + var_a0_2));
+                previous = *((s32 *)((u8 *)&sChannelRampLevel + var_a0_2));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&D_80107EE4 + var_a0_2)) = sentinel;
                 *((s32 *)((u8 *)&D_80107EDC + var_a0_2)) = quotient;
@@ -116,7 +116,7 @@ block_18: {
                 *var_a1_3 = value;
                 *((s32 *)((u8 *)&D_80107EE0 + var_a0_3)) = tick;
                 current = *var_a1_3;
-                previous = *((s32 *)((u8 *)&D_80107ED4 + var_a0_3));
+                previous = *((s32 *)((u8 *)&sChannelRampLevel + var_a0_3));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&D_80107EE4 + var_a0_3)) = sentinel;
                 *((s32 *)((u8 *)&D_80107EDC + var_a0_3)) = quotient;
@@ -133,10 +133,10 @@ block_18: {
         temp_v1 = temp_a2 * 0x28;
         *((volatile s32 *)((u8 *)&D_80107ED8 + temp_v1)) = (targetLevel & 0xFF) << 0x10;
         current = *((volatile s32 *)((u8 *)&D_80107ED8 + temp_v1));
-        previous = *((s32 *)((u8 *)&D_80107ED4 + temp_v1));
+        previous = *((s32 *)((u8 *)&sChannelRampLevel + temp_v1));
         quotient = (current - previous) / temp_s0;
         tick = sp10;
-        *(&D_80107EE9 + temp_v1) = flag;
+        *(&sRampSlotCompleteAction + temp_v1) = flag;
         *((s32 *)((u8 *)&D_80107EE4 + temp_v1)) = userData;
         *((s32 *)((u8 *)&D_80107EE0 + temp_v1)) = tick;
         *((s32 *)((u8 *)&D_80107EDC + temp_v1)) = quotient;

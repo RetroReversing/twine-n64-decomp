@@ -23,10 +23,10 @@ s32 setMenuActiveState();
 s32 lookupDataEntry();
 extern s8 D_800BD690;
 extern char D_800BD928[];
-extern char sPickupSlotTable[];
+extern char gSaveSlotLabelIndex[];
 extern u8 gPickupSavedByte;
-extern char D_80100408[];
-extern char gPickupSearchBox[];
+extern char gPickupSearchMenuEntries[];
+extern char gPickupSearchMenuWindow[];
 extern s32 releaseMenuItemAndMarkers;
 extern s32 bindMenuItemRecord;
 
@@ -43,17 +43,17 @@ void func_8001E23C(void) {
     if (menuEntry != NULL) {
         savedByte = &gPickupSavedByte;
         slotOffset = (*savedByte) * 0x18;
-        slotLevel = *(sPickupSlotTable + slotOffset);
+        slotLevel = *(gSaveSlotLabelIndex + slotOffset);
         if (slotLevel >= 8U) {
             slotLevel = 7;
         }
         slotTableBase = savedByte - 0x115;
         M2C_FIELD(menuEntry, void **, -0x18) = (void *) (slotOffset + slotTableBase);
         formatTextEntry(menuEntry, sFmtEntryName, lookupDataEntry((unsigned short)(slotLevel + 0x96)));
-        initMenuWindow(gPickupSearchBox, D_80100408, 0x1A4, 0xB, 0x1E, 0xB4, 0x34, 0xB, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
+        initMenuWindow(gPickupSearchMenuWindow, gPickupSearchMenuEntries, 0x1A4, 0xB, 0x1E, 0xB4, 0x34, 0xB, 1, &bindMenuItemRecord, &releaseMenuItemAndMarkers);
         refreshSaveSlotMenu(slotLevel);
-        selectItemAndUpdateAmount(gPickupSearchBox, (*savedByte));
-        setMenuActiveState(gPickupSearchBox, 1);
+        selectItemAndUpdateAmount(gPickupSearchMenuWindow, (*savedByte));
+        setMenuActiveState(gPickupSearchMenuWindow, 1);
     }
 }
 

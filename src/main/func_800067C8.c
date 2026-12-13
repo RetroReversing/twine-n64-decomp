@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,10 +23,10 @@ s32 initSceneForTrack();
 s32 resetSceneObjectPools();
 s32 copyDefaultObjToOrderContext();
 s32 setupTrackMarkers();
-extern s8 D_801002AE;
+extern s8 gTransitionBusy;
 extern s8 D_801002AF;
 extern s8 D_801002B0;
-extern s8 D_801002B1;
+extern s8 gTransitionFlagB;
 extern s32 gSceneLoaded;
 extern void *gTrackMarkerParents;
 
@@ -51,10 +51,10 @@ extern void *gTrackMarkerParents;
     create_centered_sprite(0xF, 0);
     M2C_FIELD(gTrackMarkerParents, s32 *, 0x100) &= ~0x40;
     M2C_FIELD(*(s32 *)(void * volatile *)&gTrackMarkerParents, s8 *, 0x142) = 0;
-    D_801002AE = 0;
+    gTransitionBusy = 0;
     D_801002AF = 0;
     D_801002B0 = 0;
-    D_801002B1 = 0;
+    gTransitionFlagB = 0;
     gSceneLoaded = 1;
     do {
         postFrame += 1;

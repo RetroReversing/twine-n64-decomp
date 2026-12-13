@@ -19,19 +19,19 @@ M2C_UNK hideSaveMenu();                            /* extern */
 M2C_UNK setSaveMenuPage(M2C_UNK, s32, M2C_UNK);       /* extern */
 M2C_UNK setStateMachineState(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setGridCellFlag(M2C_UNK, M2C_UNK);            /* extern */
-extern M2C_UNK D_800BF458;
-extern s32 gMenuSoundParams;
+extern M2C_UNK gSaveMenuPageTable;
+extern s32 gMenuPageParams;
 extern void *gSaveMenuState;
 
 void func_8002F240(int __reuse_arg0, M2C_UNK arg1) {
-    M2C_FIELD(gSaveMenuState, M2C_UNK **, 0xC) = &D_800BF458;
+    M2C_FIELD(gSaveMenuState, M2C_UNK **, 0xC) = &gSaveMenuPageTable;
     setGridCellFlag(0, 0x2A);
     setGridCellFlag(0, 0x24);
     setGridCellFlag(0, 0x23);
     replaceMenuMarker(gSaveMenuState + 0x1C, 0x26, 0x24);
     setStateMachineState(arg1, 9);
     M2C_FIELD(gSaveMenuState, s16 *, 0x32) = 0;
-    setSaveMenuPage(1, gMenuSoundParams & ~0xFF, 0x16);
+    setSaveMenuPage(1, gMenuPageParams & ~0xFF, 0x16);
     hideSaveMenu();
 }
 

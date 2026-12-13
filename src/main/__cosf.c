@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* identical to __cosf in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __cosf in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -3401,7 +3401,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_800D6E00;
+extern float	gSinCosFallbackValue;
 
 
 
@@ -3501,7 +3501,7 @@ int	expBits;
 
 
 
-		return ( D_800D6E00 );
+		return ( gSinCosFallbackValue );
 	}
 
 	 

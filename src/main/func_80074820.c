@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 inline static s8 __repair_inline(s8 a)
 {
@@ -9,7 +9,7 @@ s32 spawnCaptionMessage(s32, s32, s8 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 wrapCaptionLine(s8 *, s32);
 volatile unsigned int appendString(s8 *, s8 *);
 volatile unsigned int memcpy(s8 *, s8 *, s32);
-extern s8 D_800D4870;
+extern s8 gCaptionLineBreakString;
 extern void *gCaptionMessages;
 extern u16 gCaptionMessageCount;
 extern s32 gTrackMarkerSerial;
@@ -132,7 +132,7 @@ void func_80074820(s32 actorId, u8 *text, s32 maxLineLen, s32 maxLineChars, f32 
       wrapCaptionLine(lineBuf, maxLineLen);
       if (wrapped[0] != 0)
       {
-        appendString(wrapped, &D_800D4870);
+        appendString(wrapped, &gCaptionLineBreakString);
       }
       appendString(wrapped, lineBuf);
       var_a0 = (u8) (*src);

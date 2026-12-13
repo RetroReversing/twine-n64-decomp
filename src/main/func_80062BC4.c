@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 void *spawnEffectObject(M2C_UNK, s32, M2C_UNK);         /* extern */
 M2C_UNK actorLinkToSurface(s32, void *, M2C_UNK);        /* extern */
 extern s32 *gDefaultOrderObj;
-extern s16 D_80109A58;
+extern s16 gSfxFadeLevel;
 
 typedef struct { unsigned char pad_0[116]; float field_74; short field_78; unsigned char pad_7A[2]; short field_7C; } __repair_record_temp_s0;
 /* Spawns an effect object (type 0x6C), stores a float value in it, and links it to the surface. */ void *func_80062BC4(s32 source, u16 value) {
     void *effect;
 
     effect = spawnEffectObject(0, source, 0);
-    D_80109A58 = 0xFF;
+    gSfxFadeLevel = 0xFF;
     if (effect != NULL) {
         ((__repair_record_temp_s0*)effect)->field_78 = 0x6C;
         ((__repair_record_temp_s0*)effect)->field_7C = 0;

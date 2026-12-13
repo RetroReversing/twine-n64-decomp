@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* identical to sinApprox in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -3401,7 +3401,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_800D6E00;
+extern float	gSinCosFallbackValue;
 
 
 
@@ -3518,7 +3518,7 @@ int	bits, exponent;
 
 
 
-		return ( D_800D6E00 );
+		return ( gSinCosFallbackValue );
 	}
 
 	 

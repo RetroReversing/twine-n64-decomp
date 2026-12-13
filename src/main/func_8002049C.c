@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 /* Refreshes the menu list for the current slot: resets the list, loads entries and graphics, and updates the selection state. */
 #ifndef M2C_DEFINES
@@ -34,13 +34,13 @@ extern M2C_UNK *D_800B60E4;
 extern u8 D_800BD68E;
 extern u8 D_800BD68F;
 extern M2C_UNK D_800C469E;
-extern M2C_UNK D_800C46D8;
+extern M2C_UNK gMenuItemPosTable;
 extern M2C_UNK D_800C46DA;
 extern M2C_UNK sBonusSlotValueA;
-extern M2C_UNK D_801003E0;
-extern M2C_UNK D_801093A8;
+extern M2C_UNK gMenuListWindow;
+extern M2C_UNK sMenuListWindowBuf;
 extern void *D_80109BB0;
-extern M2C_UNK D_80109D28;
+extern M2C_UNK sMenuMarkerObjs;
 extern M2C_UNK D_8010A500;
 extern M2C_UNK styleMenuItemText;
 extern M2C_UNK releaseMenuItemRecord;
@@ -62,9 +62,9 @@ extern M2C_UNK releaseMenuItemRecord;
     void *slotData;
     void *selectedItem;
 
-    D_800B60E4 = &D_801003E0;
+    D_800B60E4 = &gMenuListWindow;
     (*(u16 *)&D_800B60E2) = 0;
-    initMenuWindow(&D_801003E0, &D_801093A8, 0x1D4, 6, 0x22, 0xB4, 0x46, 0xD, 1, &styleMenuItemText, &releaseMenuItemRecord);
+    initMenuWindow(&gMenuListWindow, &sMenuListWindowBuf, 0x1D4, 6, 0x22, 0xB4, 0x46, 0xD, 1, &styleMenuItemText, &releaseMenuItemRecord);
     slotData = *((M2C_UNK *)((s8 *)&D_8010A500 + (D_800BD68F * 4)));
     selectedItem = NULL;
     if (slotData != NULL) {
@@ -88,7 +88,7 @@ __repair_addr = (char *)((slotEntries + (entryId * 8)));
 
                 if (((M2C_FIELD(__repair_addr, u8 *, 0x1FC) != 0) | (entryId == 0)) != 0) {
                     temp_v0_2 = func_800162BC(D_800BD68E);
-                    __repair_phase_storage.pointer = entryId + &D_80109D28;
+                    __repair_phase_storage.pointer = entryId + &sMenuMarkerObjs;
                     *__repair_phase_storage.pointer = temp_v0_2;
                     if (temp_v0_2 != 0) {
                         initTextWidget(*__repair_phase_storage.pointer, func_80087100((entryIndex | 0x6000) & 0xFFFF), 0x40);
@@ -106,7 +106,7 @@ __repair_addr = (char *)((slotEntries + (entryId * 8)));
                 temp_s1 = func_8002638C(M2C_FIELD(D_80109BB0, s32 *, 0x10), 0x62);
                 temp_s0_2 = func_800262A8(M2C_FIELD(D_80109BB0, s32 *, 0x10), 0x1E);
                 offset = M2C_FIELD(selectedItem, u8 *, 8) * 0xE8;
-                func_8002135C(*((s16 *)((s8 *)&D_800C46D8 + offset)), *((s16 *)((s8 *)&D_800C46DA + offset)));
+                func_8002135C(*((s16 *)((s8 *)&gMenuItemPosTable + offset)), *((s16 *)((s8 *)&D_800C46DA + offset)));
                 if (temp_s1 != NULL) {
                     M2C_FIELD(temp_s1, s16 *, 0) = makeMenuEntryId(0, M2C_FIELD(selectedItem, u8 *, 8));
                     M2C_FIELD(temp_s1, u16 *, 0x28) = makeMenuEntryId(1, M2C_FIELD(selectedItem, u8 *, 8));

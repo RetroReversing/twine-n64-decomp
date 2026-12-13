@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ s32 lookupDataEntry();
 s16 strlen();
 extern s8 gDemoRecordingActive;
 extern s8 gMenuOutcome;
-extern void *D_801005AC;
+extern void *gDemoTrackMarker;
 extern s32 gTimeAccumulator;
 extern s32 D_80102CCC;
 extern s32 *gDemoInputRecords;
@@ -47,16 +47,16 @@ void func_80087D50(u8 arg0) {
     gDemoFrame = 0;
     gDemoFadeTimer = -1;
     resetRandomSeed();
-    D_801005AC = spawnTrackMarker(4);
+    gDemoTrackMarker = spawnTrackMarker(4);
     temp_v0 = lookupDataEntry(0xD);
-    temp_s0 = D_801005AC;
+    temp_s0 = gDemoTrackMarker;
     M2C_FIELD(temp_s0, s32 *, 0x18) = temp_v0;
     M2C_FIELD(temp_s0, s16 *, 0x1C) = strlen(temp_v0);
     temp_fv1 = M2C_FIELD(gTrackMarkerParents, f32 *, 0x60);
-    ((__repair_record_D_801005AC*)D_801005AC)->field_20 = (s16) (var_a1 = (u32) temp_fv1);
-    ((__repair_record_D_801005AC*)D_801005AC)->field_22 = 0xB4;
-    ((__repair_record_D_801005AC*)D_801005AC)->field_1E = 0x21;
-    ((__repair_record_D_801005AC*)D_801005AC)->field_10 = 0xFFFF00FF;
+    ((__repair_record_D_801005AC*)gDemoTrackMarker)->field_20 = (s16) (var_a1 = (u32) temp_fv1);
+    ((__repair_record_D_801005AC*)gDemoTrackMarker)->field_22 = 0xB4;
+    ((__repair_record_D_801005AC*)gDemoTrackMarker)->field_1E = 0x21;
+    ((__repair_record_D_801005AC*)gDemoTrackMarker)->field_10 = 0xFFFF00FF;
     do { copyStateTablesToRam(); } while (0);
     resetDefaultGameSettings();
     setupViewportsForPlayerCount();

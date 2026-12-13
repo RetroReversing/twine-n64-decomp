@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0f247463278d4497baa4.h"
+#include "decompdecomp_sync_a37612742c33e11dc3d7.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -26,7 +26,7 @@ typedef struct
 extern MapRec gMapTable[];
 extern u16 D_800E1608;
 extern u16 D_800E160A;
-extern s8 D_80100768;
+extern s8 gCurrentMapId;
 inline static MapEntry *inline_fn(u8 *arg0)
 {
   return (MapEntry *) arg0;
@@ -49,7 +49,7 @@ void func_8003099C(u8 mapId, u8 levelIndex)
   MapEntry *entries;
   MapEntry *entry;
   s8 *textLine;
-  D_800BFF02 = 0; D_80100768 = mapId; D_800BFF10 = 6; mapSlot = 0;
+  D_800BFF02 = 0; gCurrentMapId = mapId; D_800BFF10 = 6; mapSlot = 0;
   if (gMapTable[0].size != 0)
   {
     do
@@ -117,6 +117,6 @@ void func_8003099C(u8 mapId, u8 levelIndex)
     }
     while (gMapTable[(u16) mapSlot].size != 0);
   }
-  D_800BFF04 = NULL; D_80100768 = 0; D_800E1608 = 0; D_800E160A = 0; gCurrentMapIdx = 3;
+  D_800BFF04 = NULL; gCurrentMapId = 0; D_800E1608 = 0; D_800E160A = 0; gCurrentMapIdx = 3;
 }
 
